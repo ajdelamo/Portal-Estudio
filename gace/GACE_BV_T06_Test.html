@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 6 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque V · Tema 6 · Retribuciones e indemnizaciones por razón del servicio</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "Según la DF 4.ª TREBEP, el capítulo III del título III (retribuciones) produce efectos:", "o": ["Desde la entrada en vigor del Estatuto en todo caso", "Desde la entrada en vigor de las leyes de función pública que lo desarrollen, salvo el art. 25.2", "Desde el 1 de enero de 2008", "Solo para las comunidades autónomas"], "c": 1, "e": "DF 4.ª.1 TREBEP."}, {"u": 1, "t": "En la AGE, los conceptos retributivos que se aplican hoy son los de:", "o": ["Los arts. 22 a 24 TREBEP, de aplicación directa desde el 13 de mayo de 2007 en todas las Administraciones", "Los arts. 23 y 24 de la Ley 30/1984, en lo que no se opongan al TREBEP", "El Real Decreto-ley 6/2023", "La Ley 7/2007"], "c": 1, "e": "DF 4.ª.2 TREBEP; la Ley 30/1984 se mantiene en vigor."}, {"u": 1, "t": "El único precepto del capítulo retributivo del TREBEP de aplicación directa es el que regula:", "o": ["Las pagas extraordinarias", "Los trienios de los funcionarios interinos (art. 25.2)", "Las retribuciones de los funcionarios en prácticas (art. 26), por remisión al Real Decreto 456/1986", "Las indemnizaciones por razón del servicio"], "c": 1, "e": "DF 4.ª.1 TREBEP."}, {"u": 1, "t": "Según el art. 21 TREBEP, las cuantías de las retribuciones básicas deben reflejarse:", "o": ["En el convenio colectivo único", "Para cada ejercicio presupuestario en la correspondiente ley de presupuestos", "En un real decreto anual del Consejo de Ministros, a propuesta del ministro de Hacienda y previa negociación", "En la relación de puestos de trabajo"], "c": 1, "e": "Art. 21.1 TREBEP."}, {"u": 1, "t": "El Real Decreto-ley 14/2025 fija para 2026 un incremento de:", "o": ["El 2,5 %", "El 1,5 %, más un 0,5 % si el IPC de 2026 es igual o superior al 1,5 %", "El 2 % sin condiciones", "El 4,5 %"], "c": 1, "e": "Real Decreto-ley 14/2025 (Acuerdo Marco de 27/11/2025)."}, {"u": 1, "t": "El 0,5 % condicionado de 2026 se abonaría:", "o": ["En diciembre de 2026", "En el primer trimestre de 2027, previo Acuerdo del Consejo de Ministros", "Con la paga extraordinaria de junio de 2026, sin necesidad de acuerdo adicional del Gobierno ni de publicación", "En enero de 2026"], "c": 1, "e": "Real Decreto-ley 14/2025."}, {"u": 1, "t": "Las subidas del 4,5 % (2027) y del 2 % (2028) del Acuerdo Marco:", "o": ["Están fijadas en el Real Decreto-ley 14/2025 y se aplican desde el 1 de enero de cada año", "Requieren una norma con rango de ley para aplicarse", "Se aplican automáticamente", "Solo afectan al personal laboral"], "c": 1, "e": "El Real Decreto-ley solo regula 2025 y 2026."}, {"u": 1, "t": "El incremento de 2025 aprobado por el Real Decreto-ley 14/2025 fue:", "o": ["Del 2 % fijo sobre las retribuciones vigentes a 31/12/2024, más un 0,5 % ligado al PIB", "Un máximo global del 2,5 % sobre las retribuciones a 31/12/2024", "Del 1,5 %", "Del 3 %"], "c": 1, "e": "Incluye el 0,5 % del Real Decreto-ley 4/2024."}, {"u": 1, "t": "El complemento de desempeño previsto por el Real Decreto-ley 6/2023 se regula en:", "o": ["El art. 122", "Los arts. 116 a 121", "La DF 4.ª", "El art. 24 TREBEP, en su apartado c)"], "c": 1, "e": "El art. 122 regula la carrera horizontal."}, {"u": 2, "t": "Según el art. 23 TREBEP, las retribuciones básicas están integradas única y exclusivamente por:", "o": ["Sueldo, trienios y complemento de destino", "Sueldo y trienios", "Sueldo, trienios y pagas extraordinarias completas", "Sueldo y complemento específico"], "c": 1, "e": "Art. 23 TREBEP (examen 2022)."}, {"u": 2, "t": "Las retribuciones básicas retribuyen al funcionario según:", "o": ["El puesto que desempeña", "La adscripción de su cuerpo o escala a un subgrupo y su antigüedad en él", "Su rendimiento", "El nivel del puesto"], "c": 1, "e": "Art. 22.2 TREBEP."}, {"u": 2, "t": "Según el art. 24.1 de la Ley 30/1984, el sueldo del grupo A no puede exceder del del grupo E en más de:", "o": ["Dos veces", "Tres veces", "Cuatro veces", "Cinco veces"], "c": 1, "e": "Art. 24.1 Ley 30/1984."}, {"u": 2, "t": "El sueldo mensual del subgrupo A2 en 2026 es:", "o": ["1.387,24 €", "1.199,52 €", "1.048,55 €", "900,63 €"], "c": 1, "e": "Tablas 2026 con el 1,5 %."}, {"u": 2, "t": "El trienio mensual del subgrupo A1 en 2026 es:", "o": ["43,54 €", "53,39 €", "38,20 €", "640,68 €"], "c": 1, "e": "Tablas 2026."}, {"u": 2, "t": "El sueldo del subgrupo A2 en cada paga extraordinaria de 2026 es:", "o": ["1.199,52 €", "874,83 €", "856,05 €", "906,26 €"], "c": 1, "e": "Las pagas tienen cuantías especiales."}, {"u": 2, "t": "Cuando un funcionario cambia de subgrupo antes de completar un trienio:", "o": ["Pierde la fracción de tiempo", "La fracción transcurrida se computa como servicio en el nuevo subgrupo", "Se le abona un trienio proporcional", "La fracción solo computa si el funcionario vuelve después al subgrupo anterior en el plazo de un año"], "c": 1, "e": "Art. 23.2.b Ley 30/1984."}, {"u": 2, "t": "Los trienios perfeccionados en un subgrupo anterior se perciben:", "o": ["En la cuantía del nuevo subgrupo, desde el mes siguiente a la toma de posesión", "En la cuantía del subgrupo en que se perfeccionaron", "Al 50 %", "No se perciben"], "c": 1, "e": "Art. 23.2.b Ley 30/1984."}, {"u": 2, "t": "La norma que permite reconocer servicios previos como interino o laboral a efectos de trienios es:", "o": ["La Ley 53/1984", "La Ley 70/1978", "El Real Decreto 462/2002", "La Ley 33/1987"], "c": 1, "e": "Ley 70/1978 y Real Decreto 1461/1982."}, {"u": 2, "t": "Los trienios de los interinos por servicios anteriores al Estatuto tienen efectos retributivos desde:", "o": ["El 1 de enero de 2008", "El 13 de mayo de 2007, entrada en vigor del Estatuto", "La fecha de cada nombramiento como interino, siempre que se solicite dentro del año siguiente", "El 31 de octubre de 2015"], "c": 1, "e": "Art. 25.2 TREBEP."}, {"u": 2, "t": "Las cuantías del sueldo y los trienios de cada subgrupo:", "o": ["Las fija cada Administración libremente en su ley de función pública y en su presupuesto", "Son iguales en todas las Administraciones públicas", "Dependen del nivel del puesto", "Las fija el convenio"], "c": 1, "e": "Art. 24.1 Ley 30/1984; art. 23 TREBEP."}, {"u": 3, "t": "Según el art. 22.4 TREBEP, cada paga extraordinaria comprende una mensualidad de básicas y de las complementarias, salvo:", "o": ["El complemento de destino", "Las de interés, iniciativa o esfuerzo y las de servicios extraordinarios (art. 24 c y d)", "El complemento específico", "Ninguna"], "c": 1, "e": "Art. 22.4 TREBEP (examen 2024)."}, {"u": 3, "t": "En la AGE, cada paga extraordinaria incluye sueldo y trienios en cuantías especiales más una mensualidad de:", "o": ["Solo el complemento de destino", "El complemento de destino y el complemento específico", "El complemento de productividad y el complemento de destino, pero no el específico", "Las gratificaciones"], "c": 1, "e": "Ley de Presupuestos; el específico se cobra en 14 pagas."}, {"u": 3, "t": "En la AGE, las pagas extraordinarias se devengan:", "o": ["El último día de junio y de diciembre, con la situación del funcionario en esa fecha", "El primer día hábil de junio y de diciembre", "El día 15 de junio y de diciembre", "El 1 de julio y el 1 de enero"], "c": 1, "e": "Art. 33 Ley 33/1987."}, {"u": 3, "t": "Si el funcionario no ha prestado servicio los seis meses anteriores, la paga de junio se reduce dividiendo su cuantía entre:", "o": ["180 días", "182 días (183 en bisiesto)", "183 días siempre, tanto en junio como en diciembre", "365 días"], "c": 1, "e": "Art. 33.a Ley 33/1987; en diciembre, 183."}, {"u": 3, "t": "El funcionario en licencia sin retribución el día de devengo de la paga:", "o": ["No devenga la paga", "Devenga la paga reducida proporcionalmente", "Devenga la paga completa", "Solo devenga la parte de complemento de destino"], "c": 1, "e": "Art. 33.b Ley 33/1987."}, {"u": 3, "t": "Si el cese en servicio activo es por jubilación, los días del mes del cese:", "o": ["Se liquidan por días", "Se computan como un mes completo", "No se abonan", "Se abonan al 50 %"], "c": 1, "e": "Arts. 33.d y 34.d Ley 33/1987."}, {"u": 3, "t": "Regla general de devengo de las retribuciones mensuales en la AGE:", "o": ["Por días efectivamente trabajados en cada mes, sea cual sea la situación del funcionario", "Por mensualidades completas según la situación el primer día hábil del mes", "Por quincenas", "El último día del mes"], "c": 1, "e": "Art. 34 Ley 33/1987."}, {"u": 3, "t": "NO es un supuesto de liquidación por días:", "o": ["El mes de toma de posesión del primer destino", "El mes de cese por fallecimiento", "El mes de inicio de una licencia sin retribución", "El mes de cambio a un puesto de otra Administración"], "c": 1, "e": "Art. 34.d Ley 33/1987: fallecimiento, jubilación o retiro, mes completo."}, {"u": 3, "t": "El plazo posesorio con cambio de residencia se retribuye íntegramente durante:", "o": ["Tres días hábiles", "Un mes", "Quince días", "Dos meses"], "c": 1, "e": "Art. 48 Real Decreto 364/1995; tres días sin cambio de residencia."}, {"u": 4, "t": "Es un factor del art. 24 TREBEP para fijar las complementarias:", "o": ["La antigüedad en el cuerpo", "El grado de interés, iniciativa o esfuerzo y el rendimiento", "La situación familiar", "El número de hijos"], "c": 1, "e": "Art. 24.c TREBEP (examen 2019)."}, {"u": 4, "t": "El complemento de destino retribuye:", "o": ["La antigüedad", "El nivel del puesto que se desempeña", "Las condiciones particulares del puesto", "El rendimiento"], "c": 1, "e": "Art. 23.3.a Ley 30/1984."}, {"u": 4, "t": "En la AGE los puestos se clasifican en:", "o": ["Veinte niveles", "Treinta niveles", "Veinticuatro niveles", "Treinta y dos niveles"], "c": 1, "e": "Complemento de destino."}, {"u": 4, "t": "El complemento de destino mensual del nivel 24 en 2026 es:", "o": ["637,73 €", "729,14 €", "1.041,22 €", "550,01 €"], "c": 1, "e": "Tablas 2026."}, {"u": 4, "t": "Sobre el complemento específico, es correcto que:", "o": ["Pueden asignarse varios a un puesto si concurren varias condiciones", "En ningún caso puede asignarse más de uno a cada puesto", "Retribuye la antigüedad", "No se incluye en las pagas extraordinarias"], "c": 1, "e": "Art. 23.3.b Ley 30/1984 (examen 2019)."}, {"u": 4, "t": "El complemento específico está vinculado:", "o": ["Al cuerpo del funcionario", "Al puesto concreto que se desempeña", "Al grado personal", "A la antigüedad"], "c": 1, "e": "Examen 2019."}, {"u": 4, "t": "Sobre el complemento de productividad:", "o": ["Origina derechos individuales para periodos sucesivos una vez reconocido durante un año completo de servicio", "No origina derechos para periodos sucesivos y sus cantidades son de conocimiento público", "Es secreto", "Se fija en la RPT para cada puesto"], "c": 1, "e": "Art. 23.3.c Ley 30/1984."}, {"u": 4, "t": "Las gratificaciones por servicios extraordinarios:", "o": ["Pueden ser fijas si son periódicas", "En ningún caso pueden ser fijas en su cuantía ni periódicas en su devengo", "Se incluyen en las pagas extraordinarias", "Son indemnizaciones por razón del servicio y se rigen por el Real Decreto 462/2002, de 24 de mayo"], "c": 1, "e": "Art. 23.3.d Ley 30/1984."}, {"u": 4, "t": "La cuantía global del complemento de productividad:", "o": ["Es libre", "No puede exceder del porcentaje de los costes de personal de cada programa que fije la Ley de Presupuestos", "La fija el convenio", "Es el 10 % del sueldo de cada subgrupo, salvo que la relación de puestos de trabajo fije un porcentaje mayor"], "c": 1, "e": "Art. 23.3.c Ley 30/1984."}, {"u": 4, "t": "Puede reconocerse compatibilidad para actividades privadas a quien cobra complemento específico si este no supera:", "o": ["El 20 % de sus retribuciones totales", "El 30 % de su retribución básica, excluida la antigüedad", "El 50 % del sueldo", "El 30 % incluidos los trienios"], "c": 1, "e": "Art. 16.4 Ley 53/1984."}, {"u": 4, "t": "La indemnización por residencia:", "o": ["Se incluye en las pagas extraordinarias como una mensualidad más, igual que el complemento de destino", "Se percibe en doce mensualidades, sin repercusión en las pagas extraordinarias", "Es una retribución básica", "Solo se paga en Ceuta y Melilla"], "c": 1, "e": "Examen 2022."}, {"u": 4, "t": "Desde el 1 de julio de 2026 se ha incrementado la indemnización por residencia en:", "o": ["Canarias", "Illes Balears", "Ceuta y Melilla", "El Valle de Arán"], "c": 1, "e": "Real Decreto-ley 19/2026 y Orden PJC/683/2026."}, {"u": 5, "t": "Los funcionarios interinos perciben las complementarias del art. 24 TREBEP de los apartados:", "o": ["a), b), c) y d), incluido el de progresión en la carrera", "b), c) y d) y las de la categoría de entrada", "Solo la b)", "Ninguna"], "c": 1, "e": "Art. 25.1 TREBEP."}, {"u": 5, "t": "Los funcionarios en prácticas perciben, como mínimo:", "o": ["Las retribuciones completas del puesto que desempeñan durante las prácticas", "El sueldo del subgrupo en que aspiran a ingresar", "El 80 % de las básicas", "Solo las pagas extraordinarias"], "c": 1, "e": "Art. 26 TREBEP; Real Decreto 456/1986."}, {"u": 5, "t": "Un funcionario de carrera nombrado funcionario en prácticas de otro cuerpo:", "o": ["Cobra siempre las retribuciones de prácticas", "Opta entre las retribuciones de su puesto de origen más trienios o las de prácticas más trienios", "Pierde sus trienios", "Cobra ambas"], "c": 1, "e": "Art. 2 Real Decreto 456/1986."}, {"u": 5, "t": "Si las prácticas consisten en desempeñar un puesto, el funcionario en prácticas percibe además:", "o": ["Las gratificaciones", "Las retribuciones complementarias del puesto", "El complemento personal transitorio y absorbible del puesto", "Nada más"], "c": 1, "e": "Art. 1.2 Real Decreto 456/1986."}, {"u": 5, "t": "La deducción proporcional de haberes por la jornada no realizada:", "o": ["Es una sanción disciplinaria", "No tiene carácter sancionador", "Exige expediente disciplinario previo", "Solo procede por huelga"], "c": 1, "e": "Art. 30.1 TREBEP."}, {"u": 5, "t": "La deducción de haberes por huelga:", "o": ["Afecta a las prestaciones sociales", "No tiene carácter de sanción ni afecta al régimen de prestaciones sociales", "Es una falta leve", "Se aplica sobre el doble del tiempo no trabajado y se anota en el expediente personal del funcionario"], "c": 1, "e": "Art. 30.2 TREBEP."}, {"u": 5, "t": "Las aportaciones a planes de pensiones de empleo financiadas por la Administración son:", "o": ["Indemnizaciones", "Retribución diferida", "Retribuciones básicas", "Gratificaciones"], "c": 1, "e": "Art. 29 TREBEP."}, {"u": 5, "t": "Según el art. 22.5 TREBEP, no puede percibirse:", "o": ["Complemento específico", "Participación en tributos o premio en multas como contraprestación de un servicio", "Productividad", "Trienios"], "c": 1, "e": "Art. 22.5 TREBEP."}, {"u": 6, "t": "Las indemnizaciones por razón del servicio concedidas fuera de los supuestos del Real Decreto 462/2002 son:", "o": ["Anulables", "Nulas", "Válidas si hay crédito", "Válidas si las autoriza el subsecretario"], "c": 1, "e": "Art. 1.2 Real Decreto 462/2002."}, {"u": 6, "t": "La comisión de servicio con derecho a indemnización exige cometidos:", "o": ["Dentro del municipio de residencia oficial, siempre que superen las cinco horas de duración", "Fuera del término municipal donde radica la residencia oficial", "Fuera de la provincia", "En el extranjero"], "c": 1, "e": "Art. 3 Real Decreto 462/2002."}, {"u": 6, "t": "Duración máxima general de las comisiones con derecho a indemnización:", "o": ["Quince días en territorio nacional y un mes en el extranjero, prorrogables por igual periodo", "Un mes en territorio nacional y tres meses en el extranjero", "Tres meses en todo caso", "Un año"], "c": 1, "e": "Art. 5 Real Decreto 462/2002 (examen 2022)."}, {"u": 6, "t": "La residencia eventual dura como máximo:", "o": ["Seis meses", "Un año, prorrogable una vez hasta otro año", "Dos años improrrogables", "Tres meses"], "c": 1, "e": "Art. 6 Real Decreto 462/2002."}, {"u": 6, "t": "La indemnización por residencia eventual:", "o": ["Equivale a la dieta entera, siempre que se justifiquen documentalmente los gastos de alojamiento", "Es de hasta el 80 % de la dieta entera, sin justificación documental", "Es del 50 % con factura", "Es del 100 % del alojamiento"], "c": 1, "e": "Art. 16 Real Decreto 462/2002."}, {"u": 6, "t": "Un funcionario del subgrupo B en comisión cobra las dietas del:", "o": ["Grupo 1", "Grupo 2", "Grupo 3", "Grupo del alto cargo que le acompañe"], "c": 1, "e": "Anexo I: grupo 2, antiguos grupos A y B."}, {"u": 6, "t": "La dieta entera del grupo 2 en territorio nacional es de:", "o": ["77,13 € más el alojamiento justificado", "103,37 €", "155,90 €", "65,97 €"], "c": 1, "e": "Anexo II Real Decreto 462/2002."}, {"u": 6, "t": "En una comisión que dura menos de un día, se percibe el 50 % de la manutención si:", "o": ["Dura al menos tres horas y termina después de las 16 h, aunque haya empezado después de las 14 h del mismo día", "Dura al menos cinco horas, empieza antes de las 14 h y acaba después de las 16 h", "Empieza antes de las 9 h", "Nunca"], "c": 1, "e": "Art. 12 Real Decreto 462/2002."}, {"u": 6, "t": "El día de regreso de una comisión de varios días, si se vuelve después de las 14 h:", "o": ["Se cobra alojamiento y manutención completa", "Se cobra el 50 % de la manutención y no se cobra alojamiento", "No se cobra nada", "Se cobra la manutención completa"], "c": 1, "e": "Art. 12 Real Decreto 462/2002."}, {"u": 6, "t": "La indemnización por uso de vehículo particular (automóvil) es de:", "o": ["0,19 €/km", "0,26 €/km", "0,24 €/km desde 2023", "0,30 €/km"], "c": 1, "e": "Orden HFP/793/2023 (examen 2024)."}, {"u": 6, "t": "El límite global anual de las asistencias es:", "o": ["El 20 %", "El 50 % de las retribuciones anuales del puesto principal, excluida la antigüedad", "El 40 % de las retribuciones anuales del puesto principal, incluidos los trienios", "El 75 %"], "c": 1, "e": "Art. 27.3 Real Decreto 462/2002."}, {"u": 6, "t": "Las asistencias por participar en tribunales de selección tienen un límite anual de:", "o": ["El 40 %, como los órganos colegiados", "El 20 %", "El 25 %", "El 50 %"], "c": 1, "e": "Art. 32 Real Decreto 462/2002."}, {"u": 6, "t": "El tribunal de las pruebas de acceso a un cuerpo del subgrupo A2 es de categoría:", "o": ["Segunda", "Primera", "Tercera", "Especial"], "c": 1, "e": "Art. 30: primera = antiguo grupo A (A1 y A2)."}, {"u": 6, "t": "En sábados y festivos, las asistencias por tribunales se incrementan en:", "o": ["Un 25 %", "Un 50 %", "Un 100 %", "No se incrementan"], "c": 1, "e": "Art. 30 Real Decreto 462/2002."}, {"u": 6, "t": "El traslado forzoso con cambio de municipio da derecho, entre otros, a:", "o": ["Una dieta por el titular", "Tres dietas por el titular y por cada familiar, más viaje y mobiliario", "Cinco dietas solo por el titular", "Nada"], "c": 1, "e": "Art. 23.1 Real Decreto 462/2002."}, {"u": 6, "t": "NO da derecho a indemnización por traslado de residencia el traslado:", "o": ["Forzoso por supresión del puesto de trabajo en el municipio de origen", "Obtenido por concurso o libre designación", "Forzoso con cambio de municipio", "Por redistribución forzosa"], "c": 1, "e": "Art. 23.2 Real Decreto 462/2002."}, {"u": 6, "t": "Las gratificaciones por servicios extraordinarios:", "o": ["Son indemnizaciones por razón del servicio, reguladas en el Real Decreto 462/2002", "No son indemnizaciones, sino retribuciones complementarias", "Son dietas", "Son asistencias"], "c": 1, "e": "Examen 2022."}, {"u": 6, "t": "El funcionario destinado en el extranjero que cesa a petición propia antes de 18 meses:", "o": ["Conserva todos los gastos abonados", "Reintegra los pasajes de la familia y el mobiliario, salvo enfermedad o razones familiares graves", "Pierde sus trienios", "Reintegra solo su propio pasaje"], "c": 1, "e": "Art. 24.3 Real Decreto 462/2002."}, {"u": 7, "t": "Ante una cuestión retributiva, lo primero que se escribe es:", "o": ["«Salvo mejor criterio…»", "«Con carácter previo, procede calificar la situación retributiva»: subgrupo, puesto, trienios y fecha de devengo", "Un resumen de la Ley de Presupuestos y de las cuantías de todos los subgrupos, para enmarcar la respuesta antes de calificar nada", "La historia de la Ley 30/1984"], "c": 1, "e": "Calificación previa."}, {"u": 7, "t": "Funcionaria A2 que ingresa el 1 de marzo de 2026. La paga de junio se calcula multiplicando la cuantía por:", "o": ["90/182", "92/182", "92/183", "6/6"], "c": 1, "e": "Del 1/03 al 31/05: 92 días; junio de año no bisiesto, 182."}, {"u": 7, "t": "Sueldo A2 de paga (874,83) + trienio C1 de paga (28,45) + destino nivel 24 (729,14) = 1.632,42. Con 92/182, la paga sin específico es:", "o": ["816,21 €", "825,18 €", "810,80 €", "1.632,42 €"], "c": 1, "e": "1.632,42 × 92 ÷ 182 = 825,18."}, {"u": 7, "t": "Comisión de un A2 con salida el lunes a las 9 h y regreso el miércoles a las 20 h. Máximo en dietas:", "o": ["225,44 € más 37,40 € de cena", "225,44 €", "206,74 €", "131,94 €"], "c": 1, "e": "2 × 65,97 + 2,5 × 37,40 = 225,44."}, {"u": 7, "t": "El enunciado no aporta las facturas del hotel. Lo correcto es:", "o": ["Ignorarlo", "«El enunciado no precisa…, por lo que suponemos que el gasto justificado alcanza el tope»", "«Podríamos entender que hay factura»", "Negar el alojamiento"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "La conclusión de cada cuestión se redacta como:", "o": ["«Podría entenderse que…»", "«Por tanto, se concluye que…», con el importe", "«Salvo mejor criterio fundado en Derecho», tras exponer las dos posturas posibles", "Una pregunta abierta"], "c": 1, "e": "Conclusión afirmativa."}, {"u": 7, "t": "Se propone fijar a un funcionario una gratificación de 200 euros todos los meses. Se concluye que:", "o": ["Procede si hay crédito", "No procede, porque las gratificaciones no pueden ser fijas ni periódicas", "Procede como productividad", "Podría entenderse válida"], "c": 1, "e": "Art. 23.3.d Ley 30/1984."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Marco normativo y subidas",2:"Retribuciones básicas",3:"Pagas extraordinarias y devengo",4:"Retribuciones complementarias",5:"Interinos, prácticas y deducciones",6:"Indemnizaciones por razón del servicio",7:"Supuesto práctico"};
+const TABS={1:"Marco",2:"Básicas",3:"Pagas",4:"Complementarias",5:"Interinos",6:"Indemnizaciones",7:"Supuesto"};
+const SK="gace27_bv_t06_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
