@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BIV T12 (nuevo) — Administración electrónica e IA</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque IV · Derecho administrativo general · Tema 12 (nuevo en la convocatoria 2027)</small>
+    <h1>La Administración electrónica. Acceso electrónico de los ciudadanos a los servicios públicos. Asistentes de inteligencia artificial en el puesto de trabajo. Uso responsable y riesgos</h1>
+    <p>Tema nuevo del programa de la convocatoria de 26/11/2026 (BOE-A-2026-24839). La parte de administración electrónica sale del antiguo Tema 1 del Bloque III (temario ECAP 2026), ampliada para el supuesto práctico. La parte de inteligencia artificial no tiene temario previo: está construida desde la normativa y los documentos oficiales vigentes. Al ser del Bloque IV, todo este tema puede entrar en el supuesto.</p>
+    <span class="verif">Vigencia revisada a 27/11/2026 · Ley 39/2015 · Ley 40/2015 · Real Decreto 203/2021 · Reglamento (UE) 2024/1689 modificado por el Reglamento (UE) 2026/1744 · RGPD y Ley Orgánica 3/2018 · Ley 15/2022 (art. 23) · Esquema Nacional de Seguridad · documentos de la AEPD de 2025 y 2026</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Qué es y por qué entra ahora en el Bloque IV</a></li>
+    <li><a href="#s2">El funcionamiento electrónico del sector público (Ley 40/2015)</a></li>
+    <li><a href="#s3">El acceso electrónico de los ciudadanos (Ley 39/2015)</a></li>
+    <li><a href="#s4">Registros, plazos y notificaciones electrónicas</a></li>
+    <li><a href="#s5">Los instrumentos del Real Decreto 203/2021 y la organización</a></li>
+    <li><a href="#s6">Inteligencia artificial: conceptos y marco normativo</a></li>
+    <li><a href="#s7">Asistentes de IA en el puesto de trabajo: uso responsable y riesgos</a></li>
+    <li><a href="#s8">Lo que preguntan y trampas</a></li>
+    <li><a href="#s9">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s10">Anexo: fuentes y comparación</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="box act"><span class="box-h">Numeración</span>En el programa de 2027 este es el <strong>Tema 12 del Bloque IV</strong>. En el Portal, en ECAP y en Notion se mantiene la numeración antigua del resto de temas, así que este se guarda como <strong>T12N</strong> para no pisar el antiguo Tema 12 (derechos de los ciudadanos y revisión de actos), que en 2027 es el Tema 11.</div>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Lee la versión Speechify mientras la escuchas. La mitad de administración electrónica ya la conoces del test; fíjate en lo que cambia al llevarla al supuesto: plazos, obligados, fechas de presentación y de notificación.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita: cinco obligados del art. 14.2; diez días naturales del art. 43.2; primera hora del primer día hábil del art. 31; subsanación del art. 68.4; órgano responsable del art. 41 de la LRJSP; cuatro niveles de riesgo del Reglamento de IA; las cinco preguntas antes de delegar en un asistente.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s9">apartado 9</a> tapando la columna derecha. Los supuestos de esta materia preguntan por una presentación en papel de quien está obligado, por cuándo se entiende hecha una notificación o por el uso indebido de una herramienta de IA.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o norma no vigente ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección o precisión a la fuente ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Qué es y por qué entra ahora en el Bloque IV</h2>
+<p>La <strong>Administración electrónica</strong> es el uso de las tecnologías de la información en las Administraciones públicas, unido a cambios organizativos y nuevas capacidades, para mejorar los servicios, los procesos democráticos y las políticas públicas. Hoy se habla de <strong>Administración digital</strong>: no se trata de pasar el papel a PDF, sino de rediseñar los servicios a partir del dato, la interoperabilidad y la proactividad.</p>
+<p>Desde las <strong>Leyes 39/2015 y 40/2015</strong> la tramitación electrónica es la forma ordinaria de actuar. Su fundamento constitucional está en el <strong>art. 103.1 CE</strong> (eficacia) y su título competencial en el <strong>art. 149.1.18.ª CE</strong> (bases del régimen jurídico y procedimiento administrativo común).</p>
+<div class="tablewrap"><table>
+<tr><th style="width:28%">Norma</th><th>Qué regula en este tema</th></tr>
+<tr><td><strong>Ley 39/2015</strong> (LPAC)</td><td>Identificación y firma (arts. 9 a 11), representación (5 y 6), asistencia (12), derechos (13), obligación de relacionarse electrónicamente (14), registros (16), documentos y copias (26 a 28), cómputo en registro electrónico (31), ampliación por incidencias (32.4), notificaciones (40 a 46), subsanación de la presentación presencial (68.4), expediente electrónico (70)</td></tr>
+<tr><td><strong>Ley 40/2015</strong> (LRJSP)</td><td>Funcionamiento electrónico del sector público (arts. 38 a 46): sede, portal, identificación, actuación automatizada, firma, intercambio de datos, archivo; relaciones electrónicas entre Administraciones (3.2) e interoperabilidad (155 a 158)</td></tr>
+<tr><td><strong>Real Decreto 203/2021</strong>, de 30 de marzo</td><td>Reglamento de actuación y funcionamiento del sector público por medios electrónicos: PAGe, Carpeta Ciudadana, sedes, registro, DEHú, actuación automatizada (art. 13), expediente y archivo</td></tr>
+<tr><td><strong>Real Decreto 311/2022</strong> (Esquema Nacional de Seguridad) y <strong>Real Decreto 4/2010</strong> (Esquema Nacional de Interoperabilidad)</td><td>Seguridad e interoperabilidad (art. 156 LRJSP)</td></tr>
+<tr><td><strong>Reglamento (UE) 910/2014</strong> (eIDAS), reformado por el <strong>Reglamento (UE) 2024/1183</strong>, y <strong>Ley 6/2020</strong></td><td>Identificación electrónica y servicios de confianza; Cartera Europea de Identidad Digital</td></tr>
+<tr><td><strong>Reglamento (UE) 2024/1689</strong> de inteligencia artificial, modificado por el <strong>Reglamento (UE) 2026/1744</strong></td><td>Reglas sobre sistemas de IA según su riesgo, transparencia y alfabetización</td></tr>
+<tr><td><strong>Reglamento (UE) 2016/679</strong> (RGPD) y <strong>Ley Orgánica 3/2018</strong></td><td>Datos personales; decisiones individuales automatizadas (art. 22 RGPD)</td></tr>
+<tr><td><strong>Ley 15/2022</strong>, integral para la igualdad de trato, art. 23</td><td>Algoritmos de IA en la toma de decisiones de las Administraciones: minimización de sesgos, transparencia y rendición de cuentas</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Por qué importa el cambio de bloque</span>Hasta 2026 la administración electrónica era un epígrafe del Tema 1 del Bloque III, que solo entra en el test. En 2027 forma parte del Bloque IV, y el segundo ejercicio se nutre de los Bloques IV, V y VI. Un expediente del supuesto puede preguntar ya si una sociedad podía presentar en papel o desde cuándo corre un plazo notificado por la DEHú.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> El funcionamiento electrónico del sector público (Ley 40/2015)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Instrumento</th><th>Regulación</th></tr>
+<tr><td><strong>Sede electrónica</strong> (art. 38)</td><td>Dirección electrónica disponible a través de redes de telecomunicaciones, cuya titularidad corresponde a una Administración o a uno o varios organismos o entidades de Derecho público. El titular responde de la integridad, veracidad y actualización de la información y los servicios. Principios: transparencia, publicidad, responsabilidad, calidad, seguridad, disponibilidad, accesibilidad, neutralidad e interoperabilidad. Debe tener sistemas que permitan comunicaciones seguras siempre que sean necesarias; se identifica con certificados cualificados de autenticación de sitio web. Caben subsedes</td></tr>
+<tr><td><strong>Portal de internet</strong> (art. 39)</td><td>Punto de acceso electrónico que da acceso a la información publicada y, en su caso, a la sede. No tiene los efectos jurídicos de la sede</td></tr>
+<tr><td><strong>Identificación de las Administraciones</strong> (art. 40)</td><td>Certificados cualificados de sitio web o medio equivalente</td></tr>
+<tr><td><strong>Actuación administrativa automatizada</strong> (art. 41)</td><td>Cualquier acto o actuación realizada íntegramente por medios electrónicos en el marco de un procedimiento, <strong>sin intervención directa de un empleado público</strong>. Debe establecerse <strong>previamente</strong> el órgano u órganos competentes para definir las especificaciones, programación, mantenimiento, supervisión y control de calidad y, en su caso, la auditoría del sistema y de su código fuente, e indicarse el <strong>órgano responsable a efectos de impugnación</strong></td></tr>
+<tr><td><strong>Firma en la actuación automatizada</strong> (art. 42)</td><td>Sello electrónico de Administración, órgano u organismo basado en certificado cualificado, o código seguro de verificación (CSV) vinculado a la Administración y, en su caso, a la persona firmante</td></tr>
+<tr><td><strong>Firma del personal</strong> (art. 43)</td><td>Firma electrónica del titular del órgano o del empleado público</td></tr>
+<tr><td><strong>Intercambio electrónico de datos</strong> (arts. 44, 45 y 155)</td><td>Las Administraciones facilitan el acceso de las demás a los datos de los interesados que obren en su poder, con garantías de seguridad y protección de datos. Plataforma de Intermediación de Datos</td></tr>
+<tr><td><strong>Archivo electrónico</strong> (art. 46)</td><td>Los documentos de los procedimientos finalizados se conservan en un archivo electrónico único de cada Administración, en formatos que aseguren autenticidad, integridad y conservación</td></tr>
+<tr><td><strong>Relaciones entre Administraciones</strong> (art. 3.2)</td><td>Se relacionan entre sí y con sus órganos, organismos y entidades por medios electrónicos</td></tr>
+<tr><td><strong>Esquemas Nacionales</strong> (art. 156)</td><td>Interoperabilidad (criterios y recomendaciones de seguridad, conservación y normalización) y Seguridad (política de seguridad con principios básicos y requisitos mínimos)</td></tr>
+<tr><td><strong>Reutilización y transferencia</strong> (arts. 157 y 158)</td><td>Antes de adquirir o desarrollar una aplicación se consulta el Directorio General de Aplicaciones</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampas</span>
+<ul>
+<li>La sede debe disponer de comunicaciones seguras «siempre que sean necesarias» (examen GACE 2022). No es «en todo caso».</li>
+<li>Sede y portal no son lo mismo: la sede tiene efectos jurídicos y un titular responsable; el portal solo da acceso a información.</li>
+<li>La actuación automatizada exige que el órgano responsable se fije <strong>antes</strong> de implantar el sistema, no cuando alguien recurre.</li>
+</ul></div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> El acceso electrónico de los ciudadanos (Ley 39/2015)</h2>
+<h3>3.1 Derechos (art. 13)</h3>
+<p>Comunicarse con las Administraciones a través de un Punto de Acceso General electrónico; ser asistidos en el uso de medios electrónicos; utilizar las lenguas oficiales; acceder a la información pública; ser tratados con respeto; exigir responsabilidades; obtener y usar los medios de identificación y firma electrónica; protección de datos personales. Y el <strong>derecho a no aportar documentos</strong> que ya obren en poder de la Administración o hayan sido elaborados por ella (art. 28.2), que puede consultarlos salvo oposición del interesado.</p>
+<h3>3.2 Derecho y obligación de relacionarse electrónicamente (art. 14)</h3>
+<div class="grid2">
+<div class="card"><h4>Personas físicas (art. 14.1)</h4>Eligen en todo momento si se comunican por medios electrónicos o no, salvo que estén obligadas. Pueden cambiar de opción en cualquier momento.</div>
+<div class="card"><h4>Obligados en todo caso (art. 14.2)</h4>a) Personas jurídicas. b) Entidades sin personalidad jurídica. c) Quienes ejerzan una actividad profesional con colegiación obligatoria, en los trámites de esa actividad. d) Quienes representen a un interesado obligado. e) Los empleados públicos, en los trámites que hagan con su Administración por razón de su condición.</div>
+</div>
+<p><strong>Art. 14.3:</strong> reglamentariamente puede extenderse la obligación a colectivos de personas físicas que, por su capacidad económica, técnica, dedicación profesional u otros motivos, tengan acceso y disponibilidad de los medios necesarios. Por eso los aspirantes a esta oposición presentan la solicitud por vía electrónica.</p>
+<div class="box clave"><span class="box-h">Asistencia (art. 12)</span>Las Administraciones garantizan los canales para relacionarse electrónicamente y asisten a quienes <strong>no están obligados</strong>, en especial en la identificación y firma, la presentación de solicitudes y la obtención de copias auténticas. Si el interesado no tiene medios, un <strong>funcionario habilitado</strong> puede identificarle o firmar por él, con su consentimiento expreso. Se inscribe en el <strong>registro de funcionarios habilitados</strong>.</div>
+<h3>3.3 Identificación, firma y representación (arts. 5, 6, 9 a 11)</h3>
+<ul>
+<li><strong>Identificación</strong> (art. 9): certificados electrónicos cualificados de firma o sello, sistemas de clave concertada y otros sistemas que se consideren válidos con registro previo. En la AGE, el sistema <strong>Cl@ve</strong> integra Cl@ve PIN, Cl@ve permanente, Cl@ve móvil y certificados, incluido el DNI electrónico.</li>
+<li><strong>Firma</strong> (art. 11.2): solo se exige para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos. Para lo demás basta con la identificación.</li>
+<li><strong>Representación</strong> (arts. 5 y 6): se acredita por cualquier medio válido en Derecho; el <strong>registro electrónico de apoderamientos</strong> inscribe los poderes generales y los especiales.</li>
+</ul>
+<h3>3.4 Documentos y copias (arts. 26 a 28)</h3>
+<ul>
+<li>Las Administraciones emiten los documentos por escrito, a través de medios electrónicos, salvo que su naturaleza exija otra forma.</li>
+<li><strong>Copias auténticas</strong> (art. 27): las expiden funcionarios habilitados o mediante actuación administrativa automatizada; tienen la misma validez que el original.</li>
+<li>No se exigen originales salvo que, con carácter excepcional, la normativa lo establezca (art. 28.3).</li>
+</ul>
+<h3>3.5 Expediente electrónico (art. 70)</h3>
+<p>Conjunto ordenado de documentos y actuaciones que sirven de antecedente y fundamento a la resolución. Se forma con un <strong>índice numerado</strong> de todos los documentos, autenticado, que garantiza su integridad. Cuando se remite, se envía completo, foliado, con su índice y, en su caso, con la copia electrónica certificada de la resolución.</p>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Registros, plazos y notificaciones electrónicas</h2>
+<h3>4.1 Registros y lugares de presentación (art. 16)</h3>
+<p>Cada Administración tiene un <strong>registro electrónico general</strong>, interoperable con los demás (Sistema de Interconexión de Registros). Los documentos pueden presentarse: a) en el registro electrónico de la Administración u organismo al que se dirigen y en los de cualquier otro sujeto del sector público; b) en las oficinas de Correos; c) en las representaciones diplomáticas u oficinas consulares en el extranjero; d) en las <strong>oficinas de asistencia en materia de registros</strong>; e) en cualquier otro lugar que establezcan las disposiciones vigentes.</p>
+<div class="box clave"><span class="box-h">Cómputo en el registro electrónico (art. 31)</span>Se rige por la fecha y hora oficial de la sede. Permite presentar todos los días del año durante las veinticuatro horas. La presentación en día inhábil se entiende hecha <strong>en la primera hora del primer día hábil siguiente</strong>, salvo que una norma permita expresamente la recepción en día inhábil. El inicio del cómputo de plazos para la Administración lo marca la fecha y hora de entrada en el registro.</div>
+<div class="box trampa"><span class="box-h">La presentación en papel de quien está obligado (art. 68.4)</span>Si un obligado a relacionarse electrónicamente presenta su solicitud de forma presencial, la Administración le <strong>requiere para que la subsane</strong> mediante presentación electrónica. Se considera fecha de presentación <strong>la de la subsanación</strong>, no la del papel. Es la pregunta típica: una sociedad que presenta en papel el último día de plazo y subsana después queda fuera de plazo.</div>
+<p><strong>Incidencias técnicas (art. 32.4):</strong> si una incidencia técnica impide el funcionamiento ordinario del sistema, la Administración puede ampliar los plazos <strong>no vencidos</strong>, publicando en la sede la incidencia y la ampliación.</p>
+<h3>4.2 Notificaciones electrónicas (arts. 40 a 43)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Regla</th><th>Contenido</th></tr>
+<tr><td>Medio preferente (art. 41.1)</td><td>Las notificaciones se practican preferentemente por medios electrónicos y, en todo caso, cuando el interesado esté obligado a recibirlas así</td></tr>
+<tr><td>Cómo (art. 43.1)</td><td>Por comparecencia en la sede electrónica, a través de la <strong>Dirección Electrónica Habilitada única (DEHú)</strong> o por ambos sistemas</td></tr>
+<tr><td>Cuándo se entiende practicada (art. 43.2)</td><td>En el momento en que se accede a su contenido</td></tr>
+<tr><td>Rechazo (art. 43.2)</td><td>Cuando la notificación electrónica es obligatoria o se ha elegido, se entiende <strong>rechazada</strong> si transcurren <strong>diez días naturales</strong> desde la puesta a disposición sin acceder. Se da por efectuado el trámite y sigue el procedimiento</td></tr>
+<tr><td>Plazo máximo para resolver (art. 43.3 y 40.4)</td><td>La obligación de notificar en plazo se entiende cumplida con la puesta a disposición en la sede o en la DEHú</td></tr>
+<tr><td>Aviso (art. 41.6)</td><td>La Administración envía un aviso al dispositivo o correo indicado. Su falta <strong>no impide</strong> que la notificación sea válida</td></tr>
+<tr><td>Varias vías (art. 41.7)</td><td>Si se notifica por varios cauces, vale la fecha de la que se haya producido <strong>en primer lugar</strong></td></tr>
+<tr><td>Comparecencia personal (art. 19)</td><td>Solo es obligatoria si lo prevé una norma con rango de ley</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Idea clave (exámenes GACE 2019 y 2024)</span>Rechazo a los diez días <strong>naturales</strong>; con varios cauces vale el primero; la comparecencia personal exige norma con rango de ley.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Los instrumentos del Real Decreto 203/2021 y la organización</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Instrumento</th><th>Contenido</th></tr>
+<tr><td><strong>Punto de Acceso General electrónico (PAGe)</strong></td><td>Portal de la AGE (administracion.gob.es), con su sede asociada</td></tr>
+<tr><td><strong>Carpeta Ciudadana</strong></td><td>Área personalizada del PAGe, también aplicación móvil: expedientes, notificaciones, registros y datos que tienen las Administraciones</td></tr>
+<tr><td><strong>Sedes y subsedes</strong></td><td>En la AGE se crean por resolución del titular de la Subsecretaría o del organismo, publicada en el BOE. Ofrecen la relación de procedimientos, el registro, la comprobación del CSV, la fecha y hora oficial, entre otros contenidos</td></tr>
+<tr><td><strong>Registro electrónico</strong></td><td>General de cada Administración, interoperable. Las oficinas de asistencia en materia de registros ayudan a los interesados y digitalizan el papel</td></tr>
+<tr><td><strong>DEHú</strong></td><td>Punto único para consultar las notificaciones de todas las Administraciones que se adhieran</td></tr>
+<tr><td><strong>Actuación automatizada</strong> (art. 13)</td><td>En el ámbito estatal la autoriza una <strong>resolución del titular del órgano competente por razón de la materia</strong> (o del órgano ejecutivo del organismo), que se publica en la sede e indica los recursos procedentes</td></tr>
+<tr><td><strong>Expediente y archivo electrónico</strong></td><td>Índice autenticado; documentos conforme al Esquema Nacional de Interoperabilidad; archivo electrónico único</td></tr>
+</table></div>
+<h3>5.1 Quién dirige la Administración digital del Estado</h3>
+<ul>
+<li><strong>Ministerio para la Transformación Digital y de la Función Pública</strong>, a través de la Secretaría de Estado de Función Pública.</li>
+<li><strong>Agencia Estatal de Administración Digital</strong> (Estatuto: Real Decreto 1118/2024, de 5 de noviembre), que sustituyó a la Secretaría General de Administración Digital: dirige y ejecuta la transformación digital de la AGE, presta los servicios comunes y coordina las unidades TIC.</li>
+<li><strong>Real Decreto 1125/2024</strong>: Comisión de Estrategia TIC (máximo órgano de gobernanza), Estrategia TIC, Comisiones Ministeriales de Administración Digital y medios compartidos de uso obligatorio.</li>
+<li><strong>Comisión Sectorial de Administración Electrónica</strong> (DA 9.ª LRJSP): cooperación técnica entre AGE, Comunidades Autónomas y Entidades Locales.</li>
+<li><strong>Agencia Española de Supervisión de la Inteligencia Artificial (AESIA)</strong>, con sede en A Coruña (Real Decreto 729/2023): autoridad de vigilancia del Reglamento de IA.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Inteligencia artificial: conceptos y marco normativo</h2>
+<h3>6.1 Conceptos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Concepto</th><th>Qué es</th></tr>
+<tr><td><strong>Sistema de IA</strong> (art. 3.1 Reglamento 2024/1689)</td><td>Sistema basado en una máquina, diseñado para funcionar con distintos niveles de autonomía, que puede adaptarse tras su despliegue y que, a partir de la información que recibe, infiere cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales</td></tr>
+<tr><td><strong>IA generativa</strong></td><td>Modelos que producen texto, imágenes, audio o código nuevos a partir de una petición (prompt). Son modelos de IA de uso general</td></tr>
+<tr><td><strong>Asistente de IA</strong></td><td>Herramienta conversacional que ayuda al empleado a redactar, resumir, traducir, buscar o analizar, sin actuar por su cuenta fuera de la conversación</td></tr>
+<tr><td><strong>Agente de IA</strong></td><td>Asistente que además <strong>actúa</strong> en nombre del usuario: envía correos, rellena formularios, consulta sistemas o encadena tareas. Aumenta el riesgo, porque se le conceden permisos</td></tr>
+<tr><td><strong>Responsable del despliegue</strong> (art. 3.4)</td><td>Quien usa un sistema de IA bajo su autoridad. Una Administración que pone un asistente a disposición de su personal es responsable del despliegue</td></tr>
+</table></div>
+<h3>6.2 El Reglamento (UE) 2024/1689 de inteligencia artificial</h3>
+<p>Reglamento europeo de aplicación directa. Clasifica los sistemas según su riesgo:</p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Nivel</th><th>Ejemplos</th><th style="width:32%">Consecuencia</th></tr>
+<tr><td><strong>Inaceptable</strong> (art. 5)</td><td>Puntuación social, manipulación subliminal dañina, explotación de vulnerabilidades, ciertos usos de reconocimiento de emociones en el trabajo</td><td><strong>Prohibidos</strong> desde el 2/2/2025</td></tr>
+<tr><td><strong>Alto riesgo</strong> (art. 6 y anexo III)</td><td>Entre otros, sistemas para evaluar si alguien tiene derecho a prestaciones y servicios públicos esenciales, o para el empleo y la gestión de personal (selección, ascensos, evaluación)</td><td>Requisitos estrictos; el responsable del despliegue garantiza supervisión humana competente (art. 26) y los organismos públicos hacen una evaluación de impacto en derechos fundamentales (art. 27)</td></tr>
+<tr><td><strong>Riesgo limitado</strong> (art. 50)</td><td>Chatbots, contenido sintético, ultrasuplantaciones (deepfakes)</td><td>Transparencia: informar de que se interactúa con una IA y marcar el contenido generado</td></tr>
+<tr><td><strong>Mínimo</strong></td><td>Correctores, filtros de correo</td><td>Sin obligaciones específicas</td></tr>
+</table></div>
+<p><strong>Alfabetización en IA (art. 4):</strong> proveedores y responsables del despliegue deben adoptar medidas para que su personal tenga un nivel suficiente de conocimientos sobre IA, según su formación y el contexto de uso. Es la base jurídica de la formación previa al uso de asistentes.</p>
+<div class="box act"><span class="box-h">Actualización · Ómnibus digital (Reglamento (UE) 2026/1744)</span>Publicado en el DOUE el 24/07/2026 y en vigor desde el 27/07/2026. No deroga el Reglamento de IA; cambia su calendario:
+<ul>
+<li><strong>2/2/2025</strong>: prohibiciones del art. 5 y alfabetización.</li>
+<li><strong>2/8/2025</strong>: modelos de uso general y gobernanza.</li>
+<li><strong>2/8/2026</strong>: transparencia del art. 50.</li>
+<li><strong>2/12/2026</strong>: nuevas prohibiciones y fin del régimen transitorio de marcado del art. 50.</li>
+<li><strong>2/12/2027</strong>: alto riesgo del anexo III (antes, 2/8/2026).</li>
+<li><strong>2/8/2028</strong>: alto riesgo del anexo I.</li>
+<li><strong>2/8/2030</strong>: sistemas de alto riesgo ya usados por autoridades públicas.</li>
+</ul>
+También suaviza la redacción del art. 4: la alfabetización pasa a ser una exigencia proporcionada al riesgo y al uso. Las multas máximas no cambian: hasta 35 millones o el 7 % del volumen de negocio por prácticas prohibidas.</div>
+<div class="box act"><span class="box-h">Norma española no vigente</span>El <strong>Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial</strong> (121/000096), que el Gobierno remitió al Congreso en mayo de 2026, <strong>caducó</strong> con la disolución de las Cortes el 6 de octubre de 2026 por la convocatoria de elecciones generales para el 29 de noviembre. No es derecho vigente. Las obligaciones aplicables vienen del Reglamento europeo, que no necesita ley española para aplicarse.</div>
+<h3>6.3 Otras normas que se aplican a la IA en la Administración</h3>
+<ul>
+<li><strong>Art. 41 LRJSP y art. 13 del Real Decreto 203/2021:</strong> si un sistema, con o sin IA, dicta un acto sin intervención directa de un empleado, es <strong>actuación administrativa automatizada</strong> y necesita autorización y órgano responsable previos.</li>
+<li><strong>Art. 22 RGPD:</strong> derecho a no ser objeto de una decisión basada únicamente en un tratamiento automatizado que produzca efectos jurídicos o le afecte significativamente, salvo las excepciones previstas y con garantías (intervención humana, expresar su punto de vista, impugnar).</li>
+<li><strong>Art. 23 de la Ley 15/2022:</strong> las Administraciones favorecen que los algoritmos de IA que usan en sus decisiones minimicen los sesgos y respondan a criterios de transparencia y rendición de cuentas, siempre que sea técnicamente factible, con evaluaciones de impacto que detecten sesgos discriminatorios.</li>
+<li><strong>Esquema Nacional de Seguridad</strong> (Real Decreto 311/2022): las herramientas que tratan información de la Administración deben cumplirlo.</li>
+<li><strong>Carta de Derechos Digitales</strong> (2021): documento no normativo; orienta hacia una IA centrada en la persona.</li>
+<li><strong>Estrategia de Inteligencia Artificial 2024</strong> y la iniciativa «Puesto de Trabajo Inteligente» de la Agencia Estatal de Administración Digital (equipos y herramientas para el personal).</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Asistentes de IA en el puesto de trabajo: uso responsable y riesgos</h2>
+<p>No hay todavía una norma general de la AGE que regule cómo usa cada empleado un asistente de IA. Las reglas salen del Reglamento europeo, del RGPD, del Esquema Nacional de Seguridad, de los deberes del TREBEP y de los documentos de la <strong>Agencia Española de Protección de Datos</strong>, que es el referente oficial:</p>
+<ul>
+<li><strong>Política general interna para el uso de IA generativa</strong> de la AEPD (27/11/2025), la primera de su tipo en el sector público, y su resumen de obligaciones (enero de 2026).</li>
+<li><strong>Recomendaciones para fortalecer el cumplimiento de la normativa de protección de datos en la AGE</strong> (14/07/2026), apartado VIII sobre IA.</li>
+<li><strong>Asistentes y agentes de IA: Decálogo para personas usuarias</strong> (27/10/2026): «Que la IA actúe por ti, no sin ti».</li>
+</ul>
+<h3>7.1 Reglas de uso responsable</h3>
+<ol class="recite">
+<li><strong>Solo herramientas autorizadas.</strong> Usar únicamente los asistentes que la organización tenga inventariados y autorizados. No conectar el correo ni los documentos profesionales a cuentas personales de IA.</li>
+<li><strong>Formación previa.</strong> El acceso a las herramientas se condiciona a una capacitación mínima en uso responsable y protección de datos (art. 4 del Reglamento de IA).</li>
+<li><strong>Nada de datos personales, confidenciales o no publicados en herramientas externas.</strong> Si el caso los necesita, se usa un sistema interno o se anonimizan o seudonimizan antes.</li>
+<li><strong>Revisión humana siempre.</strong> Todo lo generado lo revisa quien lo usa; si va a un superior o se publica, conviene una segunda revisión. Nada con efectos jurídicos sin validación humana.</li>
+<li><strong>Verificar las fuentes.</strong> Comprobar cada artículo, sentencia, fecha o cifra antes de usarla.</li>
+<li><strong>No delegar decisiones</strong> que afecten a derechos ni decisiones urgentes o críticas que exijan máxima precisión.</li>
+<li><strong>Transparencia.</strong> Indicar internamente que un documento se ha elaborado con ayuda de IA y en qué medida; las interfaces deben avisar de que se interactúa con una IA.</li>
+<li><strong>Permisos mínimos para los agentes.</strong> Nada de «permitir siempre»; confirmación antes de enviar, compartir, pagar o contratar. El agente prepara y la persona aprueba.</li>
+<li><strong>Respetar la propiedad intelectual</strong> del contenido que se introduce y del que se obtiene.</li>
+<li><strong>Comunicar incidentes</strong> (fugas, errores graves, sesgos) por el canal establecido.</li>
+</ol>
+<div class="box clave"><span class="box-h">Las cinco preguntas antes de delegar en un asistente (AEPD, 2026)</span>¿Qué puede <strong>ver</strong>? ¿Qué puede <strong>recordar</strong>? ¿Qué puede <strong>hacer</strong> en mi nombre? ¿<strong>Dónde</strong> envía los datos? ¿<strong>Afecta a otras personas</strong>?</div>
+<h3>7.2 Riesgos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Riesgo</th><th>En qué consiste</th><th style="width:30%">Respuesta</th></tr>
+<tr><td><strong>Alucinaciones</strong></td><td>Respuestas falsas con apariencia sólida: un artículo inventado, una sentencia que no existe, una fecha errónea</td><td>Verificar con fuentes oficiales</td></tr>
+<tr><td><strong>Fuga de información</strong></td><td>Datos personales o confidenciales que salen de la organización al introducirlos en una herramienta externa</td><td>Herramientas autorizadas; minimizar; anonimizar</td></tr>
+<tr><td><strong>Sesgos y discriminación</strong></td><td>El modelo reproduce sesgos de sus datos de entrenamiento</td><td>Revisión crítica; art. 23 Ley 15/2022</td></tr>
+<tr><td><strong>Sobreconfianza y dependencia</strong></td><td>Dar por buena la respuesta sin revisarla; pérdida de conocimiento y de capacidades del personal («sedentarismo intelectual», en palabras de la AEPD)</td><td>Revisión humana real, no formal; formación</td></tr>
+<tr><td><strong>Inyección de instrucciones</strong></td><td>Una web, un correo o un documento contienen órdenes ocultas que el agente ejecuta</td><td>Limitar lo que el agente puede hacer</td></tr>
+<tr><td><strong>Falta de trazabilidad y explicabilidad</strong></td><td>No se sabe por qué el sistema propone algo</td><td>No usar para decisiones que deban motivarse sin control humano</td></tr>
+<tr><td><strong>Dependencia del proveedor</strong></td><td>Cambios unilaterales de condiciones o desaparición del servicio</td><td>Evaluar antes de contratar: uso de datos para entrenar, ubicación, retención</td></tr>
+<tr><td><strong>IA en la sombra</strong></td><td>Uso de herramientas no autorizadas por iniciativa propia</td><td>Inventario y política de uso</td></tr>
+</table></div>
+<h3>7.3 Responsabilidad del empleado</h3>
+<ul>
+<li>El documento lo <strong>firma una persona</strong>, que responde de su contenido. La IA no firma.</li>
+<li>Deberes del TREBEP: actuar con diligencia (art. 54.2) y guardar <strong>secreto y discreción</strong> sobre los asuntos que conozca por razón de su cargo (art. 53.12).</li>
+<li>La <strong>publicación o utilización indebida</strong> de la documentación o información a que se tenga acceso por razón del cargo es falta <strong>muy grave</strong> (art. 95.2.e TREBEP).</li>
+<li>Si el asistente trata datos personales sin base jurídica, hay una infracción del RGPD imputable a la Administración como responsable del tratamiento.</li>
+</ul>
+<div class="box trampa"><span class="box-h">Trampa · asistente frente a actuación automatizada</span>Un asistente que redacta un borrador que luego revisa y firma un funcionario <strong>no</strong> es actuación administrativa automatizada: hay intervención directa de un empleado. Si el sistema dicta el acto por sí solo, sí lo es, y sin la resolución previa del art. 13 del Real Decreto 203/2021 y la determinación del órgano del art. 41 LRJSP el acto incurre en vicio.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras y listas del tema</span>
+Cinco obligados del <strong>art. 14.2</strong> · firma solo para <strong>cinco</strong> actuaciones (art. 11.2) · registro electrónico <strong>24 h, 365 días</strong>, inhábil → primera hora del primer día hábil (art. 31) · papel del obligado → fecha de la <strong>subsanación</strong> (art. 68.4) · rechazo a los <strong>10 días naturales</strong> (art. 43.2) · varias vías: la <strong>primera</strong> (art. 41.7) · comparecencia personal: <strong>norma con rango de ley</strong> (art. 19) · actuación automatizada: órgano responsable <strong>previo</strong> (art. 41 LRJSP) y resolución publicada en la <strong>sede</strong> (art. 13 RD 203/2021) · Reglamento de IA: <strong>4</strong> niveles de riesgo, prohibiciones desde el <strong>2/2/2025</strong>, alto riesgo del anexo III el <strong>2/12/2027</strong>, multas hasta <strong>35 millones o 7 %</strong> · AESIA en <strong>A Coruña</strong>.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan</span><ul>
+<li>Quién está obligado a relacionarse electrónicamente.</li>
+<li>Cuándo se entiende rechazada una notificación.</li>
+<li>Qué fecha vale si se notifica por dos vías.</li>
+<li>Sede frente a portal; comunicaciones seguras.</li>
+<li>Qué es la actuación administrativa automatizada.</li>
+<li>Para qué actos se exige firma y no solo identificación.</li>
+<li>Niveles de riesgo y fechas del Reglamento de IA.</li>
+<li>Reglas de uso de un asistente de IA.</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>La persona física no está obligada, salvo los supuestos del art. 14.2 y 14.3.</li>
+<li>El empleado público solo está obligado en los trámites con su Administración por razón de su condición.</li>
+<li>Diez días <strong>naturales</strong>, no hábiles.</li>
+<li>La falta de aviso no invalida la notificación.</li>
+<li>La presentación en papel del obligado no vale como fecha.</li>
+<li>Un borrador revisado y firmado no es actuación automatizada.</li>
+<li>El proyecto de ley española de IA caducó: no es derecho vigente.</li>
+<li>El alto riesgo del anexo III no se aplica hasta diciembre de 2027.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus cuatro piezas: art. 149.1.18.ª CE (y 103.1); LPAC y LRJSP con «(en adelante)»; Real Decreto 203/2021; objeto. Si hay IA, añadir el Reglamento (UE) 2024/1689 y el RGPD.</li>
+<li>La calificación previa: quién es el interesado, si está obligado, qué canal usó, qué fecha cuenta y si actuó una persona o un sistema.</li>
+<li>Los cinco obligados del art. 14.2.</li>
+<li>Las reglas del registro electrónico y del art. 68.4.</li>
+<li>Las reglas de la notificación electrónica de los arts. 41 y 43.</li>
+<li>Los requisitos de la actuación automatizada (art. 41 LRJSP y art. 13 RD 203/2021).</li>
+<li>Los cuatro niveles de riesgo y el calendario del Reglamento de IA tras el Ómnibus.</li>
+<li>Las reglas de uso responsable y los riesgos de un asistente de IA.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>9.1 Introducción de la materia</h3>
+<p>Las plantillas v2 no tenían una introducción propia para esta materia porque no entraba en el supuesto. Esta es la nueva sección <strong>4 ter</strong>:</p>
+<div class="model">
+<p>«En materia de administración electrónica resulta de aplicación la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas (en adelante, LPAC), y la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público (en adelante, LRJSP), dictadas al amparo del artículo 149.1.18.ª de la Constitución, que atribuye al Estado las bases del régimen jurídico de las Administraciones Públicas y el procedimiento administrativo común, y en cumplimiento del principio de eficacia del artículo 103.1. La LPAC regula en sus artículos 9 a 16 la identificación, la firma, la representación, la obligación de relacionarse electrónicamente y los registros, y en sus artículos 40 a 46 las notificaciones; la LRJSP regula en sus artículos 38 a 46 el funcionamiento electrónico del sector público. Ambas se desarrollan en el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos. Su objeto es que la relación electrónica con la Administración sea un derecho y, para determinados sujetos, una obligación, con las mismas garantías que la relación presencial.»</p>
+</div>
+<div class="box sup"><span class="box-h">Si en el supuesto aparece una herramienta de IA</span>Añade: «Cuando interviene un sistema de inteligencia artificial resulta además de aplicación directa el Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, de inteligencia artificial, modificado por el Reglamento (UE) 2026/1744, y, si se tratan datos personales, el Reglamento (UE) 2016/679 (en adelante, RGPD) y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.»</div>
+<h3>9.2 Calificación previa propia del tema</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la posición del interesado. [Nombre] es [persona física / persona jurídica / profesional colegiado / empleado público], por lo que [puede elegir el canal / está obligado a relacionarse electrónicamente conforme al artículo 14.2 de la LPAC]. Ha utilizado [el canal] en la fecha [..], y la actuación administrativa la ha realizado [un empleado público / un sistema sin intervención humana], lo que determina el régimen aplicable.»</p>
+</div>
+<h3>9.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:26%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Una sociedad presenta su solicitud en papel en una oficina de registro</td><td>Arts. 14.2.a y 68.4 LPAC</td><td>Se le requiere que subsane por vía electrónica; vale la fecha de la subsanación</td></tr>
+<tr><td>Una persona física presenta en papel</td><td>Art. 14.1 LPAC</td><td>Es válido; puede elegir el canal</td></tr>
+<tr><td>Un abogado presenta en papel un recurso en nombre de su cliente</td><td>Art. 14.2.c y d LPAC</td><td>Está obligado: requerimiento de subsanación</td></tr>
+<tr><td>Un funcionario solicita en papel un permiso a su propio ministerio</td><td>Art. 14.2.e LPAC</td><td>Está obligado por razón de su condición de empleado: subsanación</td></tr>
+<tr><td>Solicitud registrada electrónicamente un domingo a las 23:00</td><td>Art. 31.2 LPAC</td><td>Se entiende presentada a la primera hora del lunes hábil</td></tr>
+<tr><td>Notificación puesta en la DEHú; el interesado entra a los doce días</td><td>Art. 43.2 LPAC</td><td>Se entendió rechazada el décimo día natural; el trámite se da por efectuado</td></tr>
+<tr><td>Notificación por DEHú y en papel; recibe primero el papel</td><td>Art. 41.7 LPAC</td><td>Vale la fecha del papel, la primera</td></tr>
+<tr><td>No le llegó el aviso por correo electrónico</td><td>Art. 41.6 LPAC</td><td>La notificación es válida</td></tr>
+<tr><td>La sede se cae el último día de plazo</td><td>Art. 32.4 LPAC</td><td>Procede ampliar el plazo no vencido y publicarlo en la sede</td></tr>
+<tr><td>Un sistema dicta automáticamente denegaciones sin resolución previa que lo autorice</td><td>Art. 41 LRJSP y art. 13 RD 203/2021</td><td>La actuación carece de cobertura: el acto es impugnable; procede autorizar el sistema y fijar el órgano responsable</td></tr>
+<tr><td>Un técnico introduce datos personales de un expediente en un chatbot público</td><td>RGPD, art. 53.12 y 95.2.e TREBEP, política de uso</td><td>Es contrario a la normativa; procede notificar la incidencia al delegado de protección de datos y valorar la responsabilidad disciplinaria</td></tr>
+<tr><td>Una resolución firmada cita un artículo inexistente generado por un asistente</td><td>Arts. 35 y 48 LPAC</td><td>El firmante responde; si la motivación descansa en ese precepto, el acto es anulable por defecto de motivación</td></tr>
+</table></div>
+<h3>9.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+La convocatoria de unas ayudas del Ministerio fija como último día de plazo el <strong>viernes 30 de octubre de 2026</strong>. La sociedad <strong>Datanorte, S.L.</strong> presenta su solicitud en papel el 28 de octubre en una oficina de asistencia en materia de registros. El órgano instructor le requiere para que la presente por vía electrónica y pone el requerimiento a su disposición en la DEHú el <strong>martes 3 de noviembre</strong>. La empresa accede el 16 de noviembre y presenta la solicitud electrónica el <strong>17 de noviembre</strong>. Para preparar la propuesta de resolución, un técnico pega el expediente completo, con los datos de los socios, en un asistente de IA gratuito de uso público.
+<br><br><strong>Cuestiones:</strong> a) ¿En qué fecha se entiende presentada la solicitud y qué consecuencia tiene? b) ¿Cuándo se entiende practicado el requerimiento? c) Valore la actuación del técnico.</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia, apartado 9.1.] Con carácter previo, procede calificar la posición del interesado. Datanorte, S.L. es una persona jurídica y, por tanto, está obligada a relacionarse con las Administraciones por medios electrónicos conforme al artículo 14.2.a) de la LPAC. La cuestión a) solicita determinar la fecha de presentación. El artículo 68.4 de la LPAC dispone que, si un obligado presenta su solicitud presencialmente, la Administración le requerirá para que la subsane mediante presentación electrónica, y que se considerará fecha de presentación la de la subsanación. La sociedad presentó por vía electrónica el 17 de noviembre de 2026, posterior al 30 de octubre, último día del plazo. No obstante lo anterior, cabría sostener que la presentación en papel dentro de plazo evidencia su voluntad de concurrir, si bien la solución más adecuada es aplicar el artículo 68.4, que no deja margen. Por tanto, se concluye que la solicitud se entiende presentada el 17 de noviembre de 2026, fuera de plazo, y que procede su inadmisión.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea cuándo se practicó el requerimiento. Conforme al artículo 43.2 de la LPAC, cuando la notificación electrónica es obligatoria se entiende rechazada si transcurren diez días naturales desde la puesta a disposición sin acceder a su contenido. Desde el 3 de noviembre, el décimo día natural es el 13 de noviembre de 2026, y la empresa no accedió hasta el 16. El enunciado no precisa si recibió el aviso del artículo 41.6, por lo que suponemos que no lo recibió; aun así, su falta no impide que la notificación sea válida. Por tanto, se concluye que el requerimiento se entiende rechazado el 13 de noviembre de 2026 y que el trámite se tiene por efectuado en esa fecha.</p>
+<p><strong>Cuestión c).</strong> [Añadir el Reglamento (UE) 2024/1689, el RGPD y la Ley Orgánica 3/2018.] La cuestión c) solicita valorar la actuación del técnico. Ha introducido datos personales de los socios en una herramienta externa no autorizada, sin base jurídica para esa comunicación de datos, lo que vulnera el RGPD, cuyo responsable del tratamiento es el Ministerio. Además, incumple el deber de discreción del artículo 53.12 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público (en adelante, TREBEP). El enunciado no indica si el Ministerio tiene una política de uso de IA, por lo que suponemos que, como recomienda la Agencia Española de Protección de Datos, solo permite herramientas autorizadas. Por tanto, se concluye que la actuación es contraria a Derecho, que procede comunicarla como incidente al delegado de protección de datos y que el órgano competente debe valorar la incoación de un expediente disciplinario, al poder constituir la falta muy grave del artículo 95.2.e) del TREBEP.</p>
+</div>
+<h3>9.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> a la sociedad como obligada → <em>análisis</em>.<br>
+<strong>Fechas operadas</strong>: 3 de noviembre + 10 días naturales = 13 de noviembre; 17 de noviembre &gt; 30 de octubre → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposiciones declaradas</strong> sobre el aviso y la política de uso → admitidas.<br>
+<strong>Alternativa evaluada</strong> en la cuestión a) → <em>análisis</em>.<br>
+<strong>Encadenar</strong> LPAC, RGPD y TREBEP → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong> en las tres cuestiones.</div>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Anexo: fuentes y comparación</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Parte del tema</th><th>Fuente</th><th style="width:28%">En este documento</th></tr>
+<tr><td>Administración electrónica</td><td>Temario ECAP 2026, Bloque III, Tema 1, apartados 2 y 3</td><td>Íntegro y ampliado con los arts. 14.3, 16.4, 26 a 28, 31, 32.4, 43.3, 68.4 y 70 LPAC y el art. 13 RD 203/2021 (1 a 5)</td></tr>
+<tr><td>Acceso electrónico de los ciudadanos</td><td>Temario ECAP 2026, Bloque III, Tema 1, apartado 3</td><td>Íntegro y reorientado al supuesto (3 y 4)</td></tr>
+<tr><td>Organización digital del Estado</td><td>Temario ECAP 2026, Bloque III, Tema 1, apartado 2.2</td><td>Íntegro (5.1)</td></tr>
+<tr><td>Inteligencia artificial</td><td>Sin temario previo. Reglamento (UE) 2024/1689 y 2026/1744; RGPD; Ley 15/2022; AEPD (política interna de 27/11/2025, resumen de enero de 2026, recomendaciones de 14/07/2026, decálogo de 27/10/2026)</td><td>Nuevo (6 y 7)</td></tr>
+<tr><td>Supuesto práctico</td><td>No existía para esta materia</td><td>Nuevo (9), con la sección 4 ter de las plantillas</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Precisiones y límites de esta versión (27/11/2026)</span>
+<ul>
+<li>El temario de ECAP sigue el programa de 2026: el resto de su Tema 1 del Bloque III (modernización, Agenda Digital, calidad y mejora regulatoria) sigue en el Bloque III.</li>
+<li>El texto del art. 13 del Real Decreto 203/2021 se ha redactado sin poder abrir el texto consolidado del BOE en esta revisión: contrástalo antes del examen.</li>
+<li>No existe todavía una norma general de la AGE sobre el uso de asistentes de IA por su personal; las reglas del apartado 7 vienen del Reglamento europeo, del RGPD, del TREBEP y de la AEPD. Cuando ECAP publique su tema 12 del Bloque IV para 2027, toca revisar este documento.</li>
+<li>Pendiente de vigilar: el proyecto de ley española de IA (caducado), las guías de la AESIA y cualquier instrucción de la Agencia Estatal de Administración Digital sobre el «Puesto de Trabajo Inteligente».</li>
+</ul></div>
+
+<footer>
+GACE 2027 · Bloque IV · Tema 12 nuevo (T12N) · Documento de estudio · Vigencia revisada a 27/11/2026.<br>
+Normas: CE (arts. 103.1 y 149.1.18.ª) · Ley 39/2015 · Ley 40/2015 · Real Decreto 203/2021 · Real Decreto 311/2022 · Real Decreto 4/2010 · Real Decreto 1118/2024 y 1125/2024 · Real Decreto 729/2023 · Reglamento (UE) 2024/1689 y 2026/1744 · Reglamento (UE) 2016/679 · Ley Orgánica 3/2018 · Ley 15/2022 (art. 23) · Real Decreto Legislativo 5/2015 (arts. 53, 54 y 95).
+</footer>
+</div>
+</body>
+</html>
