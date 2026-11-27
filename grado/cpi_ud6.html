@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practica la Unit 6 · Comunicación Profesional en Inglés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#1B2433; --muted:#566173; --line:#D5DCE4;
+  --accent:#2346A0; --accent-ink:#FFFFFF; --ok:#1E7F5C; --ok-bg:#E3F4EC; --ko:#B3261E; --ko-bg:#FBE9E7;
+  --mark:#FFE45C;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151D; --surface:#19202B; --ink:#E6EAF0; --muted:#9BA6B6; --line:#2B3443;
+    --accent:#8FA8FF; --accent-ink:#10151D; --ok:#5CC99A; --ok-bg:#15322A; --ko:#FF8A80; --ko-bg:#3A1B1A;
+    --mark:rgba(255,228,92,.38);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151D; --surface:#19202B; --ink:#E6EAF0; --muted:#9BA6B6; --line:#2B3443;
+  --accent:#8FA8FF; --accent-ink:#10151D; --ok:#5CC99A; --ok-bg:#15322A; --ko:#FF8A80; --ko-bg:#3A1B1A;
+  --mark:rgba(255,228,92,.38);
+}
+:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5; }
+.wrap{ max-width:660px; margin:0 auto; padding:20px 16px 48px; }
+h1{ font-family:var(--serif); font-weight:600; font-size:1.9rem; line-height:1.15; margin:8px 0 6px; letter-spacing:-.01em; }
+.lead{ color:var(--muted); margin:0 0 18px; max-width:60ch; }
+.mark{ background:linear-gradient(transparent 58%, var(--mark) 58%); padding:0 .08em; }
+nav{ position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding:8px 0 10px; margin:0 -16px 8px; }
+.tabs{ display:flex; gap:6px; overflow-x:auto; padding:0 16px; scrollbar-width:none; }
+.tabs::-webkit-scrollbar{ display:none; }
+.tab{ flex:0 0 auto; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:500 .92rem var(--sans); padding:8px 14px; border-radius:999px; cursor:pointer; }
+.tab[aria-selected="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.panel{ display:none; }
+.panel.on{ display:block; }
+.card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+.meta{ display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:.88rem; margin-bottom:10px; flex-wrap:wrap; }
+.prompt{ font-family:var(--serif); font-size:1.22rem; line-height:1.45; margin:0 0 14px; }
+.opts{ display:grid; gap:8px; }
+.opt{ text-align:left; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:10px; padding:11px 13px; font:1rem var(--serif); cursor:pointer; }
+.opt:hover:not(:disabled){ border-color:var(--accent); }
+.opt.ok{ background:var(--ok-bg); border-color:var(--ok); }
+.opt.ko{ background:var(--ko-bg); border-color:var(--ko); }
+.opt:disabled{ cursor:default; }
+.row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.btn{ border:0; background:var(--accent); color:var(--accent-ink); font:600 .95rem var(--sans); padding:10px 16px; border-radius:10px; cursor:pointer; }
+.btn.ghost{ background:transparent; color:var(--accent); border:1px solid var(--line); }
+.btn:disabled{ opacity:.45; cursor:default; }
+.fb{ margin-top:12px; padding:12px 14px; border-radius:10px; font-size:.95rem; display:none; }
+.fb.show{ display:block; }
+.fb.ok{ background:var(--ok-bg); color:var(--ink); border-left:4px solid var(--ok); }
+.fb.ko{ background:var(--ko-bg); color:var(--ink); border-left:4px solid var(--ko); }
+.es{ color:var(--muted); font-style:italic; margin-top:6px; }
+input[type=text], textarea{ width:100%; font:1.05rem var(--serif); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+textarea{ min-height:240px; line-height:1.5; resize:vertical; }
+input:focus, textarea:focus, .btn:focus-visible, .opt:focus-visible, .tab:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+.hint{ color:var(--muted); font-size:.9rem; margin:0 0 10px; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:12px 0; }
+.stat{ border:1px solid var(--line); border-radius:10px; padding:10px; }
+.stat b{ display:block; font-family:var(--serif); font-size:1.5rem; }
+.stat span{ color:var(--muted); font-size:.85rem; }
+.review{ margin:12px 0 0; padding:0; list-style:none; }
+.review li{ border-top:1px solid var(--line); padding:10px 0; font-size:.95rem; }
+.checks{ list-style:none; padding:0; margin:12px 0 0; }
+.checks li{ padding:6px 0 6px 28px; position:relative; font-size:.95rem; }
+.checks li::before{ content:""; position:absolute; left:4px; top:11px; width:12px; height:12px; border-radius:50%; border:2px solid var(--line); }
+.checks li.pass::before{ background:var(--ok); border-color:var(--ok); }
+.checks li.fail::before{ border-color:var(--ko); }
+.seg{ display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.progress{ height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:12px; }
+.progress i{ display:block; height:100%; background:var(--accent); width:0; transition:width .25s; }
+details summary{ cursor:pointer; color:var(--accent); font-weight:500; }
+.model{ font-family:var(--serif); white-space:pre-wrap; background:var(--bg); border-radius:10px; padding:12px; margin-top:8px; }
+@media (prefers-reduced-motion: reduce){ .progress i{ transition:none; } }
+.vt{width:100%;border-collapse:collapse;font-size:.92rem}.vt th,.vt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.vt th{color:var(--muted);font-weight:600}.vt h4{margin:14px 0 4px}.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Practica la Unit 6</h1>
+  <p class="lead">Passive voice, reported speech y CV. Los fallos vuelven a salir hasta que los aciertes. El test sigue el formato de corrección de las clases (Why?, Why are the other options wrong? y Remember:) con las 4 opciones del examen: 30 preguntas, cada fallo resta 0,33. Incluye repaso de las Units 1-5 y los participios irregulares que pide la pasiva.</p>
+
+  <nav aria-label="Modos de práctica">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-p="exam" aria-selected="true">Test tipo examen</button>
+      <button class="tab" role="tab" data-p="gap" aria-selected="false">Rellena huecos</button>
+      <button class="tab" role="tab" data-p="spell" aria-selected="false">Pasa a pasiva</button>
+      <button class="tab" role="tab" data-p="irr" aria-selected="false">Irregulares</button>
+      <button class="tab" role="tab" data-p="fix" aria-selected="false">Corrige el error</button>
+      <button class="tab" role="tab" data-p="reg" aria-selected="false">¿Qué estructura?</button>
+      <button class="tab" role="tab" data-p="write" aria-selected="false">Redacta</button>
+    </div>
+  </nav>
+
+  <!-- EXAM -->
+  <section class="panel on" id="p-exam">
+    <div id="exam-start" class="card">
+      <p class="prompt">30 preguntas al azar de un banco de 56, con 4 opciones (A, B, C, D), como en el examen final.</p>
+      <p class="hint">Tipos de pregunta: <i>Choose the correct form</i> (tiempo de la pasiva), <i>Choose the correct sentence</i>, <i>Choose the correct passive of…</i>, <i>“…,” she said → She said…</i> (backshift, pronombres y adverbios), preguntas y órdenes en estilo indirecto, CV y resumé, participios irregulares y repaso de las Units 1-5.</p>
+      <p class="hint">Formato de las clases: cada corrección trae <b>Why?</b>, <b>Why are the other options wrong?</b> y <b>Remember:</b>. Spot the clue: 1) ¿quién hace la acción? (activa o pasiva); 2) pista temporal → tiempo de <i>be</i>; 3) participio correcto; 4) estilo indirecto: backshift, pronombres, adverbios, say/tell; 5) preguntas (if/whether, orden afirmativo) y órdenes (told + persona + to).</p>
+      <p class="hint">Acierto +1, fallo −0,33, en blanco 0. Con 4 opciones, contestar al azar vale cero; si descartas una opción, responder vale +0,11; si descartas dos, +0,34. Responde solo si puedes descartar al menos una.</p>
+      <div id="exam-history" class="hint"></div>
+      <div class="row"><button class="btn" id="exam-go">Empezar test</button></div>
+    </div>
+    <div id="exam-run" class="card" hidden>
+      <div class="progress"><i id="exam-bar"></i></div>
+      <div class="meta"><span id="exam-count"></span><span id="exam-score"></span></div>
+      <p class="prompt" id="exam-q"></p>
+      <div class="opts" id="exam-opts"></div>
+      <div class="fb" id="exam-fb"></div>
+      <div class="row">
+        <button class="btn ghost" id="exam-blank">Dejar en blanco</button>
+        <button class="btn" id="exam-next" disabled>Siguiente</button>
+      </div>
+    </div>
+    <div id="exam-end" class="card" hidden></div>
+  </section>
+
+  <!-- GAP -->
+  <section class="panel" id="p-gap">
+    <div class="card">
+      <div class="progress"><i id="gap-bar"></i></div>
+      <div class="meta"><span id="gap-count"></span><span>Pista entre paréntesis</span></div>
+      <p class="prompt" id="gap-q"></p>
+      <input type="text" id="gap-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu respuesta">
+      <div class="fb" id="gap-fb"></div>
+      <div class="row">
+        <button class="btn" id="gap-check">Comprobar</button>
+        <button class="btn ghost" id="gap-next" disabled>Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPELL -->
+  <section class="panel" id="p-spell">
+    <div class="card">
+      <div class="progress"><i id="spell-bar"></i></div>
+      <div class="meta"><span id="spell-count"></span><span id="spell-mode"></span></div>
+      <p class="prompt" id="spell-q"></p>
+      <input type="text" id="spell-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Forma pasiva">
+      <div class="fb" id="spell-fb"></div>
+      <div class="row">
+        <button class="btn" id="spell-check">Comprobar</button>
+        <button class="btn ghost" id="spell-next" disabled>Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IRREGULAR VERBS -->
+  <section class="panel" id="p-irr">
+    <div class="card">
+      <div class="seg" id="irr-groups"></div>
+      <div class="progress"><i id="irr-bar"></i></div>
+      <div class="meta"><span id="irr-count"></span><span id="irr-glabel"></span></div>
+      <p class="prompt" id="irr-q"></p>
+      <p class="hint" id="irr-es"></p>
+      <div id="irr-inputs">
+        <label class="hint" for="irr-past" id="irr-past-l">Past simple</label>
+        <input type="text" id="irr-past" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p></p>
+        <label class="hint" for="irr-pp">Past participle</label>
+        <input type="text" id="irr-pp" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="fb" id="irr-fb"></div>
+      <div class="row">
+        <button class="btn" id="irr-check">Comprobar</button>
+        <button class="btn ghost" id="irr-next" disabled>Siguiente</button>
+      </div>
+    </div>
+    <div class="card"><details><summary>Ver la lista completa por grupos</summary><div class="tw" id="irr-list"></div></details></div>
+  </section>
+
+  <!-- FIX -->
+  <section class="panel" id="p-fix">
+    <div class="card">
+      <div class="progress"><i id="fix-bar"></i></div>
+      <div class="meta"><span id="fix-count"></span><span>Encuentra el error y corrígelo mentalmente</span></div>
+      <p class="prompt" id="fix-q"></p>
+      <div class="fb" id="fix-fb"></div>
+      <div class="row" id="fix-row1"><button class="btn" id="fix-show">Ver corrección</button></div>
+      <div class="row" id="fix-row2" hidden>
+        <button class="btn" id="fix-good">Lo tenía bien</button>
+        <button class="btn ghost" id="fix-bad">Repasar otra vez</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="panel" id="p-reg">
+    <div class="card">
+      <div class="progress"><i id="reg-bar"></i></div>
+      <div class="meta"><span id="reg-count"></span><span>¿Cómo se pasa a estilo indirecto?</span></div>
+      <p class="prompt" id="reg-q"></p>
+      <p class="hint" id="reg-ctx"></p>
+      <div class="opts" id="reg-opts"></div>
+      <div class="fb" id="reg-fb"></div>
+      <div class="row"><button class="btn ghost" id="reg-next" disabled>Siguiente</button></div>
+    </div>
+  </section>
+
+  <!-- WRITE -->
+  <section class="panel" id="p-write">
+    <div class="card">
+      <div class="seg">
+        <button class="btn" id="w-formal">Logros para un CV</button>
+        <button class="btn ghost" id="w-informal">Acta en estilo indirecto</button>
+      </div>
+      <p class="prompt" id="w-task"></p>
+      <label class="hint" for="w-subject">Subject (en el CV, el puesto y las fechas; en el acta, un título)</label>
+      <input type="text" id="w-subject" autocomplete="off">
+      <p></p>
+      <label class="hint" for="w-body">Texto</label>
+      <textarea id="w-body" spellcheck="true"></textarea>
+      <div class="meta"><span id="w-words">0 words</span><span>El borrador se guarda en este navegador</span></div>
+      <ul class="checks" id="w-checks"></ul>
+      <p class="hint">La comprobación es mecánica: detecta forma, no contenido. Revisa tú que el mensaje diga lo que tiene que decir.</p>
+      <details><summary>Ver un modelo de respuesta</summary><div class="model" id="w-model"></div></details>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var D={"CHECKS": ["Who does the action? Si el sujeto recibe la acción (The report ___ by the manager) o hay by + agente, es pasiva: be + participio. Si el sujeto la hace, activa.", "Find the time clue: every day → is/are; yesterday, in 1995 → was/were; already, just, since → has/have been; right now → is being; tomorrow → will be; by + futuro → will have been; con modal → modal + be.", "Check the participle: el verbo principal va siempre en participio (written, no wrote). Being con continuos; been con perfectos. Found (fundar) es regular: founded.", "Reported speech: si el verbo introductor está en pasado, retrocede un tiempo (am → was, will → would, can → could, did/have done → had done); cambia pronombres y adverbios (tomorrow → the next day, here → there). Say sin persona; tell + persona.", "Questions and orders: pregunta → asked if/whether o asked + partícula + sujeto + verbo, sin do/did y sin interrogación. Orden o consejo → told/asked/advised + persona + (not) to + infinitivo."], "EXAM": [{"t": "P", "q": "Choose the correct form: “Spanish ___ in more than twenty countries.”", "o": ["is spoken", "speaks", "is speaking", "was spoke"], "w": "A general fact about Spanish (the receiver of the action): present simple passive.", "r": "Present simple passive: am/is/are + participle.", "c": 2, "x": ["Spanish does not speak: it is spoken.", "The present continuous active makes Spanish the speaker.", "Was needs the participle (spoken), not the past (spoke)."]}, {"t": "P", "q": "Choose the correct form: “The new courthouse ___ in 2019.”", "o": ["was opened", "has been opened", "is opened", "opened was"], "w": "A finished date in the past (in 2019): past simple passive.", "r": "Past date → was/were + participle.", "c": 2, "x": ["The present perfect does not go with a finished date.", "The present simple does not fit a date in 2019.", "Wrong word order: be goes before the participle."]}, {"t": "P", "q": "Choose the correct form: “The contract ___ already ___ by both parties.”", "o": ["has / been signed", "is / signed", "was / being signed", "have / signed"], "w": "Already points to the present perfect: has been + participle.", "r": "already, just, yet, since → has/have been + participle.", "c": 2, "x": ["Already does not go with the present simple passive here.", "Was being signed is past continuous: it does not fit already.", "Have signed is active and does not agree with the contract."]}, {"t": "P", "q": "Choose the correct form: “The hearing room ___ at the moment, so we cannot use it.”", "o": ["is being cleaned", "is cleaned", "has being cleaned", "is been cleaned"], "w": "At the moment → present continuous passive: is being + participle.", "r": "Continuous passive → being; perfect passive → been.", "c": 2, "x": ["The present simple passive describes a habit, not something happening now.", "After has, been, not being.", "Is been does not exist: is being."]}, {"t": "P", "q": "Choose the correct form: “The results ___ next Monday.”", "o": ["will be published", "will publish", "are publishing", "will published"], "w": "Next Monday + the results are the receiver: future passive will be + participle.", "r": "Future passive: will be + participle.", "c": 2, "x": ["Will publish is active: the results do not publish anything.", "Active continuous: the results would be the agent.", "Be is missing between will and the participle."]}, {"t": "P", "q": "Choose the correct form: “When I arrived, the documents ___ by the clerk.”", "o": ["were being checked", "were checking", "was being checked", "have been checked"], "w": "An action in progress in the past, and the documents receive it: past continuous passive.", "r": "Past continuous passive: was/were being + participle.", "c": 2, "x": ["Active: the documents would be doing the checking.", "Was does not agree with the plural documents.", "The present perfect does not fit a past narrative with when I arrived."]}, {"t": "P", "q": "Choose the correct form: “By the time the police arrived, the money ___ .”", "o": ["had been stolen", "has been stolen", "was being stole", "had stolen"], "w": "An earlier past action (before the police arrived) received by the money: past perfect passive.", "r": "Past perfect passive: had been + participle.", "c": 2, "x": ["The present perfect does not fit a past reference point.", "Stole is the past, not the participle (stolen).", "Had stolen is active: the money did not steal."]}, {"t": "P", "q": "Choose the correct form: “The bill must ___ before the end of the month.”", "o": ["be paid", "paid", "be pay", "been paid"], "w": "Modal + be + participle.", "r": "Modal passive: must / can / should + be + participle.", "c": 2, "x": ["After a modal, the base form be is needed.", "Pay is the base form; the participle is paid.", "After must, be (base form), not been."]}, {"t": "P", "q": "Choose the correct form: “The book should ___ yesterday.”", "o": ["have been returned", "be returned", "had been returned", "have returned"], "w": "Yesterday + criticism of the past: should have been + participle.", "r": "Past modal passive: should have been + participle.", "c": 2, "x": ["Be returned refers to the present or future, not to yesterday.", "After a modal, have, never had.", "Have returned is active: the book returns nothing."]}, {"t": "P", "q": "Choose the correct form: “By next year, the new law ___ .”", "o": ["will have been approved", "will be approving", "has been approved", "will have approved"], "w": "By + a future time: future perfect passive.", "r": "by + future → will have been + participle.", "c": 2, "x": ["Active continuous: the law does not approve.", "The present perfect does not refer to next year.", "Active: the law would be the agent."]}, {"t": "P", "q": "Choose the correct sentence.", "o": ["My wallet was stolen on the train.", "My wallet stole on the train.", "My wallet was steal on the train.", "My wallet has stolen on the train."], "w": "The wallet receives the action and the thief is unknown: passive with be + participle.", "r": "Unknown agent → passive, without by.", "c": 1, "x": ["Active: it says the wallet stole something.", "Steal is the base form; the participle is stolen.", "Active present perfect: the wallet would be the thief."]}, {"t": "P", "q": "Choose the correct sentence.", "o": ["She was attacked by a lion.", "She was attacked from a lion.", "She attacked by a lion.", "She was attacking by a lion."], "w": "The agent in a passive sentence is introduced by by.", "r": "Agent → by + noun or pronoun.", "c": 1, "x": ["The agent goes with by, not from.", "Be is missing: this is active.", "Was attacking is active past continuous."]}, {"t": "P", "q": "Choose the correct passive of “Mary gave John a book.” (focus on John)", "o": ["John was given a book by Mary.", "John gave a book by Mary.", "John was gave a book by Mary.", "John is given a book by Mary."], "w": "The indirect object becomes the subject; the tense stays past simple.", "r": "Indirect object as subject: John was given…", "c": 1, "x": ["Active: John would be the giver.", "Gave is the past, not the participle (given).", "The active is past simple, so the passive is was given, not is given."]}, {"t": "P", "q": "Choose the correct passive of “Mary has closed the shop.”", "o": ["The shop has been closed by Mary.", "The shop was closed by Mary.", "The shop has closed by Mary.", "The shop has being closed by Mary."], "w": "The passive keeps the tense of the active: present perfect → has been + participle. (The unit book shows was closed: that is an erratum.)", "r": "Same tense as the active sentence.", "c": 2, "x": ["Was closed changes the tense to past simple.", "Has closed is active.", "After has, been, not being."]}, {"t": "P", "q": "Choose the correct sentence (impersonal passive).", "o": ["It is said that the judge will resign.", "It says that the judge will resign.", "It is saying that the judge will resign.", "It said that the judge will resign."], "w": "Impersonal passive with verbs of saying or thinking: It is said / believed / thought that…", "r": "They say that… → It is said that…", "c": 1, "x": ["It says is active (for a text or sign), not the impersonal passive.", "Is saying is active continuous.", "It said is active past."]}, {"t": "P", "q": "Which sentence uses the passive to sound polite?", "o": ["A mistake has been made.", "You have made a mistake.", "Somebody made a mistake.", "You made a big mistake."], "w": "The passive hides the agent, so nobody is blamed.", "r": "Passive → focus on the action, not on who did it.", "c": 1, "x": ["It blames the listener directly.", "It is active and points to somebody.", "It is active and blames the listener."]}, {"t": "P", "q": "Choose the correct form: “Be careful with that glass. It might ___ .”", "o": ["get broken", "get break", "be breaking", "got broken"], "w": "The get-passive shows an action: get + participle.", "r": "get + participle = action (got hurt, get broken).", "c": 3, "x": ["After get, the participle broken.", "Be breaking is active continuous.", "After might, the base form get, not got."]}, {"t": "P", "q": "What is the difference? “The window was broken.” / “The window got broken.”", "o": ["Got broken focuses on the action of breaking; was broken can describe a state.", "There is no difference at all.", "Got broken is always more formal.", "Was broken is the only correct form."], "w": "The unit says get + participle implies action, while be + participle can describe a state.", "r": "get-passive = action; be-passive = state or action.", "c": 1, "x": ["The unit explains a difference of meaning.", "Get-passives are more common in speech, so less formal.", "Both are correct."]}, {"t": "P", "q": "Choose the correct form: “This company ___ in 1995.”", "o": ["was founded", "was found", "was finded", "founded"], "w": "Found (fundar) is regular: found – founded – founded.", "r": "found (fundar) = regular; find – found – found (encontrar).", "c": 3, "x": ["Was found means it was discovered.", "Finded does not exist.", "Active: the company did the founding."]}, {"t": "I", "q": "Choose the correct form: “The letter was ___ in English.”", "o": ["written", "wrote", "writed", "writing"], "w": "Passive: be + participle. write – wrote – written.", "r": "write – wrote – written.", "c": 3, "x": ["Wrote is the past simple.", "Write is irregular.", "Writing would make it active continuous."]}, {"t": "I", "q": "Choose the correct form: “All the tickets have been ___ .”", "o": ["sold", "selled", "sell", "sale"], "w": "Present perfect passive: has/have been + participle. sell – sold – sold.", "r": "sell – sold – sold.", "c": 3, "x": ["Sell is irregular.", "After been, the participle.", "Sale is a noun."]}, {"t": "I", "q": "Choose the correct form: “The suspect was ___ near the station.”", "o": ["caught", "catched", "catch", "cought"], "w": "Passive with the participle of catch: caught.", "r": "catch – caught – caught.", "c": 3, "x": ["Catch is irregular.", "After was, the participle.", "Spelling: caught."]}, {"t": "I", "q": "Choose the correct form: “The meeting has been ___ for next week.”", "o": ["held", "holded", "hold", "helded"], "w": "hold – held – held (celebrar una reunión).", "r": "hold – held – held.", "c": 3, "x": ["Hold is irregular.", "After been, the participle.", "There is no -ed after held."]}, {"t": "I", "q": "Choose the correct form: “The keys were ___ under the sofa.”", "o": ["found", "founded", "find", "finded"], "w": "find – found – found (encontrar). Founded is the participle of found (fundar).", "r": "find – found – found.", "c": 3, "x": ["Founded means established.", "After were, the participle.", "Finded does not exist."]}, {"t": "I", "q": "Choose the correct form: “The new rules were ___ to all the staff.”", "o": ["shown", "showed", "show", "shewn"], "w": "show – showed – shown.", "r": "show – showed – shown.", "c": 3, "x": ["Showed is the past simple.", "After were, the participle.", "Shewn is archaic."]}, {"t": "S", "q": "“I work in a bank,” she said. → She said she ___ in a bank.", "o": ["worked", "works", "had worked", "is working"], "w": "Reporting verb in the past: present simple → past simple.", "r": "present simple → past simple.", "c": 4, "x": ["Works keeps the present: no backshift.", "Had worked would be the backshift of a past tense.", "The present continuous is not the backshift of works."]}, {"t": "S", "q": "“I am living in Paris,” he said. → He said he ___ in Paris.", "o": ["was living", "is living", "lived", "has been living"], "w": "Present continuous → past continuous.", "r": "am/is/are + -ing → was/were + -ing.", "c": 4, "x": ["Is living: no backshift.", "Lived loses the continuous meaning.", "The present perfect continuous is not the backshift."]}, {"t": "S", "q": "“We bought a car,” they said. → They said they ___ a car.", "o": ["had bought", "have bought", "buy", "had buyed"], "w": "Past simple → past perfect (the unit also accepts bought).", "r": "past simple → past perfect (or stays).", "c": 4, "x": ["The present perfect is not a backshift.", "The present simple goes forward in time, not back.", "Buy is irregular: bought."]}, {"t": "S", "q": "“I’ll see you later,” she said. → She said she ___ see me later.", "o": ["would", "will", "could", "should"], "w": "will → would.", "r": "will → would.", "c": 4, "x": ["Will: no backshift.", "Could is the backshift of can.", "Should changes the meaning."]}, {"t": "S", "q": "“I can speak perfect English,” he said. → He said he ___ speak perfect English.", "o": ["could", "can", "would", "might"], "w": "can → could.", "r": "can → could.", "c": 4, "x": ["Can: no backshift.", "Would is the backshift of will.", "Might changes the meaning."]}, {"t": "S", "q": "“You haven’t seen Julie,” he said. → He said I ___ Julie.", "o": ["hadn’t seen", "haven’t seen", "didn’t see", "hadn’t saw"], "w": "Present perfect → past perfect.", "r": "has/have done → had done.", "c": 4, "x": ["No backshift.", "Past simple is not the backshift of the present perfect.", "Saw is the past; the participle is seen."]}, {"t": "S", "q": "“I might be late,” he said. → He said he ___ late.", "o": ["might be", "may be", "would be", "might have been"], "w": "Might does not change in reported speech.", "r": "would, could, should, might, ought to do not change.", "c": 4, "x": ["May is not the reported form of might.", "Would changes the meaning.", "Might have been refers to the past."]}, {"t": "S", "q": "“I have broken my leg,” Barbara said. → Barbara said that ___ leg.", "o": ["she had broken her", "I had broken my", "she has broken her", "she had broke her"], "w": "Change the pronouns (I → she, my → her) and backshift (has broken → had broken).", "r": "Pronouns follow the person who reports.", "c": 4, "x": ["The pronouns have not changed.", "No backshift.", "Broke is the past; the participle is broken."]}, {"t": "S", "q": "“I’ll go to Madrid tomorrow,” he said. → He said he would go to Madrid ___ .", "o": ["the next day", "tomorrow", "the day before", "yesterday"], "w": "tomorrow → the next day / the following day.", "r": "tomorrow → the next day.", "c": 4, "x": ["Tomorrow only fits if you report it on the same day.", "The day before is the change for yesterday.", "Yesterday is the opposite."]}, {"t": "S", "q": "“We met here last week,” she said. → She said they had met ___ .", "o": ["there the week before", "here last week", "there last week", "here the week after"], "w": "here → there; last week → the week before / the previous week.", "r": "here → there · last week → the week before.", "c": 4, "x": ["No adverb change.", "Last week does not change.", "The week after is the opposite."]}, {"t": "S", "q": "Choose the correct sentence.", "o": ["She told me that she was tired.", "She said me that she was tired.", "She told that she was tired.", "She said to me she is tired yesterday."], "w": "Tell needs a person (told me); say does not (said that).", "r": "say + (that) · tell + person + (that).", "c": 4, "x": ["Said me is incorrect.", "Told needs the person.", "Mixed tenses: is tired with yesterday."]}, {"t": "S", "q": "“That is not my choice.” Which reporting verb shows that Sarah repeated it firmly?", "o": ["insisted", "admitted", "offered", "denied"], "w": "Insist = to say something firmly, often more than once.", "r": "say (neutral) · deny · insist · admit.", "c": 4, "x": ["Admitted means she accepted something.", "Offer is for proposals to help.", "Denied would mean she said it was false."]}, {"t": "S", "q": "“It wasn’t me who broke the window.” → He ___ breaking the window.", "o": ["denied", "refused", "admitted", "offered"], "w": "Deny + -ing: to say you did not do something.", "r": "deny / admit + -ing.", "c": 4, "x": ["Refuse goes with to + infinitive.", "Admitted means the opposite.", "Offer goes with to + infinitive."]}, {"t": "Q", "q": "“Do you like working in teams?” → He asked ___ .", "o": ["if I liked working in teams", "did I like working in teams", "if do I like working in teams", "if I liked working in teams?"], "w": "Yes/no question: if/whether + affirmative order + backshift, no question mark. (The unit book writes if I like: erratum.)", "r": "asked if/whether + subject + verb.", "c": 5, "x": ["Question order: no auxiliary in reported questions.", "No do in reported questions.", "Reported questions have no question mark."]}, {"t": "Q", "q": "“What time does the train leave?” → He asked ___ .", "o": ["what time the train left", "what time did the train leave", "what time the train leaves?", "that what time the train left"], "w": "Wh- word + affirmative order, without does/did, with backshift.", "r": "asked + wh- + subject + verb.", "c": 5, "x": ["Question order and did.", "Question mark and no backshift.", "No that before the wh- word."]}, {"t": "Q", "q": "“Where is the station?” → She asked me ___ .", "o": ["where the station was", "where was the station", "where is the station", "where the station is?"], "w": "Affirmative order: subject (the station) + verb (was).", "r": "wh- + subject + verb.", "c": 5, "x": ["Question order.", "Question order and no backshift.", "Question mark and no backshift."]}, {"t": "Q", "q": "“Did you enjoy the party?” → She asked me ___ I had enjoyed the party.", "o": ["whether", "that", "what", "did"], "w": "Yes/no questions are reported with if or whether.", "r": "yes/no → if / whether.", "c": 5, "x": ["That introduces statements, not questions.", "What is for wh- questions.", "No auxiliary in reported questions."]}, {"t": "Q", "q": "“Who did you see?” → She asked me ___ .", "o": ["who I had seen", "who had I seen", "who did I see", "who I had saw"], "w": "Wh- word + affirmative order + backshift (did you see → had seen).", "r": "No did in reported questions.", "c": 5, "x": ["Question order.", "Question order and did.", "Saw is the past; the participle is seen."]}, {"t": "O", "q": "“Sit down!” the teacher said. → The teacher ___ .", "o": ["told me to sit down", "told me sit down", "said me to sit down", "told to me sit down"], "w": "Order: tell + person + to + infinitive.", "r": "told/asked + person + to + infinitive.", "c": 5, "x": ["To is missing before the infinitive.", "Say does not take a person directly.", "Wrong order and to is missing."]}, {"t": "O", "q": "“Don’t touch the documents!” → She told us ___ the documents.", "o": ["not to touch", "to not touching", "don’t touch", "not touch"], "w": "Negative order: not to + infinitive.", "r": "told + person + not to + infinitive.", "c": 5, "x": ["After to, the base form, and not goes before to.", "Direct speech form, not reported.", "To is missing."]}, {"t": "O", "q": "“Can you hold this for me, please?” → He ___ it.", "o": ["asked me to hold", "told me holding", "asked to me hold", "said me to hold"], "w": "A polite request is reported with ask + person + to + infinitive.", "r": "ask = polite request.", "c": 5, "x": ["Tell + -ing is incorrect.", "Wrong order: asked me to hold.", "Say does not take a person directly."]}, {"t": "O", "q": "“You should do more exercise.” → The doctor ___ more exercise.", "o": ["advised me to do", "advised me doing", "adviced me to do", "advised to me do"], "w": "Advice: advise + person + to + infinitive. The verb is advise (with s).", "r": "advice (noun) · advise (verb).", "c": 5, "x": ["Advise + person + to, not -ing.", "Spelling: the verb is advise.", "Wrong order."]}, {"t": "O", "q": "Which verb reports a neutral, clear order?", "o": ["tell", "order", "ask", "suggest"], "w": "The unit: tell is a neutral order; order implies shouting; ask is a polite request.", "r": "tell (neutral) · order (strong) · ask (polite).", "c": 5, "x": ["Order has a very strong sense of command.", "Ask is a polite request.", "Suggest is for advice."]}, {"t": "C", "q": "Which statement about the resumé is correct?", "o": ["It is a brief, one-page document organised around competencies.", "It lists every single achievement of the candidate.", "It is the same document as a CV.", "It is organised around credentials and is lengthy."], "w": "The unit: a resumé is one page and focuses on what you can do.", "r": "CV = long, credentials · resumé = one page, competencies.", "c": 1, "x": ["That is the CV.", "The unit says a resumé is not the same as a CV.", "That describes the CV."]}, {"t": "C", "q": "Which line is best for the experience section of a CV in English?", "o": ["Managed a team of five administrative staff.", "I was managing a team of five administrative staff.", "I am a person who managed a team.", "Me managed a team of five."], "w": "CV style: start with an action verb in the past and avoid I.", "r": "Start with a verb, no I, show the effect.", "c": 1, "x": ["It uses I and the continuous.", "It uses I and is wordy.", "Me cannot be a subject."]}, {"t": "C", "q": "Why should you avoid special characters (á, ñ) in a CV for a job abroad?", "o": ["Software bots that scan CVs might not read them.", "They are grammatically incorrect in English.", "They make the CV longer.", "Employers in Spain do not like them."], "w": "The unit: CVs are often scanned by bots looking for keywords.", "r": "Avoid special characters; use the keywords of the job offer.", "c": 1, "x": ["It is about reading software, not grammar.", "Length is not the reason.", "The advice is for jobs outside Spain."]}, {"t": "V", "q": "Review (Unit 4). Choose the correct form: “If the report ___ earlier, we would have approved it.”", "o": ["had been sent", "was sent", "has been sent", "would be sent"], "w": "Third conditional with a passive: if + had been + participle.", "r": "if + had (been) + participle → would have + participle.", "c": 2, "x": ["Second conditional form.", "The present perfect does not go in a third conditional.", "Would does not go in the if-clause."]}, {"t": "V", "q": "Review (Unit 5). Choose the correct sentence.", "o": ["The law, which was passed in 2015, protects tenants.", "The law, that was passed in 2015, protects tenants.", "The law which, was passed in 2015, protects tenants.", "The law, who was passed in 2015, protects tenants."], "w": "Non-defining clause with which + a passive verb (was passed).", "r": "Comma → which/who, never that.", "c": 1, "x": ["That never follows a comma.", "The comma goes before which.", "Who is for people."]}, {"t": "V", "q": "Review (Unit 2). Choose the correct form: “While the judge ___ the sentence, the lights went out.”", "o": ["was reading", "read", "has read", "is reading"], "w": "While + the longer action in progress: past continuous.", "r": "while + was/were + -ing.", "c": 2, "x": ["The past simple does not show the action in progress.", "The present perfect does not fit a past story.", "Present continuous in a past story."]}, {"t": "V", "q": "Review (Unit 3). Choose the correct form: “The documents must ___ by Friday.”", "o": ["be signed", "signed", "sign", "have sign"], "w": "Modal + be + participle (Unit 3 modals + Unit 6 passive).", "r": "must + be + participle.", "c": 2, "x": ["Be is missing.", "Active base form: the documents do not sign.", "Have needs a participle: have signed (active)."]}, {"t": "V", "q": "Review (Unit 1). Choose the correct form: “Applications ___ every Monday.”", "o": ["are reviewed", "are reviewing", "reviews", "is reviewed"], "w": "Habit (every Monday) + plural receiver: are + participle.", "r": "present simple passive: am/is/are + participle.", "c": 2, "x": ["Active: applications do not review.", "Wrong agreement and active.", "Is does not agree with applications."]}], "GAPS": [{"s": "Spanish ___ (speak) in many countries. (pasiva, presente)", "a": ["is spoken"], "es": "El español se habla en muchos países."}, {"s": "This company ___ (found) in 1995. (pasiva, pasado)", "a": ["was founded"], "es": "Esta empresa se fundó en 1995."}, {"s": "The shop ___ (close) by Mary. (pasiva, present perfect)", "a": ["has been closed"], "es": "Mary ha cerrado la tienda."}, {"s": "The work ___ (develop) when I arrived. (pasiva, pasado continuo)", "a": ["was being developed"], "es": "El trabajo se estaba desarrollando cuando llegué."}, {"s": "The test ___ (finish) soon. (pasiva, futuro)", "a": ["will be finished"], "es": "La prueba se terminará pronto."}, {"s": "We may ___ (invite) to the party. (pasiva con modal, pasado)", "a": ["have been invited"], "es": "Puede que nos hayan invitado a la fiesta."}, {"s": "The money was stolen ___ her neighbour. (agente)", "a": ["by"], "es": "El dinero lo robó su vecino."}, {"s": "The bill must ___ (pay) before the end of the month.", "a": ["be paid"], "es": "La factura tiene que pagarse antes de fin de mes."}, {"s": "The book should ___ (return) yesterday.", "a": ["have been returned"], "es": "El libro debería haberse devuelto ayer."}, {"s": "Tom ___ (hurt) in a crash. (pasiva con get, pasado)", "a": ["got hurt"], "es": "Tom resultó herido en un accidente."}, {"s": "A postcard ___ (write) by Mary at the moment. (pasiva, presente continuo)", "a": ["is being written"], "es": "Mary está escribiendo una postal."}, {"s": "A postcard ___ (write) by Mary before I arrived. (pasiva, pasado perfecto)", "a": ["had been written"], "es": "Mary había escrito una postal antes de que yo llegara."}, {"s": "A postcard ___ (write) by Mary by next week. (pasiva, futuro perfecto)", "a": ["will have been written"], "es": "Para la semana que viene, Mary habrá escrito una postal."}, {"s": "It ___ (say) that women can do several things at once. (pasiva impersonal)", "a": ["is said"], "es": "Se dice que las mujeres pueden hacer varias cosas a la vez."}, {"s": "John ___ (give) a book by Mary. (pasiva, pasado)", "a": ["was given"], "es": "María le dio un libro a John."}, {"s": "“I like carrots.” → She said she ___ carrots.", "a": ["liked"], "es": "Dijo que le gustaban las zanahorias."}, {"s": "“I am living in Paris.” → He said he ___ in Paris.", "a": ["was living"], "es": "Dijo que vivía en París."}, {"s": "“I was walking along the street.” → She said she ___ along the street.", "a": ["had been walking"], "es": "Dijo que había estado paseando por la calle."}, {"s": "“I’ll see you later.” → She said she ___ see me later.", "a": ["would"], "es": "Dijo que me vería luego."}, {"s": "“I can speak perfect English.” → He said he ___ speak perfect English.", "a": ["could"], "es": "Dijo que hablaba un inglés perfecto."}, {"s": "“I must study at the weekend.” → She said she ___ study at the weekend. (dos palabras)", "a": ["had to"], "es": "Dijo que tenía que estudiar el fin de semana."}, {"s": "“I go to Madrid tomorrow.” → I said I would go to Madrid ___ . (adverbio)", "a": ["the next day", "the following day"], "es": "Dije que me iría a Madrid al día siguiente."}, {"s": "“I bought it three days ago.” → He said he had bought it three days ___ .", "a": ["before"], "es": "Dijo que lo había comprado tres días antes."}, {"s": "“Is this your office?” → She asked ___ that was my office.", "a": ["if", "whether"], "es": "Me preguntó si ese era mi despacho."}, {"s": "“Where do you work?” → He asked me where I ___ .", "a": ["worked"], "es": "Me preguntó dónde trabajaba."}, {"s": "“Sit down.” → The teacher told me ___ sit down.", "a": ["to"], "es": "El profesor me dijo que me sentara."}, {"s": "“Don’t be late.” → She told us ___ be late. (dos palabras)", "a": ["not to"], "es": "Nos dijo que no llegáramos tarde."}, {"s": "“You should rest.” → The doctor ___ me to rest. (aconsejar)", "a": ["advised"], "es": "El médico me aconsejó que descansara."}, {"s": "She ___ me that she was tired. (say o tell)", "a": ["told"], "es": "Me dijo que estaba cansada."}, {"s": "“I’ll help you if you want.” → She ___ to help. (ofrecerse)", "a": ["offered"], "es": "Se ofreció a ayudar."}], "SP": [{"v": "Active: They build houses. → Passive: Houses ___ .", "k": "p", "a": ["are built"], "r": "present simple → are + participle"}, {"v": "Active: Mary wrote a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["was written"], "r": "past simple → was + participle"}, {"v": "Active: Mary has written a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["has been written"], "r": "present perfect → has been + participle"}, {"v": "Active: Mary will write a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["will be written"], "r": "will → will be + participle"}, {"v": "Active: Mary can write a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["can be written"], "r": "modal → modal + be + participle"}, {"v": "Active: Mary is writing a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["is being written"], "r": "present continuous → is being + participle"}, {"v": "Active: Mary was writing a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["was being written"], "r": "past continuous → was being + participle"}, {"v": "Active: Mary had written a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["had been written"], "r": "past perfect → had been + participle"}, {"v": "Active: Mary will have written a postcard. → Passive: A postcard ___ by Mary.", "k": "p", "a": ["will have been written"], "r": "future perfect → will have been + participle"}, {"v": "Active: I must pay the bill. → Passive: The bill ___ .", "k": "p", "a": ["must be paid"], "r": "must → must be + participle"}, {"v": "Active: I should have returned the book. → Passive: The book ___ .", "k": "p", "a": ["should have been returned"], "r": "should have → should have been + participle"}, {"v": "Active: They say that the mayor will resign. → Passive: ___ that the mayor will resign.", "k": "p", "a": ["it is said"], "r": "They say → It is said"}, {"v": "Active: Somebody stole my wallet. → Passive: My wallet ___ .", "k": "p", "a": ["was stolen"], "r": "steal – stole – stolen"}, {"v": "Active: The court has sent the notice. → Passive: The notice ___ by the court.", "k": "p", "a": ["has been sent"], "r": "send – sent – sent"}, {"v": "Active: They are repairing the road. → Passive: The road ___ .", "k": "p", "a": ["is being repaired"], "r": "are + -ing → is being + participle"}, {"v": "Active: The council will approve the budget. → Passive: The budget ___ by the council.", "k": "p", "a": ["will be approved"], "r": "will → will be + participle"}, {"v": "Active: Somebody had broken the window. → Passive: The window ___ .", "k": "p", "a": ["had been broken"], "r": "break – broke – broken"}, {"v": "Active: They teach Latin at this school. → Passive: Latin ___ at this school.", "k": "p", "a": ["is taught"], "r": "teach – taught – taught"}, {"v": "Active: Peter gave me a postcard. → Passive (foco en mí): I ___ a postcard by Peter.", "k": "p", "a": ["was given"], "r": "give – gave – given"}, {"v": "Active: They found the keys under the sofa. → Passive: The keys ___ under the sofa.", "k": "p", "a": ["were found"], "r": "find – found – found"}, {"v": "Active: They might cancel the meeting. → Passive: The meeting ___ .", "k": "p", "a": ["might be cancelled", "might be canceled"], "r": "might → might be + participle"}, {"v": "Active: The police chased Bonnie and Clyde. → Passive: Bonnie and Clyde ___ by the police.", "k": "p", "a": ["were chased"], "r": "plural → were + participle"}], "IRR": [{"g": "AAA", "b": "bet", "p": "bet", "pp": "bet", "es": "apostar"}, {"g": "AAA", "b": "cost", "p": "cost", "pp": "cost", "es": "costar"}, {"g": "AAA", "b": "cut", "p": "cut", "pp": "cut", "es": "cortar"}, {"g": "AAA", "b": "hit", "p": "hit", "pp": "hit", "es": "golpear"}, {"g": "AAA", "b": "hurt", "p": "hurt", "pp": "hurt", "es": "herir, doler"}, {"g": "AAA", "b": "let", "p": "let", "pp": "let", "es": "dejar, permitir"}, {"g": "AAA", "b": "put", "p": "put", "pp": "put", "es": "poner"}, {"g": "AAA", "b": "quit", "p": "quit", "pp": "quit", "es": "dejar, abandonar"}, {"g": "AAA", "b": "read", "p": "read", "pp": "read", "es": "leer (se pronuncia /red/ en pasado)"}, {"g": "AAA", "b": "set", "p": "set", "pp": "set", "es": "fijar, establecer"}, {"g": "AAA", "b": "shut", "p": "shut", "pp": "shut", "es": "cerrar"}, {"g": "AAA", "b": "spread", "p": "spread", "pp": "spread", "es": "extender, difundir"}, {"g": "ABB", "b": "bring", "p": "brought", "pp": "brought", "es": "traer"}, {"g": "ABB", "b": "build", "p": "built", "pp": "built", "es": "construir"}, {"g": "ABB", "b": "burn", "p": "burnt/burned", "pp": "burnt/burned", "es": "quemar"}, {"g": "ABB", "b": "buy", "p": "bought", "pp": "bought", "es": "comprar"}, {"g": "ABB", "b": "catch", "p": "caught", "pp": "caught", "es": "coger, atrapar"}, {"g": "ABB", "b": "dream", "p": "dreamt/dreamed", "pp": "dreamt/dreamed", "es": "soñar"}, {"g": "ABB", "b": "feed", "p": "fed", "pp": "fed", "es": "alimentar"}, {"g": "ABB", "b": "feel", "p": "felt", "pp": "felt", "es": "sentir"}, {"g": "ABB", "b": "fight", "p": "fought", "pp": "fought", "es": "luchar"}, {"g": "ABB", "b": "find", "p": "found", "pp": "found", "es": "encontrar"}, {"g": "ABB", "b": "get", "p": "got", "pp": "got", "es": "conseguir, obtener (US: gotten)"}, {"g": "ABB", "b": "hang", "p": "hung", "pp": "hung", "es": "colgar"}, {"g": "ABB", "b": "have", "p": "had", "pp": "had", "es": "tener, haber"}, {"g": "ABB", "b": "hear", "p": "heard", "pp": "heard", "es": "oír"}, {"g": "ABB", "b": "hold", "p": "held", "pp": "held", "es": "sostener, celebrar (una reunión)"}, {"g": "ABB", "b": "keep", "p": "kept", "pp": "kept", "es": "mantener, guardar"}, {"g": "ABB", "b": "lay", "p": "laid", "pp": "laid", "es": "poner, colocar"}, {"g": "ABB", "b": "lead", "p": "led", "pp": "led", "es": "dirigir, liderar"}, {"g": "ABB", "b": "learn", "p": "learnt/learned", "pp": "learnt/learned", "es": "aprender"}, {"g": "ABB", "b": "leave", "p": "left", "pp": "left", "es": "dejar, irse"}, {"g": "ABB", "b": "lend", "p": "lent", "pp": "lent", "es": "prestar"}, {"g": "ABB", "b": "light", "p": "lit", "pp": "lit", "es": "encender"}, {"g": "ABB", "b": "lose", "p": "lost", "pp": "lost", "es": "perder"}, {"g": "ABB", "b": "make", "p": "made", "pp": "made", "es": "hacer, fabricar"}, {"g": "ABB", "b": "mean", "p": "meant", "pp": "meant", "es": "significar, querer decir"}, {"g": "ABB", "b": "meet", "p": "met", "pp": "met", "es": "conocer, reunirse"}, {"g": "ABB", "b": "pay", "p": "paid", "pp": "paid", "es": "pagar"}, {"g": "ABB", "b": "say", "p": "said", "pp": "said", "es": "decir"}, {"g": "ABB", "b": "sell", "p": "sold", "pp": "sold", "es": "vender"}, {"g": "ABB", "b": "send", "p": "sent", "pp": "sent", "es": "enviar"}, {"g": "ABB", "b": "shoot", "p": "shot", "pp": "shot", "es": "disparar"}, {"g": "ABB", "b": "sit", "p": "sat", "pp": "sat", "es": "sentarse"}, {"g": "ABB", "b": "sleep", "p": "slept", "pp": "slept", "es": "dormir"}, {"g": "ABB", "b": "smell", "p": "smelt/smelled", "pp": "smelt/smelled", "es": "oler"}, {"g": "ABB", "b": "spell", "p": "spelt/spelled", "pp": "spelt/spelled", "es": "deletrear"}, {"g": "ABB", "b": "spend", "p": "spent", "pp": "spent", "es": "gastar, pasar (tiempo)"}, {"g": "ABB", "b": "spill", "p": "spilt/spilled", "pp": "spilt/spilled", "es": "derramar"}, {"g": "ABB", "b": "stand", "p": "stood", "pp": "stood", "es": "estar de pie"}, {"g": "ABB", "b": "stick", "p": "stuck", "pp": "stuck", "es": "pegar, atascarse"}, {"g": "ABB", "b": "teach", "p": "taught", "pp": "taught", "es": "enseñar"}, {"g": "ABB", "b": "tell", "p": "told", "pp": "told", "es": "decir, contar"}, {"g": "ABB", "b": "think", "p": "thought", "pp": "thought", "es": "pensar"}, {"g": "ABB", "b": "understand", "p": "understood", "pp": "understood", "es": "entender"}, {"g": "ABB", "b": "win", "p": "won", "pp": "won", "es": "ganar"}, {"g": "ABC", "b": "be", "p": "was/were", "pp": "been", "es": "ser, estar"}, {"g": "ABC", "b": "begin", "p": "began", "pp": "begun", "es": "empezar"}, {"g": "ABC", "b": "bite", "p": "bit", "pp": "bitten", "es": "morder"}, {"g": "ABC", "b": "blow", "p": "blew", "pp": "blown", "es": "soplar"}, {"g": "ABC", "b": "break", "p": "broke", "pp": "broken", "es": "romper"}, {"g": "ABC", "b": "choose", "p": "chose", "pp": "chosen", "es": "elegir"}, {"g": "ABC", "b": "do", "p": "did", "pp": "done", "es": "hacer"}, {"g": "ABC", "b": "draw", "p": "drew", "pp": "drawn", "es": "dibujar"}, {"g": "ABC", "b": "drink", "p": "drank", "pp": "drunk", "es": "beber"}, {"g": "ABC", "b": "drive", "p": "drove", "pp": "driven", "es": "conducir"}, {"g": "ABC", "b": "eat", "p": "ate", "pp": "eaten", "es": "comer"}, {"g": "ABC", "b": "fall", "p": "fell", "pp": "fallen", "es": "caer"}, {"g": "ABC", "b": "fly", "p": "flew", "pp": "flown", "es": "volar"}, {"g": "ABC", "b": "forget", "p": "forgot", "pp": "forgotten", "es": "olvidar"}, {"g": "ABC", "b": "forgive", "p": "forgave", "pp": "forgiven", "es": "perdonar"}, {"g": "ABC", "b": "freeze", "p": "froze", "pp": "frozen", "es": "congelar"}, {"g": "ABC", "b": "give", "p": "gave", "pp": "given", "es": "dar"}, {"g": "ABC", "b": "go", "p": "went", "pp": "gone", "es": "ir"}, {"g": "ABC", "b": "grow", "p": "grew", "pp": "grown", "es": "crecer, cultivar"}, {"g": "ABC", "b": "hide", "p": "hid", "pp": "hidden", "es": "esconder"}, {"g": "ABC", "b": "know", "p": "knew", "pp": "known", "es": "saber, conocer"}, {"g": "ABC", "b": "lie", "p": "lay", "pp": "lain", "es": "tumbarse (≠ lie, lied, lied: mentir)"}, {"g": "ABC", "b": "ride", "p": "rode", "pp": "ridden", "es": "montar"}, {"g": "ABC", "b": "ring", "p": "rang", "pp": "rung", "es": "sonar, llamar por teléfono"}, {"g": "ABC", "b": "rise", "p": "rose", "pp": "risen", "es": "subir, levantarse"}, {"g": "ABC", "b": "see", "p": "saw", "pp": "seen", "es": "ver"}, {"g": "ABC", "b": "shake", "p": "shook", "pp": "shaken", "es": "agitar, temblar"}, {"g": "ABC", "b": "show", "p": "showed", "pp": "shown", "es": "mostrar"}, {"g": "ABC", "b": "sing", "p": "sang", "pp": "sung", "es": "cantar"}, {"g": "ABC", "b": "sink", "p": "sank", "pp": "sunk", "es": "hundir(se)"}, {"g": "ABC", "b": "speak", "p": "spoke", "pp": "spoken", "es": "hablar"}, {"g": "ABC", "b": "steal", "p": "stole", "pp": "stolen", "es": "robar"}, {"g": "ABC", "b": "swim", "p": "swam", "pp": "swum", "es": "nadar"}, {"g": "ABC", "b": "take", "p": "took", "pp": "taken", "es": "tomar, llevar"}, {"g": "ABC", "b": "tear", "p": "tore", "pp": "torn", "es": "rasgar"}, {"g": "ABC", "b": "throw", "p": "threw", "pp": "thrown", "es": "lanzar"}, {"g": "ABC", "b": "wake", "p": "woke", "pp": "woken", "es": "despertar(se)"}, {"g": "ABC", "b": "wear", "p": "wore", "pp": "worn", "es": "llevar puesto"}, {"g": "ABC", "b": "write", "p": "wrote", "pp": "written", "es": "escribir"}, {"g": "ABA", "b": "become", "p": "became", "pp": "become", "es": "llegar a ser, convertirse"}, {"g": "ABA", "b": "come", "p": "came", "pp": "come", "es": "venir"}, {"g": "ABA", "b": "run", "p": "ran", "pp": "run", "es": "correr"}, {"g": "ABB", "b": "sweep", "p": "swept", "pp": "swept", "es": "barrer"}, {"g": "ABB", "b": "creep", "p": "crept", "pp": "crept", "es": "arrastrarse, avanzar sigilosamente"}, {"g": "ABB", "b": "deal", "p": "dealt", "pp": "dealt", "es": "tratar, ocuparse de"}, {"g": "ABB", "b": "bleed", "p": "bled", "pp": "bled", "es": "sangrar"}, {"g": "ABC", "b": "beat", "p": "beat", "pp": "beaten", "es": "vencer, golpear (beat, beat, beaten)"}], "GROUPS": [{"g": "AAA", "es": "Las tres formas iguales", "n": 12}, {"g": "ABB", "es": "Pasado y participio iguales", "n": 48}, {"g": "ABC", "es": "Las tres formas distintas", "n": 40}, {"g": "ABA", "es": "Base y participio iguales", "n": 3}], "FIX": [{"b": "The shop was closed by Mary. (activa: Mary has closed the shop)", "g": "The shop has been closed by Mary.", "w": "La pasiva conserva el tiempo de la activa (errata de la página 4)."}, {"b": "The letter was wrote in English.", "g": "The letter was written in English.", "w": "Después de be, el participio: written."}, {"b": "The report has being sent.", "g": "The report has been sent.", "w": "Perfecto → been; continuo → being."}, {"b": "The road is been repaired at the moment.", "g": "The road is being repaired at the moment.", "w": "Presente continuo pasivo: is being + participio."}, {"b": "This company was found in 1995.", "g": "This company was founded in 1995.", "w": "Found (fundar) es regular: founded."}, {"b": "The money was stolen from her neighbour.", "g": "The money was stolen by her neighbour.", "w": "El agente va con by."}, {"b": "The bill must paid before Friday.", "g": "The bill must be paid before Friday.", "w": "Modal + be + participio."}, {"b": "The book should have returned yesterday.", "g": "The book should have been returned yesterday.", "w": "Pasiva con modal en pasado: should have been + participio."}, {"b": "She said me that she was tired.", "g": "She told me that she was tired.", "w": "Say no lleva persona; tell sí."}, {"b": "He told that he would come.", "g": "He said that he would come.", "w": "Tell necesita a quién se dice."}, {"b": "He asked if I like working in teams.", "g": "He asked if I liked working in teams.", "w": "Backshift en la pregunta indirecta (errata de la página 15)."}, {"b": "She asked me where was the station.", "g": "She asked me where the station was.", "w": "Pregunta indirecta: orden afirmativo."}, {"b": "He asked what time did the train leave.", "g": "He asked what time the train left.", "w": "Sin did en la pregunta indirecta."}, {"b": "She asked whether I had enjoyed the party?", "g": "She asked whether I had enjoyed the party.", "w": "La pregunta indirecta no lleva signo de interrogación."}, {"b": "The teacher told me sit down.", "g": "The teacher told me to sit down.", "w": "Orden: told + persona + to + infinitivo."}, {"b": "She told us don't touch the documents.", "g": "She told us not to touch the documents.", "w": "Orden negativa: not to + infinitivo."}, {"b": "He adviced me to do more exercise.", "g": "He advised me to do more exercise.", "w": "Advice es el nombre; advise, el verbo."}, {"b": "He said she might be late. (él hablaba de sí mismo: “I might be late”)", "g": "He said he might be late.", "w": "El pronombre sigue a la persona (errata de la página 11)."}, {"b": "Yesterday → She said she had arrived the day before yesterday. (“I arrived yesterday”)", "g": "She said she had arrived the day before.", "w": "Yesterday → the day before / the previous day (errata de la página 12)."}, {"b": "He said he will see me later.", "g": "He said he would see me later.", "w": "will → would con verbo introductor en pasado."}, {"b": "He denied to break the window.", "g": "He denied breaking the window.", "w": "Deny + -ing."}, {"b": "She suggested me to apply for the job.", "g": "She suggested that I apply for the job.", "w": "Suggest no lleva persona + to; suggest + -ing o + that."}], "CATS": ["said (that) + backshift", "asked if / whether", "asked + wh- + orden afirmativo", "told / asked + persona + to"], "WHYC": {"said (that) + backshift": "Es una afirmación: se cuenta con say/tell + (that) y se retrocede un tiempo.", "asked if / whether": "Es una pregunta de sí o no: if o whether + sujeto + verbo, sin do/did y sin interrogación.", "asked + wh- + orden afirmativo": "Es una pregunta con partícula (what, where, why, who, when, how): se mantiene la partícula y va sujeto + verbo.", "told / asked + persona + to": "Es una orden, una petición o un consejo: told/asked/advised + persona + (not) to + infinitivo."}, "REG": [{"s": "Direct speech", "e": "“I work in a bank,” she said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“We bought a car,” they said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“I’ll see you later,” she said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“I can speak perfect English,” he said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“I have broken my leg,” Barbara said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“We don’t like you,” they said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“Do you like working in teams?” he asked.", "c": "asked if / whether"}, {"s": "Direct speech", "e": "“Did you enjoy the party?” she asked.", "c": "asked if / whether"}, {"s": "Direct speech", "e": "“Is the office open on Saturdays?” the client asked.", "c": "asked if / whether"}, {"s": "Direct speech", "e": "“Have you signed the contract?” the lawyer asked.", "c": "asked if / whether"}, {"s": "Direct speech", "e": "“Can you speak French?” the interviewer asked.", "c": "asked if / whether"}, {"s": "Direct speech", "e": "“What time does the train leave?” he asked.", "c": "asked + wh- + orden afirmativo"}, {"s": "Direct speech", "e": "“Who did you see?” she asked.", "c": "asked + wh- + orden afirmativo"}, {"s": "Direct speech", "e": "“Where is the station?” she asked.", "c": "asked + wh- + orden afirmativo"}, {"s": "Direct speech", "e": "“Why are you late?” my boss asked.", "c": "asked + wh- + orden afirmativo"}, {"s": "Direct speech", "e": "“How long have you worked here?” the interviewer asked.", "c": "asked + wh- + orden afirmativo"}, {"s": "Direct speech", "e": "“Sit down and shut up!” the teacher said.", "c": "told / asked + persona + to"}, {"s": "Direct speech", "e": "“Can you hold this for me, please?” he said.", "c": "told / asked + persona + to"}, {"s": "Direct speech", "e": "“You should do more exercise,” the doctor said.", "c": "told / asked + persona + to"}, {"s": "Direct speech", "e": "“Don’t touch the documents!” she said.", "c": "told / asked + persona + to"}, {"s": "Direct speech", "e": "“Please send me the report,” my manager said.", "c": "told / asked + persona + to"}, {"s": "Direct speech", "e": "“Go to bed!” she said to the kid.", "c": "told / asked + persona + to"}, {"s": "Direct speech", "e": "“The hearing starts at nine,” the clerk said.", "c": "said (that) + backshift"}, {"s": "Direct speech", "e": "“When will the results be published?” the student asked.", "c": "asked + wh- + orden afirmativo"}], "TASKS": {"letter": {"label": "Logros para un CV", "t": "Escribe la sección de experiencia de tu CV en inglés (60-120 palabras): de 4 a 6 líneas, cada una empezando por un verbo de acción en pasado (Managed, Drafted, Coordinated…), sin el pronombre I, con al menos una pasiva (was approved, were adopted…) y al menos un resultado concreto (un número, un porcentaje o un efecto). En el campo Subject pon el puesto y las fechas.", "m": "Managed the daily agenda of the Mayor's Office and coordinated meetings with three council departments.\nDrafted reports on trade, human resources and public safety for the weekly meeting of councillors.\nCoordinated the security plan for the town fairs, which was approved by the local board in 2026.\nNegotiated agreements with local business associations, which were adopted by the council.\nReduced the time needed to answer citizens' complaints by 30 per cent."}, "para": {"label": "Acta en estilo indirecto", "t": "Escribe el resumen de una reunión en estilo indirecto (80-140 palabras): cuenta lo que dijeron tres personas usando al menos tres verbos introductores distintos (said, explained, insisted, admitted, suggested…), al menos una pregunta indirecta (asked if/whether o asked + wh-), al menos una orden o petición (told/asked + persona + to) y backshift (would, could, had…). Sin comillas y sin signos de interrogación.", "m": "At the meeting, the councillor explained that the budget would be approved the following week. The head of human resources admitted that the department had not finished the new rota yet, and she asked whether more staff could be hired before the summer. The police chief insisted that the security plan was ready. He asked us when the fair would start and told the organisers to send him the final map by Friday. Finally, the mayor suggested meeting again the next day and asked everyone not to share the draft with the press."}}};
+var STORE="ui1-ing-ud6-v1";
+function load(){ try{ var r=localStorage.getItem(STORE); return r?JSON.parse(r):{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem(STORE, JSON.stringify(d)); }catch(e){} }
+var db=load(); db.examHistory=db.examHistory||[]; db.drafts=db.drafts||{};
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function norm(s){ return (s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?]+$/,""); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fb(el,ok,html){ el.className="fb show "+(ok?"ok":"ko"); el.innerHTML=html; }
+function hideFb(el){ el.className="fb"; el.innerHTML=""; }
+function fmt(n){ return (Math.round(n*100)/100).toString().replace(".",","); }
+
+/* Tabs */
+var tabs=document.querySelectorAll(".tab");
+tabs.forEach(function(t){ t.addEventListener("click",function(){
+  tabs.forEach(function(x){ x.setAttribute("aria-selected", x===t?"true":"false"); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("on", p.id==="p-"+t.dataset.p); });
+}); });
+
+/* ===== EXAM ===== */
+var L="ABCD";
+function explain(it,good){
+  var h="<b>✓ Correct answer: "+L.charAt(it.o.indexOf(it.ok))+")</b> "+esc(it.ok);
+  h+="<div style='margin-top:8px'><b>Why?</b> "+esc(it.w)+"</div>";
+  h+="<div style='margin-top:6px'><b>Remember:</b> "+esc(it.r)+"</div>";
+  if(it.x){
+    var m={}; for(var k=1;k<it.src.o.length;k++) m[it.src.o[k]]=it.x[k-1];
+    h+="<div style='margin-top:6px'><b>Why are the other options wrong?</b> "+it.o.map(function(op,k){ return op===it.ok?"":L.charAt(k)+") "+esc(m[op]); }).filter(Boolean).join(" ")+"</div>";
+  }
+  if(!good) h+="<div class='es'>"+esc(D.CHECKS[it.c-1])+"</div>";
+  return h;
+}
+var ex=null;
+function renderHistory(){
+  var h=db.examHistory;
+  $("exam-history").textContent = h.length ? ("Últimas notas: "+h.slice(-5).map(function(x){ return fmt(x.nota); }).join(" / ")+" sobre 10.") : "";
+}
+function startExam(pool){
+  var qs=(pool||shuffle(D.EXAM).slice(0,30)).map(function(it){ return {q:it.q,w:it.w,r:it.r,c:it.c,x:it.x,ok:it.o[0],o:shuffle(it.o),src:it}; });
+  ex={qs:qs,i:0,ok:0,ko:0,blank:0,wrong:[],done:false};
+  $("exam-start").hidden=true; $("exam-end").hidden=true; $("exam-run").hidden=false;
+  showQ();
+}
+function showQ(){
+  if(ex.i>=ex.qs.length){ return endExam(); }
+  var it=ex.qs[ex.i]; ex.done=false;
+  $("exam-bar").style.width=(ex.i/ex.qs.length*100)+"%";
+  $("exam-count").textContent="Pregunta "+(ex.i+1)+" de "+ex.qs.length;
+  $("exam-score").textContent="Puntos: "+fmt(ex.ok-ex.ko*0.33);
+  $("exam-q").innerHTML="<span class='hint' style='display:block;margin:0 0 6px'>Choose ONE correct answer.</span>"+esc(it.q);
+  var box=$("exam-opts"); box.innerHTML="";
+  it.o.forEach(function(op,k){
+    var b=document.createElement("button"); b.className="opt"; b.dataset.v=op; b.textContent=L.charAt(k)+") "+op;
+    b.addEventListener("click",function(){ answer(op,b); });
+    box.appendChild(b);
+  });
+  hideFb($("exam-fb")); $("exam-next").disabled=true; $("exam-blank").disabled=false;
+}
+function reveal(){
+  var it=ex.qs[ex.i];
+  $("exam-opts").querySelectorAll(".opt").forEach(function(b){ b.disabled=true; if(b.dataset.v===it.ok) b.classList.add("ok"); });
+}
+function answer(op,btn){
+  if(ex.done) return; ex.done=true;
+  var it=ex.qs[ex.i]; reveal();
+  if(op===it.ok){ ex.ok++; fb($("exam-fb"),true,explain(it,true)); }
+  else { ex.ko++; btn.classList.add("ko"); ex.wrong.push(it.src); fb($("exam-fb"),false,explain(it,false)); }
+  $("exam-next").disabled=false; $("exam-blank").disabled=true; $("exam-next").focus();
+}
+$("exam-blank").addEventListener("click",function(){
+  if(ex.done) return; ex.done=true; ex.blank++; var it=ex.qs[ex.i]; ex.wrong.push(it.src);
+  reveal(); fb($("exam-fb"),false,"En blanco. "+explain(it,false));
+  $("exam-next").disabled=false; $("exam-blank").disabled=true;
+});
+$("exam-next").addEventListener("click",function(){ ex.i++; showQ(); });
+$("exam-go").addEventListener("click",function(){ startExam(); });
+function endExam(){
+  $("exam-run").hidden=true;
+  var n=ex.qs.length, raw=ex.ok-ex.ko*0.33, nota=Math.max(0,raw)/n*10;
+  if(n===30){ db.examHistory.push({d:Date.now(),nota:Math.round(nota*100)/100}); db.examHistory=db.examHistory.slice(-20); save(db); }
+  var h="<p class='prompt'>Nota: <span class='mark'>"+fmt(nota)+"</span> sobre 10</p>";
+  h+="<div class='stats'><div class='stat'><b>"+ex.ok+"</b><span>aciertos</span></div><div class='stat'><b>"+ex.ko+"</b><span>fallos (−"+fmt(ex.ko*0.33)+")</span></div><div class='stat'><b>"+ex.blank+"</b><span>en blanco</span></div></div>";
+  h+= n===30 ? "<p class='hint'>El examen vale el 50 % de la nota: necesitas al menos un 4 en él y un 5 de media con la PEC.</p>" : "<p class='hint'>Ronda de repaso: no cuenta en el historial.</p>";
+  if(ex.wrong.length){
+    h+="<ul class='review'>"+ex.wrong.map(function(w){ return "<li><b>"+esc(w.q)+"</b><br><span class='mark'>"+esc(w.o[0])+"</span>. "+esc(w.w)+"<div class='es'>Remember: "+esc(w.r)+"</div></li>"; }).join("")+"</ul>";
+  }
+  h+="<div class='row'>"+(ex.wrong.length?"<button class='btn' id='exam-retry'>Repetir solo los fallos</button>":"")+"<button class='btn ghost' id='exam-new'>Nuevo test de 30</button></div>";
+  var end=$("exam-end"); end.innerHTML=h; end.hidden=false;
+  var wr=ex.wrong.slice();
+  if($("exam-retry")) $("exam-retry").addEventListener("click",function(){ startExam(shuffle(wr)); });
+  $("exam-new").addEventListener("click",function(){ startExam(); });
+  renderHistory();
+}
+renderHistory();
+
+/* ===== generic adaptive queue ===== */
+function Queue(items){ this.q=shuffle(items); this.total=items.length; this.mastered=0; this.cur=null; }
+Queue.prototype.next=function(){ this.cur=this.q.shift()||null; return this.cur; };
+Queue.prototype.fail=function(){ var pos=Math.min(3,this.q.length); this.q.splice(pos,0,this.cur); };
+Queue.prototype.pass=function(){ this.mastered++; };
+function bar(id,Q){ $(id).style.width=(Q.mastered/Q.total*100)+"%"; }
+function done(Q){ return !Q.cur && Q.q.length===0 && Q.mastered===Q.total; }
+
+/* ===== GAP FILL ===== */
+var G=new Queue(D.GAPS), gDone=false;
+function gapShow(){
+  var c=G.next(); bar("gap-bar",G); hideFb($("gap-fb"));
+  if(!c){ $("gap-q").innerHTML="<span class='mark'>Completado.</span> Has acertado las "+G.total+" tarjetas."; $("gap-in").hidden=true; $("gap-check").hidden=true; $("gap-next").textContent="Empezar de nuevo"; $("gap-next").disabled=false; $("gap-count").textContent=""; return; }
+  $("gap-in").hidden=false; $("gap-check").hidden=false; $("gap-next").textContent="Siguiente";
+  $("gap-count").textContent="Dominadas "+G.mastered+" de "+G.total;
+  $("gap-q").textContent=c.s; $("gap-in").value=""; $("gap-next").disabled=true; gDone=false; $("gap-in").focus({preventScroll:true});
+}
+function gapCheck(){
+  if(gDone) return; var c=G.cur; if(!c) return; var v=norm($("gap-in").value); if(!v) return; gDone=true;
+  var ok=c.a.some(function(a){ return norm(a)===v; });
+  if(ok){ G.pass(); fb($("gap-fb"),true,"Correcto.<div class='es'>"+esc(c.es)+"</div>"); }
+  else { G.fail(); fb($("gap-fb"),false,"Respuesta: <span class='mark'>"+esc(c.a[0])+"</span>. Volverá a salir.<div class='es'>"+esc(c.es)+"</div>"); }
+  bar("gap-bar",G); $("gap-next").disabled=false; $("gap-next").focus();
+}
+$("gap-check").addEventListener("click",gapCheck);
+$("gap-in").addEventListener("keydown",function(e){ if(e.key==="Enter"){ if(gDone) gapShow(); else gapCheck(); } });
+$("gap-next").addEventListener("click",function(){ if(done(G)){ G=new Queue(D.GAPS); } gapShow(); });
+gapShow();
+
+/* ===== PAST FORMS ===== */
+var S=new Queue(D.SP), sDone=false;
+function spShow(){
+  var c=S.next(); bar("spell-bar",S); hideFb($("spell-fb"));
+  if(!c){ $("spell-q").innerHTML="<span class='mark'>Completado.</span> "+S.total+" pasivas acertadas."; $("spell-in").hidden=true; $("spell-check").hidden=true; $("spell-next").textContent="Empezar de nuevo"; $("spell-next").disabled=false; $("spell-count").textContent=""; $("spell-mode").textContent=""; return; }
+  $("spell-in").hidden=false; $("spell-check").hidden=false; $("spell-next").textContent="Siguiente";
+  $("spell-count").textContent="Dominadas "+S.mastered+" de "+S.total;
+  $("spell-mode").textContent="Escribe la forma pasiva completa";
+  $("spell-q").textContent = c.v;
+  $("spell-in").value=""; $("spell-next").disabled=true; sDone=false; $("spell-in").focus({preventScroll:true});
+}
+function spCheck(){
+  if(sDone) return; var c=S.cur; if(!c) return; var v=norm($("spell-in").value); if(!v) return; sDone=true;
+  var ok=c.a.some(function(a){ return norm(a)===v; });
+  if(ok){ S.pass(); fb($("spell-fb"),true,"Correcto: "+esc(c.a[0])+". Regla: "+esc(c.r)+"."); }
+  else { S.fail(); fb($("spell-fb"),false,"Es <span class='mark'>"+esc(c.a[0])+"</span>. Regla: "+esc(c.r)+"."); }
+  bar("spell-bar",S); $("spell-next").disabled=false; $("spell-next").focus();
+}
+$("spell-check").addEventListener("click",spCheck);
+$("spell-in").addEventListener("keydown",function(e){ if(e.key==="Enter"){ if(sDone) spShow(); else spCheck(); } });
+$("spell-next").addEventListener("click",function(){ if(done(S)){ S=new Queue(D.SP); } spShow(); });
+spShow();
+
+/* ===== IRREGULAR VERBS ===== */
+var IG="all", I=null, iDone=false, PPO=true;
+function accs(s){ var a=s.split("/").map(norm); a.push(norm(s)); a.push(norm(s.replace("/"," / "))); return a; }
+function irrPool(){ return D.IRR.filter(function(v){ return IG==="all"||v.g===IG; }); }
+function irrGroups(){
+  var box=$("irr-groups"); box.innerHTML="";
+  [{g:"all",es:"Todos",n:D.IRR.length}].concat(D.GROUPS).forEach(function(G){
+    var b=document.createElement("button"); b.className= IG===G.g?"btn":"btn ghost";
+    b.textContent=(G.g==="all"?"Todos":G.g)+" ("+G.n+")"; b.title=G.es;
+    b.addEventListener("click",function(){ IG=G.g; I=new Queue(irrPool()); irrGroups(); irrShow(); });
+    box.appendChild(b);
+  });
+  var t=document.createElement("button"); t.className= PPO?"btn":"btn ghost"; t.textContent= PPO?"Solo participio ✓":"Solo participio";
+  t.title="Escribe solo el participio: es lo que pide la pasiva";
+  t.addEventListener("click",function(){ PPO=!PPO; irrGroups(); irrShow(); }); box.appendChild(t);
+  var cur=D.GROUPS.filter(function(G){ return G.g===IG; })[0];
+  $("irr-glabel").textContent= (cur? cur.es : "Los "+D.IRR.length+" verbos")+(PPO?" · solo participio":"");
+}
+function irrShow(){
+  var c=I.next(); bar("irr-bar",I); hideFb($("irr-fb")); iDone=false;
+  if(!c){ $("irr-q").innerHTML="<span class='mark'>Completado.</span> Grupo dominado."; $("irr-es").textContent=""; $("irr-inputs").hidden=true; $("irr-check").hidden=true; $("irr-next").textContent="Empezar de nuevo"; $("irr-next").disabled=false; $("irr-count").textContent=""; return; }
+  $("irr-inputs").hidden=false; $("irr-check").hidden=false; $("irr-next").textContent="Siguiente"; $("irr-next").disabled=true;
+  $("irr-count").textContent="Dominados "+I.mastered+" de "+I.total;
+  $("irr-q").innerHTML="<b>"+esc(c.b)+"</b>"; $("irr-es").textContent=c.es+" · grupo "+c.g;
+  $("irr-past").value=""; $("irr-pp").value=""; $("irr-past").hidden=PPO; $("irr-past-l").hidden=PPO; (PPO?$("irr-pp"):$("irr-past")).focus({preventScroll:true});
+}
+function irrCheck(){
+  if(iDone) return; var c=I.cur; if(!c) return;
+  var p=norm($("irr-past").value), pp=norm($("irr-pp").value); if((!p&&!PPO)||!pp) return; iDone=true;
+  var okP=PPO||accs(c.p).indexOf(p)>-1, okPP=accs(c.pp).indexOf(pp)>-1;
+  var forms="<span class='mark'>"+esc(c.b)+" – "+esc(c.p)+" – "+esc(c.pp)+"</span>";
+  if(okP&&okPP){ I.pass(); fb($("irr-fb"),true,"Correcto: "+forms); }
+  else { I.fail(); fb($("irr-fb"),false,(okP?"":"Past simple mal. ")+(okPP?"":"Participio mal. ")+"Es "+forms+". Volverá a salir."); }
+  bar("irr-bar",I); $("irr-next").disabled=false; $("irr-next").focus();
+}
+$("irr-check").addEventListener("click",irrCheck);
+$("irr-past").addEventListener("keydown",function(e){ if(e.key==="Enter"){ if(iDone) irrShow(); else $("irr-pp").focus(); } });
+$("irr-pp").addEventListener("keydown",function(e){ if(e.key==="Enter"){ if(iDone) irrShow(); else irrCheck(); } });
+$("irr-next").addEventListener("click",function(){ if(done(I)){ I=new Queue(irrPool()); } irrShow(); });
+$("irr-list").innerHTML=D.GROUPS.map(function(G){
+  return "<h4>"+G.g+" · "+esc(G.es)+" ("+G.n+")</h4><table class='vt'><tr><th>Base</th><th>Past</th><th>Participle</th><th>Español</th></tr>"+
+    D.IRR.filter(function(v){ return v.g===G.g; }).map(function(v){ return "<tr><td>"+esc(v.b)+"</td><td>"+esc(v.p)+"</td><td>"+esc(v.pp)+"</td><td>"+esc(v.es)+"</td></tr>"; }).join("")+"</table>";
+}).join("");
+I=new Queue(irrPool()); irrGroups(); irrShow();
+
+/* ===== FIX THE MISTAKE ===== */
+var F=new Queue(D.FIX);
+function fixShow(){
+  var c=F.next(); bar("fix-bar",F); hideFb($("fix-fb"));
+  $("fix-row1").hidden=false; $("fix-row2").hidden=true;
+  if(!c){ $("fix-q").innerHTML="<span class='mark'>Completado.</span>"; $("fix-show").textContent="Empezar de nuevo"; $("fix-count").textContent=""; return; }
+  $("fix-show").textContent="Ver corrección";
+  $("fix-count").textContent="Dominadas "+F.mastered+" de "+F.total;
+  $("fix-q").textContent=c.b;
+}
+$("fix-show").addEventListener("click",function(){
+  if(!F.cur){ F=new Queue(D.FIX); fixShow(); return; }
+  var c=F.cur; fb($("fix-fb"),true,"<span class='mark'>"+esc(c.g)+"</span><div class='es'>"+esc(c.w)+"</div>");
+  $("fix-row1").hidden=true; $("fix-row2").hidden=false;
+});
+$("fix-good").addEventListener("click",function(){ F.pass(); fixShow(); });
+$("fix-bad").addEventListener("click",function(){ F.fail(); fixShow(); });
+fixShow();
+
+/* ===== WHICH FUTURE? ===== */
+var R=new Queue(D.REG), rDone=false;
+function regShow(){
+  var c=R.next(); bar("reg-bar",R); hideFb($("reg-fb")); rDone=false; $("reg-next").disabled=true;
+  var box=$("reg-opts"); box.innerHTML="";
+  if(!c){ $("reg-q").innerHTML="<span class='mark'>Completado.</span>"; $("reg-ctx").textContent=""; $("reg-next").textContent="Empezar de nuevo"; $("reg-next").disabled=false; $("reg-count").textContent=""; return; }
+  $("reg-next").textContent="Siguiente";
+  $("reg-count").textContent="Dominadas "+R.mastered+" de "+R.total;
+  $("reg-ctx").textContent=c.s; $("reg-q").textContent=c.e;
+  D.CATS.forEach(function(cat){
+    var b=document.createElement("button"); b.className="opt"; b.textContent=cat; b.dataset.v=cat;
+    b.addEventListener("click",function(){ regAns(cat,b); });
+    box.appendChild(b);
+  });
+}
+function regAns(cat,btn){
+  if(rDone || !R.cur) return; rDone=true; var c=R.cur;
+  $("reg-opts").querySelectorAll(".opt").forEach(function(b){ b.disabled=true; if(b.dataset.v===c.c) b.classList.add("ok"); });
+  if(cat===c.c){ R.pass(); fb($("reg-fb"),true,"Correcto. "+esc(D.WHYC[c.c])); }
+  else { R.fail(); btn.classList.add("ko"); fb($("reg-fb"),false,"Es <span class='mark'>"+esc(c.c)+"</span>. "+esc(D.WHYC[c.c])); }
+  bar("reg-bar",R); $("reg-next").disabled=false; $("reg-next").focus();
+}
+$("reg-next").addEventListener("click",function(){ if(done(R)){ R=new Queue(D.REG); } regShow(); });
+regShow();
+
+/* ===== WRITE ===== */
+var wMode="letter";
+var PASTV=/^\s*[-•*]?\s*(managed|drafted|coordinated|negotiated|reduced|increased|prepared|organised|organized|led|developed|implemented|designed|supervised|wrote|built|improved|created|launched|handled|advised|represented|trained|reviewed|delivered|achieved|planned|analysed|analyzed|introduced|streamlined|facilitated|executed|established|cut|saved|won|ran|taught|translated|resolved|answered|processed|updated|monitored|assisted|served)\b/i;
+var PASS=/\b(am|is|are|was|were|been|being|be)\s+(\w+ed|built|done|made|given|taken|written|sent|held|paid|sold|taught|known|shown|found|led|run|won|chosen|seen|told|kept|brought|bought|caught)\b/i;
+var REPV=/\b(said|told|explained|insisted|admitted|suggested|denied|claimed|stated|added|argued|warned|reported|pointed out|promised|agreed|offered|refused|confirmed|noted|declared|remarked)\b/gi;
+function cnt(re,t){ return (t.match(re)||[]).length; }
+function checksFor(sub,body){
+  var words=(body.match(/[A-Za-z']+/g)||[]).length;
+  var c=[], b=body.replace(/[’]/g,"'");
+  if(wMode==="letter"){
+    var lines=b.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
+    var vl=lines.filter(function(l){ return PASTV.test(l); }).length;
+    c.push({ok:lines.length>=4 && lines.length<=6, t:"Entre 4 y 6 líneas (una por logro)"});
+    c.push({ok:lines.length>0 && vl===lines.length, t:"Cada línea empieza por un verbo de acción en pasado (Managed, Drafted…)"});
+    c.push({ok:!/\bI\b/.test(b), t:"Sin el pronombre I"});
+    c.push({ok:PASS.test(b), t:"Al menos una pasiva (was approved, were adopted…)"});
+    c.push({ok:/\d/.test(b) || /\b(per ?cent|half|twice|double|three|four|five|ten)\b/i.test(b), t:"Al menos un resultado medible (número, porcentaje)"});
+    c.push({ok:sub.trim().length>3, t:"Puesto y fechas en el campo Subject"});
+    c.push({ok:words>=60 && words<=120, t:"Entre 60 y 120 palabras"});
+  } else {
+    var nv={}; (b.match(REPV)||[]).forEach(function(v){ nv[v.toLowerCase()]=1; });
+    c.push({ok:Object.keys(nv).length>=3, t:"Al menos tres verbos introductores distintos (said, explained, insisted…)"});
+    c.push({ok:/\basked\b[^.]*\b(if|whether|what|where|when|why|who|how)\b/i.test(b), t:"Al menos una pregunta indirecta (asked if/whether o asked + wh-)"});
+    c.push({ok:/\b(told|asked|advised|ordered|reminded|warned)\s+(me|us|him|her|them|everyone|everybody|the\s+\w+)\s+(not\s+)?to\s+\w+/i.test(b), t:"Al menos una orden o petición (told/asked + persona + to)"});
+    c.push({ok:/\b(would|could|had)\b/i.test(b), t:"Backshift (would, could, had…)"});
+    c.push({ok:!/\?/.test(b) && !/["“”]/.test(b), t:"Sin comillas ni signos de interrogación"});
+    c.push({ok:!/\bsaid\s+(me|us|him|her|them)\b/i.test(b), t:"Nunca said + persona (said me → told me)"});
+    c.push({ok:words>=80 && words<=140, t:"Entre 80 y 140 palabras"});
+  }
+  return {c:c,words:words};
+}
+function wRender(){
+  var sub=$("w-subject").value, body=$("w-body").value, r=checksFor(sub,body);
+  $("w-words").textContent=r.words+" words";
+  $("w-checks").innerHTML=r.c.map(function(x){ return "<li class='"+(body.trim()?(x.ok?"pass":"fail"):"")+"'>"+esc(x.t)+"</li>"; }).join("");
+  db.drafts[wMode]={s:sub,b:body}; save(db);
+}
+function wSet(m){
+  wMode=m; $("w-formal").className= m==="letter"?"btn":"btn ghost"; $("w-informal").className= m==="para"?"btn":"btn ghost";
+  $("w-task").textContent=D.TASKS[m].t; $("w-model").textContent=D.TASKS[m].m;
+  var d=db.drafts[m]||{s:"",b:""}; $("w-subject").value=d.s; $("w-body").value=d.b; wRender();
+}
+$("w-formal").addEventListener("click",function(){ wSet("letter"); });
+$("w-informal").addEventListener("click",function(){ wSet("para"); });
+$("w-subject").addEventListener("input",wRender);
+$("w-body").addEventListener("input",wRender);
+wSet("letter");
+
+})();
+</script>
+</body>
+</html>
