@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BV T6 — Retribuciones e indemnizaciones</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque V · Administración de Recursos Humanos · Tema 6</small>
+    <h1>El sistema de retribuciones de los funcionarios. Retribuciones básicas y retribuciones complementarias. Las indemnizaciones por razón del servicio</h1>
+    <p>Versión fusionada: el Tema 6 del Bloque V del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas contra el texto consolidado del BOE y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 24/11/2026 · TREBEP arts. 21 a 30 y DF 4.ª · Ley 30/1984 (arts. 23 y 24) · Ley 33/1987 (arts. 33 y 34) · Real Decreto-ley 14/2025 · Real Decreto 462/2002 · Orden HFP/793/2023 · Real Decreto 456/1986 · Real Decreto-ley 19/2026 (residencia en Illes Balears)</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">El sistema retributivo: marco normativo y subidas 2025-2026</a></li>
+    <li><a href="#s2">Retribuciones básicas: sueldo y trienios</a></li>
+    <li><a href="#s3">Pagas extraordinarias</a></li>
+    <li><a href="#s4">Retribuciones complementarias</a></li>
+    <li><a href="#s5">Devengo, liquidación, deducciones y retribución diferida</a></li>
+    <li><a href="#s6">Interinos, funcionarios en prácticas y eventuales</a></li>
+    <li><a href="#s7">Indemnizaciones por razón del servicio</a></li>
+    <li><a href="#s8">Lo que preguntan y trampas</a></li>
+    <li><a href="#s9">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s10">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. La pregunta que ordena el tema es siempre la misma: ¿qué norma rige hoy en la AGE, la Ley 30/1984 o el TREBEP? Casi todas las trampas salen de ahí.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: sueldo y trienios como únicas básicas; dos pagas en junio y diciembre; cuatro complementos de la AGE; treinta niveles; un específico por puesto; 182 o 183 días; un mes y tres meses de comisión; un año más uno de residencia eventual al 80 %; 0,26 euros por kilómetro; 40, 20, 25 y 50 % en asistencias.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s9">apartado 9</a> tapando la columna derecha. Los supuestos de este tema piden calcular una paga extra prorrateada, una liquidación por días o lo que cobra un funcionario en una comisión de servicio.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización normativa ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> El sistema retributivo: marco normativo y subidas 2025-2026</h2>
+<h3>1.1 Dos normas a la vez: TREBEP y Ley 30/1984</h3>
+<p>El régimen retributivo de los funcionarios se regula con carácter básico en el <strong>capítulo III del título III del TREBEP (arts. 21 a 30)</strong>. Pero su <strong>disposición final cuarta</strong> aplaza los efectos de ese capítulo, <strong>salvo el art. 25.2</strong>, hasta que se aprueben las leyes de función pública que desarrollen el Estatuto. En la AGE esa ley no existe, así que siguen aplicándose los conceptos retributivos de los <strong>arts. 23 y 24 de la Ley 30/1984</strong>, que el TREBEP derogó pero que se mantienen en vigor en tanto no se opongan a él (DF 4.ª.2). El Real Decreto-ley 6/2023 ha previsto para el futuro un complemento de carrera y otro de desempeño que sustituirá al de productividad.</p>
+<div class="box clave"><span class="box-h">Regla de oro</span>Para la AGE, los conceptos que se cobran hoy son los de la <strong>Ley 30/1984</strong> (sueldo, trienios, pagas extraordinarias, complemento de destino, específico, productividad y gratificaciones). El TREBEP da el modelo de futuro (arts. 22 a 24) y solo se aplica directamente en el <strong>art. 25.2</strong>: los trienios de los interinos.</div>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Norma</th><th>Qué aporta</th></tr>
+<tr><td><strong>TREBEP</strong>, arts. 21 a 30</td><td>Modelo básico: básicas y complementarias, factores del art. 24, interinos, prácticas, laborales, indemnizaciones, diferidas y deducciones. Efectos aplazados salvo art. 25.2 (DF 4.ª)</td></tr>
+<tr><td><strong>Ley 30/1984</strong>, arts. 23 y 24</td><td>Conceptos retributivos vigentes en la AGE y regla del sueldo del grupo A, que no puede superar en más de tres veces el del grupo E</td></tr>
+<tr><td><strong>Ley 33/1987</strong> (Presupuestos para 1988), arts. 33 y 34</td><td>Devengo de las pagas extraordinarias y de las retribuciones mensuales; supuestos de liquidación por días</td></tr>
+<tr><td><strong>Ley de Presupuestos</strong> (art. 21 TREBEP)</td><td>Cuantías anuales. Sigue prorrogada la Ley 31/2022, de Presupuestos para 2023</td></tr>
+<tr><td><strong>Real Decreto-ley 14/2025</strong>, de 2 de diciembre</td><td>Subidas de 2025 y 2026 sin presupuestos nuevos</td></tr>
+<tr><td><strong>Real Decreto-ley 6/2023</strong>, arts. 116 a 122</td><td>Evaluación del desempeño (arts. 116 a 121) y carrera horizontal (art. 122); complementos futuros</td></tr>
+<tr><td><strong>Real Decreto 462/2002</strong></td><td>Indemnizaciones por razón del servicio</td></tr>
+</table></div>
+<p><strong>Art. 21 TREBEP.</strong> Las cuantías de las retribuciones básicas y el incremento de las cuantías globales de las complementarias de los funcionarios, así como el de la masa salarial del personal laboral, deben reflejarse para cada ejercicio presupuestario en la ley de presupuestos. No pueden acordarse incrementos que globalmente superen los límites fijados cada año en la Ley de Presupuestos Generales del Estado.</p>
+<h3>1.2 Las subidas de 2025 y 2026 (Real Decreto-ley 14/2025)</h3>
+<p>Al seguir prorrogados los Presupuestos de 2023, las subidas se han aprobado por real decreto-ley. El <strong>Real Decreto-ley 14/2025, de 2 de diciembre</strong> (BOE de 3 de diciembre, convalidado por el Congreso), dio cobertura al <strong>Acuerdo Marco de 27 de noviembre de 2025</strong> entre el Gobierno y UGT y CSIF para 2025-2028.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Ejercicio</th><th>Incremento</th></tr>
+<tr><td><strong>2025</strong></td><td>Máximo global del <strong>2,5 %</strong> sobre las retribuciones vigentes a 31/12/2024, con efectos de 1 de enero de 2025 (incluye el 0,5 % del Real Decreto-ley 4/2024). En el sector público estatal se abonó en diciembre de 2025 con atrasos</td></tr>
+<tr><td><strong>2026</strong></td><td><strong>1,5 %</strong> sobre las vigentes a 31/12/2025, con efectos de 1 de enero de 2026, <strong>más un 0,5 %</strong> si el IPC de 2026 es igual o superior al 1,5 %, que se abonaría en el <strong>primer trimestre de 2027</strong> previo Acuerdo del Consejo de Ministros publicado en el BOE</td></tr>
+<tr><td><strong>2027 y 2028</strong></td><td>El Acuerdo Marco prevé un <strong>4,5 %</strong> y un <strong>2 %</strong>. El real decreto-ley no los fija: necesitan una norma con rango de ley</td></tr>
+</table></div>
+<p>Todos los incrementos son <strong>consolidables</strong>. El personal laboral ve incrementada su masa salarial en los mismos porcentajes.</p>
+<div class="box act"><span class="box-h">Actualización · lo que queda pendiente</span>El 0,5 % condicionado de 2026 depende del IPC de diciembre de 2026, que el INE publica en enero de 2027: a 24/11/2026 <strong>todavía no se ha aplicado</strong>. Las subidas de 2027 y 2028 son compromisos del Acuerdo Marco, <strong>no derecho vigente</strong>.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Retribuciones básicas: sueldo y trienios</h2>
+<h3>2.1 Concepto (art. 22.2 y art. 23 TREBEP; art. 23.2 Ley 30/1984)</h3>
+<p>Retribuyen al funcionario según la adscripción de su cuerpo o escala a un <strong>subgrupo</strong> (o grupo, si no tiene subgrupo) y por su <strong>antigüedad</strong> en él. Se fijan en la Ley de Presupuestos y están integradas <strong>única y exclusivamente</strong> por el <strong>sueldo</strong> y los <strong>trienios</strong>; las pagas extraordinarias incluyen también una parte de básicas. Sus cuantías son <strong>iguales en todas las Administraciones</strong> para cada subgrupo (art. 24.1 Ley 30/1984).</p>
+<h3>2.2 El sueldo</h3>
+<p>Se percibe en <strong>doce mensualidades</strong> y en la parte correspondiente de las dos pagas extraordinarias.</p>
+<div class="box clave"><span class="box-h">Regla de proporcionalidad (art. 24.1 Ley 30/1984)</span>«El sueldo de los funcionarios del grupo A no podrá exceder en más de tres veces al sueldo de los funcionarios del grupo E.» Hoy: A1 cobra 2,02 veces el sueldo de las agrupaciones profesionales.</div>
+<h3>2.3 Cuantías de 2026 (con el 1,5 %)</h3>
+<div class="tablewrap"><table>
+<tr><th>Subgrupo</th><th>Sueldo mensual</th><th>Sueldo anual (12)</th><th>Trienio mensual</th><th>Trienio anual (12)</th><th>Sueldo en cada paga extra</th><th>Trienio en cada paga extra</th></tr>
+<tr><td><strong>A1</strong></td><td>1.387,24 €</td><td>16.646,88 €</td><td>53,39 €</td><td>640,68 €</td><td>856,05 €</td><td>32,96 €</td></tr>
+<tr><td><strong>A2</strong></td><td>1.199,52 €</td><td>14.394,24 €</td><td>43,54 €</td><td>522,48 €</td><td>874,83 €</td><td>31,74 €</td></tr>
+<tr><td><strong>B</strong></td><td>1.048,55 €</td><td>12.582,60 €</td><td>38,20 €</td><td>458,40 €</td><td>906,26 €</td><td>33,03 €</td></tr>
+<tr><td><strong>C1</strong></td><td>900,63 €</td><td>10.807,56 €</td><td>32,96 €</td><td>395,52 €</td><td>778,42 €</td><td>28,45 €</td></tr>
+<tr><td><strong>C2</strong></td><td>749,58 €</td><td>8.994,96 €</td><td>22,44 €</td><td>269,28 €</td><td>742,75 €</td><td>22,20 €</td></tr>
+<tr><td><strong>Agrupaciones profesionales (E)</strong></td><td>686,07 €</td><td>8.232,84 €</td><td>16,90 €</td><td>202,80 €</td><td>686,07 €</td><td>16,90 €</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampa · el sueldo de la paga extra no es el mensual</span>En A1 el sueldo de cada paga extra (856,05 €) es <strong>menor</strong> que el mensual; en A2, B, C1 y C2 también, pero en distinta proporción; solo en E coinciden. Las pagas llevan cuantías <strong>especiales</strong> fijadas por la Ley de Presupuestos, no «una mensualidad de sueldo».</div>
+<h3>2.4 Los trienios</h3>
+<ul>
+<li>Cantidad <strong>igual para cada subgrupo</strong> por cada <strong>tres años</strong> de servicio.</li>
+<li><strong>Cambio de subgrupo:</strong> la fracción de tiempo transcurrida antes de completar un trienio se considera servicio prestado en el nuevo subgrupo. Los trienios ya perfeccionados <strong>no se pierden</strong>: se siguen cobrando en la cuantía del subgrupo en que se perfeccionaron (art. 23.2.b Ley 30/1984).</li>
+<li><strong>Servicios previos</strong> (Ley 70/1978 y Real Decreto 1461/1982): se reconocen los prestados en cualquier Administración como interino, laboral o eventual, previa solicitud. Los servicios simultáneos no se duplican.</li>
+<li><strong>Efectividad:</strong> desde el día 1 del mes siguiente a aquel en que se cumple el trienio.</li>
+<li><strong>Competencia</strong> para el reconocimiento (según el visual): subsecretarios en servicios centrales; delegados y subdelegados del Gobierno en los periféricos.</li>
+</ul>
+<div class="box clave"><span class="box-h">Trienios de los interinos (art. 25.2 TREBEP, de aplicación directa)</span>Se reconocen los trienios por servicios prestados antes de la entrada en vigor del Estatuto, con efectos retributivos solo desde esa entrada en vigor: <strong>13 de mayo de 2007</strong> (Ley 7/2007). Es la única pieza del capítulo III que no espera a las leyes de desarrollo. Rompe la idea de que «el interino nunca cobra trienios».</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Pagas extraordinarias</h2>
+<div class="grid2">
+<div class="card"><h4>Modelo TREBEP (art. 22.4) · efectos aplazados</h4>Dos al año, cada una por el importe de una mensualidad de <strong>retribuciones básicas</strong> y de la <strong>totalidad de las complementarias</strong>, salvo las de los apartados <strong>c) y d) del art. 24</strong> (interés, iniciativa o esfuerzo y servicios extraordinarios).</div>
+<div class="card"><h4>Régimen aplicado en la AGE</h4>Ley 30/1984 (art. 23.2.c): dos al año, por un mínimo de una mensualidad de sueldo y trienios, en <strong>junio y diciembre</strong>. Por la Ley de Presupuestos incluyen el sueldo y los trienios en cuantías especiales <strong>más una mensualidad del complemento de destino y del complemento específico</strong>.</div>
+</div>
+<div class="box clave"><span class="box-h">Idea clave (exámenes GACE 2022 y 2024)</span>Básicas = sueldo + trienios, según subgrupo y antigüedad (2022). Cada paga comprende una mensualidad de básicas y de todas las complementarias salvo productividad y gratificaciones (2024). El específico sí entra: se cobra en 14 pagas.</div>
+<div class="box fix"><span class="box-h">Corrección al material visual</span>El visual daba como «composición mínima» de cada paga <strong>sueldo + trienios + complemento de destino</strong>. Falta el <strong>complemento específico</strong>, que el propio visual decía que se cobra en 14 pagas. Hoy la paga lleva una mensualidad de destino <strong>y</strong> de específico.</div>
+<h3>3.1 Devengo y reducción proporcional (art. 33 Ley 33/1987)</h3>
+<p>Se devengan el <strong>primer día hábil de junio y de diciembre</strong>, con referencia a la situación y derechos del funcionario en esa fecha, salvo:</p>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Supuesto</th><th>Regla</th></tr>
+<tr><td>a) No ha prestado servicio los <strong>seis meses</strong> anteriores</td><td>Reducción proporcional: cada día vale la paga de seis meses dividida entre <strong>182</strong> (183 en bisiesto) en junio, o entre <strong>183</strong> en diciembre</td></tr>
+<tr><td>b) Licencia sin retribución en la fecha de devengo</td><td>Devenga la paga, reducida proporcionalmente</td></tr>
+<tr><td>c) Cambio de puesto a una Administración distinta de la AGE</td><td>Reducción proporcional en ese mes</td></tr>
+<tr><td>d) Cese en servicio activo (también por cambio de cuerpo)</td><td>La última paga se devenga <strong>el día del cese</strong>, proporcional al tiempo servido</td></tr>
+<tr><td>Excepción a d): <strong>jubilación, fallecimiento o retiro</strong></td><td>Los días del mes del cese se computan como <strong>mes completo</strong></td></tr>
+</table></div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Retribuciones complementarias</h2>
+<h3>4.1 El modelo del TREBEP (art. 22.3 y art. 24)</h3>
+<p>Retribuyen las características de los puestos, la carrera profesional o el desempeño, rendimiento o resultados. Su cuantía y estructura las fijan las leyes de cada Administración atendiendo, <strong>entre otros</strong>, a cuatro factores:</p>
+<ol type="a">
+<li>La <strong>progresión</strong> alcanzada dentro del sistema de carrera administrativa.</li>
+<li>La especial <strong>dificultad técnica, responsabilidad, dedicación, incompatibilidad</strong> exigible para determinados puestos o las condiciones en que se desarrolla el trabajo.</li>
+<li>El grado de <strong>interés, iniciativa o esfuerzo</strong> y el rendimiento o resultados obtenidos.</li>
+<li>Los <strong>servicios extraordinarios</strong> fuera de la jornada normal.</li>
+</ol>
+<div class="box clave"><span class="box-h">Idea clave (examen GACE 2019)</span>Esfuerzo, rendimiento y servicios fuera de jornada <strong>sí</strong> son factores del art. 24. Cuidado con los distractores que añaden factores que no están (por ejemplo, la antigüedad, que es básica).</div>
+<h3>4.2 Los complementos de la AGE (art. 23.3 Ley 30/1984)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Complemento</th><th style="width:30%">Qué retribuye</th><th>Rasgos</th></tr>
+<tr><td><strong>De destino</strong></td><td>El <strong>nivel del puesto</strong> que se desempeña (no del cuerpo)</td><td><strong>Treinta niveles</strong>. Doce mensualidades y se incluye en las pagas extra. El grado personal consolidado garantiza al menos el complemento del nivel correspondiente. Solo pueden obtenerse puestos dentro del intervalo de niveles del subgrupo</td></tr>
+<tr><td><strong>Específico</strong></td><td>Condiciones particulares de algunos puestos: especial <strong>dificultad técnica, dedicación, responsabilidad, incompatibilidad, peligrosidad o penosidad</strong></td><td>Vinculado al puesto concreto. <strong>Nunca más de uno por puesto</strong>, aunque valore varias condiciones. Exige valoración previa del puesto y se fija en la RPT. Doce mensualidades y las dos pagas (14)</td></tr>
+<tr><td><strong>De productividad</strong></td><td>Especial rendimiento, actividad extraordinaria e interés o iniciativa</td><td>Circunstancias objetivas ligadas al puesto y a los objetivos. <strong>No origina derechos</strong> para periodos sucesivos. Cuantía global: porcentaje de los costes de personal de cada programa fijado en la Ley de Presupuestos. Cantidades de <strong>conocimiento público</strong> en el departamento y para los representantes sindicales. Reparto individual por el ministro o por delegación, dentro de la cuantía global</td></tr>
+<tr><td><strong>Gratificaciones por servicios extraordinarios</strong></td><td>Servicios fuera de la jornada normal</td><td>Excepcionales. <strong>En ningún caso fijas en su cuantía ni periódicas en su devengo</strong>. Las concede el ministro o el subsecretario dentro de los créditos asignados</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Idea clave (examen GACE 2019)</span>El complemento específico está vinculado al <strong>puesto concreto</strong>, no a la persona ni al cuerpo.</div>
+<h3>4.3 Complemento de destino 2026 (mensual)</h3>
+<div class="tablewrap"><table>
+<tr><th>Nivel</th><th>30</th><th>28</th><th>26</th><th>24</th><th>22</th><th>20</th><th>18</th><th>16</th><th>14</th></tr>
+<tr><td><strong>€/mes</strong></td><td>1.211,77</td><td>1.041,22</td><td>873,38</td><td>729,14</td><td>637,73</td><td>550,01</td><td>493,86</td><td>437,73</td><td>381,57</td></tr>
+</table></div>
+<h3>4.4 El específico y la compatibilidad (enlace con el Tema 5)</h3>
+<div class="box trampa"><span class="box-h">Trampa · el 30 % del específico</span>Quien percibe complemento específico no puede obtener compatibilidad para actividades privadas, salvo que su cuantía <strong>no supere el 30 % de su retribución básica</strong>, excluida la antigüedad (art. 16.1 y 16.4 Ley 53/1984). El 30 % se mide sobre las básicas <strong>sin trienios</strong>.</div>
+<div class="box fix"><span class="box-h">Corrección al material visual</span>El visual añadía «salvo renuncia expresa al exceso». Esa renuncia <strong>no está en el art. 16 de la Ley 53/1984</strong>. En el examen responde con el literal: por encima del 30 %, no hay compatibilidad para actividades privadas.</div>
+<h3>4.5 Los complementos futuros (Real Decreto-ley 6/2023)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Complemento</th><th style="width:30%">Base</th><th>Vinculado a</th></tr>
+<tr><td><strong>De desempeño</strong></td><td>Título III, capítulo I (<strong>arts. 116 a 121</strong>)</td><td>Resultado de la evaluación del desempeño (art. 119). Sustituirá al de productividad</td></tr>
+<tr><td><strong>De carrera</strong></td><td>Título III, capítulo II (<strong>art. 122</strong>)</td><td>Tramo reconocido de carrera horizontal; igual cuantía para el mismo subgrupo y tramo</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampa</span>El desempeño está en los arts. 116 a 121, <strong>no</strong> en el art. 122, que es solo la carrera horizontal.</div>
+<h3>4.6 Otros conceptos</h3>
+<ul>
+<li><strong>Indemnización por residencia:</strong> para los destinados en Illes Balears, Canarias, Ceuta, Melilla y el Valle de Arán, entre otros territorios. <strong>Doce mensualidades, sin repercusión en las pagas extra</strong> (examen GACE 2022). Su cuantía varía según territorio y subgrupo.</li>
+<li><strong>Complemento personal transitorio y absorbible:</strong> mantiene las retribuciones cuando se reordena el sistema retributivo; se absorbe con las mejoras posteriores.</li>
+</ul>
+<div class="box act"><span class="box-h">Actualización · Illes Balears (julio de 2026)</span>El <strong>Real Decreto-ley 19/2026, de 30 de junio</strong>, y el Acuerdo del Consejo de Ministros de 7 de julio de 2026 (Orden PJC/683/2026, BOE de 8 de julio) han subido la indemnización por residencia en Illes Balears desde el <strong>1 de julio de 2026</strong>, con cuantías distintas para Mallorca y para Menorca, Ibiza y Formentera. Queda pendiente regular los incrementos por antigüedad.</div>
+<div class="box fix"><span class="box-h">Corrección al material visual</span>El visual ordenaba las cuantías de menor a mayor: «Baleares y Valle de Arán, Gran Canaria y Tenerife, resto de Canarias, Ceuta y Melilla». Tras la subida de julio de 2026, en Menorca, Ibiza y Formentera la cuantía de A1 pasa de 127,33 a 697,60 euros al mes: ese orden <strong>ya no vale</strong>. No lo memorices.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Devengo, liquidación, deducciones y retribución diferida</h2>
+<div class="box clave"><span class="box-h">Regla general (art. 34 Ley 33/1987)</span>Las retribuciones fijas y de periodicidad mensual se pagan por <strong>mensualidades completas</strong>, según la situación y derechos del funcionario el <strong>primer día hábil del mes</strong>.</div>
+<div class="box trampa"><span class="box-h">Liquidación por días: solo cuatro supuestos</span><ol>
+<li>Mes de <strong>toma de posesión del primer destino</strong> en un cuerpo o escala, de <strong>reingreso</strong> al servicio activo y de incorporación al acabar una licencia sin retribución.</li>
+<li>Mes de <strong>inicio</strong> de una licencia sin retribución.</li>
+<li>Mes de cambio de puesto a una <strong>Administración distinta de la AGE</strong>.</li>
+<li>Mes de <strong>cese en el servicio activo</strong>, incluido el cambio de cuerpo, <strong>salvo fallecimiento, jubilación o retiro</strong>: entonces mes completo.</li>
+</ol></div>
+<p><strong>Plazo posesorio.</strong> Se retribuye íntegramente: <strong>tres días hábiles</strong> si el nuevo destino no implica cambio de residencia y <strong>un mes</strong> si lo implica (art. 48 Real Decreto 364/1995).</p>
+<div class="grid2">
+<div class="card"><h4>Deducción de retribuciones (art. 30 TREBEP)</h4>La parte de jornada no realizada por causas imputables al funcionario da lugar a la <strong>deducción proporcional de haberes</strong>, que <strong>no es sanción</strong>, sin perjuicio de la sanción disciplinaria que corresponda. Quien hace <strong>huelga</strong> no devenga ni percibe las retribuciones de ese tiempo; la deducción no es sanción ni afecta a sus prestaciones sociales.</div>
+<div class="card"><h4>Retribuciones diferidas (art. 29 TREBEP)</h4>Las Administraciones pueden destinar hasta el porcentaje de la masa salarial que fije la Ley de Presupuestos a <strong>planes de pensiones de empleo</strong> o contratos de seguro colectivos que cubran la jubilación. Esas cantidades son, a todos los efectos, <strong>retribución diferida</strong>.</div>
+</div>
+<p><strong>Prohibición del art. 22.5 TREBEP:</strong> no puede percibirse participación en tributos u otros ingresos de las Administraciones como contraprestación de un servicio, ni participación o premio en multas, aunque estuvieran atribuidos a los servicios.</p>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Interinos, funcionarios en prácticas y eventuales</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Colectivo</th><th>Régimen</th></tr>
+<tr><td><strong>Interinos</strong> (art. 25 TREBEP)</td><td>Básicas y pagas extra de su subgrupo; complementarias de los apartados <strong>b), c) y d)</strong> del art. 24 y las de la categoría de entrada del cuerpo o escala en que se les nombre. Trienios por servicios anteriores al Estatuto con efectos desde el 13/05/2007 (art. 25.2). No perciben el complemento ligado a la progresión en la carrera (art. 24.a)</td></tr>
+<tr><td><strong>En prácticas</strong> sin relación previa (art. 26 TREBEP y art. 1 Real Decreto 456/1986)</td><td>Como mínimo, el sueldo del subgrupo al que aspiran. En la AGE: sueldo y pagas extra de ese subgrupo; si las prácticas consisten en desempeñar un puesto, además las complementarias del puesto, a cargo del departamento al que está adscrito</td></tr>
+<tr><td><strong>En prácticas</strong> que ya son funcionarios, interinos o laborales (art. 2 Real Decreto 456/1986)</td><td>Optan al empezar: <strong>a)</strong> las retribuciones de su puesto de origen + trienios; o <strong>b)</strong> las de funcionario en prácticas + trienios. Al acabar se reincorporan a su puesto de origen hasta tomar posesión en el nuevo cuerpo</td></tr>
+<tr><td><strong>Eventuales</strong></td><td>Las del puesto de confianza; si son funcionarios de carrera, quedan en la situación que corresponda y conservan sus trienios</td></tr>
+<tr><td><strong>Laborales</strong> (art. 27 TREBEP)</td><td>Legislación laboral, convenio y contrato, respetando el art. 21</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Precisión al material visual</span>El visual citaba una STS de 15/11/2018 sobre el grado personal de los interinos. No se ha podido contrastar y no figura en el temario: no la uses como dato de examen.</div>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Indemnizaciones por razón del servicio (art. 28 TREBEP y Real Decreto 462/2002)</h2>
+<div class="box clave"><span class="box-h">Naturaleza</span>No son retribuciones: <strong>resarcen gastos</strong> que el funcionario soporta por el servicio. En la AGE las regula el <strong>Real Decreto 462/2002, de 24 de mayo</strong>. Son <strong>nulas</strong> las que se concedan fuera de sus supuestos y cuantías (art. 1.2). No se aplica al personal laboral, que se rige por su convenio (art. 2.2). Las gratificaciones por servicios extraordinarios <strong>no</strong> son indemnizaciones, sino retribuciones complementarias (examen GACE 2022).</div>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Concepto</th><th>Supuesto</th></tr>
+<tr><td><strong>Comisión de servicio</strong> con derecho a indemnización</td><td>Cometidos especiales que circunstancialmente se ordenan para desempeñar <strong>fuera del término municipal</strong> de la residencia oficial (art. 3). No da derecho la que se hace por iniciativa propia</td></tr>
+<tr><td><strong>Dieta</strong></td><td>Cantidad diaria para gastos de estancia fuera de la residencia oficial: alojamiento y manutención</td></tr>
+<tr><td><strong>Gastos de viaje o locomoción</strong></td><td>Uso de cualquier medio de transporte por razón de servicio</td></tr>
+<tr><td><strong>Residencia eventual</strong></td><td>Cantidad diaria para estancias en comisiones de duración prolongada</td></tr>
+<tr><td><strong>Traslado de residencia</strong></td><td>Gastos de un traslado forzoso con cambio de residencia</td></tr>
+<tr><td><strong>Asistencias</strong></td><td>Consejos de administración u órganos colegiados, tribunales de oposiciones y concursos, colaboración no habitual en centros de formación</td></tr>
+</table></div>
+<h3>7.1 Comisiones de servicio: duración y residencia eventual</h3>
+<ul>
+<li>Las designa el subsecretario o autoridad equivalente (art. 4).</li>
+<li><strong>Duración máxima</strong> sin residencia eventual: <strong>un mes</strong> en territorio nacional y <strong>tres meses</strong> en el extranjero, salvo casos excepcionales (art. 5; examen GACE 2022).</li>
+<li><strong>Residencia eventual</strong> (art. 6): desde el inicio, cuando se prevé que la comisión superará esos plazos. Máximo <strong>un año, prorrogable una vez hasta otro año</strong>. Si se prevé más, hay que crear el puesto.</li>
+<li><strong>Cuantía</strong> (art. 16): hasta el <strong>80 % de la dieta entera</strong>, con el porcentaje expreso en la orden, <strong>sin justificación documental</strong>.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario dice que la residencia eventual dura como máximo un año. Le falta la <strong>prórroga</strong>: un año prorrogable por otro como máximo (art. 6 Real Decreto 462/2002). Tampoco es que la comisión «se prolongue» y luego se transforme: se declara residencia eventual cuando la duración prevista ya excede de uno o tres meses.</div>
+<h3>7.2 Grupos (anexo I)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Grupo</th><th>Incluye</th></tr>
+<tr><td><strong>Grupo 1</strong></td><td>Altos cargos, oficiales generales, magistrados del Tribunal Supremo, embajadores, rectores, <strong>subdirectores generales</strong> y asimilados</td></tr>
+<tr><td><strong>Grupo 2</strong></td><td>Funcionarios de los grupos A y B (hoy <strong>A1, A2 y B</strong>), carreras judicial y fiscal, médicos forenses, entre otros</td></tr>
+<tr><td><strong>Grupo 3</strong></td><td>Funcionarios de los grupos C, D y E (hoy <strong>C1, C2 y agrupaciones profesionales</strong>)</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario dice «grupo 2, subgrupos A1 y A2» y «grupo 1, altos cargos y asimilados». El anexo I del Real Decreto 462/2002 incluye en el grupo 2 también al <strong>subgrupo B</strong>, y en el grupo 1 a los <strong>subdirectores generales</strong>, que no son altos cargos. Un GACE (A2) en comisión cobra dietas del grupo 2.</div>
+<h3>7.3 Dietas en territorio nacional (anexo II)</h3>
+<div class="tablewrap"><table>
+<tr><th>Grupo</th><th>Alojamiento/día</th><th>Manutención/día</th><th>Dieta entera/día</th></tr>
+<tr><td><strong>1</strong></td><td>102,56 €</td><td>53,34 €</td><td>155,90 €</td></tr>
+<tr><td><strong>2</strong></td><td>65,97 €</td><td>37,40 €</td><td>103,37 €</td></tr>
+<tr><td><strong>3</strong></td><td>48,92 €</td><td>28,21 €</td><td>77,13 €</td></tr>
+</table></div>
+<p>Cuantías sin actualizar desde finales de 2005. Para el extranjero se fijan por países (anexo III). El alojamiento se cobra por el gasto justificado hasta el tope; si la comisión pasa de cuatro días, también los gastos de lavandería (art. 10).</p>
+<h3>7.4 Cuándo se devenga la manutención (art. 12)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:44%">Momento</th><th>Manutención</th><th style="width:22%">Alojamiento</th></tr>
+<tr><td>Comisión de <strong>un día o menos</strong>, regla general</td><td>Nada</td><td>No</td></tr>
+<tr><td>Un día o menos, pero ≥ 5 h, empieza antes de las 14 h y acaba después de las 16 h</td><td><strong>50 %</strong></td><td>No</td></tr>
+<tr><td>Hasta 24 h que abarca dos días naturales</td><td>Según horas</td><td><strong>Un</strong> alojamiento</td></tr>
+<tr><td>Día de salida antes de las 14 h</td><td><strong>100 %</strong></td><td>Sí</td></tr>
+<tr><td>Día de salida entre las 14 y las 22 h</td><td><strong>50 %</strong></td><td>Sí</td></tr>
+<tr><td>Día de salida después de las 22 h</td><td>Nada</td><td>Sí</td></tr>
+<tr><td>Días intermedios</td><td><strong>100 %</strong></td><td>Sí</td></tr>
+<tr><td>Día de regreso antes de las 14 h</td><td>Nada</td><td>No</td></tr>
+<tr><td>Día de regreso después de las 14 h</td><td><strong>50 %</strong></td><td>No</td></tr>
+<tr><td>Regreso después de las 22 h</td><td>Otro 50 % con factura de la cena</td><td>No</td></tr>
+</table></div>
+<p>Cursos de capacitación: en los selectivos de promoción interna se aplica la residencia eventual; si el funcionario vuelve a dormir a su residencia, solo el 50 % de la manutención para la comida (art. 7). Los altos cargos cobran los gastos reales justificados (art. 8). La delegación no permite cobrar dietas de un grupo superior (art. 13). Las dietas no se devengan por asistir a reuniones de órganos colegiados en la propia localidad: eso da lugar a asistencias.</p>
+<h3>7.5 Gastos de viaje y vehículo particular</h3>
+<ul>
+<li>Medios regulares (art. 17): avión en clase turista; en tren, el grupo 1 viaja en clase preferente y los grupos 2 y 3 en turista.</li>
+<li>Vehículo particular (art. 18): excepcional y autorizado. <strong>0,26 euros/km</strong> en automóvil y <strong>0,106 euros/km</strong> en motocicleta, por la <strong>Orden HFP/793/2023, de 12 de julio</strong>, en vigor desde el 18 de julio de 2023 (examen GACE 2024).</li>
+<li>Puede pedirse un <strong>anticipo</strong> a cuenta (art. 19).</li>
+<li><strong>IRPF:</strong> las dietas y gastos de locomoción, manutención y estancia están exceptuados de gravamen solo dentro de los límites reglamentarios; no están exentos en todo caso.</li>
+</ul>
+<h3>7.6 Asistencias (arts. 27 a 33)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:38%">Concepto</th><th style="width:18%">Límite anual</th><th>Base y reglas</th></tr>
+<tr><td>Consejos de administración y órganos colegiados</td><td>40 %</td><td rowspan="3">Retribuciones anuales del puesto principal, excluida la antigüedad</td></tr>
+<tr><td>Tribunales de selección</td><td>20 %</td></tr>
+<tr><td>Colaboración en formación (máx. 75 h/año)</td><td>25 %</td></tr>
+<tr><td><strong>Límite global conjunto</strong></td><td><strong>50 %</strong></td><td>El exceso se ingresa en el Tesoro. Compatibles con las dietas del desplazamiento</td></tr>
+</table></div>
+<p><strong>Tribunales (art. 30):</strong> una asistencia por día; se incrementa un <strong>50 %</strong> en sábados y festivos. Se cobran como miembro del tribunal (examen GACE 2022).</p>
+<div class="tablewrap"><table>
+<tr><th>Categoría del tribunal</th><th>Acceso a</th><th>Equivalencia actual</th></tr>
+<tr><td><strong>Primera</strong></td><td>Cuerpos del grupo A</td><td>A1 y <strong>A2</strong></td></tr>
+<tr><td><strong>Segunda</strong></td><td>Cuerpos de los grupos B y C</td><td>B y C1</td></tr>
+<tr><td><strong>Tercera</strong></td><td>Cuerpos de los grupos D y E</td><td>C2 y agrupaciones profesionales</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al material visual</span>El visual decía «1.ª categoría A1, 2.ª A2 y C1, 3.ª C2 y agrupaciones». Es incorrecto: el art. 30 habla del antiguo grupo A, que hoy son <strong>A1 y A2</strong>. El tribunal de la oposición de GACE es de <strong>primera</strong> categoría.</div>
+<h3>7.7 Traslados de residencia</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Elemento</th><th>Regla</th></tr>
+<tr><td><strong>Traslado forzoso</strong> con cambio de municipio (art. 23.1)</td><td>Gastos de viaje del titular y su familia + transporte de mobiliario y enseres + <strong>tres dietas</strong> por el titular y por cada familiar</td></tr>
+<tr><td>No es forzoso (art. 23.2)</td><td>Destino obtenido por <strong>concurso</strong> o <strong>libre designación</strong></td></tr>
+<tr><td>Exclusión (art. 23.3)</td><td>Traslado por <strong>sanción disciplinaria</strong>: sin indemnización</td></tr>
+<tr><td>Cónyuges (art. 22.2)</td><td>Si toman posesión con menos de tres meses de diferencia, solo una indemnización</td></tr>
+<tr><td>Caducidad (art. 22.6)</td><td><strong>Un año</strong>; prórrogas semestrales hasta <strong>dos años</strong> más</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">Traslado al extranjero</th><th>Efecto</th></tr>
+<tr><td>Destino previsto <strong>&gt; 18 meses</strong> (art. 24.1)</td><td>Además de su viaje: gastos de la familia y transporte de mobiliario; el subsecretario puede exceptuar el plazo</td></tr>
+<tr><td>Instalación (art. 25)</td><td>Destino &gt; 18 meses: 8, 10 o 12 % de los devengos anuales según los miembros de la familia; también al regresar tras <strong>cuatro años</strong> fuera</td></tr>
+<tr><td>Cese voluntario antes de 18 meses (art. 24.3)</td><td><strong>Reintegra</strong> pasajes de la familia y mobiliario, sin derecho a regreso pagado, salvo enfermedad o razones familiares graves</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al material visual</span>El visual situaba estas reglas en el «art. 26, modificado en enero de 2023». Están en los <strong>arts. 24 y 25</strong> del Real Decreto 462/2002; el art. 26 trata otras normas particulares (matrimonio, nacimiento, vacaciones, traslado de restos).</div>
+<div class="box clave"><span class="box-h">Idea clave (exámenes GACE 2022 y 2024)</span>Comisión: un mes en España y tres en el extranjero · asistencias por formar parte de tribunales · las gratificaciones no son indemnizaciones · 0,26 euros por kilómetro desde 2023.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Subidas: <strong>2,5 %</strong> (2025), <strong>1,5 % + 0,5 %</strong> si IPC ≥ 1,5 % (2026), <strong>4,5 %</strong> y <strong>2 %</strong> pendientes de ley · sueldo A ≤ <strong>3 veces</strong> E · trienio cada <strong>3 años</strong> · interinos con trienios desde <strong>13/05/2007</strong> · pagas en <strong>junio y diciembre</strong>, día <strong>1.º hábil</strong>, divisor <strong>182/183</strong> · <strong>30</strong> niveles · <strong>1</strong> específico por puesto, <strong>14</strong> pagas · compatibilidad privada solo si el específico ≤ <strong>30 %</strong> · plazo posesorio <strong>3 días</strong> o <strong>1 mes</strong> · comisión <strong>1 mes</strong> / <strong>3 meses</strong> · residencia eventual <strong>1 + 1 año</strong>, <strong>80 %</strong> · dieta entera grupo 2 <strong>103,37 €</strong> · <strong>0,26</strong> €/km · asistencias <strong>40-20-25-50 %</strong>, <strong>75 h</strong>, +<strong>50 %</strong> en festivos · traslado <strong>3 dietas</strong>, caducidad <strong>1 + 2 años</strong> · extranjero <strong>18 meses</strong>, regreso tras <strong>4 años</strong>.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan</span><ul>
+<li>Qué son retribuciones básicas.</li>
+<li>Qué incluye la paga extraordinaria.</li>
+<li>Factores del art. 24 TREBEP.</li>
+<li>Rasgos del específico y de la productividad.</li>
+<li>Indemnización por residencia en las pagas.</li>
+<li>Duración de la comisión de servicio.</li>
+<li>Asistencias por tribunales.</li>
+<li>Kilometraje vigente.</li>
+<li>Retribuciones de interinos y en prácticas.</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>En la AGE rige la Ley 30/1984, no los arts. 22 a 24 del TREBEP.</li>
+<li>El art. 25.2 sí se aplica ya.</li>
+<li>Las pagas extra no son «una mensualidad de sueldo»: cuantías especiales.</li>
+<li>La paga incluye destino <strong>y</strong> específico.</li>
+<li>Productividad y gratificaciones no entran en la paga.</li>
+<li>Gratificaciones: ni fijas ni periódicas, y no son indemnización.</li>
+<li>Jubilación o fallecimiento: mes completo.</li>
+<li>Residencia eventual: sin justificar gastos.</li>
+<li>El B va al grupo 2 de dietas.</li>
+<li>El tribunal de A2 es de primera categoría.</li>
+<li>Concurso y libre designación no son traslado forzoso.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas: arts. 103.3 y 149.1.18.ª CE; Real Decreto Legislativo 5/2015 (en adelante, TREBEP); Ley 30/1984 y reglamentos en lo que no se opongan; y, para este tema, la Ley de Presupuestos, los arts. 33 y 34 de la Ley 33/1987 o, si hay indemnizaciones, el Real Decreto 462/2002.</li>
+<li>La calificación previa: subgrupo, puesto (nivel y específico), antigüedad, situación y fecha que determina el devengo.</li>
+<li>La DF 4.ª del TREBEP y por qué en la AGE rigen los arts. 23 y 24 de la Ley 30/1984.</li>
+<li>Básicas: sueldo y trienios, con las reglas de cambio de subgrupo.</li>
+<li>Composición, devengo y prorrateo de las pagas extraordinarias.</li>
+<li>Los cuatro factores del art. 24 TREBEP y los cuatro complementos de la AGE.</li>
+<li>Los cuatro supuestos de liquidación por días.</li>
+<li>Comisión, dieta, residencia eventual, traslado y asistencias, con sus cifras.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<p>En el supuesto, este tema aparece cuando hay que decir <strong>cuánto cobra</strong> alguien en una fecha concreta (primer destino, cese, licencia sin sueldo, huelga) o qué le corresponde por una <strong>comisión de servicio</strong> o un <strong>traslado</strong>. La Comisión valora que se operen las cifras.</p>
+<h3>9.1 Introducción de la materia (plantillas v2, sección 10)</h3>
+<div class="model">
+<p>«En materia de función pública, el artículo 103.3 de la Constitución reserva a la ley el estatuto de los funcionarios públicos y el acceso a la función pública de acuerdo con los principios de mérito y capacidad, y el artículo 149.1.18.ª atribuye al Estado las bases de su régimen estatutario. Resulta de aplicación el Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público (en adelante, TREBEP), y, en lo que no se oponga a él, la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública, y sus reglamentos de desarrollo, que se mantienen en vigor conforme a su disposición final cuarta.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 6</span>Retribuciones: «…en particular, los artículos 23 y 24 de la Ley 30/1984, los artículos 33 y 34 de la Ley 33/1987, de 23 de diciembre, de Presupuestos Generales del Estado para 1988, y las cuantías de la Ley de Presupuestos Generales del Estado, actualizadas por el Real Decreto-ley 14/2025, de 2 de diciembre». Indemnizaciones: «…y el artículo 28 del TREBEP, desarrollado por el Real Decreto 462/2002, de 24 de mayo, sobre indemnizaciones por razón del servicio».</div>
+<h3>9.2 Calificación previa propia del Tema 6</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la situación retributiva. [Nombre] es funcionario de carrera del [cuerpo], subgrupo [A1/A2…], que desempeña un puesto de nivel [..] con complemento específico de [..] euros, cuenta con [..] trienios y se encuentra en [servicio activo / licencia sin retribución / cese…] desde el [fecha], que es la que determina el devengo.»</p>
+</div>
+<h3>9.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:26%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Funcionario que toma posesión de su primer destino el día 10</td><td>Art. 34.a Ley 33/1987</td><td>Ese mes se liquida por días</td></tr>
+<tr><td>Funcionario que se jubila el día 5</td><td>Art. 34.d y art. 33.d Ley 33/1987</td><td>Cobra el mes completo y la paga extra sin reducción por los días de ese mes</td></tr>
+<tr><td>Funcionaria que ingresó el 1 de marzo y pregunta por la paga de junio</td><td>Art. 33.a Ley 33/1987</td><td>Paga reducida: días servidos × cuantía ÷ 182</td></tr>
+<tr><td>Funcionario en licencia sin sueldo el 1 de diciembre</td><td>Art. 33.b Ley 33/1987</td><td>Devenga la paga, reducida proporcionalmente</td></tr>
+<tr><td>Un día de huelga</td><td>Art. 30.2 TREBEP</td><td>Descuento proporcional, sin carácter de sanción</td></tr>
+<tr><td>Se propone fijar una gratificación mensual de 200 euros</td><td>Art. 23.3.d Ley 30/1984</td><td>No procede: no puede ser fija ni periódica</td></tr>
+<tr><td>Se propone asignar dos complementos específicos a un puesto</td><td>Art. 23.3.b Ley 30/1984</td><td>No procede: uno por puesto</td></tr>
+<tr><td>Funcionario con específico del 40 % de sus básicas que pide compatibilidad para una actividad privada</td><td>Art. 16.4 Ley 53/1984</td><td>Se deniega</td></tr>
+<tr><td>Interino que reclama el complemento ligado a la carrera</td><td>Art. 25.1 TREBEP</td><td>No le corresponde; sí básicas, pagas y complementarias b), c) y d)</td></tr>
+<tr><td>Comisión en otra ciudad de dos meses</td><td>Arts. 5 y 6 Real Decreto 462/2002</td><td>Residencia eventual desde el inicio, hasta el 80 % de la dieta entera, sin justificación</td></tr>
+<tr><td>Funcionario A2 que forma parte del tribunal de GACE un sábado</td><td>Art. 30 Real Decreto 462/2002</td><td>Asistencia de primera categoría incrementada en un 50 %</td></tr>
+<tr><td>Traslado por concurso a otra provincia</td><td>Art. 23.2 Real Decreto 462/2002</td><td>No es forzoso: sin indemnización por traslado</td></tr>
+</table></div>
+<h3>9.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+Lucía, funcionaria del Cuerpo de Gestión de la Administración Civil del Estado (A2), tomó posesión de su <strong>primer destino</strong>, un puesto de nivel 24, el <strong>1 de marzo de 2026</strong>. Antes fue interina en un cuerpo C1 y tiene <strong>un trienio de C1</strong> reconocido. Del <strong>lunes 11 de mayo a las 9:00 al miércoles 13 de mayo a las 20:00</strong> se desplaza en comisión de servicio de Madrid a Sevilla con su coche, autorizado, recorriendo <strong>1.060 km</strong> entre ida y vuelta.
+<br><br><strong>Cuestiones:</strong> a) ¿Qué paga extraordinaria le corresponde en junio de 2026? b) ¿Cuánto puede percibir por la comisión?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia, apartado 9.1, con la Ley 33/1987.] Con carácter previo, procede calificar la situación retributiva. Lucía es funcionaria de carrera del subgrupo A2, desempeña un puesto de nivel 24, tiene reconocido un trienio del subgrupo C1 y está en servicio activo desde el 1 de marzo de 2026. La cuestión a) solicita determinar la paga extraordinaria de junio. Conforme al artículo 33 de la Ley 33/1987, la paga se devenga el primer día hábil de junio, pero, como no ha prestado servicio los seis meses anteriores, se reduce proporcionalmente, dividiendo la cuantía entre 182 días y multiplicando por los días servidos: del 1 de marzo al 31 de mayo, 92 días. La paga comprende el sueldo de A2 en paga extra (874,83 euros), el trienio de C1 en la cuantía del subgrupo en que se perfeccionó (28,45 euros) y una mensualidad del complemento de destino del nivel 24 (729,14 euros), en total 1.632,42 euros, de los que corresponden 825,18 euros. El enunciado no precisa el complemento específico del puesto, por lo que suponemos que lo tiene asignado en la relación de puestos de trabajo y que su mensualidad se suma con la misma reducción. Por tanto, se concluye que Lucía percibe en junio una paga extraordinaria reducida de 825,18 euros más 92/182 de una mensualidad de su complemento específico.</p>
+<p><strong>Cuestión b).</strong> [Introducción con el Real Decreto 462/2002.] La cuestión b) plantea qué le corresponde por la comisión. Como funcionaria del subgrupo A2 pertenece al grupo 2 del anexo I. Según el artículo 12, el día de salida, antes de las 14 horas, devenga alojamiento y el 100 % de la manutención; el día intermedio, alojamiento y manutención completos; y el día de regreso, después de las 14 horas, el 50 % de la manutención, sin alojamiento. Con las cuantías del anexo II, son dos alojamientos de hasta 65,97 euros (131,94 euros) y dos manutenciones y media de 37,40 euros (93,50 euros), un máximo de 225,44 euros. El enunciado no aporta las facturas del hotel, por lo que suponemos que el gasto justificado iguala o supera el tope, ya que el alojamiento solo se abona hasta lo justificado. Por el vehículo, el artículo 18 y la Orden HFP/793/2023 fijan 0,26 euros por kilómetro: 1.060 km suponen 275,60 euros. No obstante lo anterior, cabría pensar que, al volver después de las 14 horas, no hay manutención el último día, si bien la solución más adecuada es reconocer el 50 % que el artículo 12 atribuye al regreso posterior a esa hora. Por tanto, se concluye que Lucía puede percibir hasta 501,04 euros: 225,44 euros en dietas y 275,60 euros por locomoción.</p>
+</div>
+<h3>9.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> subgrupo, nivel, trienio y fecha de devengo → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 92 días; 1.632,42 × 92 ÷ 182 = 825,18; 2 × 65,97 + 2,5 × 37,40 = 225,44; 1.060 × 0,26 = 275,60 → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposiciones declaradas</strong> sobre el específico y las facturas → admitidas.<br>
+<strong>Alternativa evaluada</strong> sobre la manutención del regreso → <em>análisis</em>.<br>
+<strong>Encadenar</strong> TREBEP, Ley 30/1984, Ley 33/1987 y Real Decreto 462/2002 → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong> con importe.</div>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Marco</td><td>TREBEP, DF 4.ª, Ley 30/1984, art. 21, Real Decreto-ley 6/2023</td><td>«Regla de oro», tabla de normas, art. 25.2 directo</td><td>Fusionado + BOE (1)</td></tr>
+<tr><td>Subidas</td><td>Real Decreto-ley 14/2025 y Acuerdo Marco 2025-2028</td><td>1,5 % + 0,5 %</td><td>Fusionado (1.2)</td></tr>
+<tr><td>Básicas</td><td>Concepto, trienios, tabla con pagas</td><td>Tablas anuales, regla de tres veces, servicios previos, efectividad, competencia</td><td>Fusionado (2)</td></tr>
+<tr><td>Pagas extra</td><td>Art. 22.4 TREBEP y devengo en la AGE</td><td>Composición incompleta y reglas de prorrateo</td><td>Corregido + art. 33 Ley 33/1987 (3)</td></tr>
+<tr><td>Complementarias</td><td>Art. 24, cuadro de cuatro complementos, tabla de destino, otros conceptos</td><td>Rasgos, trampa del 30 %, complementos futuros, residencia</td><td>Fusionado + BOE (4)</td></tr>
+<tr><td>Devengo y deducciones</td><td>Arts. 29 y 30 TREBEP</td><td>Cuatro supuestos de liquidación por días, plazo posesorio</td><td>Fusionado + art. 34 Ley 33/1987 (5)</td></tr>
+<tr><td>Regímenes especiales</td><td>Interinos y en prácticas</td><td>Cuadro con eventuales y opciones</td><td>Fusionado + Real Decreto 456/1986 (6)</td></tr>
+<tr><td>Indemnizaciones</td><td>Conceptos, duración, grupos, dietas, kilometraje, IRPF</td><td>Nulidad, devengo horario, residencia eventual, asistencias, traslados</td><td>Fusionado + BOE (7)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 9 (criterio de la Comisión)</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas con el BOE el 24/11/2026)</span>
+<strong>Temario 2026:</strong> el grupo 2 de dietas incluye también el subgrupo B, y el grupo 1 a los subdirectores generales · la residencia eventual dura un año prorrogable por otro, y se declara desde el inicio cuando la duración prevista excede de uno o tres meses.<br>
+<strong>Material visual:</strong> categorías de tribunales mal asignadas (primera = A1 y A2) · la paga extra lleva también el complemento específico · la «renuncia al exceso» del específico no está en la Ley 53/1984 · los traslados al extranjero están en los arts. 24 y 25, no en el 26 · el orden de cuantías de la indemnización por residencia quedó superado por la subida en Illes Balears de julio de 2026 · STS de 15/11/2018 sobre grado de interinos no contrastada.<br>
+<strong>Añadido de vigencia:</strong> Real Decreto-ley 19/2026 (residencia en Illes Balears) · kilometraje de motocicletas (0,106 euros) · arts. 33 y 34 de la Ley 33/1987 como fuente del devengo · art. 22.5 TREBEP.</div>
+
+<footer>
+GACE 2027 · Bloque V · Tema 6 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 24/11/2026.<br>
+Normas: CE (arts. 103.3 y 149.1.18.ª) · Real Decreto Legislativo 5/2015 (arts. 21 a 30 y DF 4.ª) · Ley 30/1984 (arts. 23 y 24) · Ley 33/1987 (arts. 33 y 34) · Real Decreto-ley 14/2025 · Real Decreto-ley 6/2023 (arts. 116 a 122) · Ley 70/1978 · Real Decreto 456/1986 · Real Decreto 364/1995 (art. 48) · Ley 53/1984 (art. 16) · Real Decreto 462/2002 · Orden HFP/793/2023 · Real Decreto-ley 19/2026.
+</footer>
+</div>
+</body>
+</html>
