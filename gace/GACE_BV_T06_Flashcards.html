@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 6 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque V · Tema 6 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "¿Qué norma rige hoy los conceptos retributivos en la AGE?", "b": "Los arts. 23 y 24 de la Ley 30/1984, en lo que no se opongan al TREBEP. El capítulo III del título III del TREBEP (arts. 21-30) tiene los efectos aplazados hasta las leyes de función pública (DF 4.ª)."}, {"u": 1, "f": "Excepción de aplicación directa en el capítulo retributivo del TREBEP", "b": "Art. 25.2: trienios de los interinos por servicios anteriores al Estatuto, con efectos desde el 13/05/2007."}, {"u": 1, "f": "Art. 21 TREBEP", "b": "Cuantías de las básicas e incremento global de las complementarias y de la masa salarial laboral, en la ley de presupuestos de cada año. Prohibidos incrementos globales por encima de los límites de la LPGE."}, {"u": 1, "f": "Normas del tema", "b": "TREBEP arts. 21-30 · Ley 30/1984 arts. 23-24 · Ley 33/1987 arts. 33-34 · LPGE 2023 prorrogada · RDL 14/2025 · RDL 6/2023 arts. 116-122 · Ley 70/1978 · RD 456/1986 · RD 462/2002 · Orden HFP/793/2023."}, {"u": 1, "f": "Subidas del Real Decreto-ley 14/2025", "b": "2025: hasta el 2,5 % (efectos 1/1/2025). 2026: 1,5 % + 0,5 % si IPC 2026 ≥ 1,5 %, pagadero en el 1.er trimestre de 2027 previo Acuerdo del Consejo de Ministros. Todo consolidable."}, {"u": 1, "f": "Acuerdo Marco de 27/11/2025: 2027 y 2028", "b": "4,5 % y 2 %. No los fija el RDL 14/2025: necesitan una norma con rango de ley. Firmantes: Gobierno, UGT y CSIF."}, {"u": 1, "f": "Complementos del Real Decreto-ley 6/2023", "b": "Desempeño: arts. 116-121, según la evaluación (art. 119); sustituirá a la productividad. Carrera: art. 122, tramo de carrera horizontal."}, {"u": 2, "f": "Retribuciones básicas (art. 23 TREBEP)", "b": "Única y exclusivamente sueldo y trienios. Retribuyen el subgrupo y la antigüedad. Iguales en todas las Administraciones."}, {"u": 2, "f": "Regla de proporcionalidad del sueldo", "b": "Art. 24.1 Ley 30/1984: el sueldo del grupo A no puede exceder en más de tres veces el del grupo E."}, {"u": 2, "f": "Sueldo mensual 2026", "b": "A1 1.387,24 · A2 1.199,52 · B 1.048,55 · C1 900,63 · C2 749,58 · E 686,07 €."}, {"u": 2, "f": "Trienio mensual 2026", "b": "A1 53,39 · A2 43,54 · B 38,20 · C1 32,96 · C2 22,44 · E 16,90 €."}, {"u": 2, "f": "Sueldo y trienio en cada paga extra 2026", "b": "A1 856,05/32,96 · A2 874,83/31,74 · B 906,26/33,03 · C1 778,42/28,45 · C2 742,75/22,20 · E 686,07/16,90 €. Cuantías especiales, no la mensualidad."}, {"u": 2, "f": "Cambio de subgrupo y trienios", "b": "La fracción sin completar computa en el nuevo subgrupo. Los trienios perfeccionados se cobran en la cuantía del subgrupo en que se perfeccionaron."}, {"u": 2, "f": "Servicios previos", "b": "Ley 70/1978 y RD 1461/1982: interino, laboral o eventual en cualquier Administración, a solicitud. Sin duplicar servicios simultáneos. Efectos: día 1 del mes siguiente al cumplimiento."}, {"u": 3, "f": "Paga extra en el modelo TREBEP (art. 22.4)", "b": "Dos al año: una mensualidad de básicas y de todas las complementarias, salvo art. 24 c) y d) (interés/esfuerzo y servicios extraordinarios). Examen 2024."}, {"u": 3, "f": "Paga extra en la AGE", "b": "Junio y diciembre. Sueldo y trienios en cuantías especiales + una mensualidad del complemento de destino + una del complemento específico."}, {"u": 3, "f": "Devengo de las pagas (art. 33 Ley 33/1987)", "b": "Primer día hábil de junio y de diciembre, con la situación y derechos del funcionario en esa fecha."}, {"u": 3, "f": "Reducción proporcional de la paga", "b": "Sin seis meses de servicio: cuantía ÷ 182 (183 bisiesto) en junio o ÷ 183 en diciembre × días servidos. También en licencia sin sueldo y en cambio a otra Administración."}, {"u": 3, "f": "Cese y paga extra", "b": "Se devenga el día del cese, proporcional. Excepción: jubilación, fallecimiento o retiro → los días del mes cuentan como mes completo."}, {"u": 3, "f": "Regla general de devengo mensual (art. 34 Ley 33/1987)", "b": "Mensualidades completas según la situación el primer día hábil del mes."}, {"u": 3, "f": "Los cuatro casos de liquidación por días", "b": "1) Toma de posesión del primer destino, reingreso o fin de licencia sin sueldo. 2) Inicio de licencia sin sueldo. 3) Cambio a otra Administración. 4) Cese en activo, salvo fallecimiento, jubilación o retiro."}, {"u": 3, "f": "Plazo posesorio retribuido", "b": "3 días hábiles sin cambio de residencia; 1 mes con cambio (art. 48 RD 364/1995)."}, {"u": 4, "f": "Factores del art. 24 TREBEP", "b": "a) Progresión en la carrera. b) Dificultad técnica, responsabilidad, dedicación, incompatibilidad, condiciones. c) Interés, iniciativa o esfuerzo y rendimiento. d) Servicios extraordinarios fuera de jornada."}, {"u": 4, "f": "Los cuatro complementos de la AGE (art. 23.3 Ley 30/1984)", "b": "Destino · específico · productividad · gratificaciones por servicios extraordinarios."}, {"u": 4, "f": "Complemento de destino", "b": "Nivel del puesto. 30 niveles. 12 mensualidades + pagas. El grado consolidado garantiza su nivel."}, {"u": 4, "f": "Complemento de destino 2026 (€/mes)", "b": "N30 1.211,77 · N28 1.041,22 · N26 873,38 · N24 729,14 · N22 637,73 · N20 550,01 · N18 493,86 · N16 437,73 · N14 381,57."}, {"u": 4, "f": "Complemento específico", "b": "Dificultad técnica, dedicación, responsabilidad, incompatibilidad, peligrosidad o penosidad. Uno por puesto. Valoración previa, RPT. 14 pagas. Vinculado al puesto concreto (examen 2019)."}, {"u": 4, "f": "Específico y compatibilidad privada", "b": "Art. 16.4 Ley 53/1984: solo si el específico no supera el 30 % de la retribución básica, sin antigüedad. La «renuncia al exceso» no está en la ley."}, {"u": 4, "f": "Complemento de productividad", "b": "Especial rendimiento, actividad extraordinaria, interés o iniciativa. Sin derechos para periodos sucesivos. Global: % de costes de personal fijado en LPGE. Conocimiento público. Reparto: ministro o delegado."}, {"u": 4, "f": "Gratificaciones por servicios extraordinarios", "b": "Fuera de jornada. Excepcionales. Nunca fijas en cuantía ni periódicas en devengo. Las concede el ministro o subsecretario. No son indemnizaciones."}, {"u": 4, "f": "Indemnización por residencia", "b": "Illes Balears, Canarias, Ceuta, Melilla, Valle de Arán… 12 mensualidades, sin repercusión en pagas (examen 2022). Balears: subida desde el 1/7/2026 (RDL 19/2026)."}, {"u": 4, "f": "Complemento personal transitorio y absorbible", "b": "Mantiene las retribuciones en una reordenación del sistema retributivo; se absorbe con las mejoras posteriores."}, {"u": 5, "f": "Interinos (art. 25 TREBEP)", "b": "Básicas y pagas de su subgrupo + complementarias b), c) y d) del art. 24 y las de la categoría de entrada. No la de progresión en la carrera. Trienios desde 13/05/2007."}, {"u": 5, "f": "Funcionarios en prácticas sin relación previa", "b": "Mínimo, sueldo del subgrupo al que aspiran (art. 26 TREBEP). AGE: sueldo y pagas; si desempeñan puesto, + complementarias del puesto (RD 456/1986, art. 1)."}, {"u": 5, "f": "Funcionarios en prácticas que ya trabajaban en la Administración", "b": "Opción al inicio: a) retribuciones del puesto de origen + trienios; b) las de prácticas + trienios. Al acabar, vuelven al puesto de origen (art. 2 RD 456/1986)."}, {"u": 5, "f": "Deducción de retribuciones (art. 30 TREBEP)", "b": "Jornada no realizada: deducción proporcional, no sancionadora. Huelga: no se devenga; no es sanción ni afecta a prestaciones sociales."}, {"u": 5, "f": "Retribución diferida (art. 29) y prohibición del art. 22.5", "b": "Planes de pensiones de empleo o seguros colectivos hasta el % de masa salarial de la LPGE = retribución diferida. Prohibido cobrar participación en tributos o multas."}, {"u": 6, "f": "Naturaleza de las indemnizaciones (art. 28 TREBEP, RD 462/2002)", "b": "Resarcen gastos, no retribuyen. Nulas las concedidas fuera del RD (art. 1.2). No aplicable a laborales (convenio)."}, {"u": 6, "f": "Los seis conceptos indemnizables", "b": "Comisión de servicio · dieta · gastos de viaje · residencia eventual · traslado de residencia · asistencias."}, {"u": 6, "f": "Comisión de servicio: duración", "b": "Fuera del término municipal de la residencia oficial. Máx. 1 mes en España y 3 meses en el extranjero, salvo casos excepcionales (art. 5; examen 2022)."}, {"u": 6, "f": "Residencia eventual", "b": "Desde el inicio si se prevé exceder 1 o 3 meses. Máx. 1 año, prorrogable una vez hasta otro año (art. 6). Hasta el 80 % de la dieta entera, sin justificación documental (art. 16)."}, {"u": 6, "f": "Grupos de dietas (anexo I)", "b": "1: altos cargos, oficiales generales, magistrados TS, embajadores, rectores, subdirectores generales. 2: antiguos A y B (A1, A2, B). 3: antiguos C, D, E (C1, C2, AP)."}, {"u": 6, "f": "Dietas nacionales (anexo II)", "b": "G1: 102,56 / 53,34 / 155,90. G2: 65,97 / 37,40 / 103,37. G3: 48,92 / 28,21 / 77,13 € (alojamiento / manutención / entera)."}, {"u": 6, "f": "Manutención: día de salida", "b": "Antes de 14 h: 100 %. Entre 14 y 22 h: 50 %. Después de 22 h: nada. En los tres casos, alojamiento."}, {"u": 6, "f": "Manutención: día de regreso", "b": "Sin alojamiento. Antes de 14 h: nada. Después de 14 h: 50 %. Después de 22 h: otro 50 % con factura."}, {"u": 6, "f": "Comisión de un día o menos", "b": "Regla: nada. Si ≥ 5 h, empieza antes de 14 h y acaba después de 16 h: 50 % de manutención."}, {"u": 6, "f": "Vehículo particular", "b": "0,26 €/km automóvil y 0,106 €/km motocicleta. Orden HFP/793/2023, de 12 de julio (en vigor 18/7/2023). Examen 2024."}, {"u": 6, "f": "Límites de las asistencias", "b": "Órganos colegiados 40 % · tribunales 20 % · formación 25 % (máx. 75 h/año) · global 50 % de las retribuciones anuales del puesto sin antigüedad. Exceso al Tesoro."}, {"u": 6, "f": "Categorías de tribunales (art. 30)", "b": "1.ª: antiguo grupo A (A1 y A2). 2.ª: B y C (B, C1). 3.ª: D y E (C2, AP). Una asistencia por día; +50 % sábados y festivos."}, {"u": 6, "f": "Traslado forzoso de residencia", "b": "Viaje del titular y familia + mobiliario + 3 dietas por persona (art. 23.1). No forzoso: concurso y libre designación. Sanción: nada. Caducidad 1 año + prórrogas semestrales hasta 2 años."}, {"u": 6, "f": "Traslados al extranjero (arts. 24 y 25)", "b": "> 18 meses: familia, mobiliario e instalación (8/10/12 %). Instalación también al volver tras 4 años. Cese voluntario < 18 meses: reintegra pasajes de familia y mobiliario."}, {"u": 7, "f": "Introducción de la materia: las cuatro piezas", "b": "CE: arts. 103.3 y 149.1.18.ª. Ley: RDLeg 5/2015 (en adelante, TREBEP). Reglamento: Ley 30/1984 y reglamentos en lo que no se opongan (DF 4.ª). Objeto del tema: Ley 30/1984 arts. 23-24, Ley 33/1987 arts. 33-34, LPGE y RDL 14/2025; o art. 28 TREBEP y RD 462/2002."}, {"u": 7, "f": "Calificación previa del Tema 6", "b": "«Con carácter previo, procede calificar la situación retributiva»: cuerpo y subgrupo, nivel y específico del puesto, trienios, situación y fecha que determina el devengo."}, {"u": 7, "f": "Cómo prorratear una paga de junio", "b": "Días servidos desde el 1 de diciembre anterior hasta el 31 de mayo × (sueldo y trienios de paga + mensualidad de destino y específico) ÷ 182."}, {"u": 7, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…» y después «Por tanto, se concluye que…», con el importe. Nunca un condicional dubitativo."}];
+const UNAMES={"1": "Marco", "2": "Básicas", "3": "Pagas y devengo", "4": "Complementarias", "5": "Regímenes especiales", "6": "Indemnizaciones", "7": "Supuesto"};
+const SK="gace27_bv_t06_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
