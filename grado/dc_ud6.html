@@ -1,0 +1,607 @@
+<title>Practica la UD 6 · Derecho Constitucional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#1B2433; --muted:#566173; --line:#D5DCE4;
+  --accent:#2346A0; --accent-ink:#FFFFFF; --ok:#1E7F5C; --ok-bg:#E3F4EC; --ko:#B3261E; --ko-bg:#FBE9E7;
+  --mark:#FFE45C;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151D; --surface:#19202B; --ink:#E6EAF0; --muted:#9BA6B6; --line:#2B3443;
+    --accent:#8FA8FF; --accent-ink:#10151D; --ok:#5CC99A; --ok-bg:#15322A; --ko:#FF8A80; --ko-bg:#3A1B1A;
+    --mark:rgba(255,228,92,.38); color-scheme:dark;
+  }
+}
+
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#10151D; --surface:#19202B; --ink:#E6EAF0; --muted:#9BA6B6; --line:#2B3443;
+  --accent:#8FA8FF; --accent-ink:#10151D; --ok:#5CC99A; --ok-bg:#15322A; --ko:#FF8A80; --ko-bg:#3A1B1A;
+  --mark:rgba(255,228,92,.38);
+}
+:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5; }
+.wrap{ max-width:660px; margin:0 auto; padding:20px 16px 48px; }
+h1{ font-family:var(--serif); font-weight:600; font-size:1.9rem; line-height:1.15; margin:8px 0 6px; letter-spacing:-.01em; }
+.lead{ color:var(--muted); margin:0 0 18px; max-width:60ch; }
+.mark{ background:linear-gradient(transparent 58%, var(--mark) 58%); padding:0 .08em; }
+nav{ position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding:8px 0 10px; margin:0 -16px 8px; }
+.tabs{ display:flex; gap:6px; overflow-x:auto; padding:0 16px; scrollbar-width:none; }
+.tabs::-webkit-scrollbar{ display:none; }
+.tab{ flex:0 0 auto; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:500 .92rem var(--sans); padding:8px 14px; border-radius:999px; cursor:pointer; }
+.tab[aria-selected="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.panel{ display:none; }
+.panel.on{ display:block; }
+.card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+.meta{ display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:.88rem; margin-bottom:10px; flex-wrap:wrap; }
+.prompt{ font-family:var(--serif); font-size:1.22rem; line-height:1.45; margin:0 0 14px; }
+.opts{ display:grid; gap:8px; }
+.opt{ text-align:left; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:10px; padding:11px 13px; font:1rem var(--serif); cursor:pointer; }
+.opt:hover:not(:disabled){ border-color:var(--accent); }
+.opt.ok{ background:var(--ok-bg); border-color:var(--ok); }
+.opt.ko{ background:var(--ko-bg); border-color:var(--ko); }
+.opt:disabled{ cursor:default; }
+.row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.btn{ border:0; background:var(--accent); color:var(--accent-ink); font:600 .95rem var(--sans); padding:10px 16px; border-radius:10px; cursor:pointer; }
+.btn.ghost{ background:transparent; color:var(--accent); border:1px solid var(--line); }
+.btn:disabled{ opacity:.45; cursor:default; }
+.fb{ margin-top:12px; padding:12px 14px; border-radius:10px; font-size:.95rem; display:none; }
+.fb.show{ display:block; }
+.fb.ok{ background:var(--ok-bg); color:var(--ink); border-left:4px solid var(--ok); }
+.fb.ko{ background:var(--ko-bg); color:var(--ink); border-left:4px solid var(--ko); }
+.es{ color:var(--muted); font-style:italic; margin-top:6px; }
+input[type=text], textarea{ width:100%; font:1.05rem var(--serif); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+textarea{ min-height:240px; line-height:1.5; resize:vertical; }
+input:focus, textarea:focus, .btn:focus-visible, .opt:focus-visible, .tab:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+.hint{ color:var(--muted); font-size:.9rem; margin:0 0 10px; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:12px 0; }
+.stat{ border:1px solid var(--line); border-radius:10px; padding:10px; }
+.stat b{ display:block; font-family:var(--serif); font-size:1.5rem; }
+.stat span{ color:var(--muted); font-size:.85rem; }
+.review{ margin:12px 0 0; padding:0; list-style:none; }
+.review li{ border-top:1px solid var(--line); padding:10px 0; font-size:.95rem; }
+.checks{ list-style:none; padding:0; margin:12px 0 0; }
+.checks li{ padding:6px 0 6px 28px; position:relative; font-size:.95rem; }
+.checks li::before{ content:""; position:absolute; left:4px; top:11px; width:12px; height:12px; border-radius:50%; border:2px solid var(--line); }
+.checks li.pass::before{ background:var(--ok); border-color:var(--ok); }
+.checks li.fail::before{ border-color:var(--ko); }
+.seg{ display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.progress{ height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:12px; }
+.progress i{ display:block; height:100%; background:var(--accent); width:0; transition:width .25s; }
+details summary{ cursor:pointer; color:var(--accent); font-weight:500; }
+.model{ font-family:var(--serif); white-space:pre-wrap; background:var(--bg); border-radius:10px; padding:12px; margin-top:8px; }
+@media (prefers-reduced-motion: reduce){ .progress i{ transition:none; } }
+</style>
+
+<div class="wrap">
+  <h1>Practica la UD 6 de Constitucional</h1>
+  <p class="lead">Artículos 24 a 29 y el Tribunal Constitucional: tutela judicial, legalidad, educación, libertad sindical, huelga, petición y composición, órganos y competencias del Tribunal. Los fallos vuelven a salir hasta que los aciertes. El test usa el formato del examen final: 30 preguntas, 4 opciones, cada fallo resta 0,33.</p>
+  <nav aria-label="Modos de práctica">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-p="exam" aria-selected="true">Test tipo examen</button>
+      <button class="tab" role="tab" data-p="lit" aria-selected="false">Artículos literales</button>
+      <button class="tab" role="tab" data-p="con" aria-selected="false">Conceptos</button>
+      <button class="tab" role="tab" data-p="cls" aria-selected="false">¿Qué artículo u órgano?</button>
+      <button class="tab" role="tab" data-p="vf" aria-selected="false">Verdadero o falso</button>
+      <button class="tab" role="tab" data-p="write" aria-selected="false">Aplicación (PEC)</button>
+    </div>
+  </nav>
+
+  <section class="panel on" id="p-exam">
+    <div id="exam-start" class="card">
+      <p class="prompt">30 preguntas al azar de un banco de 89 (incluye 7 de repaso de las UD 1 a 5), con 4 opciones (A, B, C, D), como en el examen final.</p>
+      <p class="hint">Las respuestas siguen el texto de la unidad, que es contra lo que se corrige el examen, aunque el documento de estudio señale alguna imprecisión. Cada corrección trae <b>Por qué</b>, <b>Recuerda</b> y el apartado de la unidad.</p>
+      <p class="hint">Acierto +1, fallo −0,33, en blanco 0. Con 4 opciones, contestar al azar tiene valor esperado cero. Si descartas una opción, responder vale +0,11; si descartas dos, +0,34. Regla: responde solo si puedes descartar al menos una.</p>
+      <div id="exam-history" class="hint"></div>
+      <div class="row"><button class="btn" id="exam-go">Empezar test</button></div>
+    </div>
+    <div id="exam-run" class="card" hidden>
+      <div class="progress"><i id="exam-bar"></i></div>
+      <div class="meta"><span id="exam-count"></span><span id="exam-score"></span></div>
+      <p class="prompt" id="exam-q"></p>
+      <div class="opts" id="exam-opts"></div>
+      <div class="fb" id="exam-fb"></div>
+      <div class="row"><button class="btn ghost" id="exam-blank">Dejar en blanco</button><button class="btn" id="exam-next" disabled>Siguiente</button></div>
+    </div>
+    <div id="exam-end" class="card" hidden></div>
+  </section>
+
+  <section class="panel" id="p-lit">
+    <div class="card">
+      <div class="progress"><i id="lit-bar"></i></div>
+      <div class="meta"><span id="lit-count"></span><span id="lit-art"></span></div>
+      <p class="prompt" id="lit-q"></p>
+      <input type="text" id="lit-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palabra que falta">
+      <div class="fb" id="lit-fb"></div>
+      <div class="row"><button class="btn" id="lit-check">Comprobar</button><button class="btn ghost" id="lit-next" disabled>Siguiente</button></div>
+      <p class="hint" style="margin-top:12px">No importan las tildes ni las mayúsculas. Al corregir verás el artículo completo.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="p-con">
+    <div class="card">
+      <div class="progress"><i id="con-bar"></i></div>
+      <div class="meta"><span id="con-count"></span><span id="con-kind"></span></div>
+      <p class="prompt" id="con-q"></p>
+      <div class="fb" id="con-fb"></div>
+      <div class="row" id="con-row1"><button class="btn" id="con-show">Ver respuesta</button></div>
+      <div class="row" id="con-row2" hidden><button class="btn" id="con-good">Lo sabía</button><button class="btn ghost" id="con-bad">Repasar otra vez</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-cls">
+    <div class="card">
+      <div class="progress"><i id="cls-bar"></i></div>
+      <div class="meta"><span id="cls-count"></span><span>¿Qué artículo o qué órgano?</span></div>
+      <p class="prompt" id="cls-q"></p>
+      <div class="row" id="cls-btns"></div>
+      <div class="fb" id="cls-fb"></div>
+      <div class="row"><button class="btn ghost" id="cls-next" disabled>Siguiente</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-vf">
+    <div class="card">
+      <div class="progress"><i id="vf-bar"></i></div>
+      <div class="meta"><span id="vf-count"></span><span>Afirmaciones con trampa</span></div>
+      <p class="prompt" id="vf-q"></p>
+      <div class="row"><button class="btn" id="vf-t">Verdadero</button><button class="btn" id="vf-f">Falso</button></div>
+      <div class="fb" id="vf-fb"></div>
+      <div class="row"><button class="btn ghost" id="vf-next" disabled>Siguiente</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-write">
+    <div class="card">
+      <div class="seg"><button class="btn" id="w-a">Supuesto 1: huelga en el transporte</button><button class="btn ghost" id="w-b">Supuesto 2: elegir magistrados</button></div>
+      <p class="prompt" id="w-task"></p>
+      <label class="hint" for="w-body">Tu respuesta</label>
+      <textarea id="w-body" spellcheck="true"></textarea>
+      <div class="meta"><span id="w-words">0 palabras</span><span>El borrador se guarda en este navegador</span></div>
+      <ul class="checks" id="w-checks"></ul>
+      <p class="hint">La comprobación es mecánica: detecta que cites y nombres lo necesario, no que el razonamiento sea correcto. Compáralo con el modelo.</p>
+      <details><summary>Ver una respuesta modelo</summary><div class="model" id="w-model"></div></details>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== BANCOS UD6 ===== */
+var EXAM=[
+/* 6.1 Artículo 24 */
+{q:"Según la unidad, ¿quiénes son titulares del derecho a la tutela judicial efectiva del artículo 24.1?",o:["Las personas físicas, nacionales y extranjeras, y las personas jurídicas","Solo las personas físicas de nacionalidad española y los extranjeros con residencia legal","Solo los ciudadanos españoles, por tratarse de un derecho vinculado a la soberanía","Las personas físicas, pero nunca las jurídicas, que acuden a la vía contencioso-administrativa"],w:"«Todas las personas» incluye a físicas y jurídicas.",r:"24.1: todas las personas.",s:"6.1"},
+{q:"¿Cuáles son las dos manifestaciones del derecho a la tutela judicial efectiva del artículo 24.1, según la unidad?",o:["El acceso a la jurisdicción y la obtención de una resolución fundada en derecho","El acceso a la jurisdicción y el derecho a una segunda instancia en todos los órdenes","La asistencia de letrado y la presunción de inocencia en el proceso penal","La publicidad del proceso y la ausencia de dilaciones indebidas en su tramitación"],w:"Las demás son garantías del 24.2.",r:"24.1 = acceso + resolución fundada.",s:"6.1"},
+{q:"Según la unidad, para que exista indefensión es necesario…",o:["que se vulnere la tutela judicial y que ello cause un perjuicio real","que se produzca cualquier irregularidad procesal, aunque no tenga consecuencias","que el juez dicte una sentencia desfavorable a la parte","que la parte no haya podido recurrir en casación"],w:"Vulneración más consecuencias prácticas: perjuicio en los intereses del afectado.",r:"Indefensión = vulneración + perjuicio.",s:"6.1"},
+{q:"¿Cuál de estas NO es una de las notas de la presunción de inocencia que recoge la unidad?",o:["Que la prueba de cargo sea siempre directa, sin admitir indicios","Que exista prueba de cargo suficiente para fundamentar la condena","Que haya precisión en la legalidad de la obtención de la prueba","Que la prueba de cargo pueda basarse en indicios"],w:"La unidad admite expresamente la prueba indiciaria.",r:"Cabe prueba indiciaria.",s:"6.1"},
+{q:"¿Qué artículo de la Constitución prohíbe los Tribunales de Honor en la Administración civil y en las organizaciones profesionales?",o:["El 26","El 117.6","El 24.2","El 25.3"],w:"El 117.6 prohíbe los tribunales de excepción. La unidad atribuye por error al 26 la prohibición de los tribunales ad hoc.",r:"26 = Tribunales de Honor.",s:"6.1"},
+{q:"Según el artículo 119, la asistencia jurídica gratuita corresponde…",o:["cuando lo disponga la ley y, en todo caso, a quien acredite insuficiencia de recursos para litigar","en todo caso a los acusados en procesos penales, con independencia de sus recursos económicos","solo a los extranjeros sin residencia legal","a quien lo solicite al colegio de abogados, sin más requisitos"],w:"La unidad lo cita al hablar de la defensa y la asistencia de letrado.",r:"Gratuita si insuficiencia de recursos.",s:"6.1"},
+{q:"¿Qué ley orgánica desarrolla el artículo 17.3 en materia de asistencia letrada al detenido y al preso, según la unidad?",o:["La Ley Orgánica 14/1983, de 12 de diciembre","La Ley Orgánica 6/1984, de 24 de mayo, reguladora del procedimiento de habeas corpus","La Ley Orgánica 1/1979, de 26 de septiembre, General Penitenciaria","La Ley Orgánica 2/1979, de 3 de octubre"],w:"Modificó los artículos 520 y 527 de la Ley de Enjuiciamiento Criminal.",r:"Asistencia letrada: 14/1983.",s:"6.1"},
+{q:"Según la unidad, el derecho a utilizar los medios de prueba pertinentes…",o:["no supone que se acepte cualquier prueba, sino solo las pertinentes para la defensa","obliga al juez a admitir todas las pruebas que proponga la defensa sin excepción alguna","solo se aplica en el proceso civil","es un derecho de configuración legal sin protección en amparo"],w:"Está muy relacionado con la indefensión.",r:"Solo pruebas pertinentes.",s:"6.1"},
+/* 6.2 Artículo 25 */
+{q:"Según la unidad, ¿qué apartados del artículo 25 operan como derecho fundamental?",o:["El 1 y el 3","Solo el 2","Los tres apartados, por estar todos en la sección primera del capítulo segundo","El 2 y el 3, porque el 1 es un principio general del ordenamiento"],w:"El 25.2 es un mandato al legislador penitenciario.",r:"25.1 y 25.3.",s:"6.2"},
+{q:"Según la unidad, el principio de legalidad del artículo 25.1 exige reserva de ley orgánica…",o:["cuando afecte a la libertad personal","en todo caso, también para las infracciones administrativas leves","nunca: basta un reglamento","solo para los delitos contra el Estado"],w:"En otros casos basta una norma con rango de ley.",r:"Ley orgánica si afecta a la libertad personal.",s:"6.2.1"},
+{q:"Según el artículo 25.2, las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia…",o:["la reeducación y reinserción social","la retribución proporcional del daño causado a la víctima y la prevención general","la protección de la sociedad frente al delincuente","el cumplimiento íntegro de la condena"],w:"Además, no podrán consistir en trabajos forzados.",r:"Reeducación y reinserción.",s:"6.2.2"},
+{q:"¿Qué artículo de la Ley Orgánica 1/1979, General Penitenciaria, fija el fin primordial de las instituciones penitenciarias?",o:["El 1","El 2","El 25","El 10"],w:"El artículo 2 del Reglamento Penitenciario recoge los fines de la actividad penitenciaria.",r:"Ley Orgánica 1/1979, artículo 1.",s:"6.2.2"},
+{q:"Según la unidad, ¿en qué tipo de relación entra quien ingresa en prisión?",o:["En una relación de sujeción especial con la Administración penitenciaria","En una relación laboral especial con el Ministerio del Interior","En una relación de tutela administrativa ordinaria, igual que cualquier ciudadano frente a la Administración","En una relación contractual con el centro penitenciario"],w:"Por eso algunos derechos pueden verse reducidos.",r:"Sujeción especial.",s:"6.2.2"},
+{q:"¿Cuál de estos derechos menciona expresamente el artículo 25.2 para el condenado a prisión?",o:["Un trabajo remunerado y los beneficios de la Seguridad Social","La libertad condicional tras cumplir la mitad de la condena","El sufragio pasivo en las elecciones municipales de la localidad donde esté el centro penitenciario","La comunicación telefónica ilimitada con su familia"],w:"También el acceso a la cultura y el desarrollo integral de la personalidad.",r:"Trabajo remunerado y Seguridad Social.",s:"6.2.2"},
+{q:"Según la unidad, la prohibición del artículo 25.3…",o:["no afecta a la Administración militar","afecta por igual a la Administración civil y a la militar, sin excepciones","solo se aplica a los ayuntamientos","permite el arresto administrativo de hasta 72 horas"],w:"Imponer penas privativas de libertad corresponde a los órganos judiciales.",r:"Civil sí, militar no.",s:"6.2.3"},
+/* 6.3 Artículo 27 */
+{q:"¿Qué sentencia cita la unidad para afirmar que el artículo 27 presenta «muy diversos contenidos»?",o:["La 86/1985","La 133/2010","La 11/1981","La 5/1981"],w:"La 133/2010 es la de la escolarización en casa.",r:"86/1985.",s:"6.3"},
+{q:"¿Qué apartado del artículo 27 dice que «la enseñanza básica es obligatoria y gratuita»?",o:["El 4","El 3","El 5","El 2"],w:"La unidad atribuye por error la gratuidad al apartado 3.º en un pasaje.",r:"27.4.",s:"6.3"},
+{q:"Según el artículo 27.2, la educación tendrá por objeto…",o:["el pleno desarrollo de la personalidad humana en el respeto a los principios democráticos de convivencia y a los derechos y libertades fundamentales","la formación profesional de los ciudadanos para el mercado de trabajo","la transmisión de los valores religiosos y morales de los padres","la igualdad de oportunidades en el acceso a la función pública"],w:"Es el fundamento del derecho a la educación, según la unidad.",r:"Pleno desarrollo de la personalidad.",s:"6.3.1"},
+{q:"Según la unidad, el derecho a la educación es un derecho…",o:["de contenido prestacional","exclusivamente de libertad, sin dimensión prestacional alguna frente al Estado","reservado a los españoles por el artículo 13","de configuración autonómica"],w:"Permite reclamar del Estado el acceso al sistema educativo.",r:"Prestacional.",s:"6.3.1"},
+{q:"¿Qué texto internacional cita la unidad para ratificar el acceso de los extranjeros a la educación en condiciones de igualdad?",o:["La Convención de 1960 contra las Discriminaciones en la Esfera de la Enseñanza","El Convenio Europeo de Derechos Humanos de 1950, en su artículo 14","La Carta Social Europea de 1961","La Declaración de los Derechos del Niño de 1959"],w:"Pese a lo señalado en el artículo 13 de la Constitución.",r:"Convención de 1960.",s:"6.3.1"},
+{q:"Según la interpretación del Tribunal Constitucional que recoge la unidad, la libertad de enseñanza incluye…",o:["crear centros, la libertad de cátedra y el derecho de los padres a elegir la formación religiosa y moral","solo el derecho de los padres a elegir colegio","el derecho a recibir subvenciones públicas para crear centros","la libertad de los alumnos para elegir el plan de estudios"],w:"Es proyección de la libertad ideológica y de expresión (artículos 16 y 20).",r:"Centros + cátedra + formación religiosa.",s:"6.3.1"},
+{q:"¿Qué comprende la enseñanza básica según la unidad?",o:["Primaria, secundaria obligatoria y ciclos formativos de grado básico","Infantil, primaria y secundaria obligatoria, además del bachillerato","Primaria y bachillerato","Solo la educación primaria"],w:"Debe ofrecerse en condiciones suficientes y de forma gratuita.",r:"Primaria + ESO + grado básico.",s:"6.3.2"},
+{q:"Según la sentencia 133/2010, no escolarizar a los hijos…",o:["supone incumplir un deber legal","es una manifestación legítima del derecho del artículo 27.3","solo es ilícito si los hijos no aprueban los exámenes oficiales","es una laguna del ordenamiento que debe colmar el legislador"],w:"El Tribunal niega que exista laguna.",r:"No escolarizar = incumplir deber legal.",s:"6.3.2"},
+{q:"Según la unidad, ¿cuántos años de escolaridad incluye la enseñanza básica?",o:["Diez, de los seis a los dieciséis","Doce, de los seis a los dieciocho, al incluir el bachillerato","Ocho, de los seis a los catorce","Nueve, de los tres a los doce"],w:"Lo cita la sentencia 133/2010.",r:"10 años: 6 a 16.",s:"6.3.2"},
+{q:"Según la unidad, el derecho de creación de centros docentes…",o:["incluye dirigirlos y fijar su ideario, pero no el derecho a subvenciones","incluye el derecho a recibir subvenciones públicas para su creación","solo existe en la enseñanza no obligatoria","corresponde solo a las personas físicas"],w:"El artículo 27.6 lo reconoce a personas físicas y jurídicas.",r:"Ideario sí, subvención no.",s:"6.3.2"},
+{q:"El control y la gestión del artículo 27.7 por profesores, padres y alumnos se refiere a…",o:["los centros públicos y los concertados","solo los centros de titularidad pública, gestionados por la Administración","todos los centros, incluidos los privados no concertados","solo las universidades"],w:"Todos los sostenidos por la Administración con fondos públicos.",r:"Públicos y concertados.",s:"6.3.2"},
+{q:"Según la unidad, la autonomía universitaria…",o:["es para el Tribunal un derecho fundamental, aunque parece más adecuado verla como garantía institucional","es un principio rector de la política social y económica","carece de protección constitucional","es una competencia exclusiva de las comunidades autónomas"],w:"Por eso se regula en la Ley Orgánica 2/2023.",r:"Tribunal: derecho fundamental; unidad: garantía institucional.",s:"6.3.2"},
+{q:"¿Qué ley regula hoy el sistema universitario, según la unidad?",o:["La Ley Orgánica 2/2023, de 22 de marzo","La Ley Orgánica 6/2001, de 21 de diciembre, de Universidades","La Ley Orgánica 3/2020, de 29 de diciembre","La Ley Orgánica 8/2013, de 9 de diciembre"],w:"La 3/2020 es la LOMLOE, que modifica la Ley Orgánica 2/2006.",r:"2/2023.",s:"6.3.2"},
+/* 6.4 Artículo 28 */
+{q:"¿Qué constitución fue la primera en España en reconocer el derecho a sindicarse libremente, según la unidad?",o:["La de 1931","La de 1869","La de 1978","La de 1876"],w:"Vigente durante la Segunda República.",r:"1931.",s:"6.4"},
+{q:"¿Qué ley orgánica desarrolla la libertad sindical?",o:["La Ley Orgánica 11/1985, de 2 de agosto","La Ley Orgánica 1/1985, de 2 de agosto, del Estatuto de los Trabajadores","La Ley Orgánica 4/2001, de 12 de noviembre","La Ley Orgánica 11/2007, de 22 de octubre"],w:"La 11/2007 regula los derechos de los guardias civiles.",r:"11/1985.",s:"6.4.1"},
+{q:"La vertiente negativa de la libertad sindical consiste en que…",o:["nadie puede ser obligado a afiliarse a un sindicato","los sindicatos no pueden afiliarse a organizaciones internacionales sin autorización","el empresario puede negarse a negociar con sindicatos minoritarios","los funcionarios no pueden fundar sindicatos"],w:"Artículo 28.1, último inciso.",r:"No obligación de afiliarse.",s:"6.4.1"},
+{q:"¿Quiénes tienen prohibido pertenecer a un sindicato según la unidad?",o:["Los miembros de las Fuerzas Armadas y de la Guardia Civil, y los jueces, magistrados y fiscales","Los funcionarios públicos de las Administraciones locales y autonómicas","Los trabajadores autónomos sin empleados a su cargo","Los trabajadores en paro y los jubilados"],w:"Los autónomos, parados y jubilados pueden afiliarse, pero no fundar.",r:"Militares, Guardia Civil, jueces y fiscales.",s:"6.4.1"},
+{q:"Según la unidad, ¿quiénes pueden afiliarse a un sindicato pero no fundarlo?",o:["Los autónomos sin empleados, los parados, los jubilados y los pensionistas","Los funcionarios públicos","Los miembros de la Policía Nacional y de las policías autonómicas y locales","Los trabajadores con contrato temporal"],w:"Artículo 3 de la Ley Orgánica 11/1985.",r:"Autónomos sin empleados, parados, jubilados.",s:"6.4.1"},
+{q:"¿Qué ley reitera la prohibición de sindicación de los guardias civiles (artículo 11)?",o:["La Ley Orgánica 11/2007, de 22 de octubre","La Ley Orgánica 2/1986, de 13 de marzo, de Fuerzas y Cuerpos de Seguridad","La Ley Orgánica 11/1985, de 2 de agosto","La Ley Orgánica 9/2011, de 27 de julio"],w:"Reguladora de los derechos y deberes de los miembros de la Guardia Civil.",r:"11/2007.",s:"6.4.1"},
+{q:"Según el artículo 3.2 de la Ley Orgánica 11/1985, quien ostente un cargo directivo en un sindicato no puede desempeñar a la vez…",o:["cargos de libre designación de categoría de director general o superior en las Administraciones públicas","ningún puesto de funcionario de carrera, sea cual sea su nivel, en ninguna Administración","cargos electivos en los ayuntamientos","puestos en el comité de empresa"],w:"Es la única excepción para los funcionarios que introduce la ley.",r:"Director general o superior.",s:"6.4.1"},
+{q:"¿Qué se requiere para fundar un sindicato, según la unidad?",o:["Ninguna autorización previa; solo el depósito de los estatutos para adquirir personalidad jurídica","Autorización previa del Ministerio de Trabajo","Inscripción constitutiva en el registro de asociaciones","Un mínimo de cien afiliados fundadores"],w:"Como en la libertad de asociación.",r:"Sin autorización; depósito de estatutos.",s:"6.4.1"},
+{q:"Según el artículo 6.2 de la Ley Orgánica 11/1985, son más representativos a nivel estatal los sindicatos que obtienen…",o:["al menos el diez por ciento de los delegados de personal o miembros de comités de empresa","al menos el quince por ciento de los delegados de personal en cada comunidad autónoma","la mayoría absoluta de los delegados de una empresa","al menos cien mil afiliados"],w:"También hay más representativos en cada comunidad autónoma.",r:"10 %.",s:"6.4.1"},
+{q:"Según la unidad, ante un despido improcedente de un representante sindical…",o:["decide el representante si cobra la indemnización o es readmitido","decide siempre el empresario, como en el resto de los despidos improcedentes","la readmisión es obligatoria en todo caso","decide el juez de lo social"],w:"Garantía del representante sindical.",r:"Elige el representante.",s:"6.4.1"},
+{q:"¿Qué artículo de la Constitución reconoce el derecho a adoptar medidas de conflicto colectivo (huelga y cierre patronal)?",o:["El 37.2","El 28.2","El 7","El 35.1"],w:"El 28.2 reconoce la huelga como derecho fundamental.",r:"37.2.",s:"6.4.2"},
+{q:"Según la unidad, la huelga es el único derecho fundamental que…",o:["no está regulado por ley orgánica, sino por el Real Decreto-ley 17/1977","no está protegido por el recurso de amparo ante el Tribunal Constitucional","puede suspenderse en el estado de alarma","carece de jurisprudencia constitucional"],w:"Profundamente corregido por la sentencia 11/1981.",r:"Sin ley orgánica.",s:"6.4.2"},
+{q:"¿Qué sentencia corrigió profundamente el Real Decreto-ley 17/1977?",o:["La 11/1981","La 11/1985","La 86/1985","La 133/2010"],w:"También restringió el cierre patronal.",r:"11/1981.",s:"6.4.2"},
+{q:"Según el Tribunal Constitucional, la huelga es un derecho…",o:["de titularidad individual y ejercicio colectivo","de titularidad colectiva y ejercicio individual","de titularidad y ejercicio exclusivamente sindicales, salvo en empresas pequeñas","de titularidad y ejercicio individuales"],w:"No es posible la huelga de un solo trabajador.",r:"Individual / colectivo.",s:"6.4.2"},
+{q:"¿Con qué antelación debe declararse una huelga en un servicio público, según la unidad?",o:["Diez días","Cinco días","Quince días","Tres días"],w:"Cinco días con carácter general.",r:"5 días; 10 en servicios públicos.",s:"6.4.2"},
+{q:"Para que los trabajadores convoquen directamente una huelga se requiere, según la unidad…",o:["al menos el 25 % de la plantilla y mayoría simple en votación secreta","al menos el 50 % de la plantilla y mayoría absoluta en votación pública","la mayoría del comité de empresa","la autorización de la autoridad laboral"],w:"El comité, con el 75 % de los representantes reunidos.",r:"25 % + mayoría simple + voto secreto.",s:"6.4.2"},
+{q:"En caso de desacuerdo, ¿quién fija los servicios mínimos según la unidad?",o:["La autoridad gubernativa","El comité de huelga, de acuerdo con los sindicatos más representativos","El juez de lo social","El empresario"],w:"La Administración pública competente.",r:"Autoridad gubernativa.",s:"6.4.2"},
+{q:"Según la unidad, durante la huelga el trabajador…",o:["tiene suspendido el contrato y pierde el derecho al salario","conserva el salario pero pierde la cotización a la Seguridad Social","ve extinguido su contrato si la huelga dura más de cinco días","puede ser sancionado por no acudir al trabajo"],w:"La huelga no extingue la relación ni da lugar a sanción, salvo falta laboral.",r:"Suspensión + sin salario.",s:"6.4.2"},
+{q:"Según la unidad, ¿cuál de estas huelgas se ha admitido?",o:["La huelga general convocada contra medidas laborales adoptadas por el Gobierno","La huelga estrictamente política","La huelga de solidaridad que no afecta al interés profesional de quienes la promueven","La huelga para alterar el convenio colectivo vigente"],w:"Las reivindicaciones deben ser laborales.",r:"Huelga general contra medidas laborales: admitida.",s:"6.4.2"},
+{q:"¿Cómo llama la unidad a la huelga en la que se paralizan sucesivamente los distintos departamentos de la empresa?",o:["Rotatoria","Estratégica o tapón","De celo","A la japonesa"],w:"La de celo ralentiza el trabajo; la japonesa aumenta el stock.",r:"Rotatoria.",s:"6.4.2"},
+{q:"¿Cuál de estas NO es una de las causas que permiten el cierre patronal (artículo 12 del Real Decreto-ley 17/1977)?",o:["Las pérdidas económicas que la huelga cause a la empresa","El notorio peligro de violencia para las personas o de daños graves para las cosas","La ocupación ilegal del centro de trabajo o el peligro cierto de que se produzca","Que la inasistencia o las irregularidades impidan gravemente la producción"],w:"El cierre no puede usarse para abortar una huelga (sentencia 11/1981).",r:"Pérdidas: no es causa.",s:"6.4.2"},
+{q:"¿En qué situaciones pueden suspenderse el derecho de huelga y el cierre patronal, según el artículo 55.1?",o:["En el estado de excepción o de sitio","En el estado de alarma, de excepción o de sitio","Solo en el estado de sitio","Por decreto-ley del Gobierno"],w:"En el estado de alarma cabe intervenir empresas y movilizar al personal, pero no suspender.",r:"Excepción o sitio.",s:"6.4.2"},
+/* 6.5 Artículo 29 */
+{q:"Según el artículo 29.1, el derecho de petición se ejerce…",o:["de forma individual y colectiva, por escrito","solo de forma individual y por escrito ante las Cámaras o el Defensor del Pueblo","de forma oral o escrita","solo de forma colectiva"],w:"En la forma y con los efectos que determine la ley.",r:"Individual y colectiva, por escrito.",s:"6.5"},
+{q:"¿Cómo pueden ejercer el derecho de petición los miembros de las Fuerzas o Institutos armados?",o:["Solo individualmente y con arreglo a su legislación específica","Individual y colectivamente, igual que los demás ciudadanos, sin ninguna especialidad","No pueden ejercerlo","Solo a través de su mando"],w:"Artículo 29.2.",r:"Solo individualmente.",s:"6.5"},
+{q:"¿Por qué norma se reguló el derecho de petición hasta 2001?",o:["Por la Ley 92/1960, de 22 de diciembre","Por la Ley Orgánica 4/1981, de 1 de junio, de los estados de alarma, excepción y sitio","Por la Ley 30/1992","No tuvo regulación"],w:"Una ley preconstitucional.",r:"Ley 92/1960.",s:"6.5"},
+{q:"Según la unidad, ¿a quién reconoce la Constitución el derecho de petición?",o:["Solo a los españoles, aunque la ley puede extenderlo a los extranjeros","A toda persona natural o jurídica, prescindiendo de su nacionalidad","Solo a las personas jurídicas inscritas en un registro público de asociaciones o fundaciones","Solo a los mayores de edad"],w:"Es la Ley Orgánica 4/2001 (artículo 1) la que lo extiende a toda persona.",r:"Constitución: españoles; ley: todos.",s:"6.5.1"},
+{q:"Según el Tribunal Constitucional, el contenido del derecho de petición supone…",o:["poder hacer peticiones, pero nunca que lo solicitado deba ser necesariamente aceptado","que la Administración está obligada a conceder lo que se le pide si es lícito","el derecho a obtener una indemnización","el derecho a una resolución judicial"],w:"La institución debe revisarlo y motivar la negativa.",r:"No obliga a aceptar.",s:"6.5.1"},
+{q:"Según el artículo 77, las peticiones ante las Cámaras…",o:["se presentan siempre por escrito y está prohibida la presentación directa por manifestaciones","pueden presentarse oralmente en el Pleno por un representante de los peticionarios","solo pueden ser colectivas","las tramita el Defensor del Pueblo"],w:"Las Cámaras pueden remitirlas al Gobierno, que debe explicarse si lo exigen.",r:"Escrito; prohibida la presentación en manifestación.",s:"6.5.1"},
+{q:"¿Qué estructura tiene la Ley Orgánica 4/2001, según la unidad?",o:["Doce artículos, tres disposiciones adicionales, una derogatoria y una final","Veinte artículos y dos disposiciones transitorias","Doce artículos y ninguna disposición adicional","Nueve artículos, una adicional y una final"],w:"La unidad lo usa para explicar que ocupa un lugar secundario.",r:"12 + 3 + 1 + 1.",s:"6.5.3"},
+{q:"Según la unidad, ¿cuál es hoy el instrumento fundamental para proteger los derechos subjetivos e intereses legítimos?",o:["La tutela judicial efectiva del artículo 24","El derecho de petición del artículo 29","La iniciativa legislativa popular, por las 500.000 firmas que permiten llevar la queja al Congreso","El Defensor del Pueblo"],w:"El derecho de petición tiene carácter residual.",r:"Artículo 24.",s:"6.5.3"},
+/* 6.6 Tribunal Constitucional */
+{q:"¿Qué ley orgánica regula el Tribunal Constitucional?",o:["La Ley Orgánica 2/1979, de 3 de octubre","La Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial","La Ley Orgánica 1/1979, de 26 de septiembre","La Ley Orgánica 3/1981, de 6 de abril"],w:"La 6/1985 es la del Poder Judicial; la 3/1981, la del Defensor del Pueblo.",r:"2/1979.",s:"6.6.1"},
+{q:"Según el artículo 1 de su ley orgánica, el Tribunal Constitucional…",o:["es independiente de los demás órganos constitucionales y está sometido solo a la Constitución y a su ley orgánica","forma parte del poder judicial y está sometido al Consejo General del Poder Judicial","es un órgano del Congreso de los Diputados","está sometido a la Constitución y a los tratados internacionales"],w:"Es el intérprete supremo de la Constitución.",r:"Independiente; sometido a Constitución y ley orgánica.",s:"6.6.1"},
+{q:"¿En qué título de la Constitución se regula el Tribunal Constitucional?",o:["En el título noveno","En el título sexto, «Del Poder Judicial»","En el título quinto","En el título décimo"],w:"Por eso no pertenece al poder judicial.",r:"Título IX.",s:"6.6.1"},
+{q:"¿En qué modelo de justicia constitucional encaja el Tribunal Constitucional español?",o:["En el modelo europeo de justicia constitucional concentrada","En el modelo difuso norteamericano, en el que cualquier juez inaplica la ley inconstitucional","En el modelo político de control parlamentario","En un modelo mixto sin órgano especializado"],w:"Un órgano al que se encomienda exclusivamente esa función.",r:"Concentrado.",s:"6.6.1"},
+{q:"¿Cómo se llamaba el primer tribunal constitucional de España, creado por la Constitución de 1931?",o:["Tribunal de Garantías Constitucionales","Tribunal Supremo de Justicia Constitucional","Consejo de Estado","Tribunal de Amparo"],w:"Conocía de la inconstitucionalidad de las leyes y del amparo.",r:"Tribunal de Garantías Constitucionales.",s:"6.6.1"},
+{q:"¿Cuántos magistrados del Tribunal Constitucional se nombran a propuesta del Gobierno?",o:["Dos","Cuatro","Tres","Ninguno"],w:"Cuatro el Congreso, cuatro el Senado, dos el Gobierno y dos el Consejo General del Poder Judicial.",r:"Gobierno: 2.",s:"6.6.2"},
+{q:"¿Qué mayoría se exige al Congreso y al Senado para proponer magistrados del Tribunal Constitucional?",o:["Tres quintos de sus miembros","Dos tercios de los presentes en la votación","Mayoría absoluta","Mayoría simple"],w:"Artículo 159.1.",r:"3/5.",s:"6.6.2"},
+{q:"¿Cuál es la duración del mandato de los magistrados del Tribunal Constitucional?",o:["Nueve años, con renovación por terceras partes cada tres","Doce años, con renovación por mitades cada seis","Seis años, con renovación por mitades cada tres","Cinco años, sin renovación parcial"],w:"Artículo 159.3.",r:"9 años; tercios cada 3.",s:"6.6.2"},
+{q:"¿Quién nombra a los magistrados del Tribunal Constitucional?",o:["El Rey","El presidente del Gobierno, a propuesta de las Cámaras y del Consejo General del Poder Judicial","El Congreso de los Diputados","El Consejo General del Poder Judicial"],w:"Los proponen Congreso, Senado, Gobierno y Consejo General del Poder Judicial.",r:"Nombra el Rey.",s:"6.6.2"},
+{q:"¿Cuántos años de ejercicio profesional exige el artículo 159.2 a los magistrados del Tribunal Constitucional?",o:["Más de quince","Más de diez","Más de veinte","Más de doce"],w:"La unidad no lo menciona, pero está en el artículo enlazado.",r:"15 años.",s:"6.6.2"},
+{q:"¿Cuál de estas actividades NO es incompatible con la condición de magistrado del Tribunal Constitucional según el artículo 159.4?",o:["La mera afiliación a un partido político, sin funciones directivas","Todo mandato representativo","El ejercicio de las carreras judicial y fiscal","Cualquier actividad profesional o mercantil"],w:"Lo incompatible son las funciones directivas en partidos o sindicatos y el empleo a su servicio.",r:"Afiliación simple: no incompatible.",s:"6.6.2"},
+{q:"¿Por cuánto tiempo se elige al presidente del Tribunal Constitucional?",o:["Tres años, con posibilidad de una sola reelección","Nueve años, coincidiendo con su mandato de magistrado","Cinco años, sin reelección","Tres años, con reelecciones ilimitadas"],w:"Artículo 160 de la Constitución y artículo 9 de su ley orgánica.",r:"3 años + una reelección.",s:"6.6.3"},
+{q:"¿Quién elige al presidente del Tribunal Constitucional?",o:["El pleno del Tribunal, por votación secreta","El Congreso de los Diputados por mayoría de tres quintos","El Consejo General del Poder Judicial","El Gobierno"],w:"Luego lo nombra el Rey.",r:"Pleno, votación secreta.",s:"6.6.3"},
+{q:"¿Cuál de estas funciones corresponde al presidente del Tribunal Constitucional según el artículo 15 de su ley orgánica?",o:["Comunicar las vacantes a las Cámaras, al Gobierno o al Consejo General del Poder Judicial","Proponer al Rey el nombramiento de los magistrados que deban sustituir a los salientes","Presidir la Sala Segunda","Admitir a trámite los recursos de amparo"],w:"La Sala Segunda la preside el vicepresidente; la admisión, las secciones.",r:"Comunica vacantes.",s:"6.6.3"},
+{q:"¿Quién preside la Sala Segunda del Tribunal Constitucional?",o:["El vicepresidente","El presidente del Tribunal","El magistrado más antiguo","El magistrado de mayor edad"],w:"La Sala Primera la preside el presidente.",r:"Sala Segunda: vicepresidente.",s:"6.6.3"},
+{q:"¿Cuántos magistrados forman cada sección del Tribunal Constitucional?",o:["Tres","Seis","Cuatro","Dos"],w:"Cada sala (seis) se divide en dos secciones de tres.",r:"Sección: 3.",s:"6.6.3"},
+{q:"Si faltan el presidente y el vicepresidente, ¿quién preside el pleno?",o:["El magistrado más antiguo en el cargo y, a igual antigüedad, el de mayor edad","El magistrado de mayor edad, sin atender a su antigüedad en el cargo","El magistrado de menor edad","El magistrado propuesto por el Gobierno"],w:"Artículo 6 de la ley orgánica.",r:"Más antiguo; luego mayor edad.",s:"6.6.3"},
+{q:"¿Qué quórum exige el artículo 14 de la ley orgánica para que el pleno adopte acuerdos?",o:["Dos tercios de sus miembros","Mayoría absoluta de sus miembros, que es de siete magistrados","Tres quintos","La totalidad de sus miembros"],w:"Las secciones: dos miembros, o los tres si hay discrepancia.",r:"2/3.",s:"6.6.3"},
+{q:"En caso de empate en una votación del Tribunal Constitucional…",o:["decide el voto del presidente","se repite la votación hasta que haya mayoría","se entiende desestimado el recurso","decide el magistrado más antiguo"],w:"La regla general es la mayoría.",r:"Voto de calidad del presidente.",s:"6.6.3"},
+{q:"¿Cómo se denomina la decisión del Tribunal Constitucional en el control previo de tratados internacionales?",o:["Declaración","Sentencia","Auto","Dictamen"],w:"La forma habitual de concluir los procesos es la sentencia.",r:"Declaración.",s:"6.6.3"},
+{q:"Según el artículo 164, las sentencias del Tribunal Constitucional tienen valor de cosa juzgada…",o:["a partir del día siguiente de su publicación","desde su notificación a las partes, aunque todavía no se hayan publicado en el Boletín Oficial del Estado","desde que se dictan","a los veinte días de su publicación"],w:"Se publican en el Boletín Oficial del Estado con los votos particulares.",r:"Día siguiente a la publicación.",s:"6.6.3"},
+{q:"¿En qué plazo pueden pedir las partes la aclaración de una sentencia del Tribunal Constitucional?",o:["Dos días desde su notificación","Diez días desde su publicación","Tres días desde su notificación","Veinte días desde su publicación"],w:"Artículos 86 y 93.1 de su ley orgánica.",r:"Aclaración: 2 días.",s:"6.6.3"},
+{q:"¿Quién puede iniciar el control previo de constitucionalidad de un tratado internacional, según la unidad?",o:["El Gobierno, el Congreso o el Senado","Cincuenta diputados o cincuenta senadores, igual que el recurso de inconstitucionalidad","El Defensor del Pueblo","Cualquier juez"],w:"Artículo 95.2 de la Constitución.",r:"Gobierno, Congreso o Senado.",s:"6.6.4"},
+{q:"¿Quién promueve el conflicto en defensa de la autonomía local?",o:["Los municipios y las provincias","Las comunidades autónomas frente al Estado","El Defensor del Pueblo","Las diputaciones forales exclusivamente"],w:"Frente a leyes o normas con rango de ley que lesionen la autonomía local.",r:"Municipios y provincias.",s:"6.6.4"},
+/* Sesión de clase y repaso */
+{q:"Repaso UD5. Según la sentencia 148/2021 que se vio en clase, las restricciones de circulación del primer estado de alarma…",o:["equivalían a una suspensión del artículo 19, que no cabe en el estado de alarma","eran una limitación proporcionada del artículo 19, plenamente amparada por el estado de alarma","afectaban solo al artículo 21","eran constitucionales por la urgencia sanitaria"],w:"Sentencia 148/2021, de 14 de julio.",r:"148/2021: suspensión encubierta.",s:"UD5"},
+{q:"Repaso UD5. ¿Cuál es el plazo de comunicación previa de una manifestación ordinaria?",o:["Entre diez y treinta días naturales","Entre cinco y quince días hábiles","Veinticuatro horas","Setenta y dos horas"],w:"Veinticuatro horas solo si hay urgencia.",r:"10 a 30 días naturales.",s:"UD5"},
+{q:"Repaso UD4. ¿Cuál es el plazo máximo de la detención preventiva del artículo 17.2?",o:["Setenta y dos horas","Cuarenta y ocho horas","Veinticuatro horas","Cinco días"],w:"El detenido debe ser puesto en libertad o a disposición judicial.",r:"72 horas.",s:"UD4"},
+{q:"Repaso UD3. ¿Qué derechos protege el recurso de amparo según el artículo 53.2?",o:["Los del artículo 14, la sección primera del capítulo segundo y la objeción de conciencia del 30","Todos los del título primero, incluidos los principios rectores del capítulo tercero","Solo los de la sección primera, porque el artículo 14 y la objeción de conciencia tienen otra vía","Los de los artículos 14 a 38"],w:"El derecho de petición del 29 está en la sección primera: tiene amparo.",r:"14 + 15 a 29 + 30.2.",s:"UD3"},
+{q:"Repaso UD3. ¿Cuántos diputados pueden interponer un recurso de inconstitucionalidad?",o:["Cincuenta","Cien","Treinta y cinco","Una quinta parte de la Cámara"],w:"También cincuenta senadores (artículo 162.1.a).",r:"50.",s:"UD3"},
+{q:"Repaso UD2. ¿Qué mayoría exige una ley orgánica?",o:["Mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto","Tres quintos de ambas Cámaras","Mayoría simple del Congreso","Dos tercios del Senado"],w:"Artículo 81.2.",r:"Absoluta del Congreso.",s:"UD2"},
+{q:"Repaso UD1. ¿Qué valores superiores enumera el artículo 1.1?",o:["Libertad, justicia, igualdad y pluralismo político","Libertad, igualdad, fraternidad y solidaridad","Dignidad, libertad, igualdad y seguridad","Justicia, legalidad, seguridad y jerarquía"],w:"La seguridad jurídica es un principio del 9.3.",r:"Cuatro valores.",s:"UD1"}
+];
+var ARTS={
+"24":"Artículo 24 de la Constitución: «1. Todas las personas tienen derecho a obtener la tutela efectiva de los jueces y tribunales en el ejercicio de sus derechos e intereses legítimos, sin que, en ningún caso, pueda producirse indefensión. 2. Asimismo, todos tienen derecho al Juez ordinario predeterminado por la ley, a la defensa y a la asistencia de letrado, a ser informados de la acusación formulada contra ellos, a un proceso público sin dilaciones indebidas y con todas las garantías, a utilizar los medios de prueba pertinentes para su defensa, a no declarar contra sí mismos, a no confesarse culpables y a la presunción de inocencia. La ley regulará los casos en que, por razón de parentesco o de secreto profesional, no se estará obligado a declarar sobre hechos presuntamente delictivos.»",
+"25":"Artículo 25 de la Constitución: «1. Nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa, según la legislación vigente en aquel momento. 2. Las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia la reeducación y reinserción social y no podrán consistir en trabajos forzados. El condenado a pena de prisión que estuviere cumpliendo la misma gozará de los derechos fundamentales de este Capítulo, a excepción de los que se vean expresamente limitados por el contenido del fallo condenatorio, el sentido de la pena y la ley penitenciaria. En todo caso, tendrá derecho a un trabajo remunerado y a los beneficios correspondientes de la Seguridad Social, así como al acceso a la cultura y al desarrollo integral de su personalidad. 3. La Administración civil no podrá imponer sanciones que, directa o subsidiariamente, impliquen privación de libertad.»",
+"26":"Artículo 26 de la Constitución: «Se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales.»",
+"27":"Artículo 27 de la Constitución: «1. Todos tienen el derecho a la educación. Se reconoce la libertad de enseñanza. 2. La educación tendrá por objeto el pleno desarrollo de la personalidad humana en el respeto a los principios democráticos de convivencia y a los derechos y libertades fundamentales. 3. Los poderes públicos garantizan el derecho que asiste a los padres para que sus hijos reciban la formación religiosa y moral que esté de acuerdo con sus propias convicciones. 4. La enseñanza básica es obligatoria y gratuita. 5. Los poderes públicos garantizan el derecho de todos a la educación, mediante una programación general de la enseñanza, con participación efectiva de todos los sectores afectados y la creación de centros docentes. 6. Se reconoce a las personas físicas y jurídicas la libertad de creación de centros docentes, dentro del respeto a los principios constitucionales. 7. Los profesores, los padres y, en su caso, los alumnos intervendrán en el control y gestión de todos los centros sostenidos por la Administración con fondos públicos, en los términos que la ley establezca. 8. Los poderes públicos inspeccionarán y homologarán el sistema educativo para garantizar el cumplimiento de las leyes. 9. Los poderes públicos ayudarán a los centros docentes que reúnan los requisitos que la ley establezca. 10. Se reconoce la autonomía de las Universidades, en los términos que la ley establezca.»",
+"28":"Artículo 28 de la Constitución: «1. Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato. 2. Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.»",
+"29":"Artículo 29 de la Constitución: «1. Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley. 2. Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en su legislación específica.»",
+"159":"Artículo 159 de la Constitución: «1. El Tribunal Constitucional se compone de 12 miembros nombrados por el Rey; de ellos, cuatro a propuesta del Congreso por mayoría de tres quintos de sus miembros; cuatro a propuesta del Senado, con idéntica mayoría; dos a propuesta del Gobierno, y dos a propuesta del Consejo General del Poder Judicial. 2. Los miembros del Tribunal Constitucional deberán ser nombrados entre Magistrados y Fiscales, Profesores de Universidad, funcionarios públicos y Abogados, todos ellos juristas de reconocida competencia con más de quince años de ejercicio profesional. 3. Los miembros del Tribunal Constitucional serán designados por un período de nueve años y se renovarán por terceras partes cada tres. 4. La condición de miembro del Tribunal Constitucional es incompatible: con todo mandato representativo; con los cargos políticos o administrativos; con el desempeño de funciones directivas en un partido político o en un sindicato y con el empleo al servicio de los mismos; con el ejercicio de las carreras judicial y fiscal, y con cualquier actividad profesional o mercantil. En lo demás los miembros del Tribunal Constitucional tendrán las incompatibilidades propias de los miembros del poder judicial. 5. Los miembros del Tribunal Constitucional serán independientes e inamovibles en el ejercicio de su mandato.»",
+"160":"Artículo 160 de la Constitución: «El Presidente del Tribunal Constitucional será nombrado entre sus miembros por el Rey, a propuesta del mismo Tribunal en pleno y por un período de tres años.»",
+"164":"Artículo 164.1 de la Constitución: «Las sentencias del Tribunal Constitucional se publicarán en el boletín oficial del Estado con los votos particulares, si los hubiere. Tienen el valor de cosa juzgada a partir del día siguiente de su publicación y no cabe recurso alguno contra ellas. Las que declaren la inconstitucionalidad de una ley o de una norma con fuerza de ley y todas las que no se limiten a la estimación subjetiva de un derecho, tienen plenos efectos frente a todos.»",
+"LTC 1":"Artículo 1 de la Ley Orgánica 2/1979, del Tribunal Constitucional: «Uno. El Tribunal Constitucional, como intérprete supremo de la Constitución, es independiente de los demás órganos constitucionales y está sometido sólo a la Constitución y a la presente Ley Orgánica. Dos. Es único en su orden y extiende su jurisdicción a todo el territorio nacional.»",
+"LLS 3":"Artículo 3 de la Ley Orgánica 11/1985, de Libertad Sindical: «1. No obstante lo dispuesto en el artículo 1.2, los trabajadores por cuenta propia que no tengan trabajadores a su servicio, los trabajadores en paro y los que hayan cesado en su actividad laboral, como consecuencia de su incapacidad o jubilación, podrán afiliarse a las organizaciones sindicales constituidas con arreglo a lo expuesto en la presente Ley, pero no fundar sindicatos que tengan precisamente por objeto la tutela de sus intereses singulares, sin perjuicio de su capacidad para constituir asociaciones al amparo de la legislación específica. 2. Quienes ostenten cargos directivos o de representación en el sindicato en que estén afiliados no podrán desempeñar, simultáneamente, en las Administraciones públicas cargos de libre designación de categoría de Director general o asimilados, así como cualquier otro de rango superior.»",
+"RDL 6":"Artículo 6 del Real Decreto-ley 17/1977, de 4 de marzo: «1. El ejercicio del derecho de huelga no extingue la relación de trabajo, ni puede dar lugar a sanción alguna, salvo que el trabajador, durante la misma, incurriera en falta laboral. 2. Durante la huelga se entenderá suspendido el contrato de trabajo y el trabajador no tendrá derecho al salario.»"
+};
+var ARTLABEL={"LTC 1":"Ley Orgánica 2/1979, artículo 1","LLS 3":"Ley Orgánica 11/1985, artículo 3","RDL 6":"Real Decreto-ley 17/1977, artículo 6.1 y 6.2"};
+var LIT=[
+{k:"24",s:"…obtener la tutela efectiva de los jueces y tribunales en el ejercicio de sus derechos e intereses legítimos, sin que, en ningún caso, pueda producirse ___.",a:["indefension"]},
+{k:"24",s:"Asimismo, todos tienen derecho al Juez ordinario ___ por la ley…",a:["predeterminado"]},
+{k:"24",s:"…a un proceso público sin dilaciones ___ y con todas las garantías…",a:["indebidas"]},
+{k:"24",s:"…a no declarar contra sí mismos, a no confesarse culpables y a la presunción de ___.",a:["inocencia"]},
+{k:"24",s:"La ley regulará los casos en que, por razón de parentesco o de secreto ___, no se estará obligado a declarar…",a:["profesional"]},
+{k:"25",s:"Nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción ___…",a:["administrativa"]},
+{k:"25",s:"…estarán orientadas hacia la reeducación y ___ social y no podrán consistir en trabajos forzados.",a:["reinsercion"]},
+{k:"25",s:"…y no podrán consistir en trabajos ___.",a:["forzados"]},
+{k:"25",s:"En todo caso, tendrá derecho a un trabajo ___ y a los beneficios correspondientes de la Seguridad Social…",a:["remunerado"]},
+{k:"25",s:"La Administración ___ no podrá imponer sanciones que, directa o subsidiariamente, impliquen privación de libertad.",a:["civil"]},
+{k:"26",s:"Se prohíben los Tribunales de ___ en el ámbito de la Administración civil y de las organizaciones profesionales.",a:["honor"]},
+{k:"27",s:"Todos tienen el derecho a la educación. Se reconoce la libertad de ___.",a:["ensenanza"]},
+{k:"27",s:"…para que sus hijos reciban la formación religiosa y ___ que esté de acuerdo con sus propias convicciones.",a:["moral"]},
+{k:"27",s:"La enseñanza básica es obligatoria y ___.",a:["gratuita"]},
+{k:"27",s:"…mediante una ___ general de la enseñanza, con participación efectiva de todos los sectores afectados…",a:["programacion"]},
+{k:"27",s:"Los poderes públicos inspeccionarán y ___ el sistema educativo para garantizar el cumplimiento de las leyes.",a:["homologaran"]},
+{k:"27",s:"Se reconoce la ___ de las Universidades, en los términos que la ley establezca.",a:["autonomia"]},
+{k:"28",s:"Todos tienen derecho a ___ libremente.",a:["sindicarse"]},
+{k:"28",s:"…y regulará las ___ de su ejercicio para los funcionarios públicos.",a:["peculiaridades"]},
+{k:"28",s:"Nadie podrá ser ___ a afiliarse a un sindicato.",a:["obligado"]},
+{k:"28",s:"…establecerá las garantías precisas para asegurar el mantenimiento de los servicios ___ de la comunidad.",a:["esenciales"]},
+{k:"29",s:"Todos los españoles tendrán el derecho de petición individual y colectiva, por ___…",a:["escrito"]},
+{k:"29",s:"…podrán ejercer este derecho sólo ___ y con arreglo a lo dispuesto en su legislación específica.",a:["individualmente"]},
+{k:"159",s:"…cuatro a propuesta del Congreso por mayoría de tres ___ de sus miembros…",a:["quintos"]},
+{k:"159",s:"…todos ellos juristas de reconocida competencia con más de ___ años de ejercicio profesional.",a:["quince","15"]},
+{k:"159",s:"…serán designados por un período de ___ años y se renovarán por terceras partes cada tres.",a:["nueve","9"]},
+{k:"159",s:"Los miembros del Tribunal Constitucional serán independientes e ___ en el ejercicio de su mandato.",a:["inamovibles"]},
+{k:"160",s:"El Presidente del Tribunal Constitucional será nombrado entre sus miembros por el ___, a propuesta del mismo Tribunal en pleno…",a:["rey"]},
+{k:"164",s:"Tienen el valor de cosa ___ a partir del día siguiente de su publicación…",a:["juzgada"]},
+{k:"LTC 1",s:"El Tribunal Constitucional, como intérprete ___ de la Constitución, es independiente de los demás órganos constitucionales…",a:["supremo"]},
+{k:"LTC 1",s:"Es único en su ___ y extiende su jurisdicción a todo el territorio nacional.",a:["orden"]},
+{k:"LLS 3",s:"Quienes ostenten cargos ___ o de representación en el sindicato en que estén afiliados…",a:["directivos"]},
+{k:"RDL 6",s:"Durante la huelga se entenderá ___ el contrato de trabajo y el trabajador no tendrá derecho al salario.",a:["suspendido"]}
+];
+var CONC=[
+{t:"Tutela judicial efectiva",d:"Derecho a acceder a la jurisdicción y a obtener una resolución fundada en derecho (artículo 24.1)."},
+{t:"Indefensión",d:"Vulneración de la tutela judicial que causa un perjuicio real en los intereses del afectado."},
+{t:"Juez ordinario predeterminado por la ley",d:"Exige que el órgano jurisdiccional haya sido creado previamente por ley."},
+{t:"Tribunales ad hoc",d:"Tribunales creados para materias concretas, normalmente temporales (ejemplo de la unidad: Núremberg)."},
+{t:"Tribunales de Honor",d:"Los que prohíbe el artículo 26 en la Administración civil y las organizaciones profesionales."},
+{t:"Presunción de inocencia",d:"No se puede condenar sin prueba de cargo suficiente, obtenida legalmente, directa o indiciaria."},
+{t:"Principio de legalidad penal",d:"No hay delito, falta o infracción ni pena sin ley previa que lo determine de forma suficiente (25.1)."},
+{t:"Relación de sujeción especial",d:"La que une al interno con la Administración penitenciaria y permite reducir algunos derechos."},
+{t:"Reinserción social",d:"Principal objetivo de la política penitenciaria (25.2 y artículo 1 de la Ley Orgánica 1/1979)."},
+{t:"Derecho a la educación",d:"Derecho de contenido prestacional para nacionales y extranjeros (27.1 y 27.5)."},
+{t:"Libertad de enseñanza",d:"Crear centros, libertad de cátedra y elección de la formación religiosa y moral por los padres."},
+{t:"Enseñanza básica",d:"Obligatoria y gratuita: primaria, secundaria obligatoria y ciclos formativos de grado básico."},
+{t:"Home schooling",d:"Enseñanza en casa por los padres; no escolarizar incumple un deber legal (sentencia 133/2010)."},
+{t:"Ideario del centro",d:"Orientación que el titular fija al crear un centro docente, en consonancia con el artículo 16."},
+{t:"Centros concertados",d:"Privados sostenidos con fondos públicos; en ellos intervienen profesores, padres y alumnos (27.7)."},
+{t:"Autonomía universitaria",d:"Derecho fundamental para el Tribunal; garantía institucional para la unidad (27.10)."},
+{t:"Libertad sindical positiva",d:"Sindicarse, fundar sindicatos, afiliarse al elegido y formar confederaciones."},
+{t:"Libertad sindical negativa",d:"Nadie puede ser obligado a afiliarse a un sindicato (28.1)."},
+{t:"Sindicato",d:"Asociación que defiende y promociona los intereses de los trabajadores en sus condiciones de trabajo."},
+{t:"Sindicato más representativo",d:"A nivel estatal, el que obtiene al menos el 10 % de delegados y miembros de comités."},
+{t:"Sección sindical",d:"Grupo formado por todos los afiliados de un sindicato en una empresa."},
+{t:"Huelga",d:"Suspensión del contrato a iniciativa del trabajador, que pierde el salario mientras dura."},
+{t:"Servicios mínimos",d:"Los que garantizan los servicios esenciales; sin acuerdo, los fija la autoridad gubernativa."},
+{t:"Piquetes informativos",d:"Recaudan fondos y hacen publicidad para lograr adhesiones, sin poder obligar a nadie."},
+{t:"Huelga de solidaridad",d:"La convocada en defensa de un interés ajeno a la relación contractual; ilegal salvo interés directo."},
+{t:"Huelga de celo",d:"Ralentiza el trabajo haciendo las tareas de forma minuciosa."},
+{t:"Huelga estratégica o tapón",d:"Paraliza los puestos básicos para que se detengan los sectores dependientes."},
+{t:"Huelga a la japonesa",d:"Aumenta el stock para saturar los almacenes y encarecer el mantenimiento."},
+{t:"Cierre patronal",d:"Facultad del empresario de suspender la actividad en los casos del artículo 12 del Real Decreto-ley 17/1977."},
+{t:"Derecho de petición",d:"Facultad de dirigirse por escrito a los poderes públicos para solicitar alguna acción (29)."},
+{t:"Intérprete supremo de la Constitución",d:"Así define al Tribunal Constitucional el artículo 1 de su ley orgánica."},
+{t:"Control concentrado",d:"Modelo europeo: un único órgano especializado resuelve las cuestiones de constitucionalidad."},
+{t:"Pleno",d:"Todos los magistrados; lo preside el presidente, luego el vicepresidente, luego el más antiguo."},
+{t:"Sección",d:"Tres magistrados; decide sobre la admisibilidad de los recursos."},
+{t:"Declaración",d:"Nombre de la decisión del Tribunal en el control previo de tratados internacionales."},
+{t:"Aclaración",d:"Lo único que cabe pedir frente a una sentencia del Tribunal: en dos días desde la notificación."}
+];
+var CLS_OPTS=["Artículo 24","Artículo 25","Artículo 27","Artículo 28","Artículo 29","Tribunal Constitucional"];
+var CLS=[
+{p:"Un juzgado tarda siete años en resolver un pleito sencillo.",a:"Artículo 24"},
+{p:"Condena basada en una confesión obtenida bajo presión.",a:"Artículo 24"},
+{p:"Se niega asistencia de letrado a un acusado.",a:"Artículo 24"},
+{p:"Multa por una conducta que ninguna norma tipificaba cuando ocurrió.",a:"Artículo 25"},
+{p:"Un ayuntamiento impone un arresto de un día como sanción.",a:"Artículo 25"},
+{p:"Un interno reclama acceso a actividades culturales en prisión.",a:"Artículo 25"},
+{p:"Unos padres deciden no escolarizar a su hija de ocho años.",a:"Artículo 27"},
+{p:"Una cooperativa crea un colegio con ideario propio.",a:"Artículo 27"},
+{p:"La asociación de madres y padres participa en el consejo escolar de un concertado.",a:"Artículo 27"},
+{p:"Una universidad aprueba sus propios estatutos.",a:"Artículo 27"},
+{p:"Un empleado se niega a afiliarse al sindicato que le propone su jefe.",a:"Artículo 28"},
+{p:"El comité de empresa convoca huelga con cinco días de preaviso.",a:"Artículo 28"},
+{p:"La autoridad fija servicios mínimos en el transporte durante una huelga.",a:"Artículo 28"},
+{p:"Un jubilado se afilia a un sindicato.",a:"Artículo 28"},
+{p:"Un grupo de vecinos pide por escrito al ayuntamiento que instale un semáforo.",a:"Artículo 29"},
+{p:"Un soldado presenta una petición individual a su ministerio.",a:"Artículo 29"},
+{p:"Cincuenta diputados recurren una ley recién publicada.",a:"Tribunal Constitucional"},
+{p:"El Gobierno pide examinar un tratado antes de ratificarlo.",a:"Tribunal Constitucional"},
+{p:"Un municipio defiende su autonomía frente a una ley autonómica.",a:"Tribunal Constitucional"},
+{p:"El pleno elige presidente en votación secreta.",a:"Tribunal Constitucional"}
+];
+var VF=[
+{p:"El artículo 26 de la Constitución prohíbe los tribunales de excepción.",v:false,w:"Falso. El 26 prohíbe los Tribunales de Honor; los de excepción, el 117.6. La unidad los confunde."},
+{p:"Las personas jurídicas son titulares del derecho a la tutela judicial efectiva.",v:true,w:"Verdadero. «Todas las personas»: físicas y jurídicas."},
+{p:"La presunción de inocencia solo puede destruirse con prueba directa.",v:false,w:"Falso. Cabe prueba de cargo basada en indicios."},
+{p:"Según la unidad, el artículo 25.2 contiene un derecho fundamental a la reinserción.",v:false,w:"Falso. Es un mandato al legislador penitenciario."},
+{p:"La Administración militar no está afectada por la prohibición del artículo 25.3.",v:true,w:"Verdadero. La prohibición es para la Administración civil."},
+{p:"El principio de legalidad penal exige siempre ley orgánica.",v:false,w:"Falso. Solo cuando afecta a la libertad personal; en lo demás basta una norma con rango de ley."},
+{p:"Los extranjeros tienen derecho a la educación en condiciones de igualdad.",v:true,w:"Verdadero. «Todos» incluye a nacionales y extranjeros."},
+{p:"El derecho de creación de centros docentes incluye el derecho a subvenciones.",v:false,w:"Falso. La unidad lo excluye expresamente."},
+{p:"La sentencia 133/2010 considera legítima la enseñanza en casa como ejercicio del 27.3.",v:false,w:"Falso. No escolarizar supone incumplir un deber legal."},
+{p:"La autonomía universitaria se regula en la Ley Orgánica 2/2023.",v:true,w:"Verdadero. Del Sistema Universitario, de 22 de marzo."},
+{p:"Los funcionarios públicos no pueden afiliarse a sindicatos.",v:false,w:"Falso. Sí pueden; la ley solo modula su ejercicio."},
+{p:"Los jueces, magistrados y fiscales en activo no pueden pertenecer a sindicatos.",v:true,w:"Verdadero. Artículo 127.1 de la Constitución y artículo 1 de la Ley Orgánica 11/1985."},
+{p:"Para pertenecer a un sindicato es imprescindible estar trabajando.",v:false,w:"Falso. Lo dice el recuadro «Recuerda»: parados y jubilados pueden afiliarse."},
+{p:"Fundar un sindicato requiere autorización administrativa previa.",v:false,w:"Falso. Solo el depósito de los estatutos."},
+{p:"La huelga está regulada por una ley orgánica.",v:false,w:"Falso. Por el Real Decreto-ley 17/1977: es el único derecho fundamental sin ley orgánica."},
+{p:"Un solo trabajador puede ejercer el derecho de huelga.",v:false,w:"Falso. Es de ejercicio colectivo."},
+{p:"La huelga en un servicio público exige diez días de preaviso.",v:true,w:"Verdadero. Cinco días con carácter general."},
+{p:"Las huelgas de solidaridad son siempre ilegales.",v:false,w:"Falso. Son legales si afectan directamente al interés profesional de quienes las promueven."},
+{p:"El cierre patronal puede utilizarse para abortar una huelga.",v:false,w:"Falso. La sentencia 11/1981 lo impide."},
+{p:"El estado de alarma permite suspender el derecho de huelga.",v:false,w:"Falso. Solo el de excepción o de sitio (55.1)."},
+{p:"Los militares pueden ejercer el derecho de petición de forma colectiva.",v:false,w:"Falso. Solo individualmente (29.2)."},
+{p:"La institución que recibe una petición está obligada a concederla.",v:false,w:"Falso. Debe revisarla y motivar la negativa."},
+{p:"El Tribunal Constitucional forma parte del poder judicial.",v:false,w:"Falso. Tiene su propio título, el noveno."},
+{p:"El presidente del Tribunal Constitucional preside también la Sala Primera.",v:true,w:"Verdadero. El vicepresidente preside la Segunda."},
+{p:"Contra las sentencias del Tribunal Constitucional cabe recurso de súplica.",v:false,w:"Falso. No cabe recurso alguno; solo pedir aclaración en dos días."},
+{p:"En el control previo de tratados, el Tribunal dicta una declaración.",v:true,w:"Verdadero. No una sentencia."}
+];
+var TASKS={
+ a:{t:"Supuesto 1. Una empresa de autobuses urbanos sufre una huelga convocada por el comité de empresa con doce días de preaviso para pedir subidas salariales. La empresa cierra las cocheras alegando pérdidas, despide a dos conductores por participar y el ayuntamiento no fija servicios mínimos. Explica qué artículos están en juego, qué requisitos de convocatoria y preaviso se aplican, si el cierre y los despidos son lícitos y quién debe fijar los servicios mínimos. Mínimo 150 palabras.",
+  checks:[
+   {re:/28\.2/,t:"Cita el artículo 28.2"},
+   {re:/17\/1977/,t:"Cita el Real Decreto-ley 17/1977"},
+   {re:/(diez d[ií]as|10 d[ií]as)/i,t:"Aplica el preaviso de diez días en servicio público"},
+   {re:/(cierre patronal)/i,t:"Valora el cierre patronal"},
+   {re:/11\/1981/,t:"Cita la sentencia 11/1981"},
+   {re:/(servicios m[ií]nimos|servicios esenciales)/i,t:"Trata los servicios mínimos"},
+   {re:/(autoridad gubernativa)/i,t:"Dice quién fija los servicios mínimos"},
+   {re:/(en conclusi[oó]n|por tanto|en definitiva|concluyo)/i,t:"Conclusión explícita"}
+  ],
+  min:150,
+  m:"Está en juego el derecho de huelga del artículo 28.2, regulado por el Real Decreto-ley 17/1977 tal como lo corrigió la sentencia 11/1981, y las medidas de conflicto colectivo del artículo 37.2.\n\nEl comité de empresa puede convocar la huelga si se reúne al menos el 75 % de los representantes y la aprueba por mayoría simple. Como el transporte urbano es un servicio público, el preaviso debe ser de diez días, no de cinco. Con doce días se cumple el plazo, y la finalidad (subidas salariales) es laboral, así que la huelga es legal.\n\nEl cierre patronal solo cabe por peligro de violencia o daños graves, ocupación ilegal o una inasistencia que impida gravemente producir. Las pérdidas no son causa, y la sentencia 11/1981 impide usar el cierre para abortar una huelga. Los despidos por participar en una huelga legal son nulos, porque la huelga suspende el contrato pero no lo extingue ni permite sancionar, salvo falta laboral.\n\nLos servicios mínimos garantizan los servicios esenciales de la comunidad. Si no hay acuerdo, los fija la autoridad gubernativa competente, no la empresa. Por tanto, la empresa no puede cerrar ni despedir, y el ayuntamiento no puede limitarse a no hacer nada: los servicios mínimos los tiene que fijar la autoridad."},
+ b:{t:"Supuesto 2. El Congreso tiene que proponer cuatro magistrados del Tribunal Constitucional, pero los grupos solo reúnen la mayoría absoluta. Uno de los candidatos es abogado con doce años de ejercicio y otro es secretario general de un sindicato. Explica qué artículo regula la composición, qué mayoría hace falta, qué requisitos y qué incompatibilidades se aplican y quién nombra a los magistrados. Mínimo 150 palabras.",
+  checks:[
+   {re:/159/,t:"Cita el artículo 159"},
+   {re:/(tres quintos|3\/5)/i,t:"Aplica la mayoría de tres quintos"},
+   {re:/(quince a[nñ]os|15 a[nñ]os)/i,t:"Aplica el requisito de quince años"},
+   {re:/(incompatib)/i,t:"Analiza las incompatibilidades"},
+   {re:/(sindicato)/i,t:"Valora el cargo sindical"},
+   {re:/\bRey\b/,t:"Dice quién nombra"},
+   {re:/(nueve a[nñ]os|9 a[nñ]os)/i,t:"Menciona el mandato de nueve años"},
+   {re:/(en conclusi[oó]n|por tanto|en definitiva|concluyo)/i,t:"Conclusión explícita"}
+  ],
+  min:150,
+  m:"La composición del Tribunal Constitucional está en el artículo 159 de la Constitución. Son doce miembros: cuatro a propuesta del Congreso, cuatro del Senado, dos del Gobierno y dos del Consejo General del Poder Judicial.\n\nEl Congreso necesita una mayoría de tres quintos de sus miembros, no la mayoría absoluta. Con la mayoría absoluta no puede proponer a nadie: tendrá que buscar un acuerdo más amplio.\n\nEl artículo 159.2 exige que los magistrados sean juristas de reconocida competencia, elegidos entre magistrados y fiscales, profesores de universidad, funcionarios públicos y abogados, con más de quince años de ejercicio profesional. El abogado con doce años no cumple el requisito.\n\nEl artículo 159.4 declara incompatible la condición de magistrado con el desempeño de funciones directivas en un partido político o en un sindicato. El secretario general podría ser propuesto, pero tendría que dejar el cargo sindical antes de tomar posesión.\n\nLos magistrados los nombra el Rey, para un mandato de nueve años, con renovación por terceras partes cada tres. En conclusión, ninguno de los dos candidatos puede ser nombrado tal como está la situación, y el Congreso necesita los tres quintos."}
+};
+
+(function(){
+"use strict";
+var STORE="ui1-const-ud6-v1";
+function load(){ try{ var r=localStorage.getItem(STORE); return r?JSON.parse(r):{}; }catch(e){ return {}; } }
+function save(d){ try{ localStorage.setItem(STORE, JSON.stringify(d)); }catch(e){} }
+var db=load(); db.examHistory=db.examHistory||[]; db.drafts=db.drafts||{};
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function norm(s){ return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim().replace(/[.,;:!?»«"]+$/,""); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fb(el,ok,html){ el.className="fb show "+(ok?"ok":"ko"); el.innerHTML=html; }
+function hideFb(el){ el.className="fb"; el.innerHTML=""; }
+function fmt(n){ return (Math.round(n*100)/100).toString().replace(".",","); }
+
+var tabs=document.querySelectorAll(".tab");
+tabs.forEach(function(t){ t.addEventListener("click",function(){
+  tabs.forEach(function(x){ x.setAttribute("aria-selected", x===t?"true":"false"); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("on", p.id==="p-"+t.dataset.p); });
+}); });
+
+/* ===== EXAM ===== */
+function letter(it){ return "ABCD".charAt(it.o.indexOf(it.ok)); }
+function explain(it){
+  var h="<b>✓ Respuesta correcta: "+letter(it)+")</b> "+esc(it.ok);
+  h+="<div style='margin-top:8px'><b>Por qué:</b> "+esc(it.w)+"</div>";
+  h+="<div style='margin-top:6px'><b>Recuerda:</b> "+esc(it.r)+"</div>";
+  h+="<div class='es'>Apartado de la unidad: "+esc(it.s)+"</div>";
+  return h;
+}
+var ex=null;
+function renderHistory(){ var h=db.examHistory; $("exam-history").textContent = h.length ? ("Últimas notas: "+h.slice(-5).map(function(x){ return fmt(x.nota); }).join(" / ")+" sobre 10.") : ""; }
+function startExam(pool){
+  var qs=(pool||shuffle(EXAM).slice(0,30)).map(function(it){ return {q:it.q,w:it.w,r:it.r,s:it.s,ok:it.o[0],o:shuffle(it.o),src:it}; });
+  ex={qs:qs,i:0,ok:0,ko:0,blank:0,wrong:[],done:false};
+  $("exam-start").hidden=true; $("exam-end").hidden=true; $("exam-run").hidden=false; showQ();
+}
+function showQ(){
+  if(ex.i>=ex.qs.length){ return endExam(); }
+  var it=ex.qs[ex.i]; ex.done=false;
+  $("exam-bar").style.width=(ex.i/ex.qs.length*100)+"%";
+  $("exam-count").textContent="Pregunta "+(ex.i+1)+" de "+ex.qs.length;
+  $("exam-score").textContent="Puntos: "+fmt(ex.ok-ex.ko*0.33);
+  $("exam-q").innerHTML="<span class='hint' style='display:block;margin:0 0 6px'>Elige UNA respuesta correcta.</span>"+esc(it.q);
+  var box=$("exam-opts"); box.innerHTML="";
+  it.o.forEach(function(op,k){ var b=document.createElement("button"); b.className="opt"; b.dataset.v=op; b.textContent="ABCD".charAt(k)+") "+op; b.addEventListener("click",function(){ answer(op,b); }); box.appendChild(b); });
+  hideFb($("exam-fb")); $("exam-next").disabled=true; $("exam-blank").disabled=false;
+}
+function reveal(){ var it=ex.qs[ex.i]; $("exam-opts").querySelectorAll(".opt").forEach(function(b){ b.disabled=true; if(b.dataset.v===it.ok) b.classList.add("ok"); }); }
+function answer(op,btn){
+  if(ex.done) return; ex.done=true; var it=ex.qs[ex.i]; reveal();
+  if(op===it.ok){ ex.ok++; fb($("exam-fb"),true,explain(it)); } else { ex.ko++; btn.classList.add("ko"); ex.wrong.push(it.src); fb($("exam-fb"),false,explain(it)); }
+  $("exam-next").disabled=false; $("exam-blank").disabled=true; $("exam-next").focus();
+}
+$("exam-blank").addEventListener("click",function(){ if(ex.done) return; ex.done=true; ex.blank++; var it=ex.qs[ex.i]; ex.wrong.push(it.src); reveal(); fb($("exam-fb"),false,"En blanco. "+explain(it)); $("exam-next").disabled=false; $("exam-blank").disabled=true; });
+$("exam-next").addEventListener("click",function(){ ex.i++; showQ(); });
+$("exam-go").addEventListener("click",function(){ startExam(); });
+function endExam(){
+  $("exam-run").hidden=true;
+  var n=ex.qs.length, raw=ex.ok-ex.ko*0.33, nota=Math.max(0,raw)/n*10;
+  if(n===30){ db.examHistory.push({d:Date.now(),nota:Math.round(nota*100)/100}); db.examHistory=db.examHistory.slice(-20); save(db); }
+  var h="<p class='prompt'>Nota: <span class='mark'>"+fmt(nota)+"</span> sobre 10</p>";
+  h+="<div class='stats'><div class='stat'><b>"+ex.ok+"</b><span>aciertos</span></div><div class='stat'><b>"+ex.ko+"</b><span>fallos (−"+fmt(ex.ko*0.33)+")</span></div><div class='stat'><b>"+ex.blank+"</b><span>en blanco</span></div></div>";
+  h+= n===30 ? "<p class='hint'>Mínimo en el examen: 4 sobre 10 en cada parte y 5 de media. Objetivo: 7 o más dos veces seguidas.</p>" : "<p class='hint'>Ronda de repaso: no cuenta en el historial.</p>";
+  if(ex.wrong.length){ h+="<ul class='review'>"+ex.wrong.map(function(w){ return "<li><b>"+esc(w.q)+"</b><br><span class='mark'>"+esc(w.o[0])+"</span>. "+esc(w.w)+"<div class='es'>Recuerda: "+esc(w.r)+"</div></li>"; }).join("")+"</ul>"; }
+  h+="<div class='row'>"+(ex.wrong.length?"<button class='btn' id='exam-retry'>Repetir solo los fallos</button>":"")+"<button class='btn ghost' id='exam-new'>Nuevo test de 30</button></div>";
+  var end=$("exam-end"); end.innerHTML=h; end.hidden=false;
+  var wr=ex.wrong.slice();
+  if($("exam-retry")) $("exam-retry").addEventListener("click",function(){ startExam(shuffle(wr)); });
+  $("exam-new").addEventListener("click",function(){ startExam(); });
+  renderHistory();
+}
+renderHistory();
+
+/* ===== adaptive queue ===== */
+function Queue(items){ this.q=shuffle(items); this.total=items.length; this.mastered=0; this.cur=null; }
+Queue.prototype.next=function(){ this.cur=this.q.shift()||null; return this.cur; };
+Queue.prototype.fail=function(){ var pos=Math.min(3,this.q.length); this.q.splice(pos,0,this.cur); };
+Queue.prototype.pass=function(){ this.mastered++; };
+function bar(id,Q){ $(id).style.width=(Q.mastered/Q.total*100)+"%"; }
+
+/* ===== ARTÍCULOS LITERALES ===== */
+var L=new Queue(LIT), lDone=false;
+function litShow(){
+  var c=L.next(); bar("lit-bar",L); hideFb($("lit-fb"));
+  if(!c){ $("lit-q").innerHTML="<span class='mark'>Completado.</span> Has acertado los "+L.total+" huecos."; $("lit-in").hidden=true; $("lit-check").hidden=true; $("lit-next").textContent="Empezar de nuevo"; $("lit-next").disabled=false; $("lit-count").textContent=""; $("lit-art").textContent=""; return; }
+  $("lit-in").hidden=false; $("lit-check").hidden=false; $("lit-next").textContent="Siguiente";
+  $("lit-count").textContent="Dominados "+L.mastered+" de "+L.total;
+  $("lit-art").textContent=(ARTLABEL[c.k]||"Constitución, artículo "+c.k);
+  $("lit-q").textContent=c.s; $("lit-in").value=""; $("lit-next").disabled=true; lDone=false; $("lit-in").focus({preventScroll:true});
+}
+function litCheck(){
+  if(lDone) return; var c=L.cur; if(!c) return; var v=norm($("lit-in").value); if(!v) return; lDone=true;
+  var ok=c.a.some(function(a){ return norm(a)===v; });
+  var full="<div class='es'>"+esc(ARTS[c.k])+"</div>";
+  if(ok){ L.pass(); fb($("lit-fb"),true,"Correcto."+full); } else { L.fail(); fb($("lit-fb"),false,"Respuesta: <span class='mark'>"+esc(c.a[0])+"</span>. Volverá a salir."+full); }
+  bar("lit-bar",L); $("lit-next").disabled=false; $("lit-next").focus();
+}
+$("lit-check").addEventListener("click",litCheck);
+$("lit-in").addEventListener("keydown",function(e){ if(e.key==="Enter"){ if(lDone) litShow(); else litCheck(); } });
+$("lit-next").addEventListener("click",function(){ if(!L.cur && L.q.length===0 && L.mastered===L.total){ L=new Queue(LIT); } litShow(); });
+litShow();
+
+/* ===== CONCEPTOS ===== */
+var CC=[]; CONC.forEach(function(x){ CC.push({f:x.d,b:x.t,k:"¿Qué concepto es?"}); CC.push({f:x.t,b:x.d,k:"Defínelo según la unidad"}); });
+var C=new Queue(CC);
+function conShow(){
+  var c=C.next(); bar("con-bar",C); hideFb($("con-fb")); $("con-row1").hidden=false; $("con-row2").hidden=true;
+  if(!c){ $("con-q").innerHTML="<span class='mark'>Completado.</span>"; $("con-show").textContent="Empezar de nuevo"; $("con-count").textContent=""; $("con-kind").textContent=""; return; }
+  $("con-show").textContent="Ver respuesta"; $("con-count").textContent="Dominadas "+C.mastered+" de "+C.total; $("con-kind").textContent=c.k; $("con-q").textContent=c.f;
+}
+$("con-show").addEventListener("click",function(){ if(!C.cur){ C=new Queue(CC); conShow(); return; } fb($("con-fb"),true,"<span class='mark'>"+esc(C.cur.b)+"</span>"); $("con-row1").hidden=true; $("con-row2").hidden=false; });
+$("con-good").addEventListener("click",function(){ C.pass(); conShow(); });
+$("con-bad").addEventListener("click",function(){ C.fail(); conShow(); });
+conShow();
+
+/* ===== CLASIFICACIÓN ===== */
+var K=new Queue(CLS), kDone=false;
+var kb=$("cls-btns"); CLS_OPTS.forEach(function(y){ var b=document.createElement("button"); b.className="btn ghost"; b.textContent=y; b.dataset.y=y; b.addEventListener("click",function(){ clsAns(y); }); kb.appendChild(b); });
+function clsShow(){
+  var c=K.next(); bar("cls-bar",K); hideFb($("cls-fb")); kDone=false; $("cls-next").disabled=true;
+  if(!c){ $("cls-q").innerHTML="<span class='mark'>Completado.</span>"; kb.hidden=true; $("cls-next").textContent="Empezar de nuevo"; $("cls-next").disabled=false; $("cls-count").textContent=""; return; }
+  kb.hidden=false; $("cls-next").textContent="Siguiente"; $("cls-count").textContent="Dominadas "+K.mastered+" de "+K.total; $("cls-q").textContent=c.p;
+}
+function clsAns(y){
+  if(kDone||!K.cur) return; kDone=true; var c=K.cur;
+  if(y===c.a){ K.pass(); fb($("cls-fb"),true,"Correcto: "+esc(c.a)+"."); } else { K.fail(); fb($("cls-fb"),false,"Es <span class='mark'>"+esc(c.a)+"</span>. Volverá a salir."); }
+  bar("cls-bar",K); $("cls-next").disabled=false; $("cls-next").focus();
+}
+$("cls-next").addEventListener("click",function(){ if(!K.cur && K.q.length===0 && K.mastered===K.total){ K=new Queue(CLS); } clsShow(); });
+clsShow();
+
+/* ===== VERDADERO O FALSO ===== */
+var V=new Queue(VF), vDone=false;
+function vfShow(){
+  var c=V.next(); bar("vf-bar",V); hideFb($("vf-fb")); vDone=false; $("vf-next").disabled=true;
+  if(!c){ $("vf-q").innerHTML="<span class='mark'>Completado.</span>"; $("vf-t").hidden=true; $("vf-f").hidden=true; $("vf-next").textContent="Empezar de nuevo"; $("vf-next").disabled=false; $("vf-count").textContent=""; return; }
+  $("vf-t").hidden=false; $("vf-f").hidden=false; $("vf-next").textContent="Siguiente"; $("vf-count").textContent="Dominadas "+V.mastered+" de "+V.total; $("vf-q").textContent=c.p;
+}
+function vfAns(val){
+  if(vDone||!V.cur) return; vDone=true; var c=V.cur;
+  if(val===c.v){ V.pass(); fb($("vf-fb"),true,esc(c.w)); } else { V.fail(); fb($("vf-fb"),false,esc(c.w)+" Volverá a salir."); }
+  bar("vf-bar",V); $("vf-next").disabled=false; $("vf-next").focus();
+}
+$("vf-t").addEventListener("click",function(){ vfAns(true); });
+$("vf-f").addEventListener("click",function(){ vfAns(false); });
+$("vf-next").addEventListener("click",function(){ if(!V.cur && V.q.length===0 && V.mastered===V.total){ V=new Queue(VF); } vfShow(); });
+vfShow();
+
+/* ===== APLICACIÓN ===== */
+var wMode="a";
+function countWords(t){ return (t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g)||[]).length; }
+function checksFor(task,body){ var n=countWords(body); var c=task.checks.map(function(x){ return {ok:x.re.test(body),t:x.t}; }); c.push({ok:n>=task.min,t:"Al menos "+task.min+" palabras (ahora "+n+")"}); return {c:c,words:n}; }
+function wRender(){
+  var body=$("w-body").value, r=checksFor(TASKS[wMode],body);
+  $("w-words").textContent=r.words+" palabras";
+  $("w-checks").innerHTML=r.c.map(function(x){ return "<li class='"+(body.trim()?(x.ok?"pass":"fail"):"")+"'>"+esc(x.t)+"</li>"; }).join("");
+  db.drafts[wMode]=body; save(db);
+}
+function wSet(m){ wMode=m; $("w-a").className= m==="a"?"btn":"btn ghost"; $("w-b").className= m==="b"?"btn":"btn ghost"; $("w-task").textContent=TASKS[m].t; $("w-model").textContent=TASKS[m].m; $("w-body").value=db.drafts[m]||""; wRender(); }
+$("w-a").addEventListener("click",function(){ wSet("a"); });
+$("w-b").addEventListener("click",function(){ wSet("b"); });
+$("w-body").addEventListener("input",wRender);
+wSet("a");
+})();
+
+</script>
