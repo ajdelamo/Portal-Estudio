@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque IV · Tema 12 (nuevo) · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque IV · Tema 12 (nuevo) · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "¿Dónde está la administración electrónica en el programa 2027?", "b": "Bloque IV, tema 12 (nuevo). Antes era parte del Bloque III, tema 1 (solo test). Ahora puede entrar en el supuesto. En el Portal: T12N."}, {"u": 1, "f": "Normas básicas de la administración electrónica", "b": "Ley 39/2015 (LPAC) · Ley 40/2015 (LRJSP, arts. 38-46 y 155-158) · Real Decreto 203/2021 · ENS (RD 311/2022) · ENI (RD 4/2010) · eIDAS (Rgto. 910/2014 y 2024/1183) y Ley 6/2020."}, {"u": 1, "f": "Sede electrónica (art. 38 LRJSP)", "b": "Dirección electrónica de titularidad de una Administración u organismo. El titular responde de integridad, veracidad y actualización. Comunicaciones seguras «siempre que sean necesarias» (examen 2022). Certificado cualificado de sitio web. Caben subsedes."}, {"u": 1, "f": "Sede frente a portal (arts. 38 y 39)", "b": "Sede: efectos jurídicos y titular responsable. Portal: solo acceso a información y, en su caso, a la sede."}, {"u": 1, "f": "Actuación administrativa automatizada (art. 41 LRJSP)", "b": "Acto o actuación íntegramente electrónica en un procedimiento, sin intervención directa de un empleado público. Antes: fijar el órgano de especificaciones, programación, mantenimiento, supervisión, control de calidad y auditoría, y el órgano responsable a efectos de impugnación."}, {"u": 1, "f": "Firma de la actuación automatizada (art. 42)", "b": "Sello electrónico de Administración u órgano con certificado cualificado, o código seguro de verificación (CSV)."}, {"u": 1, "f": "Intercambio de datos y archivo (arts. 44-46, 155)", "b": "Las Administraciones se facilitan los datos de los interesados (Plataforma de Intermediación). Archivo electrónico único de cada Administración para los procedimientos terminados."}, {"u": 1, "f": "Arts. 156 a 158 LRJSP", "b": "ENI y ENS · reutilización de aplicaciones · consultar el Directorio General de Aplicaciones antes de adquirir o desarrollar."}, {"u": 2, "f": "Obligados a relacionarse electrónicamente (art. 14.2 LPAC)", "b": "a) Personas jurídicas. b) Entidades sin personalidad. c) Profesionales con colegiación obligatoria (en esa actividad). d) Representantes de un obligado. e) Empleados públicos en trámites con su Administración por razón de su condición."}, {"u": 2, "f": "Personas físicas (art. 14.1 y 14.3)", "b": "Eligen el canal y pueden cambiar en cualquier momento. Por reglamento puede extenderse la obligación a colectivos con capacidad y medios."}, {"u": 2, "f": "Asistencia (art. 12 LPAC)", "b": "A los no obligados: identificación, firma, solicitudes y copias. Funcionario habilitado con consentimiento expreso; registro de funcionarios habilitados."}, {"u": 2, "f": "¿Para qué se exige firma? (art. 11.2)", "b": "Solicitudes · declaraciones responsables o comunicaciones · recursos · desistimiento · renuncia. Lo demás: basta identificación."}, {"u": 2, "f": "Identificación (art. 9) y representación (arts. 5 y 6)", "b": "Certificados cualificados, clave concertada (Cl@ve) y otros con registro previo. Poderes: registro electrónico de apoderamientos."}, {"u": 2, "f": "Documentos y copias (arts. 26-28)", "b": "Copias auténticas por funcionarios habilitados o actuación automatizada, con la validez del original. Derecho a no aportar lo que ya tiene la Administración (28.2). Originales solo excepcionalmente (28.3)."}, {"u": 2, "f": "Expediente electrónico (art. 70)", "b": "Conjunto ordenado de documentos y actuaciones. Índice numerado y autenticado que garantiza la integridad."}, {"u": 3, "f": "Lugares de presentación (art. 16.4)", "b": "Registro electrónico de cualquier sujeto del sector público · Correos · consulados · oficinas de asistencia en materia de registros · otros que prevean las normas."}, {"u": 3, "f": "Registro electrónico (art. 31)", "b": "24 h, 365 días, hora oficial de la sede. En día inhábil: primera hora del primer día hábil siguiente, salvo norma que permita recibir en inhábil."}, {"u": 3, "f": "Obligado que presenta en papel (art. 68.4)", "b": "Requerimiento de subsanación electrónica. Fecha de presentación = la de la subsanación."}, {"u": 3, "f": "Incidencia técnica (art. 32.4)", "b": "Ampliación de los plazos NO vencidos, publicada en la sede."}, {"u": 3, "f": "Cómo se notifica electrónicamente (arts. 41.1 y 43.1)", "b": "Preferentemente por medios electrónicos y siempre si el interesado está obligado. Comparecencia en sede, DEHú o ambos."}, {"u": 3, "f": "Rechazo de la notificación (art. 43.2)", "b": "Si es obligatoria o elegida: rechazada a los 10 días NATURALES desde la puesta a disposición sin acceso. El trámite se da por efectuado."}, {"u": 3, "f": "Aviso y varias vías (art. 41.6 y 41.7)", "b": "Sin aviso la notificación sigue siendo válida. Con varias vías vale la primera (examen 2024)."}, {"u": 3, "f": "Plazo máximo y puesta a disposición (arts. 40.4 y 43.3)", "b": "Para cumplir el plazo de resolver basta con la puesta a disposición en sede o DEHú."}, {"u": 3, "f": "Comparecencia personal (art. 19)", "b": "Solo obligatoria si la prevé una norma con rango de ley (examen 2024)."}, {"u": 4, "f": "Instrumentos del Real Decreto 203/2021", "b": "PAGe (administracion.gob.es) · Carpeta Ciudadana · sedes y subsedes · registro electrónico (SIR) · DEHú · expediente y archivo electrónico."}, {"u": 4, "f": "Creación de sedes en la AGE", "b": "Resolución del titular de la Subsecretaría o del organismo, publicada en el BOE."}, {"u": 4, "f": "Autorización de la actuación automatizada (art. 13 RD 203/2021)", "b": "Resolución del titular del órgano competente por razón de la materia (u órgano ejecutivo del organismo), publicada en la sede, con los recursos procedentes."}, {"u": 4, "f": "Organización de la Administración digital", "b": "MTDFP (Secretaría de Estado de Función Pública) · Agencia Estatal de Administración Digital (RD 1118/2024; sustituyó a la SGAD) · Comisión de Estrategia TIC (RD 1125/2024) · Comisión Sectorial de Administración Electrónica (DA 9.ª LRJSP)."}, {"u": 4, "f": "AESIA", "b": "Agencia Española de Supervisión de la IA. Sede en A Coruña. Real Decreto 729/2023. Autoridad de vigilancia del Reglamento de IA."}, {"u": 5, "f": "Sistema de IA (art. 3.1 Rgto. 2024/1689)", "b": "Sistema basado en una máquina, con distintos niveles de autonomía, que infiere a partir de la información cómo generar predicciones, contenidos, recomendaciones o decisiones."}, {"u": 5, "f": "Asistente frente a agente de IA", "b": "Asistente: ayuda a redactar, resumir, buscar. Agente: además actúa en nombre del usuario (envía, rellena, encadena tareas). Más permisos, más riesgo."}, {"u": 5, "f": "Responsable del despliegue (art. 3.4)", "b": "Quien usa un sistema de IA bajo su autoridad. La Administración que da un asistente a su personal."}, {"u": 5, "f": "Los cuatro niveles de riesgo", "b": "Inaceptable (prohibido, art. 5) · alto (art. 6 y anexo III: prestaciones públicas, empleo) · limitado (transparencia, art. 50: chatbots, deepfakes) · mínimo."}, {"u": 5, "f": "Alto riesgo en el sector público", "b": "Supervisión humana competente (art. 26) y evaluación de impacto en derechos fundamentales para organismos públicos (art. 27)."}, {"u": 5, "f": "Calendario tras el Ómnibus (Rgto. 2026/1744)", "b": "2/2/2025 prohibiciones y alfabetización · 2/8/2025 uso general · 2/8/2026 transparencia · 2/12/2026 nuevas prohibiciones · 2/12/2027 alto riesgo anexo III · 2/8/2028 anexo I · 2/8/2030 sistemas de autoridades públicas ya en uso."}, {"u": 5, "f": "Alfabetización en IA (art. 4)", "b": "Proveedores y responsables del despliegue adoptan medidas para que su personal tenga conocimientos suficientes. El Ómnibus la formula de forma más flexible."}, {"u": 5, "f": "Multas del Reglamento de IA (art. 99)", "b": "Prácticas prohibidas: hasta 35 M€ o 7 %. Otras obligaciones: 15 M€ o 3 %. Información incorrecta: 7,5 M€ o 1 %. Sin cambios tras el Ómnibus."}, {"u": 5, "f": "Ley española de IA", "b": "El Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA (121/000096) caducó con la disolución de las Cortes (6/10/2026). No vigente."}, {"u": 5, "f": "Otras normas sobre IA en la Administración", "b": "Art. 41 LRJSP y art. 13 RD 203/2021 · art. 22 RGPD (decisiones automatizadas) · art. 23 Ley 15/2022 (sesgos, transparencia, rendición de cuentas) · ENS · Carta de Derechos Digitales (no normativa)."}, {"u": 6, "f": "Documentos de la AEPD sobre IA", "b": "Política interna de IA generativa (27/11/2025) · resumen de obligaciones (enero 2026) · recomendaciones para la AGE (14/07/2026) · decálogo de asistentes y agentes (27/10/2026): «que la IA actúe por ti, no sin ti»."}, {"u": 6, "f": "Las cinco preguntas antes de delegar en un asistente", "b": "¿Qué puede ver? ¿Qué puede recordar? ¿Qué puede hacer en mi nombre? ¿Dónde envía los datos? ¿Afecta a otras personas?"}, {"u": 6, "f": "Diez reglas de uso responsable", "b": "Herramientas autorizadas · formación previa · sin datos personales ni confidenciales en externas · revisión humana · verificar fuentes · no delegar decisiones sobre derechos · indicar el uso de IA · permisos mínimos a agentes · propiedad intelectual · comunicar incidentes."}, {"u": 6, "f": "Riesgos de los asistentes de IA", "b": "Alucinaciones · fuga de información · sesgos · sobreconfianza y «sedentarismo intelectual» · inyección de instrucciones · falta de trazabilidad · dependencia del proveedor · IA en la sombra."}, {"u": 6, "f": "Responsabilidad del empleado que usa IA", "b": "Firma una persona y responde. Diligencia (art. 54.2 TREBEP) y discreción (art. 53.12). Utilización indebida de información del cargo: falta muy grave (art. 95.2.e)."}, {"u": 6, "f": "¿Borrador de IA revisado y firmado = actuación automatizada?", "b": "No: hay intervención directa de un empleado. Solo es automatizada si el sistema dicta el acto por sí solo (art. 41 LRJSP)."}, {"u": 7, "f": "Introducción de administración electrónica: las cuatro piezas", "b": "CE: art. 149.1.18.ª (y 103.1). Ley: LPAC y LRJSP con «(en adelante)». Reglamento: RD 203/2021. Objeto: relación electrónica como derecho y, para algunos, obligación, con las mismas garantías. Con IA: + Rgto. (UE) 2024/1689 y RGPD."}, {"u": 7, "f": "Calificación previa del tema", "b": "«Con carácter previo, procede calificar la posición del interesado»: tipo de sujeto y si está obligado, canal y fecha usados, y si actuó una persona o un sistema."}, {"u": 7, "f": "Sociedad que presenta en papel el último día", "b": "Obligada (14.2.a). Requerimiento (68.4). Vale la fecha de la subsanación: si es posterior al plazo, fuera de plazo e inadmisión."}, {"u": 7, "f": "Cómo computar el rechazo de una notificación", "b": "Día siguiente a la puesta a disposición + 10 días naturales. Puesta el 3/11 → rechazada el 13/11. Si falta un dato (el aviso), suposición declarada y conclusión afirmativa."}];
+const UNAMES={"1": "Ley 40/2015", "2": "Acceso", "3": "Registros y notificaciones", "4": "Reglamento 2021", "5": "IA: marco", "6": "Asistentes de IA", "7": "Supuesto"};
+const SK="gace27_biv_t12n_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
