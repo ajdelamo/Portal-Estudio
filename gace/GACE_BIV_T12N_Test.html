@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque IV · Tema 12 (nuevo) · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque IV · Tema 12 (nuevo) · Administración electrónica e inteligencia artificial</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "En el programa GACE 2027, la administración electrónica forma parte de:", "o": ["El Bloque III, tema 1, solo para el test", "El Bloque IV, tema 12, y puede entrar en el supuesto práctico", "El Bloque V, tema 10", "No figura en el programa"], "c": 1, "e": "Convocatoria BOE-A-2026-24839, Anexo VII."}, {"u": 1, "t": "La sede electrónica debe disponer de sistemas que permitan comunicaciones seguras:", "o": ["En todo caso", "Siempre que sean necesarias", "Solo en procedimientos sancionadores", "Solo si lo pide el interesado"], "c": 1, "e": "Art. 38 LRJSP (examen GACE 2022)."}, {"u": 1, "t": "La diferencia entre sede electrónica y portal de internet es que:", "o": ["Son sinónimos", "La sede tiene un titular responsable de la integridad y veracidad de la información; el portal solo da acceso a información", "El portal tiene efectos jurídicos propios y un titular responsable de la información, mientras que la sede es un simple punto de acceso sin efectos", "La sede es solo para las Comunidades Autónomas"], "c": 1, "e": "Arts. 38 y 39 LRJSP."}, {"u": 1, "t": "La actuación administrativa automatizada se define como la realizada íntegramente por medios electrónicos:", "o": ["Con la firma manuscrita del titular", "Sin intervención directa de un empleado público", "Por un funcionario habilitado", "Fuera de un procedimiento administrativo"], "c": 1, "e": "Art. 41.1 LRJSP."}, {"u": 1, "t": "En la actuación automatizada, el órgano responsable de las especificaciones, programación, supervisión y control de calidad:", "o": ["Se fija cuando alguien recurre", "Debe establecerse previamente", "Es siempre el Consejo de Ministros", "No hace falta fijarlo"], "c": 1, "e": "Art. 41.2 LRJSP."}, {"u": 1, "t": "Para firmar la actuación administrativa automatizada se puede usar:", "o": ["Solo la firma manuscrita digitalizada del titular del órgano, escaneada e incorporada al documento electrónico", "Sello electrónico basado en certificado cualificado o código seguro de verificación", "La firma personal del ciudadano", "Un correo electrónico corporativo"], "c": 1, "e": "Art. 42 LRJSP."}, {"u": 1, "t": "Los documentos de los procedimientos finalizados se conservan en:", "o": ["El registro electrónico general de cada Administración, donde quedan inscritos todos los documentos", "Un archivo electrónico único de cada Administración", "La Carpeta Ciudadana", "La sede del interesado"], "c": 1, "e": "Art. 46 LRJSP."}, {"u": 1, "t": "Antes de adquirir o desarrollar una aplicación, la Administración debe consultar:", "o": ["El Registro de apoderamientos", "El Directorio General de Aplicaciones", "La Plataforma de Intermediación de Datos", "La DEHú"], "c": 1, "e": "Art. 158 LRJSP."}, {"u": 1, "t": "El Esquema Nacional de Seguridad vigente lo aprueba:", "o": ["El Real Decreto 4/2010", "El Real Decreto 311/2022", "El Real Decreto 203/2021", "La Ley 6/2020"], "c": 1, "e": "Art. 156 LRJSP; el 4/2010 es el de Interoperabilidad."}, {"u": 2, "t": "Está obligado a relacionarse electrónicamente con la Administración en todo caso:", "o": ["Cualquier persona física mayor de edad", "Una persona jurídica", "Una persona física que tenga certificado digital", "Un pensionista"], "c": 1, "e": "Art. 14.2.a LPAC."}, {"u": 2, "t": "Los empleados públicos están obligados a relacionarse electrónicamente:", "o": ["En todos sus trámites con cualquier Administración pública, incluidos los que hagan como particulares", "En los trámites con su Administración por razón de su condición de empleado", "Nunca", "Solo si son funcionarios de carrera del subgrupo A1"], "c": 1, "e": "Art. 14.2.e LPAC."}, {"u": 2, "t": "Una persona física no obligada que eligió la vía electrónica:", "o": ["No puede volver al papel", "Puede cambiar de opción en cualquier momento", "Solo puede cambiar al año siguiente y mediante una solicitud expresa presentada por el registro electrónico", "Pierde el derecho a asistencia"], "c": 1, "e": "Art. 14.1 LPAC."}, {"u": 2, "t": "La obligación de relacionarse electrónicamente puede extenderse a colectivos de personas físicas:", "o": ["Por instrucción de servicio", "Reglamentariamente, por su capacidad económica, técnica, dedicación profesional u otros motivos", "Solo mediante ley orgánica aprobada por las Cortes Generales, por afectar al derecho de igualdad del artículo 14", "Nunca"], "c": 1, "e": "Art. 14.3 LPAC."}, {"u": 2, "t": "La firma electrónica del interesado se exige, entre otros casos, para:", "o": ["Consultar el estado del expediente", "Interponer recursos", "Acceder a la Carpeta Ciudadana", "Recibir una notificación"], "c": 1, "e": "Art. 11.2 LPAC: solicitudes, declaraciones responsables o comunicaciones, recursos, desistimiento y renuncia."}, {"u": 2, "t": "Si un interesado no obligado carece de medios electrónicos, puede identificarle o firmar por él:", "o": ["Cualquier empleado de la oficina de registro, sin necesidad de inscripción ni consentimiento expreso del interesado", "Un funcionario habilitado, con su consentimiento expreso", "Su vecino con poder verbal", "Nadie"], "c": 1, "e": "Art. 12.2 LPAC."}, {"u": 2, "t": "El derecho a no aportar documentos que ya obren en poder de la Administración se recoge en:", "o": ["El art. 13.a LPAC", "El art. 28.2 LPAC", "El art. 41 LRJSP", "El art. 70 LPAC"], "c": 1, "e": "Art. 28.2 LPAC; la Administración puede consultarlos salvo oposición."}, {"u": 2, "t": "Las copias auténticas pueden expedirse:", "o": ["Solo por notario o por el secretario general técnico del departamento, previa solicitud presencial", "Por funcionarios habilitados o mediante actuación administrativa automatizada", "Solo en papel", "Por el propio interesado"], "c": 1, "e": "Art. 27 LPAC."}, {"u": 2, "t": "El expediente electrónico se forma con:", "o": ["Un resumen de la resolución", "Un índice numerado de todos los documentos, autenticado", "Solo la solicitud inicial y la resolución final, sin necesidad de índice ni autenticación de los documentos", "Las notificaciones únicamente"], "c": 1, "e": "Art. 70.2 LPAC."}, {"u": 2, "t": "Los poderes de representación pueden inscribirse en:", "o": ["El registro de funcionarios habilitados", "El registro electrónico de apoderamientos", "El Directorio General de Aplicaciones", "La sede del PAGe"], "c": 1, "e": "Art. 6 LPAC."}, {"u": 3, "t": "Lo presentado en el registro electrónico en día inhábil se entiende presentado:", "o": ["Ese mismo día a todos los efectos", "En la primera hora del primer día hábil siguiente", "Dos días hábiles después", "Se tiene por no presentado"], "c": 1, "e": "Art. 31.2.b LPAC, salvo norma que permita la recepción en día inhábil."}, {"u": 3, "t": "Si un obligado a relacionarse electrónicamente presenta su solicitud en papel:", "o": ["La solicitud es válida con la fecha del papel, porque cualquier interesado puede elegir el canal de presentación", "Se le requiere para que subsane por vía electrónica y vale la fecha de la subsanación", "Se archiva sin más trámite", "Se tiene por desistido de inmediato"], "c": 1, "e": "Art. 68.4 LPAC."}, {"u": 3, "t": "Una notificación electrónica obligatoria se entiende rechazada si no se accede a ella en:", "o": ["Diez días hábiles", "Diez días naturales desde la puesta a disposición", "Quince días naturales desde el envío del aviso al correo electrónico que haya indicado el interesado", "Un mes"], "c": 1, "e": "Art. 43.2 LPAC (exámenes 2019 y 2024)."}, {"u": 3, "t": "Si se notifica a un interesado por varios cauces, la fecha de notificación es:", "o": ["La última", "La que se haya producido en primer lugar", "La que elija el interesado", "La de la DEHú en todo caso"], "c": 1, "e": "Art. 41.7 LPAC (examen 2024)."}, {"u": 3, "t": "La falta del aviso de puesta a disposición en el correo electrónico del interesado:", "o": ["Anula la notificación", "No impide que la notificación sea plenamente válida", "Obliga a repetir la notificación en papel en el domicilio del interesado antes de que empiece a correr el plazo", "Suspende el plazo"], "c": 1, "e": "Art. 41.6 LPAC."}, {"u": 3, "t": "La comparecencia personal en las oficinas solo es obligatoria cuando:", "o": ["Lo decida el instructor", "Lo prevea una norma con rango de ley", "Lo pida el interesado", "Se trate de un procedimiento de oficio"], "c": 1, "e": "Art. 19 LPAC (examen 2024)."}, {"u": 3, "t": "Las notificaciones electrónicas se practican mediante:", "o": ["Correo electrónico ordinario dirigido a la dirección que el interesado haya facilitado en su solicitud", "Comparecencia en la sede, la DEHú o ambos sistemas", "Mensajería instantánea", "Publicación en el BOE"], "c": 1, "e": "Art. 43.1 LPAC."}, {"u": 3, "t": "A efectos de cumplir el plazo máximo para resolver, basta con:", "o": ["El acceso del interesado a la notificación", "La puesta a disposición en la sede o en la DEHú", "El envío del aviso", "La firma de la resolución"], "c": 1, "e": "Art. 43.3 en relación con el art. 40.4 LPAC."}, {"u": 3, "t": "Si una incidencia técnica impide el funcionamiento ordinario del sistema, la Administración puede:", "o": ["Ampliar los plazos ya vencidos, siempre que el interesado acredite que intentó presentar en plazo", "Ampliar los plazos no vencidos, publicándolo en la sede", "Suspender todos los procedimientos", "Nada"], "c": 1, "e": "Art. 32.4 LPAC."}, {"u": 3, "t": "Puede presentarse documentación dirigida a la AGE en:", "o": ["Solo el registro del órgano destinatario, porque los registros de otras Administraciones no son interoperables", "Las oficinas de asistencia en materia de registros, entre otros lugares", "Solo en Correos", "Solo presencialmente"], "c": 1, "e": "Art. 16.4 LPAC."}, {"u": 4, "t": "En la AGE, las sedes electrónicas se crean por:", "o": ["Real decreto del Consejo de Ministros, a propuesta del Ministro para la Transformación Digital, publicado en el BOE", "Resolución del titular de la Subsecretaría o del organismo, publicada en el BOE", "Orden del Ministro de Hacienda", "Acuerdo de la Comisión Sectorial"], "c": 1, "e": "Real Decreto 203/2021."}, {"u": 4, "t": "La actuación administrativa automatizada en el ámbito estatal la autoriza:", "o": ["El Consejo de Ministros", "Una resolución del titular del órgano competente por razón de la materia, publicada en la sede", "El delegado de protección de datos del departamento, previo informe de la Agencia Española de Protección de Datos", "La AESIA"], "c": 1, "e": "Art. 13 Real Decreto 203/2021."}, {"u": 4, "t": "La Carpeta Ciudadana es:", "o": ["Un registro de funcionarios habilitados en el que constan los empleados que pueden firmar en nombre de los interesados", "El área personalizada del Punto de Acceso General para consultar expedientes, notificaciones y datos", "La sede del Ministerio de Hacienda", "Un archivo físico"], "c": 1, "e": "Real Decreto 203/2021."}, {"u": 4, "t": "La Agencia Estatal de Administración Digital sustituyó a:", "o": ["La AESIA", "La Secretaría General de Administración Digital", "La Comisión Sectorial de Administración Electrónica", "El INAP"], "c": 1, "e": "Real Decreto 1118/2024."}, {"u": 4, "t": "El máximo órgano de gobernanza TIC de la AGE es:", "o": ["La Comisión Sectorial de Administración Electrónica, en la que participan el Estado, las Comunidades y los Entes Locales", "La Comisión de Estrategia sobre Tecnologías de la Información y las Comunicaciones", "La AESIA", "La Junta de Contratación"], "c": 1, "e": "Real Decreto 1125/2024."}, {"u": 4, "t": "La Comisión Sectorial de Administración Electrónica es un órgano de cooperación:", "o": ["Interna de cada ministerio", "Entre AGE, Comunidades Autónomas y Entidades Locales", "Entre España y las instituciones de la Unión Europea para aplicar el Reglamento eIDAS y la Cartera Europea de Identidad", "Del Poder Judicial"], "c": 1, "e": "DA 9.ª LRJSP."}, {"u": 4, "t": "La Agencia Española de Supervisión de la Inteligencia Artificial tiene su sede en:", "o": ["Madrid", "A Coruña", "Barcelona", "León"], "c": 1, "e": "Real Decreto 729/2023."}, {"u": 5, "t": "Una Administración que pone un asistente de IA a disposición de su personal es, según el Reglamento de IA:", "o": ["Proveedora", "Responsable del despliegue", "Importadora", "Distribuidora"], "c": 1, "e": "Art. 3.4 Reglamento (UE) 2024/1689."}, {"u": 5, "t": "Las prácticas de IA prohibidas del art. 5 se aplican desde:", "o": ["El 2 de agosto de 2026", "El 2 de febrero de 2025", "El 2 de diciembre de 2027", "El 1 de enero de 2024"], "c": 1, "e": "Calendario del Reglamento (UE) 2024/1689."}, {"u": 5, "t": "Tras el Ómnibus digital (Reglamento (UE) 2026/1744), las obligaciones de alto riesgo del anexo III se aplican desde:", "o": ["El 2 de agosto de 2026", "El 2 de diciembre de 2027", "El 2 de agosto de 2030", "Ya están en vigor"], "c": 1, "e": "Reglamento (UE) 2026/1744."}, {"u": 5, "t": "Un chatbot de atención a la ciudadanía es, en principio, un sistema de:", "o": ["Riesgo inaceptable", "Riesgo limitado, con obligaciones de transparencia", "Alto riesgo en todo caso, por tratarse de un servicio público dirigido a la ciudadanía", "Riesgo inexistente"], "c": 1, "e": "Art. 50 Reglamento de IA."}, {"u": 5, "t": "Un sistema de IA para decidir si alguien tiene derecho a una prestación pública esencial es:", "o": ["De riesgo mínimo", "De alto riesgo (anexo III)", "Prohibido", "Ajeno al Reglamento"], "c": 1, "e": "Anexo III del Reglamento de IA."}, {"u": 5, "t": "Los organismos públicos que despliegan sistemas de alto riesgo deben hacer:", "o": ["Un informe de la Intervención", "Una evaluación de impacto en los derechos fundamentales", "Un concurso de méritos", "Nada adicional"], "c": 1, "e": "Art. 27 Reglamento de IA."}, {"u": 5, "t": "La multa máxima por prácticas de IA prohibidas es:", "o": ["10 millones de euros o el 2 % del volumen de negocio, porque las autoridades públicas tienen un régimen reducido", "35 millones de euros o el 7 % del volumen de negocio mundial", "15 millones o el 3 %", "1 millón"], "c": 1, "e": "Art. 99 Reglamento de IA; el Ómnibus no lo cambió."}, {"u": 5, "t": "El Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA:", "o": ["Está en vigor desde julio de 2026", "Caducó con la disolución de las Cortes de octubre de 2026", "Fue declarado inconstitucional por invadir la competencia exclusiva de la Unión Europea en materia de IA", "Se tramita como real decreto"], "c": 1, "e": "Iniciativa 121/000096."}, {"u": 5, "t": "El derecho a no ser objeto de una decisión basada únicamente en un tratamiento automatizado con efectos jurídicos está en:", "o": ["El art. 22 RGPD", "El art. 50 del Reglamento de IA", "El art. 14 LPAC", "El art. 46 LRJSP"], "c": 0, "e": "Art. 22 RGPD."}, {"u": 5, "t": "El art. 23 de la Ley 15/2022 pide a las Administraciones que sus algoritmos de IA:", "o": ["Se publiquen en el BOE", "Minimicen sesgos y respondan a criterios de transparencia y rendición de cuentas", "Se sometan al dictamen previo del Consejo de Estado y se publiquen íntegramente en el Boletín Oficial del Estado", "Sean de código cerrado"], "c": 1, "e": "Art. 23 Ley 15/2022."}, {"u": 5, "t": "La obligación de alfabetización en IA del art. 4 del Reglamento afecta a:", "o": ["Solo a los ciudadanos que usan servicios públicos digitales, que deben formarse por su cuenta antes de usarlos", "Proveedores y responsables del despliegue respecto de su personal", "Solo a la AESIA", "Solo a las universidades"], "c": 1, "e": "Art. 4 Reglamento de IA."}, {"u": 6, "t": "Según la AEPD, en el ámbito laboral solo deben usarse:", "o": ["Los asistentes gratuitos más populares, siempre que se use la cuenta personal y no la corporativa del empleado", "Los asistentes autorizados por la organización, sin conectar el correo profesional a cuentas personales", "Cualquier asistente con cuenta personal", "Ningún asistente"], "c": 1, "e": "Decálogo de la AEPD sobre asistentes y agentes (27/10/2026)."}, {"u": 6, "t": "Introducir datos personales de un expediente en una herramienta de IA externa no autorizada:", "o": ["Está permitido si se borra después", "Es contrario a la normativa de protección de datos y a las políticas de uso", "Solo es una recomendación", "Está permitido para el personal directivo, siempre que lo autorice verbalmente el superior jerárquico"], "c": 1, "e": "RGPD; política interna de la AEPD."}, {"u": 6, "t": "Antes de usar en una resolución un artículo citado por un asistente, el empleado debe:", "o": ["Confiar si la respuesta parece sólida", "Verificarlo en una fuente oficial", "Pedir al asistente que lo confirme", "Citarlo entre comillas"], "c": 1, "e": "Riesgo de alucinaciones."}, {"u": 6, "t": "La AEPD propone condicionar el acceso a herramientas de IA generativa a:", "o": ["Una antigüedad mínima", "Una capacitación mínima previa en uso responsable", "Una autorización judicial", "Un examen de idiomas"], "c": 1, "e": "Recomendaciones AEPD para la AGE (14/07/2026)."}, {"u": 6, "t": "La «inyección de instrucciones» es el riesgo de que:", "o": ["El asistente se quede sin memoria", "Una web, un correo o un documento contengan órdenes ocultas que el agente ejecuta", "El empleado escriba mal la petición y el asistente no la entienda, de modo que la respuesta salga incompleta o vacía", "El proveedor suba el precio"], "c": 1, "e": "Decálogo AEPD."}, {"u": 6, "t": "Con un agente de IA, lo recomendable es:", "o": ["Darle permisos permanentes («permitir siempre») para ganar tiempo y no tener que confirmar cada envío o pago", "Concederle solo los permisos imprescindibles y exigir confirmación antes de enviar, pagar o contratar", "Dejarle firmar resoluciones", "Conectarlo a todas las cuentas"], "c": 1, "e": "Decálogo AEPD: el agente prepara, la persona aprueba."}, {"u": 6, "t": "La AEPD advierte del riesgo de «sedentarismo intelectual», que consiste en:", "o": ["El teletrabajo", "La pérdida de conocimiento y capacidades del personal por depender de la IA", "El uso de sillas ergonómicas", "La falta de formación en idiomas y competencias digitales básicas del personal que ingresa en la Administración"], "c": 1, "e": "Recomendaciones AEPD para la AGE."}, {"u": 6, "t": "La publicación o utilización indebida de información a la que se accede por razón del cargo es, según el TREBEP:", "o": ["Falta leve", "Falta muy grave", "No es falta", "Falta grave"], "c": 1, "e": "Art. 95.2.e TREBEP."}, {"u": 6, "t": "El deber de discreción sobre los asuntos que se conocen por razón del cargo se recoge en:", "o": ["El art. 53.12 TREBEP", "El art. 14 LPAC", "El art. 41 LRJSP", "El art. 23 Ley 15/2022"], "c": 0, "e": "Art. 53.12 TREBEP."}, {"u": 6, "t": "Un asistente redacta un borrador de resolución que el jefe de servicio revisa y firma. Es:", "o": ["Actuación administrativa automatizada", "Una actuación con intervención directa de un empleado: no es actuación automatizada", "Un acto nulo de pleno derecho", "Una práctica prohibida del art. 5 del Reglamento de IA, porque la decisión final la condiciona un sistema automático"], "c": 1, "e": "Art. 41 LRJSP."}, {"u": 6, "t": "Según la AEPD, cuando un documento interno se ha elaborado con ayuda de IA:", "o": ["No hace falta decirlo", "Debe indicarse que se ha usado IA y en qué grado", "Debe borrarse", "Solo puede firmarlo un alto cargo, previa autorización expresa de la Agencia Española de Supervisión de la IA"], "c": 1, "e": "Política interna de la AEPD (27/11/2025)."}, {"u": 7, "t": "Ante un expediente con una solicitud en papel, lo primero que se escribe es:", "o": ["La conclusión", "«Con carácter previo, procede calificar la posición del interesado»: si está obligado y qué canal usó", "Una exposición de la historia de la administración electrónica desde la Ley 11/2007 hasta las Leyes 39 y 40/2015", "«Salvo mejor criterio»"], "c": 1, "e": "Calificación previa del tema."}, {"u": 7, "t": "Una S.L. presenta en papel el 28/10 (plazo hasta el 30/10) y subsana electrónicamente el 17/11. Se concluye que:", "o": ["Presentó en plazo el 28/10", "La solicitud se entiende presentada el 17/11, fuera de plazo, y procede inadmitirla", "Hay que conceder un nuevo plazo de diez días hábiles, porque la presentación en papel dentro de plazo acredita su voluntad", "Es nula la convocatoria"], "c": 1, "e": "Art. 68.4 LPAC."}, {"u": 7, "t": "Puesta a disposición en la DEHú el martes 3/11/2026, sin acceso. La notificación se entiende rechazada el:", "o": ["17/11/2026", "13/11/2026", "10/11/2026", "16/11/2026"], "c": 1, "e": "Diez días naturales: del 4 al 13 de noviembre."}, {"u": 7, "t": "El enunciado no dice si el interesado recibió el aviso por correo electrónico. Lo correcto es:", "o": ["Concluir que la notificación es nula, porque sin el aviso por correo electrónico el interesado no pudo saber que existía", "«El enunciado no precisa…, por lo que suponemos que…» y recordar que la falta de aviso no invalida la notificación", "No contestar", "Escribir «podríamos entender»"], "c": 1, "e": "Suposición declarada; art. 41.6 LPAC."}, {"u": 7, "t": "Un técnico pega datos de socios en un chatbot público. La conclusión correcta es:", "o": ["«Podría entenderse que no pasa nada»", "«Por tanto, se concluye que la actuación es contraria a Derecho» y que procede comunicarla al delegado de protección de datos y valorar la responsabilidad disciplinaria", "Que se trata de una práctica prohibida del art. 5 del Reglamento de IA y que la sanción corresponde a la AESIA, con multa de hasta 35 millones de euros para el Ministerio", "Que el expediente es nulo"], "c": 1, "e": "RGPD; arts. 53.12 y 95.2.e TREBEP; conclusión afirmativa."}, {"u": 7, "t": "La introducción de la materia de administración electrónica cita como título competencial:", "o": ["El art. 149.1.18.ª CE", "El art. 149.1.14.ª CE", "El art. 134 CE", "El art. 103.3 CE"], "c": 0, "e": "Bases del régimen jurídico y procedimiento administrativo común; se añade el 103.1 (eficacia)."}, {"u": 7, "t": "Un sistema deniega automáticamente solicitudes sin que exista resolución previa que autorice la actuación automatizada. Se concluye que:", "o": ["Es válido por eficiencia", "La actuación carece de cobertura y el acto es impugnable; procede autorizar el sistema y fijar el órgano responsable", "Es una práctica prohibida en todo caso por el art. 5 del Reglamento de IA, y el acto es nulo de pleno derecho por esa sola razón sin más análisis", "Es competencia de la AESIA anularlo"], "c": 1, "e": "Art. 41 LRJSP y art. 13 Real Decreto 203/2021."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Marco y funcionamiento electrónico (Ley 40/2015)",2:"Acceso electrónico de los ciudadanos",3:"Registros y notificaciones",4:"Reglamento de 2021 y organización",5:"Inteligencia artificial: marco normativo",6:"Asistentes de IA: uso responsable y riesgos",7:"Supuesto práctico"};
+const TABS={1:"Ley 40",2:"Acceso",3:"Notificaciones",4:"Reglamento",5:"IA marco",6:"Asistentes",7:"Supuesto"};
+const SK="gace27_biv_t12n_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
