@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T1 — El presupuesto, la LGP y la estabilidad presupuestaria</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 1</small>
+    <h1>El presupuesto. Concepto y clases. La Ley General Presupuestaria: principios generales y estructura. Las leyes de estabilidad presupuestaria</h1>
+    <p>Versión fusionada: el Tema 1 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico. Título según el programa de la convocatoria 2027 (BOE de 26/11/2026).</p>
+    <span class="verif">Vigencia revisada a 01/12/2026 · CE arts. 75.3, 134 y 135 · Ley 47/2003 General Presupuestaria · LO 2/2012 (LOEPSF), reformada por la LO 2/2024 · LO 6/2013 (AIReF) · Ley 31/2022 (PGE 2023, prorrogados) · Real Decreto-ley 15/2025 · Reglamentos (UE) 2024/1263 y 2024/1264 y Directiva (UE) 2024/1265 · elecciones generales de 29/11/2026</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">El presupuesto: concepto, dimensiones y clases</a></li>
+    <li><a href="#s2">Técnicas y principios presupuestarios</a></li>
+    <li><a href="#s3">Marco constitucional y situación actual</a></li>
+    <li><a href="#s4">La Ley General Presupuestaria</a></li>
+    <li><a href="#s5">La Ley Orgánica de Estabilidad Presupuestaria</a></li>
+    <li><a href="#s6">El marco europeo de 2024</a></li>
+    <li><a href="#s7">Lo que preguntan y trampas</a></li>
+    <li><a href="#s8">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s9">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. Tres capas que se apoyan: la <strong>Constitución</strong> (arts. 134 y 135), la <strong>LGP</strong> (cómo se hace y se gestiona el presupuesto del Estado) y la <strong>LOEPSF</strong> (los límites que vinculan a todas las Administraciones).</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: los siete apartados del art. 134; tres meses y 1 de octubre; prórroga automática; 7 títulos de la LGP; 2 % del Fondo de Contingencia; 0,4 %, 60 % (44 + 13 + 3) y 95 %; un mes de advertencia; un mes, dos meses y tres meses del plan económico-financiero.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s8">apartado 8</a> tapando la columna derecha. El supuesto suele dar un presupuesto prorrogado, una enmienda que aumenta gasto o una comunidad autónoma que incumple su objetivo.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> El presupuesto: concepto, dimensiones y clases</h2>
+<p>El presupuesto público es el documento que recoge, de forma <strong>cifrada, conjunta y sistemática</strong>, las previsiones de ingresos y las autorizaciones de gastos de un ente público para un periodo determinado, normalmente un año.</p>
+<div class="box clave"><span class="box-h">Definición legal (art. 32 LGP)</span>Los Presupuestos Generales del Estado son «la expresión cifrada, conjunta y sistemática de los <strong>derechos y obligaciones a liquidar</strong> durante el ejercicio por cada uno de los órganos y entidades que forman parte del sector público estatal».</div>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Dimensión</th><th>Contenido</th></tr>
+<tr><td><strong>Jurídica</strong></td><td>Es una ley que autoriza los gastos con carácter <strong>limitativo y vinculante</strong> (techo) y prevé los ingresos con carácter <strong>estimativo</strong> (previsión, no garantía)</td></tr>
+<tr><td><strong>Política</strong></td><td>Expresa las prioridades del Gobierno y es el principal instrumento de control parlamentario del Ejecutivo</td></tr>
+<tr><td><strong>Económica</strong></td><td>Refleja la intervención del sector público en la economía: asignación de recursos, distribución de la renta y estabilización</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Criterio</th><th>Clases</th></tr>
+<tr><td>Vinculación de los créditos</td><td><strong>Limitativos</strong> (Estado, organismos autónomos, Seguridad Social: créditos vinculantes) y <strong>estimativos</strong> (entidades públicas empresariales, sociedades y fundaciones: presupuestos de explotación y de capital)</td></tr>
+<tr><td>Momento</td><td><em>A priori</em> (los Presupuestos) y <em>a posteriori</em> (la Cuenta General del Estado)</td></tr>
+<tr><td>Amplitud</td><td>Ordinarios y extraordinarios</td></tr>
+<tr><td>Contenido</td><td>De gastos y de ingresos</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Equilibrio</th><th>Significado</th></tr>
+<tr><td>Formal o contable</td><td>Gastos = ingresos; lo cumple todo presupuesto</td></tr>
+<tr><td>Económico</td><td>Gastos ordinarios = ingresos ordinarios, sin endeudamiento</td></tr>
+<tr><td><strong>Estructural</strong></td><td>Saldo corregido del ciclo y de medidas excepcionales; es el concepto del art. 135 CE y de la LOEPSF. Déficit total = déficit estructural + déficit coyuntural</td></tr>
+</table></div>
+<p><strong>Ciclo presupuestario:</strong> elaboración y aprobación (año anterior) → ejecución (el ejercicio) → control y rendición (Cuenta General y Tribunal de Cuentas, años siguientes).</p>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Técnicas y principios presupuestarios</h2>
+<h3>2.1 Técnicas</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Técnica</th><th>Características</th></tr>
+<tr><td>Presupuesto clásico o administrativo</td><td>Clasificación orgánica y económica; acento en la legalidad y en <strong>qué</strong> se gasta, no en <strong>para qué</strong>. Pensamiento liberal (Adam Smith): presupuesto neutral y equilibrado</td></tr>
+<tr><td>Presupuestos de estabilización (keynesianos)</td><td>Compensatorio (déficit discrecional en recesión), cíclico (equilibrio a lo largo del ciclo) y de estabilizadores automáticos (impuestos progresivos, prestaciones por desempleo)</td></tr>
+<tr><td>De ejecución o actuación</td><td>Clasifica por funciones y actividades e introduce indicadores de coste</td></tr>
+<tr><td><strong>Por programas</strong></td><td>Asigna recursos a programas con objetivos e indicadores. Combina las clasificaciones orgánica, por programas y económica. Técnica de los PGE <strong>desde 1984</strong> (Orden de 17 de junio de 1983). Fases: planificación, programación, presupuestación y control</td></tr>
+<tr><td>Planificación, programación y presupuestación (PPBS)</td><td>Desarrollo del anterior con horizonte plurianual y análisis coste-beneficio</td></tr>
+<tr><td><strong>Base cero</strong></td><td>Justificar cada año la totalidad del gasto desde cero, sin partir del ejercicio anterior, con paquetes de decisión por prioridad (niveles mínimo, corriente y de mejora). Rompe el incrementalismo; se usa de forma parcial</td></tr>
+<tr><td>Por resultados y revisiones del gasto</td><td>Vinculan los recursos a la evaluación del rendimiento; en España, las revisiones del gasto (<em>spending reviews</em>) de la AIReF por encargo del Gobierno</td></tr>
+</table></div>
+<h3>2.2 Principios presupuestarios clásicos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Principio</th><th>Contenido</th></tr>
+<tr><td>Unidad</td><td>Todos los ingresos y gastos en un único documento</td></tr>
+<tr><td>Universalidad</td><td>Totalidad de ingresos y gastos, sin compensaciones; <strong>no afectación</strong> de ingresos a gastos concretos, salvo excepción legal</td></tr>
+<tr><td>Anualidad</td><td>Un año, coincidente con el natural</td></tr>
+<tr><td>Especialidad</td><td><strong>Cualitativa</strong> (finalidad), <strong>cuantitativa</strong> (importe máximo) y <strong>temporal</strong> (ejercicio)</td></tr>
+<tr><td>Equilibrio</td><td>Ingresos que cubren gastos; hoy, estabilidad presupuestaria</td></tr>
+<tr><td>Publicidad</td><td>Publicación en el diario oficial</td></tr>
+<tr><td>Legalidad</td><td>Solo se realizan gastos autorizados por ley</td></tr>
+</table></div>
+<p>El visual los agrupa además en <strong>políticos</strong> (competencia, universalidad, unidad, especialidad, anualidad), <strong>contables</strong> (presupuesto bruto, unidad de caja, especificación, ejercicio cerrado) y <strong>económicos</strong> (equilibrio y neutralidad).</p>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Marco constitucional y situación actual</h2>
+<h3>3.1 Artículo 134 CE</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:12%">Apartado</th><th>Contenido</th></tr>
+<tr><td>134.1</td><td>Al <strong>Gobierno</strong>, la elaboración (examen GACE 2024); a las <strong>Cortes</strong>, el examen, enmienda y aprobación</td></tr>
+<tr><td>134.2</td><td>Carácter <strong>anual</strong>; totalidad de gastos e ingresos del sector público estatal; consignación de los <strong>beneficios fiscales</strong> de los tributos del Estado</td></tr>
+<tr><td>134.3</td><td>Presentación al Congreso al menos <strong>tres meses antes</strong> de que expiren los del año anterior (la LGP fija el <strong>1 de octubre</strong>)</td></tr>
+<tr><td>134.4</td><td>Si no se aprueban antes del primer día del ejercicio, <strong>prórroga automática</strong> de los anteriores hasta la aprobación de los nuevos</td></tr>
+<tr><td>134.5</td><td>Aprobados los Presupuestos, el Gobierno puede presentar <strong>proyectos de ley</strong> que aumenten el gasto o disminuyan los ingresos del mismo ejercicio</td></tr>
+<tr><td>134.6</td><td>Toda proposición o enmienda que aumente los créditos o disminuya los ingresos requiere la <strong>conformidad del Gobierno</strong> para tramitarse</td></tr>
+<tr><td>134.7</td><td>La Ley de Presupuestos <strong>no puede crear tributos</strong>; puede modificarlos si una ley tributaria sustantiva lo prevé</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Reglas de tramitación</span>Reserva absoluta de ley: los Presupuestos no pueden aprobarse por decreto-ley ni decreto legislativo. Se aprueban siempre en <strong>Pleno</strong>, nunca en Comisión con competencia legislativa plena (art. 75.3 CE). Doctrina constitucional: contenido <strong>necesario</strong> (previsión de ingresos y habilitación de gastos) y contenido <strong>eventual</strong>, solo si guarda conexión directa con los ingresos, los gastos o la política económica.</div>
+<h3>3.2 Artículo 135 CE (reforma de 27 de septiembre de 2011)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:12%">Apartado</th><th>Contenido</th></tr>
+<tr><td>135.1</td><td>Todas las Administraciones adecuan sus actuaciones al principio de <strong>estabilidad presupuestaria</strong></td></tr>
+<tr><td>135.2</td><td>Estado y comunidades autónomas no pueden incurrir en un déficit estructural que supere los márgenes de la Unión Europea; una ley orgánica fija el máximo. Las entidades locales deben presentar <strong>equilibrio</strong></td></tr>
+<tr><td>135.3</td><td>Los créditos para intereses y capital de la deuda se entienden siempre incluidos y su pago goza de <strong>prioridad absoluta</strong></td></tr>
+<tr><td>135.4</td><td>Los límites de déficit estructural y de deuda solo se superan por <strong>catástrofes naturales, recesión económica o emergencia extraordinaria</strong>, apreciadas por <strong>mayoría absoluta del Congreso</strong> (examen GACE 2019)</td></tr>
+<tr><td>135.5</td><td>Remisión a una ley orgánica: la LO 2/2012</td></tr>
+</table></div>
+<h3>3.3 Situación a 01/12/2026</h3>
+<div class="box act"><span class="box-h">Presupuestos prorrogados y Cortes recién elegidas</span>
+<ul>
+<li>Los últimos PGE aprobados son los de <strong>2023</strong> (Ley 31/2022, de 23 de diciembre), prorrogados en 2024, 2025 y 2026.</li>
+<li>El Congreso rechazó en noviembre de 2025 la senda de estabilidad 2026-2028; el Gobierno volvió a aprobarla el 2/12/2025 con un límite de gasto no financiero de 212.026 millones para 2026, sin llegar a presentar Presupuestos.</li>
+<li>El Congreso rechazó dos veces, el <strong>14 y el 23 de julio de 2026</strong>, la senda 2027-2029 (déficit del 1,8 %, 1,6 % y 1,5 % del PIB) y su límite de gasto de <strong>226.032 millones</strong> para 2027. Hacienda sostuvo que podía elaborar los PGE de 2027 con la senda más estricta comunicada a la Comisión Europea.</li>
+<li>El RD 806/2026 disolvió las Cortes y convocó <strong>elecciones generales el 29 de noviembre de 2026</strong> (resultado provisional: PP 134 escaños, PSOE 116, Vox 52). Las nuevas Cortes se constituyen el <strong>23 de diciembre de 2026</strong>.</li>
+<li>El Gobierno en funciones no puede aprobar el proyecto de PGE (art. 21.5 de la Ley 50/1997). Si no hay Presupuestos antes del 1 de enero de 2027, se prorrogan <strong>de nuevo</strong> los de 2023 (art. 134.4 CE).</li>
+</ul></div>
+<div class="box fix"><span class="box-h">Precisión al temario</span>El temario se queda en la convocatoria electoral. Las elecciones ya se han celebrado; añade el resultado y la consecuencia: nueva prórroga automática en 2027 salvo que el nuevo Gobierno apruebe unos Presupuestos antes, lo que no es posible en plazo.</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> La Ley General Presupuestaria (Ley 47/2003)</h2>
+<p>Regula el régimen presupuestario, económico-financiero, de contabilidad, intervención y control financiero del <strong>sector público estatal</strong> (art. 1).</p>
+<h3>4.1 Estructura: siete títulos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:12%">Título</th><th>Materia</th></tr>
+<tr><td>I</td><td>Del ámbito de aplicación y de la Hacienda Pública estatal (sector público estatal, art. 3)</td></tr>
+<tr><td>II</td><td>De los Presupuestos Generales del Estado: principios y reglas de programación y gestión (arts. 26 a 31), contenido, elaboración, estructura, créditos y modificaciones, ejecución y liquidación</td></tr>
+<tr><td>III</td><td>De las relaciones financieras con otras Administraciones (Unión Europea, comunidades autónomas, entidades locales)</td></tr>
+<tr><td>IV</td><td>Del Tesoro Público, de la Deuda del Estado y de las operaciones financieras</td></tr>
+<tr><td>V</td><td>Contabilidad del sector público estatal</td></tr>
+<tr><td>VI</td><td>Control de la gestión económico-financiera por la Intervención General de la Administración del Estado</td></tr>
+<tr><td>VII</td><td>De las responsabilidades</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario describe «un título preliminar y nueve títulos», con los principios en el título I y unos títulos VIII y IX. La LGP tiene <strong>siete títulos</strong>, sin título preliminar; el ámbito y la Hacienda Pública están en el título I, y los principios de programación, en el capítulo I del <strong>título II</strong>. El visual daba bien los siete títulos.</div>
+<h3>4.2 Sector público estatal (art. 3)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Subsector</th><th style="width:16%">Presupuesto</th><th>Entidades</th></tr>
+<tr><td>Administrativo</td><td><strong>Limitativo</strong></td><td>AGE, organismos autónomos, entidades gestoras y servicios comunes de la Seguridad Social, agencias estatales, autoridades administrativas independientes, otros con presupuesto limitativo</td></tr>
+<tr><td>Empresarial</td><td>Estimativo</td><td>Entidades públicas empresariales, sociedades mercantiles estatales y otros</td></tr>
+<tr><td>Fundacional</td><td>Estimativo</td><td>Fundaciones del sector público estatal</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Las Cortes Generales</span>Gozan de autonomía presupuestaria (art. 72 CE): aprueban sus propios presupuestos, que se integran en los PGE, y la LGP no les impone su régimen de gestión y control.</div>
+<h3>4.3 Principios de programación y gestión (arts. 26 a 31 y 69)</h3>
+<ul>
+<li><strong>Principios de la programación (art. 26):</strong> estabilidad presupuestaria, sostenibilidad financiera, plurianualidad, transparencia, eficiencia en la asignación y utilización de los recursos, responsabilidad y lealtad institucional, conforme a la LO 2/2012 (exámenes GACE 2019 y 2022).</li>
+<li><strong>Escenarios presupuestarios plurianuales (art. 28):</strong> enmarcan los Presupuestos anuales y determinan la evolución de ingresos y recursos por políticas de gasto.</li>
+<li><strong>Programas plurianuales (art. 29):</strong> su elaboración y estructura se fijan por <strong>orden ministerial</strong> (examen GACE 2022).</li>
+<li><strong>Límite de gasto no financiero (art. 30 LGP y art. 30 LOEPSF):</strong> lo fija cada año el Gobierno, coherente con el objetivo de estabilidad y la regla de gasto.</li>
+<li><strong>Gestión (art. 69):</strong> eficacia, eficiencia, economía y calidad.</li>
+<li>Reglas de gestión de los créditos: especialidad <strong>cualitativa (art. 42), cuantitativa (art. 46) y temporal (art. 49)</strong>; unidad de caja (todos los recursos al Tesoro); no afectación salvo habilitación legal.</li>
+</ul>
+<h3>4.4 Prórroga (art. 38 LGP)</h3>
+<p>Si los PGE no se aprueban antes del primer día del ejercicio, se prorrogan automáticamente los anteriores hasta la publicación de los nuevos. La prórroga <strong>no afecta</strong> a los créditos de programas o actuaciones que terminen en el ejercicio prorrogado ni a obligaciones que se extingan en él. La estructura orgánica se adapta a la organización vigente sin alterar la cuantía total.</p>
+<h3>4.5 Fondo de Contingencia (art. 50 LGP)</h3>
+<div class="box clave"><span class="box-h">Regla (examen GACE 2022)</span>Dentro del límite de gasto no financiero, una sección con un importe del <strong>2 % del total de gastos para operaciones no financieras</strong>, <strong>excluidos</strong> los destinados a financiar a comunidades autónomas y entidades locales por sus sistemas de financiación. Solo financia modificaciones <strong>no discrecionales e imprevistas</strong>: ampliaciones, créditos extraordinarios, suplementos e incorporaciones (Tema 3). Su remanente <strong>no se incorpora</strong> al ejercicio siguiente.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> La Ley Orgánica de Estabilidad Presupuestaria (LO 2/2012)</h2>
+<h3>5.1 Marco</h3>
+<ul>
+<li>La <strong>LO 2/2012, de 27 de abril</strong>, de Estabilidad Presupuestaria y Sostenibilidad Financiera (LOEPSF) desarrolla el art. 135 CE, sustituye a las leyes de estabilidad de 2001 y 2007 y adapta el ordenamiento al Tratado de Estabilidad, Coordinación y Gobernanza. Rango de <strong>ley orgánica</strong>.</li>
+<li>La <strong>LO 6/2013</strong> creó la <strong>Autoridad Independiente de Responsabilidad Fiscal (AIReF)</strong>, presidida desde 2026 por <strong>Inés Olóndriz</strong> (aval del Congreso de 25/03/2026).</li>
+<li>Última modificación sustantiva: disposición final cuarta de la <strong>LO 2/2024, de 1 de agosto</strong>, que solo toca el art. 15.6 (procedimiento de aprobación de los objetivos). No confundir LO 2/2024 con LO 2/2012.</li>
+</ul>
+<h3>5.2 Objeto, ámbito y principios (arts. 1 a 10)</h3>
+<p>Objeto: los principios rectores que vinculan a todos los poderes públicos para orientar la política presupuestaria a la estabilidad y la sostenibilidad, como garantía del crecimiento y el empleo (art. 1). Ámbito: el sector Administraciones públicas en contabilidad nacional (Administración central, comunidades autónomas, corporaciones locales y Seguridad Social) y, para ciertas obligaciones, el resto de entes dependientes (art. 2).</p>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Principio</th><th>Contenido</th></tr>
+<tr><td>Estabilidad presupuestaria (art. 3)</td><td>Situación de <strong>equilibrio o superávit estructural</strong> (examen GACE 2022)</td></tr>
+<tr><td>Sostenibilidad financiera (art. 4)</td><td>Capacidad de financiar compromisos presentes y futuros dentro de los límites de déficit, deuda y <strong>morosidad de deuda comercial</strong>; hay sostenibilidad comercial si el periodo medio de pago a proveedores no supera el plazo legal</td></tr>
+<tr><td>Plurianualidad (art. 5)</td><td>Marco presupuestario a medio plazo</td></tr>
+<tr><td>Transparencia (art. 6)</td><td>Información suficiente para verificar la situación financiera y el cumplimiento</td></tr>
+<tr><td>Eficiencia (art. 7)</td><td>Planificación plurianual y evaluación de las repercusiones de toda actuación sobre el gasto</td></tr>
+<tr><td>Responsabilidad (art. 8)</td><td>Quien incumple el Derecho de la Unión asume las consecuencias. El Estado no responde de los compromisos de comunidades autónomas y entidades locales, y las <strong>comunidades autónomas no responden</strong> de los de las corporaciones locales (examen GACE 2019)</td></tr>
+<tr><td>Lealtad institucional (art. 9)</td><td>Valorar el impacto sobre las demás Administraciones, respetar competencias e informar</td></tr>
+</table></div>
+<h3>5.3 Reglas fiscales (arts. 11 a 14)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Regla</th><th>Contenido</th></tr>
+<tr><td><strong>Estabilidad</strong> (art. 11)</td><td>Ninguna Administración en déficit estructural. Por reformas estructurales, el conjunto puede llegar al <strong>0,4 % del PIB</strong>. Excepcionalmente, Estado y comunidades autónomas, en catástrofes, recesión grave o emergencia extraordinaria apreciadas por mayoría absoluta del Congreso (examen GACE 2019). Corporaciones locales: equilibrio o superávit; Seguridad Social: equilibrio o superávit</td></tr>
+<tr><td><strong>Regla de gasto</strong> (art. 12)</td><td>La variación del gasto computable no puede superar la <strong>tasa de referencia del PIB de medio plazo</strong>, que calcula el Ministerio de Economía. Los aumentos permanentes de recaudación permiten más gasto; los ingresos por encima de lo previsto van a reducir deuda</td></tr>
+<tr><td><strong>Deuda</strong> (art. 13)</td><td>Máximo <strong>60 % del PIB</strong> (examen GACE 2024): <strong>44 %</strong> Administración central, <strong>13 %</strong> comunidades autónomas (y el 13 % del PIB regional de cada una), <strong>3 %</strong> corporaciones locales</td></tr>
+<tr><td><strong>Prioridad absoluta</strong> (art. 14)</td><td>Los créditos para intereses y capital se entienden siempre incluidos, no pueden enmendarse mientras se ajusten a la ley de emisión, y su pago tiene prioridad absoluta (examen GACE 2019)</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">No confundas</span>El 60 % es un límite de <strong>deuda</strong>; la regla de <strong>gasto</strong> es otra cosa (variación del gasto ≤ tasa de referencia).</div>
+<div class="box act"><span class="box-h">Datos de 2025 (temario)</span>Déficit del conjunto de las Administraciones del 2,18 % del PIB (2,39 % con el gasto de la DANA) y deuda en torno al 101 % del PIB, por encima del 60 % pero en descenso.</div>
+<h3>5.4 Fijación de los objetivos (arts. 15 y 16)</h3>
+<ol>
+<li>En el <strong>primer semestre</strong>, el Consejo de Ministros, previo informe del Consejo de Política Fiscal y Financiera y de la Comisión Nacional de Administración Local en su ámbito, fija los objetivos de estabilidad (en términos de capacidad o necesidad de financiación del Sistema Europeo de Cuentas) y de deuda para los <strong>tres ejercicios siguientes</strong> (examen GACE 2024), para el conjunto y cada subsector.</li>
+<li>El acuerdo incluye el <strong>límite de gasto no financiero</strong> del Estado y un informe sobre la situación económica y la tasa de referencia.</li>
+<li>Se remite a las Cortes: Congreso y Senado aprueban o rechazan. Tras la <strong>LO 2/2024 (art. 15.6)</strong>, si el Senado rechaza lo que el Congreso aprobó, el Congreso puede ratificarlo en nueva votación por <strong>mayoría simple</strong>. Si las Cortes rechazan, el Gobierno remite un nuevo acuerdo en el plazo máximo de <strong>un mes</strong>.</li>
+<li>Los proyectos de presupuestos se acomodan a los objetivos. Los objetivos individuales de cada comunidad autónoma los fija el Gobierno, previo informe del Consejo de Política Fiscal y Financiera (art. 16).</li>
+</ol>
+<h3>5.5 Medidas preventivas, correctivas y coercitivas (arts. 18 a 26)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Medida</th><th>Contenido</th></tr>
+<tr><td>Prevención automática (art. 18)</td><td>Seguimiento de la ejecución y ajuste del gasto. Si la deuda supera el <strong>95 %</strong> de los límites, solo se permiten operaciones de <strong>tesorería</strong> (examen GACE 2019). Si el periodo medio de pago supera el plazo legal, seguimiento y, en su caso, retención de recursos</td></tr>
+<tr><td>Advertencia (art. 19)</td><td>Ante riesgo de incumplimiento de una comunidad autónoma o corporación local, el Gobierno, a propuesta de Hacienda y previa audiencia, formula advertencia motivada; la Administración tiene <strong>un mes</strong> para adoptar medidas (examen GACE 2024)</td></tr>
+<tr><td>Corrección automática (art. 20)</td><td>Si una comunidad autónoma incumple, todas sus operaciones de endeudamiento necesitan autorización del Estado, y las subvenciones y convenios con ella, informe favorable de Hacienda</td></tr>
+<tr><td>Plan económico-financiero (arts. 21 y 23)</td><td>Permite cumplir en el año en curso y el siguiente. Presentación en <strong>un mes</strong> desde la constatación (examen GACE 2019), aprobación en <strong>dos meses</strong> desde la presentación y puesta en marcha en no más de <strong>tres meses</strong> desde la constatación</td></tr>
+<tr><td>Plan de reequilibrio (art. 22)</td><td>Para el déficit estructural excepcional del art. 11.3</td></tr>
+<tr><td>Coercitivas y cumplimiento forzoso (arts. 25 y 26)</td><td>No disponibilidad de créditos y depósito en el Banco de España; comisión de expertos; en último término, las medidas del <strong>art. 155 CE</strong> (con autorización del Senado)</td></tr>
+</table></div>
+<h3>5.6 Otras previsiones (arts. 27 a 32)</h3>
+<ul>
+<li>Transparencia y <strong>central de información económico-financiera</strong> (arts. 27 y 28).</li>
+<li><strong>Marco presupuestario a medio plazo</strong> de al menos tres años (art. 29).</li>
+<li><strong>Límite de gasto no financiero</strong> de Estado, comunidades autónomas y corporaciones locales (art. 30).</li>
+<li><strong>Fondo de contingencia</strong> en el Estado, las comunidades autónomas y los municipios de gran población (art. 31).</li>
+<li><strong>Destino del superávit</strong> (art. 32): Estado, comunidades autónomas y corporaciones locales, a reducir endeudamiento neto; Seguridad Social, al Fondo de Reserva. El <strong>Real Decreto-ley 15/2025</strong> prorrogó para 2025, 2026 y 2027 la posibilidad de que las entidades locales destinen su superávit a inversiones financieramente sostenibles, y previó una regla análoga para las comunidades autónomas, sin computar en la regla de gasto.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> El marco europeo de gobernanza de 2024</h2>
+<div class="box act"><span class="box-h">En vigor desde el 30/04/2024</span><strong>Reglamento (UE) 2024/1263</strong> (brazo preventivo, deroga el 1466/97), <strong>Reglamento (UE) 2024/1264</strong> (modifica el 1467/97, brazo corrector) y <strong>Directiva (UE) 2024/1265</strong> (marcos presupuestarios nacionales). Mantiene los valores del Tratado (déficit del 3 % y deuda del 60 % del PIB) y adopta una única variable operativa: la <strong>senda de gasto primario neto</strong>, fijada en los <strong>planes fiscales y estructurales de medio plazo</strong> (cuatro años, ampliables a siete).</div>
+<ul>
+<li>España presentó su plan 2025-2028 el 15/10/2024, con la <strong>ampliación a siete años</strong>; la Comisión lo validó el 26/11/2024 y el Consejo, el 21/01/2025. Senda de gasto neto: 3,7 % (2025), 3,5 % (2026), 3,2 % (2027), 3,0 % (2028).</li>
+<li>La cláusula general de salvaguardia, activada en 2020 por la pandemia, se desactivó en 2024; las reglas fiscales nacionales se reactivaron ese año.</li>
+<li>El marco europeo <strong>no deroga</strong> la LOEPSF, pero desplaza en la práctica su regla de gasto hacia la senda de gasto neto.</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Presentación de los PGE: <strong>3 meses</strong> antes y <strong>1 de octubre</strong> · LGP: <strong>7 títulos</strong> · Fondo de Contingencia: <strong>2 %</strong> del gasto no financiero, sin la financiación autonómica y local · art. 135 reformado el <strong>27/09/2011</strong> · déficit estructural por reformas: <strong>0,4 %</strong> · deuda: <strong>60 % = 44 + 13 + 3</strong> · deuda por encima del <strong>95 %</strong>: solo tesorería · objetivos: <strong>3</strong> ejercicios · advertencia: <strong>1 mes</strong> · plan económico-financiero: <strong>1, 2 y 3 meses</strong> · nuevo acuerdo tras rechazo: <strong>1 mes</strong> · marco europeo: <strong>30/04/2024</strong> · PGE vigentes: los de <strong>2023</strong>, prorrogados.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>A quién corresponde elaborar los PGE (2024).</li>
+<li>Excepciones a los límites de déficit y deuda (2019).</li>
+<li>Principios del art. 26 LGP (2019 y 2022).</li>
+<li>Programas plurianuales por orden ministerial (2022).</li>
+<li>Fondo de Contingencia (2022).</li>
+<li>Estabilidad en la elaboración y ejecución (2022).</li>
+<li>Principio de responsabilidad (2019).</li>
+<li>Límite de deuda del 60 % (2024) y prioridad absoluta (2019).</li>
+<li>Objetivos a tres años (2024), advertencia de un mes (2024), 95 % (2019), plan en un mes (2019).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>La Ley de Presupuestos no crea tributos; puede modificarlos si lo prevé una ley sustantiva.</li>
+<li>Enmiendas que aumentan gasto: conformidad del Gobierno.</li>
+<li>Nunca decreto-ley; siempre Pleno.</li>
+<li>La LGP tiene 7 títulos, sin preliminar.</li>
+<li>Fondo de Contingencia: no se incorpora su remanente.</li>
+<li>60 % es deuda, no gasto.</li>
+<li>LO 2/2024 solo toca el art. 15.6.</li>
+<li>El marco europeo no deroga la LOEPSF.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas: arts. 31.2, 134, 135 y 149.1.14.ª CE; LGP «(en adelante)»; LOEPSF y Ley de Presupuestos vigente; objeto.</li>
+<li>La calificación previa: ejercicio, si hay Presupuestos aprobados o prorrogados, qué Administración y qué subsector, y qué regla o principio está en juego.</li>
+<li>Los siete apartados del art. 134 y los cinco del 135.</li>
+<li>Los siete títulos de la LGP.</li>
+<li>Los principios del art. 26 LGP y de los arts. 3 a 9 LOEPSF.</li>
+<li>Las cuatro reglas fiscales con sus cifras.</li>
+<li>El procedimiento de fijación de objetivos con la novedad de 2024.</li>
+<li>La escalera de medidas con sus plazos.</li>
+</ol>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>8.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 1</span>«Resulta asimismo de aplicación la Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera (en adelante, LOEPSF), que desarrolla el artículo 135 de la Constitución. Al no haberse aprobado unos nuevos Presupuestos, rige la Ley 31/2022, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2023, prorrogada conforme al artículo 134.4 de la Constitución y al artículo 38 de la LGP.» Añadido para las plantillas: la sección 8 no recogía la LOEPSF ni la mención a la prórroga.</div>
+<h3>8.2 Calificación previa propia del Tema 1</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la situación presupuestaria. Nos encontramos en el ejercicio [año], en el que [rigen los Presupuestos aprobados por la Ley … / rigen prorrogados los Presupuestos de 2023]; la actuación corresponde a [la Administración General del Estado / la comunidad autónoma … / la entidad local …], integrada en el subsector [..] a efectos de la LOEPSF, y afecta a [la regla de estabilidad / la regla de gasto / el límite de deuda / el principio de especialidad].»</p>
+</div>
+<h3>8.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:26%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>A 1 de enero no hay Presupuestos aprobados</td><td>Art. 134.4 CE y art. 38 LGP</td><td>Prórroga automática de los del ejercicio anterior, salvo programas que terminaron en él</td></tr>
+<tr><td>Un grupo parlamentario enmienda el proyecto para aumentar un crédito</td><td>Art. 134.6 CE</td><td>Necesita la conformidad del Gobierno para tramitarse</td></tr>
+<tr><td>La Ley de Presupuestos crea un nuevo impuesto</td><td>Art. 134.7 CE</td><td>Inconstitucional: solo puede modificar tributos si lo prevé una ley sustantiva</td></tr>
+<tr><td>El Gobierno quiere aprobar los PGE por real decreto-ley</td><td>Arts. 66.2 y 134 CE</td><td>No cabe: reserva absoluta de ley y aprobación en Pleno</td></tr>
+<tr><td>El Gobierno en funciones quiere presentar el proyecto de PGE</td><td>Art. 21.5 de la Ley 50/1997</td><td>No puede: es una de las facultades vetadas al Gobierno en funciones</td></tr>
+<tr><td>Gasto no financiero de 196.000 millones, de los que 46.000 financian a comunidades y entidades locales</td><td>Art. 50 LGP</td><td>Fondo de Contingencia = 2 % de 150.000 = 3.000 millones</td></tr>
+<tr><td>Un ministerio pide incorporar al año siguiente el remanente del Fondo de Contingencia</td><td>Art. 50 LGP</td><td>No procede: el remanente no se incorpora</td></tr>
+<tr><td>Un ayuntamiento aprueba un presupuesto con déficit</td><td>Art. 135.2 CE y art. 11 LOEPSF</td><td>Incumple: las entidades locales deben presentar equilibrio o superávit</td></tr>
+<tr><td>Una comunidad autónoma pide que el Estado responda de la deuda de sus municipios</td><td>Art. 8 LOEPSF</td><td>No: ni el Estado ni la comunidad responden de los compromisos de las corporaciones locales</td></tr>
+<tr><td>La deuda de una comunidad autónoma alcanza el 96 % de su límite</td><td>Art. 18 LOEPSF</td><td>Solo puede concertar operaciones de tesorería</td></tr>
+<tr><td>El Gobierno advierte a una comunidad del riesgo de incumplir</td><td>Art. 19 LOEPSF</td><td>Tiene un mes para adoptar y comunicar medidas</td></tr>
+<tr><td>El Senado rechaza unos objetivos que el Congreso había aprobado</td><td>Art. 15.6 LOEPSF (LO 2/2024)</td><td>Nueva votación en el Congreso; basta la mayoría simple para ratificarlos</td></tr>
+</table></div>
+<h3>8.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+A 1 de enero de 2027 no se han aprobado los Presupuestos para ese año. Un Departamento quiere comprometer en enero de 2027 un crédito de <strong>4 millones</strong> del programa «Plan de digitalización 2026», que según la Ley de Presupuestos terminaba el 31 de diciembre de 2026. Además, el <strong>15 de abril de 2027</strong> se constata que la comunidad autónoma X ha incumplido su objetivo de estabilidad de 2026.
+<br><br><strong>Cuestiones:</strong> a) ¿Puede el Departamento comprometer ese crédito? b) ¿Qué debe hacer la comunidad autónoma y en qué plazos?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 8.1.] Con carácter previo, procede calificar la situación presupuestaria. Nos encontramos en el ejercicio 2027 sin Presupuestos aprobados, por lo que, conforme al artículo 134.4 de la Constitución y al artículo 38 de la LGP, se prorrogan automáticamente los del ejercicio anterior hasta la aprobación de los nuevos. La cuestión a) solicita determinar si puede comprometerse un crédito del programa «Plan de digitalización 2026». El artículo 38.2 de la LGP dispone que la prórroga no afecta a los créditos para programas o actuaciones que terminen en el ejercicio cuyos presupuestos se prorrogan. El programa terminaba el 31 de diciembre de 2026, de modo que sus 4 millones no pasan al presupuesto prorrogado. El enunciado no precisa si el Departamento dispone de otro crédito adecuado y suficiente en el presupuesto prorrogado, por lo que suponemos que no. No obstante lo anterior, cabría acudir a una modificación presupuestaria, si bien la solución más adecuada es no comprometer gasto alguno mientras no exista crédito, porque el artículo 46 de la LGP declara nulos de pleno derecho los compromisos sin crédito suficiente. Por tanto, se concluye que el Departamento no puede comprometer ese crédito en el presupuesto prorrogado de 2027.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea las obligaciones de la comunidad autónoma incumplidora. El artículo 21 de la LOEPSF obliga a formular un plan económico-financiero que permita cumplir en el año en curso y el siguiente, y el artículo 23 fija los plazos: presentación en un mes desde la constatación, aprobación en dos meses desde la presentación y puesta en marcha en no más de tres meses desde la constatación. Constatado el incumplimiento el 15 de abril de 2027, el plan debe presentarse como tarde el 15 de mayo y ponerse en marcha como tarde el 15 de julio de 2027. Además, conforme al artículo 20, todas sus operaciones de endeudamiento necesitarán autorización del Estado. Por tanto, se concluye que la comunidad autónoma X debe presentar el plan económico-financiero antes del 15 de mayo de 2027 y aplicarlo antes del 15 de julio, con su endeudamiento sujeto a autorización estatal.</p>
+</div>
+<h3>8.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> el ejercicio y la prórroga → <em>análisis</em>.<br>
+<strong>Cifras y fechas operadas</strong>: 15/04 + 1 mes = 15/05; + 3 meses = 15/07 → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre otro crédito disponible → admitida.<br>
+<strong>Alternativa evaluada</strong> (modificación presupuestaria) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> Constitución, LGP y LOEPSF → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con fechas límite.</div>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Concepto y clases</td><td>Triple dimensión, art. 32 LGP, técnicas, principios clásicos</td><td>Clases por criterio, tipos de equilibrio, ciclo, ideologías presupuestarias</td><td>Fusionado (1 y 2)</td></tr>
+<tr><td>Constitución</td><td>Arts. 134 y 135 completos, situación política</td><td>Tablas por apartado, reserva de ley, Pleno, doctrina TC</td><td>Fusionado + resultado electoral (3)</td></tr>
+<tr><td>LGP</td><td>Estructura (errónea), sector público, arts. 26-31, Fondo de Contingencia</td><td>7 títulos, Cortes, especialidad, unidad de caja</td><td>Corregido + art. 38 (4)</td></tr>
+<tr><td>LOEPSF</td><td>Principios, reglas, objetivos, medidas, superávit, datos 2025</td><td>Déficit estructural, desplazamiento europeo, LO 2/2024</td><td>Fusionado (5)</td></tr>
+<tr><td>Marco europeo</td><td>Reglamento y Directiva, plan español, cláusula de salvaguardia</td><td>Tres normas, fechas del plan, senda de gasto</td><td>Fusionado (6)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 8 (criterio de la Comisión)</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 01/12/2026)</span>
+<strong>Temario 2026:</strong> la LGP tiene 7 títulos, sin título preliminar, y los principios de programación están en el título II · la situación política ya no es la de convocatoria: elecciones celebradas el 29/11/2026 y nueva prórroga en 2027.<br>
+<strong>Material visual:</strong> el procedimiento de objetivos exige informe del Consejo de Política Fiscal y Financiera y de la Comisión Nacional de Administración Local · la estructura de 26 disposiciones adicionales y 5 transitorias no se ha contrastado: no la memorices.<br>
+<strong>Añadido de vigencia:</strong> rechazo de la senda 2027-2029 (14 y 23/07/2026) · AIReF presidida por Inés Olóndriz · art. 38 LGP · art. 21.5 de la Ley 50/1997.</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 1 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 01/12/2026.<br>
+Normas: CE (arts. 66.2, 72, 75.3, 134, 135 y 155) · Ley 47/2003 (arts. 1, 3, 26 a 32, 38, 42, 46, 49, 50 y 69) · LO 2/2012 · LO 2/2024 · LO 6/2013 · Ley 31/2022 · Ley 50/1997 (art. 21.5) · Real Decreto-ley 15/2025 · Reglamentos (UE) 2024/1263 y 2024/1264 · Directiva (UE) 2024/1265.
+</footer>
+</div>
+</body>
+</html>
