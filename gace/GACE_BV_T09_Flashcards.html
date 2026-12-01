@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 9 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque V · Tema 9 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Los dos mecanismos del régimen especial", "b": "Clases Pasivas (Real Decreto Legislativo 670/1987): pensiones. Mutualismo administrativo (Real Decreto Legislativo 4/2000 y RD 375/2003): el resto, gestionado por MUFACE."}, {"u": 1, "f": "Fundamento constitucional", "b": "Art. 41 CE: régimen público de Seguridad Social para todos. Competencia: art. 149.1.17.ª CE."}, {"u": 1, "f": "La fecha de corte de 2011", "b": "Art. 20 del Real Decreto-ley 13/2010: quien ingresa desde el 1/1/2011 va al Régimen General para pensiones y sigue en MUFACE para lo demás. Clases Pasivas, a extinguir."}, {"u": 1, "f": "Trampa de la reforma de 2011", "b": "Solo saca las pensiones. Sanidad, incapacidad temporal y demás prestaciones siguen en MUFACE."}, {"u": 2, "f": "Nombre y naturaleza de MUFACE", "b": "Mutualidad General de Funcionarias y Funcionarios Civiles del Estado, O.A. (RD 466/2026). Organismo autónomo del art. 98.1 de la Ley 40/2015 (no Ley 6/1997)."}, {"u": 2, "f": "Adscripción de MUFACE", "b": "A través de la Secretaría de Estado de Función Pública al ministerio del que depende (Transformación Digital y Función Pública)."}, {"u": 2, "f": "Órganos de MUFACE (RD 466/2026)", "b": "Presidencia: titular de la SEFP · Consejo General (= Consejo Rector, con 9 representantes de los funcionarios) · Dirección (rango de dirección general) · servicios provinciales. Suprimida la Comisión Permanente."}, {"u": 2, "f": "Incluidos en MUFACE (arts. 3 a 6)", "b": "Funcionarios de carrera de la Administración civil del Estado · en prácticas en sus cuerpos · transferidos a CCAA que no optaron por el régimen autonómico."}, {"u": 2, "f": "Excluidos de MUFACE", "b": "Funcionarios de la Administración local y propios de las comunidades autónomas (examen 2022)."}, {"u": 2, "f": "Excedencia voluntaria y MUFACE", "b": "Baja como mutualista obligatorio en cualquiera de sus modalidades (examen 2022). Puede seguir como voluntario pagando cuota y aportación del Estado."}, {"u": 3, "f": "Quién fija el tipo de cotización", "b": "La Ley de Presupuestos Generales del Estado (examen 2019), sobre el haber regulador de derechos pasivos."}, {"u": 3, "f": "Tipos de cotización", "b": "Mutualista en activo: 1,69 %. Voluntario: 5,79 % (1,69 + 4,10). Derechos pasivos: 3,86 %."}, {"u": 3, "f": "Cálculo de la cuota mensual", "b": "Haber regulador anual × tipo ÷ 14. Cuota doble en junio y diciembre."}, {"u": 3, "f": "Exentos de cotizar sin perder la condición", "b": "Jubilados y excedentes por cuidado de hijos o familiares (examen 2024)."}, {"u": 3, "f": "Financiación de MUFACE", "b": "Cuotas de mutualistas, aportaciones del Estado, subvenciones y rendimientos del patrimonio. 2026: 157,9 M€ del Fondo de Contingencia para la liquidación de 2025."}, {"u": 4, "f": "Prestaciones del art. 12 (Real Decreto Legislativo 4/2000)", "b": "Asistencia sanitaria · IT y riesgo en embarazo y lactancia · recuperadoras por IP · indemnizaciones por lesiones no invalidantes · servicios sociales · asistencia social · prestaciones familiares · cuidado de menores con cáncer."}, {"u": 4, "f": "¿Termalismo social?", "b": "No es prestación de MUFACE del art. 12 (examen 2019)."}, {"u": 4, "f": "Asistencia sanitaria", "b": "Concierto con entidades de seguro o servicios públicos de salud, a elección del mutualista. Farmacia: aportación del 30 %; gratuita en hospital y en accidente de servicio."}, {"u": 4, "f": "Incapacidad temporal: quién paga", "b": "Días 1-90: la Administración (100 % en la AGE). Desde el 91: la Administración paga básicas e hijo a cargo; MUFACE, un subsidio (mayor de 80 % básicas + 1/6 extra o 75 % complementarias del tercer mes)."}, {"u": 4, "f": "Duración de la IT", "b": "365 días + 180 de prórroga; excepcionalmente hasta 730 mientras se califica la incapacidad permanente."}, {"u": 4, "f": "Grados de incapacidad permanente", "b": "Parcial: sin jubilación · Total/absoluta: jubilación por incapacidad · Gran invalidez: jubilación + prestación de MUFACE del 50 % de la pensión."}, {"u": 4, "f": "Concierto sanitario vigente", "b": "Adeslas y Asisa (sin DKV) · firmado el 30/04/2025 · vigente 1/05/2025-31/12/2027 · 4.808,5 M€ · prima +41,2 % · cerca de 1 millón de personas."}, {"u": 4, "f": "Parto múltiple (dato del visual)", "b": "Pago único de 4, 8 o 12 veces el SMI mensual según 2, 3 o 4+ hijos."}, {"u": 5, "f": "Riesgos que cubre Clases Pasivas", "b": "Vejez, incapacidad y muerte y supervivencia (examen 2022)."}, {"u": 5, "f": "Ámbito de Clases Pasivas", "b": "Funcionarios de carrera civiles del Estado, militares de carrera, funcionarios de Cortes y Justicia, ex presidentes, vicepresidentes y ministros, y otros, si ingresaron antes del 1/1/2011."}, {"u": 5, "f": "Gestión de Clases Pasivas", "b": "Ministerio de Inclusión, Seguridad Social y Migraciones desde el 6/10/2020 (Real Decreto-ley 15/2020). Previsto el INSS; transitoriamente, Dirección General de Ordenación de la Seguridad Social."}, {"u": 5, "f": "STC 111/2021", "b": "Anuló los preceptos del Real Decreto-ley 15/2020 sobre el traspaso por falta de extraordinaria y urgente necesidad, con nulidad diferida al 1/1/2022."}, {"u": 5, "f": "Financiación de Clases Pasivas", "b": "Presupuestos Generales del Estado + cuota de derechos pasivos del funcionario (3,86 %)."}, {"u": 5, "f": "Segundo puesto compatible", "b": "No computa para trienios ni derechos pasivos (art. 7.2 Ley 53/1984)."}, {"u": 5, "f": "Cómputo recíproco", "b": "Suma los periodos de Clases Pasivas y Seguridad Social para causar derecho a pensión."}, {"u": 6, "f": "Jubilación forzosa", "b": "65 años (prolongable hasta 70; 70 en universidad). Carencia: 15 años de servicios efectivos."}, {"u": 6, "f": "Jubilación voluntaria", "b": "60 años + 30 de servicios. Si se suman otros regímenes, los últimos 5 años en Clases Pasivas. Solicitud con 3 meses de antelación."}, {"u": 6, "f": "Jubilación por incapacidad permanente", "b": "Inhabilita para las funciones del cuerpo. Sin periodo mínimo; se computan los años hasta la jubilación forzosa."}, {"u": 6, "f": "Reducción por incapacidad con menos de 20 años", "b": "5 % por año que falte hasta 20, máximo 25 %. No si inhabilita para toda profesión o deriva de accidente de servicio."}, {"u": 6, "f": "Pensiones extraordinarias", "b": "Acto de servicio o terrorismo. Sin carencia. Haber regulador × 2. Presunción iuris tantum si ocurre en lugar y tiempo de trabajo."}, {"u": 6, "f": "Cálculo de la pensión ordinaria", "b": "Haber regulador del grupo × porcentaje por años completos. 15 años: 26,92 % · 20: 45,19 % · 30: 81,73 % · 35 o más: 100 %."}, {"u": 6, "f": "Viudedad y orfandad", "b": "Viudedad: 50 % de la base reguladora, sin carencia. Orfandad: 25 % con un huérfano; con varios, 10 % cada uno + 15 % a repartir; hasta 21 años (25 sin ingresos)."}, {"u": 6, "f": "En favor de padres", "b": "15 % cada uno, solo si no hay cónyuge, pareja ni hijos con derecho, y con límite de ingresos."}, {"u": 6, "f": "Jubilación activa (tras 2023)", "b": "Solo demorando más allá de la forzosa: 45 % (1 año), 55 %, 65 %, 80 %, 100 % (5 años). Autónomo con un trabajador: 75 % de 1 a 3 años."}, {"u": 7, "f": "Revalorización 2026", "b": "2,7 %. Real Decreto-ley 3/2026 (convalidado el 26/02/2026) y RD 241/2026. El Real Decreto-ley 16/2025 no se convalidó (27/01/2026)."}, {"u": 7, "f": "Pensión máxima 2026", "b": "3.359,60 €/mes en 14 pagas (47.034,40 €/año)."}, {"u": 7, "f": "Haberes reguladores 2026", "b": "A1 52.697,06 · A2 41.473,91 · B 36.317,13 · C1 31.852,67 · C2 25.200,74 · E/AP 21.485,65 (€/año)."}, {"u": 8, "f": "Introducción de la materia: las piezas", "b": "Arts. 103.3 y 149.1.18.ª CE + TREBEP «(en adelante)» · complemento: arts. 41 y 149.1.17.ª CE, Real Decreto Legislativo 4/2000 y RD 375/2003, Real Decreto Legislativo 670/1987, art. 20 del Real Decreto-ley 13/2010 · objeto."}, {"u": 8, "f": "Calificación previa del Tema 9", "b": "«Con carácter previo, procede calificar la situación del funcionario»: cuerpo y grupo, fecha de ingreso frente al 1/1/2011, situación administrativa y años de servicio."}, {"u": 8, "f": "Funcionario de 60 años con 21 años y 10 meses al Estado + 10 años privados", "b": "Puede jubilarse voluntariamente: 31 años y 10 meses por cómputo recíproco, con los últimos 5 en Clases Pasivas."}, {"u": 8, "f": "Baja desde el 3 de septiembre", "b": "Día 91 = 2 de diciembre: desde entonces básicas a cargo de la Administración + subsidio de MUFACE."}, {"u": 8, "f": "Funcionaria con ingreso en 2015: ¿pensión?", "b": "Régimen General de la Seguridad Social; MUFACE para sanidad e IT."}];
+const UNAMES={"1": "Estructura", "2": "MUFACE", "3": "Cotización", "4": "Acción protectora", "5": "Clases Pasivas", "6": "Pensiones", "7": "Cifras 2026", "8": "Supuesto"};
+const SK="gace27_bv_t09_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
