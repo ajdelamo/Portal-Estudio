@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 10 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque V · Tema 10 · Empleo público de las personas con discapacidad</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "La reforma del art. 49 CE sobre personas con discapacidad es de:", "o": ["27 de septiembre de 2011", "15 de febrero de 2024", "27 de agosto de 1992", "1 de octubre de 2026"], "c": 1, "e": "BOE de 17/02/2024; tercera reforma constitucional."}, {"u": 1, "t": "Según el nuevo art. 49 CE, los poderes públicos impulsarán políticas que garanticen:", "o": ["La reserva de un 10 % de las plazas de empleo público en todas las Administraciones, sin excepción", "La plena autonomía personal y la inclusión social, en entornos universalmente accesibles", "La atención sanitaria gratuita de los disminuidos", "El empleo protegido en centros especiales"], "c": 1, "e": "Examen GACE 2024."}, {"u": 1, "t": "El nuevo art. 49 CE manda atender particularmente las necesidades de:", "o": ["Los mayores de sesenta y cinco años con discapacidad y sus cuidadores familiares", "Las mujeres y los menores con discapacidad", "Las personas con discapacidad intelectual", "Los empleados públicos con discapacidad"], "c": 1, "e": "Art. 49 CE (2024)."}, {"u": 1, "t": "La Convención de la ONU sobre los derechos de las personas con discapacidad tiene en España:", "o": ["Rango de ley orgánica", "Valor de tratado internacional con función interpretativa (arts. 96.1 y 10.2 CE)", "Valor meramente programático sin eficacia", "Rango de reglamento"], "c": 1, "e": "No tiene rango de ley orgánica."}, {"u": 1, "t": "El acceso en condiciones de igualdad a las funciones públicas se garantiza en el art.:", "o": ["9.2 CE", "23.2 CE", "103.3 CE", "14 CE"], "c": 1, "e": "Art. 23.2 CE."}, {"u": 1, "t": "La Convención de la ONU sobre discapacidad se adoptó el:", "o": ["3 de diciembre de 2004, la misma fecha del reglamento estatal", "13 de diciembre de 2006", "15 de febrero de 2024", "29 de noviembre de 2013"], "c": 1, "e": "Ratificada por España; en vigor en 2008."}, {"u": 2, "t": "Tienen la consideración de personas con discapacidad a todos los efectos quienes tienen reconocido un grado igual o superior al:", "o": ["25 %, siempre que la discapacidad sea permanente", "33 %", "45 %", "65 %"], "c": 1, "e": "Art. 4 TRLGDPD."}, {"u": 2, "t": "El texto refundido de la Ley General de derechos de las personas con discapacidad se aprobó por:", "o": ["Real Decreto 2271/2004, de 3 de diciembre, de acceso al empleo público", "Real Decreto Legislativo 1/2013", "Ley 51/2003", "Real Decreto-ley 6/2023"], "c": 1, "e": "Real Decreto Legislativo 1/2013, de 29 de noviembre."}, {"u": 2, "t": "Según la Ley 4/2026, la dependencia reconocida en grado I equivale a una discapacidad del:", "o": ["25 %, ampliable al 33 % si hay gran dependencia", "33 %", "50 %", "65 %"], "c": 1, "e": "Grados II y III: 65 %."}, {"u": 2, "t": "La equivalencia entre dependencia y discapacidad de la Ley 4/2026:", "o": ["Se aplica en todos los ámbitos, incluido el tributario", "No se aplica en el ámbito tributario y solo opera donde la norma lo prevea", "Solo se aplica en el empleo público", "Exige nueva valoración en todo caso"], "c": 1, "e": "Ley 4/2026, en vigor el 23/10/2026."}, {"u": 2, "t": "La Ley 4/2026 entró en vigor el:", "o": ["1 de octubre de 2026, el mismo día de su aprobación", "23 de octubre de 2026", "1 de enero de 2027", "3 de octubre de 2026"], "c": 1, "e": "A los veinte días de su publicación (BOE 3/10/2026)."}, {"u": 2, "t": "El art. 4 TRLGDPD equipara al 33 % a los pensionistas de la Seguridad Social con incapacidad permanente:", "o": ["Parcial, siempre que superen un año de baja previa", "Total, absoluta o gran invalidez", "Solo absoluta", "Temporal"], "c": 1, "e": "Y a los de Clases Pasivas jubilados por incapacidad."}, {"u": 2, "t": "El cupo del 10 % de la AGE se regula en el art.:", "o": ["113 del Real Decreto-ley 6/2023, junto con las adaptaciones", "108 del Real Decreto-ley 6/2023", "59 TREBEP", "3 RD 2271/2004"], "c": 1, "e": "Las adaptaciones están en el art. 113."}, {"u": 2, "t": "La norma de 2023 que regula el acceso de las personas con discapacidad en la AGE es:", "o": ["El Real Decreto Legislativo 6/2023", "El Real Decreto-ley 6/2023", "La Ley 6/2023", "El Real Decreto 6/2023"], "c": 1, "e": "Es un real decreto-ley."}, {"u": 2, "t": "Los criterios generales de adaptación de tiempos y medios en los procesos selectivos están en:", "o": ["El RD 364/1995, Reglamento General de Ingreso del personal", "La Orden PJC/804/2025", "La Ley 4/2026", "El TREBEP"], "c": 1, "e": "Orden PJC/804/2025, de 23 de julio."}, {"u": 2, "t": "La acción positiva en las pruebas selectivas:", "o": ["Rebaja el nivel de exigencia para las personas con discapacidad", "Garantiza la igualdad de condiciones sin rebajar el nivel de exigencia", "Exime de algún ejercicio", "Supone aprobar con menor nota"], "c": 1, "e": "Mérito y capacidad."}, {"u": 3, "t": "El art. 59 TREBEP reserva en las ofertas de empleo público un cupo no inferior al:", "o": ["5 %", "7 %", "10 %", "2 %"], "c": 1, "e": "Mínimo básico para todas las Administraciones."}, {"u": 3, "t": "En la AGE, la reserva para personas con discapacidad es de un cupo no inferior al:", "o": ["7 %, igual que el resto de Administraciones públicas", "10 %", "5 %", "15 %"], "c": 1, "e": "Art. 108.4 Real Decreto-ley 6/2023."}, {"u": 3, "t": "Del cupo de reserva, debe destinarse a personas con discapacidad intelectual al menos:", "o": ["El 2 % de los efectivos totales", "El 2 % de las plazas ofertadas", "El 5 % del cupo", "La mitad del cupo"], "c": 1, "e": "Art. 59 TREBEP."}, {"u": 3, "t": "El objetivo progresivo del art. 59 TREBEP es alcanzar:", "o": ["El 7 % de las plazas convocadas", "El 2 % de los efectivos totales de cada Administración", "El 10 % de los efectivos", "El 33 % de los efectivos"], "c": 1, "e": "Art. 59 TREBEP."}, {"u": 3, "t": "La OEP de 2026 (RD 387/2026) reserva a personas con discapacidad:", "o": ["2.121 plazas, sin cupo específico para discapacidad intelectual", "2.689 plazas, 538 para discapacidad intelectual", "1.700 plazas", "27.232 plazas"], "c": 1, "e": "10 % de 27.232."}, {"u": 3, "t": "Según el RD 2271/2004, si las plazas cubiertas por el cupo no alcanzan el 3 % de las convocadas, las no cubiertas:", "o": ["Pasan de inmediato al turno libre de la misma convocatoria, sin acumularse", "Se acumulan a la oferta siguiente con un tope del 10 %", "Pasan al turno libre en la misma convocatoria", "Se convocan de nuevo en tres meses"], "c": 1, "e": "Art. 3 RD 2271/2004."}, {"u": 3, "t": "La reserva en convocatorias de personal temporal de la AGE (art. 6 RD 2271/2004) se aplica cuando hay:", "o": ["Cualquier número de plazas, también en los procesos de urgencia", "Fase de oposición y 20 o más plazas en un mismo ámbito", "Más de 100 plazas", "Concurso de méritos"], "c": 1, "e": "Las vacantes pasan al turno libre."}, {"u": 3, "t": "En promoción interna, las plazas reservadas que queden desiertas:", "o": ["Se acumulan a la oferta de acceso libre del ejercicio siguiente, sin límite", "Se acumulan al turno ordinario de promoción interna", "Se pierden", "Se reservan para la siguiente promoción"], "c": 1, "e": "Art. 5 RD 2271/2004."}, {"u": 3, "t": "La cuota de reserva del 2 % de la plantilla para trabajadores con discapacidad se exige a:", "o": ["Todas las Administraciones públicas", "Las empresas de 50 o más trabajadores", "Las empresas de más de 250 trabajadores", "Solo a las sociedades mercantiles estatales"], "c": 1, "e": "Art. 42 TRLGDPD."}, {"u": 3, "t": "Para acceder por el cupo, el aspirante debe acreditar:", "o": ["Solo el grado de discapacidad", "El grado de discapacidad y la compatibilidad con el desempeño de las tareas", "Un informe de la Junta de Personal", "Que no necesita adaptaciones"], "c": 1, "e": "Art. 59 TREBEP."}, {"u": 4, "t": "En la convocatoria ordinaria con turno de reserva, la relación final de aprobados:", "o": ["Es doble, una por cada turno", "Es única, por puntuación", "La elabora el Ministerio de Derechos Sociales", "Excluye al turno de reserva"], "c": 1, "e": "Art. 3 RD 2271/2004."}, {"u": 4, "t": "Las plazas de una convocatoria independiente para personas con discapacidad:", "o": ["Son adicionales al cupo y se suman al 10 % de la oferta", "Computan dentro del cupo de la oferta", "No computan en la oferta", "Se suman al turno libre"], "c": 1, "e": "Art. 4 RD 2271/2004."}, {"u": 4, "t": "Si un aspirante del turno de reserva supera los ejercicios sin plaza en su turno y tiene más puntuación que otros del turno general:", "o": ["Queda en una bolsa de interinos del mismo cuerpo, sin pasar al turno general", "Se le incluye por su orden de puntuación en el turno general", "Debe repetir el proceso", "Obtiene plaza en la oferta siguiente"], "c": 1, "e": "Art. 3 RD 2271/2004."}, {"u": 4, "t": "Las adaptaciones de tiempos y medios en las pruebas selectivas:", "o": ["Se conceden automáticamente con el 33 %", "Se piden en la solicitud y proceden si la discapacidad guarda relación directa con la prueba", "Solo se conceden en la fase de concurso", "Las decide el aspirante"], "c": 1, "e": "Art. 8 RD 2271/2004."}, {"u": 4, "t": "Las adaptaciones se aplican también:", "o": ["Solo al primer ejercicio de la oposición, nunca a la formación", "A los cursos de formación y periodos de prácticas del proceso", "Solo a la fase de concurso", "A la entrevista exclusivamente"], "c": 1, "e": "Art. 8 RD 2271/2004."}, {"u": 4, "t": "El uso de prótesis auditivas durante las pruebas:", "o": ["Está prohibido", "Está permitido sin restricciones", "Requiere autorización del Ministerio", "Solo en ejercicios orales"], "c": 1, "e": "Art. 113 Real Decreto-ley 6/2023 y Orden PJC/804/2025."}, {"u": 4, "t": "Según la Orden PJC/804/2025, para un test de 60 minutos y discapacidad intelectual del 60 % o más se conceden:", "o": ["30 minutos, igual que en los demás tramos de discapacidad", "90 minutos", "15 minutos", "60 minutos"], "c": 1, "e": "60 minutos para el tramo del 30-59 %."}, {"u": 4, "t": "Si la prueba no dura 60 minutos, el tiempo adicional de la Orden PJC/804/2025:", "o": ["Se mantiene igual, cualquiera que sea la duración de la prueba", "Se ajusta proporcionalmente", "Se duplica", "No se aplica"], "c": 1, "e": "Orden PJC/804/2025."}, {"u": 4, "t": "Para la hipoacusia del 25 % al 37 %, la Orden PJC/804/2025 prevé, en un test de 60 minutos:", "o": ["30 minutos, el máximo previsto para la hipoacusia", "15 minutos", "45 minutos", "60 minutos"], "c": 1, "e": "30 minutos del 38 al 49 %."}, {"u": 4, "t": "El acceso a las plazas reservadas para discapacidad intelectual se hace mediante:", "o": ["Las mismas pruebas del turno libre, con tiempo adicional", "Pruebas selectivas específicas adaptadas", "Concurso de méritos sin pruebas", "Entrevista personal"], "c": 1, "e": "Art. 113 Real Decreto-ley 6/2023."}, {"u": 5, "t": "Pueden pedir la alteración del orden de prelación para elegir plaza:", "o": ["Todos los aprobados con discapacidad, cualquiera que sea su turno", "Quienes ingresen habiendo sido admitidos por el cupo de reserva en convocatoria ordinaria", "Solo los de convocatoria independiente", "Solo los de promoción interna"], "c": 1, "e": "Art. 9 RD 2271/2004 (examen GACE 2022)."}, {"u": 5, "t": "La alteración del orden de prelación para elegir plaza se limita:", "o": ["A elegir la primera plaza disponible", "A la mínima modificación necesaria, dentro del ámbito territorial de la convocatoria", "A cualquier plaza del Estado", "A la provincia de residencia"], "c": 1, "e": "Art. 9 RD 2271/2004."}, {"u": 5, "t": "Son motivos para alterar el orden de elección de plaza:", "o": ["La puntuación obtenida", "Dependencia personal, dificultades de desplazamiento u otros análogos acreditados", "La antigüedad", "La preferencia del aspirante"], "c": 1, "e": "Art. 9 RD 2271/2004."}, {"u": 5, "t": "Las adaptaciones del puesto de trabajo las valora, realiza y financia:", "o": ["El IMSERSO, con cargo a su presupuesto de servicios sociales", "El ministerio u organismo al que está adscrito el puesto", "La Secretaría de Estado de Función Pública", "El propio empleado"], "c": 1, "e": "Art. 10 RD 2271/2004."}, {"u": 5, "t": "La solicitud de adaptación del puesto debe acompañarse de:", "o": ["Un certificado de la Junta de Personal, la conformidad del superior jerárquico y el visto bueno de la Subsecretaría", "Un informe del órgano competente que acredite la procedencia y la compatibilidad", "Una declaración responsable", "Un informe del superior jerárquico"], "c": 1, "e": "Art. 10 RD 2271/2004."}, {"u": 5, "t": "Las adaptaciones en los cursos de formación solo pueden denegarse:", "o": ["Por razones presupuestarias generales del departamento", "Cuando supongan una carga desproporcionada", "Por decisión del profesor", "Nunca"], "c": 1, "e": "Art. 11 RD 2271/2004."}, {"u": 5, "t": "La participación de personas con discapacidad en los órganos de selección se promueve en el art.:", "o": ["108 del Real Decreto-ley 6/2023, que regula también el cupo", "115.2 del Real Decreto-ley 6/2023", "59 TREBEP", "9 RD 2271/2004"], "c": 1, "e": "Art. 115.2."}, {"u": 5, "t": "El informe anual de indicadores sobre empleo público y discapacidad se eleva a:", "o": ["El Congreso de los Diputados", "La Comisión Superior de Personal y el Consejo Nacional de la Discapacidad", "El Defensor del Pueblo", "La Mesa General de Negociación"], "c": 1, "e": "Art. 13 RD 2271/2004."}, {"u": 5, "t": "La Ley 4/2026 modifica el art. 49.e) TREBEP para permitir que la reducción de jornada por cuidado de hijo con gran discapacidad o gran dependencia:", "o": ["Se suprima a los dieciocho años del hijo, como hasta ahora, salvo acuerdo expreso de la Mesa General de Negociación del departamento", "Se mantenga más allá del límite de edad y se reparta entre ambos progenitores hasta el 100 %", "Sea retribuida al 100 %", "Solo la disfrute uno de los progenitores"], "c": 1, "e": "Disposición final de la Ley 4/2026."}, {"u": 5, "t": "El proyecto de real decreto de 2026 sobre acceso de personas con discapacidad:", "o": ["Ya está en vigor y derogó el RD 2271/2004", "Obtuvo acuerdo en la Mesa General de la AGE el 27/03/2026 pero sigue en tramitación", "Fue rechazado por los sindicatos", "Solo afecta a las comunidades autónomas"], "c": 1, "e": "Memoria de 31/07/2026."}, {"u": 5, "t": "Las unidades de inclusión del personal con discapacidad en la AGE:", "o": ["Son una propuesta del proyecto de real decreto todavía sin aplicar", "Funcionan en los 22 ministerios desde junio de 2026", "Solo existen en el INSS", "Las crea la Ley 4/2026"], "c": 1, "e": "Anuncio de 29/06/2026."}, {"u": 6, "t": "Un ayuntamiento reserva el 7 % de las plazas de su oferta. Procede concluir que:", "o": ["Incumple: debe reservar el 10 %, como cualquier Administración pública", "Cumple el mínimo básico del art. 59 TREBEP", "Incumple: debe reservar el 2 %", "No está obligado a reservar plazas"], "c": 1, "e": "El 10 % es propio de la AGE."}, {"u": 6, "t": "Una convocatoria de la AGE reserva el 7 % de sus plazas. Procede concluir que:", "o": ["Cumple el art. 59 TREBEP, que es el único aplicable a la AGE", "Es insuficiente: en la AGE el mínimo es el 10 %", "Es válida si lo acuerda la Mesa", "Excede el máximo"], "c": 1, "e": "Art. 108.4 Real Decreto-ley 6/2023."}, {"u": 6, "t": "Una aspirante del cupo obtiene 68 puntos sin plaza en su turno y el último del turno general aprobó con 64. La conclusión es:", "o": ["No obtiene plaza, porque concurría por el turno de reserva y este se cubrió", "Obtiene plaza por el turno general, por su puntuación", "Pasa a bolsa de interinos", "Repite en la próxima convocatoria"], "c": 1, "e": "Art. 3 RD 2271/2004."}, {"u": 6, "t": "Aspirante con hipoacusia del 35 % en un test de 90 minutos. El tiempo adicional es:", "o": ["15 minutos, porque la tabla no se ajusta a la duración", "22,5 minutos", "30 minutos", "45 minutos"], "c": 1, "e": "15 × 90 / 60."}, {"u": 6, "t": "Si el enunciado no dice si la aspirante pidió la adaptación en la solicitud, la redacción correcta es:", "o": ["«Podríamos entender que la pidió, salvo mejor criterio»", "«El enunciado no indica si la pidió, por lo que suponemos que lo hizo»", "Omitir la cuestión", "Concluir que no procede"], "c": 1, "e": "Suposición declarada."}, {"u": 6, "t": "Ante un supuesto de este tema, lo primero que debe escribirse es:", "o": ["La conclusión", "«Con carácter previo, procede calificar la situación del aspirante»: grado, tipo de discapacidad, turno y convocatoria", "Un resumen del art. 49 CE", "Las cifras de la OEP"], "c": 1, "e": "Calificación previa del Tema 10."}, {"u": 6, "t": "El complemento de la introducción para el acceso de personas con discapacidad debe citar, además del TREBEP:", "o": ["La Ley 39/2015", "Los arts. 14, 23.2 y 49 CE, los arts. 108 y 113 del Real Decreto-ley 6/2023, el RD 2271/2004 y el TRLGDPD", "La Ley 53/1984", "El Estatuto de los Trabajadores"], "c": 1, "e": "Complemento propio del Tema 10."}, {"u": 6, "t": "El tribunal prohíbe a una aspirante usar su audífono durante el examen. Procede concluir que:", "o": ["Es correcto para evitar fraudes", "No es conforme a Derecho: las prótesis auditivas están permitidas sin restricciones", "Es correcto si el examen es escrito", "Depende del grado de discapacidad"], "c": 1, "e": "Orden PJC/804/2025."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Marco constitucional",2:"Normativa y concepto",3:"Reserva de plazas",4:"Convocatorias y adaptaciones",5:"Destino, puesto y otras medidas",6:"Supuesto práctico"};
+const TABS={1:"Marco",2:"Concepto",3:"Reserva",4:"Pruebas",5:"Destino",6:"Supuesto"};
+const SK="gace27_bv_t10_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
