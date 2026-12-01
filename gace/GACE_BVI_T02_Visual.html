@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T2 — Leyes de presupuestos, elaboración y estructura</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 2</small>
+    <h1>Las leyes anuales de presupuestos. Su contenido. El presupuesto del Estado. Principios de programación y de gestión. Contenido, elaboración y estructura. Desglose de aplicaciones presupuestarias</h1>
+    <p>Versión fusionada: el Tema 2 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico. Título según el programa de la convocatoria 2027 (BOE de 26/11/2026).</p>
+    <span class="verif">Vigencia revisada a 01/12/2026 · CE arts. 66.2, 75.3, 87.3, 90 y 134 · Ley 47/2003 (arts. 26 a 50 y 69) · LO 2/2012 · Ley 31/2022 (PGE 2023, prorrogados) · Orden HAC/557/2026 (elaboración de los PGE 2027) · Resolución de la Dirección General de Presupuestos de 20/01/2014 · SSTC 76/1992, 274/2000 y 3/2003</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">La Ley de Presupuestos: naturaleza y contenido</a></li>
+    <li><a href="#s2">Prórroga y tramitación parlamentaria</a></li>
+    <li><a href="#s3">El presupuesto del Estado: contenido y créditos</a></li>
+    <li><a href="#s4">Principios de programación y de gestión</a></li>
+    <li><a href="#s5">Elaboración del presupuesto</a></li>
+    <li><a href="#s6">Estructura: clasificaciones de gastos e ingresos</a></li>
+    <li><a href="#s7">Desglose de aplicaciones presupuestarias</a></li>
+    <li><a href="#s8">Lo que preguntan y trampas</a></li>
+    <li><a href="#s9">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s10">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. Este tema es la «gramática» del presupuesto: qué puede contener la ley, cómo se hace y cómo se lee una aplicación presupuestaria.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: contenido necesario, eventual y prohibido; 1 de octubre; nivel de especificación (concepto, artículo, capítulo); cuatro clasificaciones del gasto y dos del ingreso; nueve capítulos de gastos y de ingresos; sección.servicio.programa.concepto.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s9">apartado 9</a> tapando la columna derecha. El supuesto casi siempre pide imputar un gasto a su capítulo y concepto, leer una aplicación o decidir si hay crédito suficiente al nivel de vinculación.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> La Ley de Presupuestos: naturaleza y contenido</h2>
+<h3>1.1 Naturaleza</h3>
+<div class="box clave"><span class="box-h">Ley ordinaria con procedimiento especial</span>No es ley orgánica (no está en el art. 81 CE). La <strong>iniciativa es exclusiva del Gobierno</strong> (art. 134.1 CE) y su tramitación es <strong>preferente</strong>. No cabe iniciativa legislativa popular y su aprobación no puede delegarse en las comisiones (art. 75.3 CE): se aprueba en <strong>Pleno</strong>.</div>
+<div class="box fix"><span class="box-h">Precisión al temario</span>El temario funda la exclusión de la iniciativa popular en el art. 87.3 CE, que no menciona los presupuestos. La exclusión deriva de la iniciativa exclusiva del Gobierno del art. 134.1 CE, y la Ley Orgánica 3/1984, de iniciativa legislativa popular, la recoge expresamente entre las materias excluidas.</div>
+<h3>1.2 Contenido: doctrina del Tribunal Constitucional (SSTC 76/1992, 274/2000 y 3/2003)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Contenido</th><th>Alcance</th></tr>
+<tr><td><strong>Mínimo, necesario e indisponible</strong></td><td>Previsión de ingresos y habilitación de gastos para el ejercicio; totalidad de gastos e ingresos del sector público estatal; importe de los beneficios fiscales (art. 134.2 CE)</td></tr>
+<tr><td><strong>Eventual o disponible</strong></td><td>Materias con <strong>relación directa</strong> con los ingresos y gastos o con la política económica de la que el presupuesto es instrumento, cuya inclusión sea un complemento necesario para su mejor inteligencia y ejecución. El solo criterio temporal no decide la constitucionalidad. Ejemplos: actualización de pensiones, retribuciones del sector público, interés legal del dinero, IPREM, bases y tipos de cotización</td></tr>
+<tr><td><strong>Prohibido</strong></td><td>Materias ajenas a la disciplina presupuestaria: su inclusión restringe ilegítimamente el debate parlamentario. Tampoco puede <strong>crear tributos</strong> (art. 134.7 CE)</td></tr>
+</table></div>
+<p>Además de los estados de gastos e ingresos, las leyes de presupuestos suelen incluir normas de gestión presupuestaria, retribuciones del sector público, pensiones, operaciones financieras, normas tributarias y cotizaciones sociales.</p>
+<div class="box trampa"><span class="box-h">Gastos e ingresos no son iguales</span>Los gastos son <strong>cifras máximas</strong> (créditos limitativos); los ingresos, <strong>estimaciones</strong> sin límite jurídico.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Prórroga y tramitación parlamentaria</h2>
+<h3>2.1 Prórroga (art. 134.4 CE y art. 38 LGP)</h3>
+<ul>
+<li>Sin Ley de Presupuestos antes del primer día del ejercicio, se prorrogan <strong>automáticamente</strong> los Presupuestos iniciales del ejercicio anterior hasta la publicación de los nuevos en el BOE.</li>
+<li>La prórroga <strong>no afecta</strong> a los créditos de programas o actuaciones que terminen en el ejercicio prorrogado ni a obligaciones que se extingan en él (examen GACE 2022).</li>
+<li>La estructura orgánica se adapta a la organización vigente <strong>sin alterar la cuantía total</strong>.</li>
+<li>Lo que exige rango de ley (por ejemplo, las subidas retributivas) se aprueba por ley o real decreto-ley: en 2025 y 2026, el <strong>Real Decreto-ley 14/2025</strong>.</li>
+</ul>
+<div class="box act"><span class="box-h">Situación a 01/12/2026</span>Rige la <strong>Ley 31/2022</strong> (PGE 2023), prorrogada desde el 1/1/2024; el Acuerdo del Consejo de Ministros de 23/12/2025 fijó los criterios de la tercera prórroga. La <strong>Orden HAC/557/2026, de 3 de junio</strong> (BOE de 5/6/2026), dictó las normas para elaborar los PGE de 2027, con propuestas de los centros gestores antes del 29/6/2026. El Congreso rechazó la senda 2027-2029 el 14 y el 23/07/2026, las Cortes se disolvieron y las elecciones del <strong>29/11/2026</strong> abren una nueva legislatura (Cortes constituidas el 23/12/2026). En 2027 se prorrogarán de nuevo los PGE de 2023.</div>
+<h3>2.2 Tramitación parlamentaria</h3>
+<ol>
+<li><strong>Presentación</strong> en el Congreso antes del <strong>1 de octubre</strong> del año anterior (LGP), al menos tres meses antes de que expiren los vigentes (art. 134.3 CE). Exige que antes se hayan aprobado los objetivos de estabilidad y el límite de gasto no financiero (art. 15 LOEPSF).</li>
+<li><strong>Congreso:</strong> debate de totalidad en el Pleno, que fija las cuantías globales de los estados; si prospera una enmienda de totalidad, el proyecto se devuelve al Gobierno. Después, enmiendas al articulado y parciales en la Comisión de Presupuestos: las que aumentan créditos en un concepto solo se admiten si proponen una <strong>baja de igual cuantía en la misma sección</strong>, y las que aumentan créditos o reducen ingresos necesitan la <strong>conformidad del Gobierno</strong> (art. 134.6 CE). Debate final en el Pleno, por secciones.</li>
+<li><strong>Senado:</strong> dispone de <strong>dos meses</strong> (art. 90.2 CE), reducidos a <strong>veinte días naturales</strong> si el proyecto se declara urgente (art. 90.3 CE); puede aprobar enmiendas o vetos.</li>
+<li><strong>Congreso:</strong> decide sobre las enmiendas por mayoría simple; levanta el veto por mayoría absoluta, o por mayoría simple pasados dos meses. Sanción, promulgación y publicación.</li>
+</ol>
+<div class="box fix"><span class="box-h">Precisión a los dos documentos</span>El temario da al Senado veinte días «al tratarse de un proyecto declarado urgente», y el visual, dos meses. Las dos cifras son de la Constitución: el plazo ordinario es de dos meses, y solo baja a veinte días naturales si el proyecto se declara urgente. Para el test: dos meses, salvo urgencia.</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> El presupuesto del Estado: contenido y créditos</h2>
+<h3>3.1 Contenido de los PGE (art. 33 LGP)</h3>
+<ul>
+<li>Presupuestos del <strong>sector público administrativo</strong> estatal (AGE, organismos autónomos, entidades gestoras, servicios comunes y mutuas colaboradoras de la Seguridad Social, agencias estatales y demás entidades con presupuesto limitativo): fijan las obligaciones que <strong>como máximo</strong> pueden reconocer, los derechos que prevén liquidar y sus objetivos.</li>
+<li>Presupuestos de <strong>explotación y capital</strong> del sector público empresarial y fundacional, de carácter <strong>estimativo</strong>.</li>
+<li>Presupuestos de los <strong>fondos carentes de personalidad jurídica</strong>.</li>
+</ul>
+<h3>3.2 Ejercicio e imputación temporal (arts. 34 y 49 LGP)</h3>
+<ul>
+<li>El ejercicio coincide con el <strong>año natural</strong>. Se imputan a él los <strong>derechos liquidados</strong> durante el ejercicio, sea cual sea su origen, y las <strong>obligaciones reconocidas hasta fin de diciembre</strong> por prestaciones realizadas antes de que acabe el ejercicio (art. 34).</li>
+<li>Con cargo a los créditos de un ejercicio solo pueden contraerse obligaciones por prestaciones realizadas en ese año natural (art. 49.1).</li>
+<li>Excepciones que se aplican al presupuesto vigente al expedir la orden de pago (art. 49.2): atrasos del personal; compromisos debidamente adquiridos en ejercicios anteriores (si no hay crédito, con autorización del ministro de Hacienda a iniciativa del departamento); y obligaciones de ejercicios anteriores nacidas de resoluciones judiciales.</li>
+</ul>
+<h3>3.3 Especificación, limitación y vinculación de los créditos (arts. 42 a 46 LGP)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Regla</th><th>Contenido</th></tr>
+<tr><td><strong>Especialidad cualitativa</strong> (art. 42)</td><td>Los créditos se destinan exclusivamente a la finalidad específica autorizada</td></tr>
+<tr><td><strong>Especificación en el Estado</strong> (art. 43.1)</td><td>A nivel de <strong>concepto</strong>, salvo gastos de personal (capítulo 1) y gastos corrientes en bienes y servicios (capítulo 2), a nivel de <strong>artículo</strong>, e inversiones reales (capítulo 6), a nivel de <strong>capítulo</strong></td></tr>
+<tr><td>Especificación en organismos autónomos y Seguridad Social (art. 44)</td><td>Concepto, salvo personal, bienes corrientes e inversiones, a nivel de <strong>capítulo</strong></td></tr>
+<tr><td>Excepciones (art. 43.2 y 44.2)</td><td>Se especifican al nivel de su clasificación económica: <strong>arrendamientos de edificios</strong> y otras construcciones (examen GACE 2019), créditos ampliables, asignaciones que identifican al perceptor, créditos extraordinarios y los que diga la Ley de Presupuestos de cada año (por ejemplo, incentivos al rendimiento, atenciones protocolarias, publicidad, <strong>estudios y trabajos técnicos</strong> [examen GACE 2019] o gastos reservados)</td></tr>
+<tr><td><strong>Vinculación</strong></td><td>Los créditos son limitativos y vinculantes al nivel con que se especifican</td></tr>
+<tr><td><strong>Limitación de compromisos</strong> (art. 46)</td><td>No pueden adquirirse compromisos por encima de los créditos autorizados; son <strong>nulos de pleno derecho</strong> los actos y disposiciones de rango inferior a ley que lo incumplan, sin perjuicio de responsabilidades (título VII)</td></tr>
+<tr><td>Especialidad temporal (art. 49)</td><td>Ver 3.2</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario dice que los gastos corrientes en bienes y servicios del Estado vinculan a nivel de <strong>capítulo</strong>. El art. 43.1 LGP los especifica a nivel de <strong>artículo</strong>; el nivel de capítulo para el capítulo 2 es el de los <strong>organismos autónomos y la Seguridad Social</strong> (art. 44).</div>
+<div class="box sup"><span class="box-h">Ejemplo de vinculación (del visual)</span>Capítulo 2, artículo 23: concepto 230 (dietas) 40.000 € y concepto 231 (locomoción) 20.000 € = 60.000 € en el artículo. Como en el Estado vincula a nivel de <strong>artículo</strong>, se pueden gastar 35.000 € en dietas y 25.000 € en locomoción sin infringir el art. 46, mientras no se superen los 60.000 €.</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Principios de programación y de gestión</h2>
+<ul>
+<li><strong>Programación (art. 26 LGP):</strong> estabilidad presupuestaria, sostenibilidad financiera, plurianualidad, transparencia, eficiencia, responsabilidad y lealtad institucional (mnemotecnia del visual: <strong>E-S-P-T-E-R-L</strong>). No confundir con los principios clásicos (unidad, universalidad, anualidad, especialidad, no afectación).</li>
+<li>Se articula mediante los <strong>escenarios presupuestarios plurianuales</strong> (art. 28), que proyectan los tres ejercicios siguientes; los <strong>programas plurianuales</strong> de los departamentos (art. 29); y el <strong>límite de gasto no financiero</strong> (art. 30), que no incluye las transferencias a comunidades autónomas y entidades locales por sus sistemas de financiación.</li>
+<li><strong>Gestión (art. 69 LGP):</strong> eficacia, eficiencia, economía y calidad; racionalización del gasto; gestión orientada a objetivos, con definición de objetivos estratégicos, asignación de recursos y evaluación de resultados; responsabilidad de los titulares de los centros gestores.</li>
+</ul>
+<div class="box act"><span class="box-h">Calendario de informes (datos del visual)</span>Informe al Consejo de Política Fiscal y Financiera del límite de gasto antes del 1 de agosto; informe de cumplimiento de los objetivos del año anterior antes del 15 de abril; informe sobre el ejercicio en curso antes del 15 de octubre. No se han contrastado con el texto legal: úsalos con cautela.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Elaboración del presupuesto (arts. 36 y 37 LGP)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:6%">#</th><th style="width:24%">Fase</th><th>Contenido</th></tr>
+<tr><td>1</td><td>Orden de elaboración</td><td>El ministro de Hacienda la dicta cada año, en el primer semestre: criterios, calendario y documentación (para 2027, la <strong>Orden HAC/557/2026</strong>)</td></tr>
+<tr><td>2</td><td>Objetivos y límite de gasto</td><td>El Gobierno fija los objetivos de estabilidad y el límite de gasto no financiero (art. 15 LOEPSF)</td></tr>
+<tr><td>3</td><td>Órganos colegiados</td><td><strong>Comisión de Políticas de Gasto</strong> (presidida por el titular de Hacienda; adecúa el gasto a las prioridades y fija techos por política); <strong>Comisiones de Análisis de Programas</strong> (una por ministerio; estudian y priorizan los programas); <strong>Comisión de Ingresos</strong></td></tr>
+<tr><td>4</td><td>Anteproyectos</td><td>Los ministerios remiten sus propuestas a Hacienda; la <strong>Dirección General de Presupuestos</strong> elabora el anteproyecto</td></tr>
+<tr><td>5</td><td>Aprobación</td><td>El Consejo de Ministros aprueba el proyecto y lo remite a las Cortes antes del <strong>1 de octubre</strong></td></tr>
+</table></div>
+<p><strong>Documentación que acompaña al proyecto:</strong> cuentas y estados consolidados; memoria explicativa de los programas y sus principales cambios; clasificación por programas; memoria de beneficios fiscales; anexos de inversiones reales y su programación plurianual; informe económico y financiero; informes de impacto de género, en la infancia y la adolescencia y de alineamiento con los Objetivos de Desarrollo Sostenible; liquidación del año anterior y avance del corriente.</p>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Estructura: clasificaciones de gastos e ingresos (arts. 39 a 41 LGP)</h2>
+<p>La estructura la fija el Ministerio de Hacienda, atendiendo a la organización del sector público estatal, la naturaleza económica de ingresos y gastos y las finalidades y objetivos (art. 39).</p>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Clasificación de gastos (art. 40)</th><th style="width:14%">Pregunta</th><th>Desglose</th></tr>
+<tr><td><strong>Orgánica</strong></td><td>¿Quién gasta?</td><td>Secciones y servicios. Secciones ministeriales y no ministeriales: 01 Casa del Rey, 02 Cortes Generales (autonomía presupuestaria), 06 Deuda Pública y 07 Clases Pasivas (créditos ampliables), 35 Fondo de Contingencia (programa 929N)</td></tr>
+<tr><td><strong>Por programas</strong></td><td>¿Para qué?</td><td>Áreas de gasto, políticas de gasto, grupos de programas y programas (finalistas o instrumentales y de gestión)</td></tr>
+<tr><td><strong>Económica</strong></td><td>¿En qué?</td><td>Capítulos, artículos, conceptos y subconceptos; operaciones corrientes, de capital, financieras y el fondo de contingencia</td></tr>
+<tr><td><strong>Territorial</strong></td><td>¿Dónde?</td><td>Distribución por comunidades autónomas y provincias, sobre todo de las inversiones</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Ingresos: solo dos clasificaciones (art. 41)</span>Los estados de ingresos se clasifican por <strong>orgánica</strong> y <strong>económica</strong>; no hay clasificación por programas, porque estiman derechos, no autorizan objetivos.</div>
+<h3>6.1 Clasificación económica de los gastos (Resolución de la Dirección General de Presupuestos de 20/01/2014)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Capítulo</th><th>Contenido</th></tr>
+<tr><td>1. Gastos de personal</td><td>Retribuciones de altos cargos, eventuales, funcionarios, laborales y otro personal; cuotas, prestaciones y gastos sociales a cargo del empleador, como el <strong>transporte colectivo</strong> del personal o la formación (162.00). Incluye las <strong>retribuciones en especie</strong> (examen GACE 2024)</td></tr>
+<tr><td>2. Gastos corrientes en bienes y servicios</td><td>Arrendamientos y cánones (art. 20), reparaciones y conservación (21), material, suministros y otros, incluidas las <strong>primas de seguros</strong> (22, examen GACE 2022), indemnizaciones por razón del servicio, incluidas las <strong>dietas</strong> (23, examen GACE 2024) y gastos de publicaciones (24). Incluye los <strong>bienes fungibles</strong> y los no inventariables de duración inferior al ejercicio (examen GACE 2024)</td></tr>
+<tr><td>3. Gastos financieros</td><td>Intereses y demás gastos de la deuda y de otras operaciones financieras</td></tr>
+<tr><td>4. Transferencias corrientes</td><td>Pagos sin contrapartida directa para operaciones corrientes, incluidas las indemnizaciones por <strong>responsabilidad patrimonial</strong> que no deban imputarse a otro capítulo (examen GACE 2019)</td></tr>
+<tr><td>5. Fondo de contingencia</td><td>Dotación del art. 50 LGP</td></tr>
+<tr><td>6. Inversiones reales</td><td>Creación o adquisición de bienes de capital e inventariables (por ejemplo, equipos informáticos)</td></tr>
+<tr><td>7. Transferencias de capital</td><td>Pagos sin contrapartida para operaciones de capital (por ejemplo, a una comunidad autónoma para construir un hospital)</td></tr>
+<tr><td>8. Activos financieros</td><td>Concesión de préstamos, adquisición de acciones, depósitos y fianzas</td></tr>
+<tr><td>9. Pasivos financieros</td><td>Amortización de deudas</td></tr>
+</table></div>
+<p>Bloques: corrientes (1 a 4), fondo de contingencia (5), capital (6 y 7), financieras (8 y 9).</p>
+<h3>6.2 Clasificación económica de los ingresos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Capítulo</th><th>Contenido</th></tr>
+<tr><td>1. Impuestos directos y cotizaciones sociales</td><td>IRPF, sociedades, no residentes, cotizaciones; cuotas de derechos pasivos (120.00)</td></tr>
+<tr><td>2. Impuestos indirectos</td><td>IVA, impuestos especiales, transmisiones patrimoniales y actos jurídicos documentados</td></tr>
+<tr><td>3. Tasas, precios públicos y otros ingresos</td><td>Incluidos recargos, multas y reintegros (examen GACE 2019)</td></tr>
+<tr><td>4. Transferencias corrientes</td><td>Recibidas de otros entes</td></tr>
+<tr><td>5. Ingresos patrimoniales</td><td>Intereses, dividendos, rentas de inmuebles y concesiones</td></tr>
+<tr><td>6. Enajenación de inversiones reales</td><td>Venta de terrenos y bienes</td></tr>
+<tr><td>7. Transferencias de capital</td><td>Recibidas, incluidos los fondos europeos para inversión</td></tr>
+<tr><td>8. Activos financieros</td><td>Reintegros de préstamos, venta de acciones</td></tr>
+<tr><td>9. Pasivos financieros</td><td>Emisión de deuda y préstamos recibidos</td></tr>
+</table></div>
+<p>Separa ingresos <strong>corrientes</strong>, <strong>de capital</strong> y <strong>operaciones financieras</strong> (examen GACE 2024).</p>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Desglose de aplicaciones presupuestarias</h2>
+<div class="box clave"><span class="box-h">Concepto</span>La <strong>aplicación presupuestaria</strong> es la expresión cifrada que identifica cada crédito combinando las clasificaciones <strong>orgánica, por programas y económica</strong>: el objeto del gasto más su cuantía máxima.</div>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Elemento</th><th style="width:30%">Dígitos</th><th>Ejemplo: 15.01.923M.202</th></tr>
+<tr><td>Sección (orgánica)</td><td>Dos</td><td>15: Ministerio de Hacienda</td></tr>
+<tr><td>Servicio (orgánica)</td><td>Dos en el Estado; tres en los organismos (el primero indica el tipo de organismo)</td><td>01: Ministerio, Subsecretaría y Servicios Generales</td></tr>
+<tr><td>Programa</td><td>Tres dígitos y una letra</td><td>923M: dirección y servicios generales</td></tr>
+<tr><td>Concepto (económica)</td><td>Tres: el primero es el capítulo, los dos primeros el artículo</td><td>202: arrendamiento de edificios (capítulo 2, artículo 20)</td></tr>
+<tr><td>Subconcepto</td><td>Dos más, tras el punto</td><td>162.00: formación y perfeccionamiento del personal</td></tr>
+</table></div>
+<ul>
+<li><strong>15.202.463A.120.05:</strong> 202 es un organismo; 120.05 son los <strong>trienios</strong> de los funcionarios (examen GACE 2019).</li>
+<li><strong>13.91.111N.223:</strong> sección 13, servicio 91, programa 111N, concepto 223.</li>
+<li><strong>19.01.281M.162.00:</strong> 19.01 es la clasificación orgánica y 162.00 la económica a nivel de subconcepto.</li>
+<li><strong>16.03.132A.226.01</strong> (visual): sección 16 (Interior), programa 132A, subconcepto 226.01.</li>
+</ul>
+<div class="box clave"><span class="box-h">Idea clave (exámenes GACE 2019, 2022 y 2024)</span>Dos primeros dígitos: <strong>sección</strong>; dos siguientes: <strong>servicio</strong>; después el <strong>programa</strong>; al final el <strong>concepto</strong> o subconcepto.</div>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Operación</th><th style="width:18%">¿Modificación presupuestaria?</th><th>Contenido</th></tr>
+<tr><td>Desglose</td><td>No</td><td>Desagrega un crédito aprobado para gestionarlo; no altera la vinculación</td></tr>
+<tr><td>Reasignación</td><td>No</td><td>Cambia créditos ya desglosados en el mismo nivel</td></tr>
+<tr><td>Redistribución</td><td>No</td><td>Traspaso entre créditos de la misma vinculación</td></tr>
+<tr><td>Modificaciones (arts. 51 y siguientes LGP)</td><td>Sí</td><td>Transferencias, generaciones, ampliaciones, créditos extraordinarios y suplementos, incorporaciones (Tema 3)</td></tr>
+</table></div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Remisión antes del <strong>1 de octubre</strong> · Senado: <strong>2 meses</strong> (20 días si urgente) · especificación en el Estado: <strong>concepto</strong>, salvo capítulos 1 y 2 (<strong>artículo</strong>) y 6 (<strong>capítulo</strong>) · <strong>4</strong> clasificaciones de gastos y <strong>2</strong> de ingresos · <strong>9</strong> capítulos · aplicación: <strong>2 + 2 + 3L + 3(.2)</strong> dígitos · 120.05 trienios · 162.00 formación · 202 arrendamientos · 22 primas de seguros · 23 dietas.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>Prórroga y programas terminados (2022).</li>
+<li>Arrendamientos y estudios técnicos (2019).</li>
+<li>Imputación: primas (2022), dietas, transporte, especie y fungibles (2024), indemnización patrimonial (2019).</li>
+<li>Estructura de los ingresos (2024) y tasas en el capítulo 3 (2019).</li>
+<li>Lectura de aplicaciones (2019, 2022 y 2024) y 120.05 (2019).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Ley ordinaria, no orgánica; iniciativa exclusiva del Gobierno.</li>
+<li>Dietas al capítulo 2, no al 1.</li>
+<li>Transporte colectivo y retribuciones en especie, capítulo 1.</li>
+<li>Ordenadores al capítulo 6; papel y tóner al 2.</li>
+<li>Ingresos sin clasificación por programas.</li>
+<li>Desglose, reasignación y redistribución no son modificaciones.</li>
+<li>Capítulo 2 del Estado: artículo, no capítulo.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas: arts. 31.2, 134, 135 y 149.1.14.ª CE; LGP «(en adelante)»; Ley de Presupuestos vigente, Orden HFP/147/2022 e Instrucción de 1996; objeto.</li>
+<li>La calificación previa: ¿hay crédito adecuado y suficiente al nivel de vinculación?, ¿qué especialidad está en juego?, ¿en qué aplicación?</li>
+<li>Contenido necesario, eventual y prohibido.</li>
+<li>El art. 38 LGP sobre la prórroga.</li>
+<li>Los niveles de especificación del art. 43.1.</li>
+<li>Las cuatro clasificaciones del gasto y los nueve capítulos.</li>
+<li>Los nueve capítulos de ingresos.</li>
+<li>La lectura de una aplicación presupuestaria.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>9.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 2</span>«La imputación económica de los gastos se rige por la Resolución de 20 de enero de 2014, de la Dirección General de Presupuestos, por la que se establecen los códigos que definen la clasificación económica, y la Ley de Presupuestos vigente es la Ley 31/2022, de 23 de diciembre, de Presupuestos Generales del Estado para 2023, prorrogada conforme al artículo 38 de la LGP.» La sección 8 de las plantillas ya cita la Resolución de 2014 entre los artículos que hay que saber; esta frase solo la incorpora a la introducción.</div>
+<h3>9.2 Calificación previa propia del Tema 2</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar el gasto. Se trata de [naturaleza del gasto], que por su naturaleza económica se imputa al capítulo [..], artículo [..], concepto [..], de la aplicación [sección.servicio.programa.concepto]. En el presupuesto del Estado ese crédito se especifica y vincula a nivel de [concepto / artículo / capítulo] conforme al artículo 43 de la LGP, por lo que procede comprobar si existe crédito adecuado y suficiente a ese nivel.»</p>
+</div>
+<h3>9.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:26%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Dietas de un viaje de servicio</td><td>Resolución de 20/01/2014</td><td>Capítulo 2, artículo 23 (concepto 230)</td></tr>
+<tr><td>Prima del seguro de los vehículos oficiales</td><td>Resolución de 20/01/2014</td><td>Capítulo 2, artículo 22</td></tr>
+<tr><td>Compra de diez ordenadores</td><td>Resolución de 20/01/2014</td><td>Capítulo 6, inversiones reales</td></tr>
+<tr><td>Papel, tóner y material de oficina</td><td>Resolución de 20/01/2014</td><td>Capítulo 2: bienes fungibles</td></tr>
+<tr><td>Transporte colectivo del personal al centro de trabajo</td><td>Resolución de 20/01/2014</td><td>Capítulo 1: gasto social a cargo del empleador</td></tr>
+<tr><td>Indemnización a un ciudadano por responsabilidad patrimonial</td><td>Resolución de 20/01/2014</td><td>Capítulo 4, si no corresponde a otro capítulo</td></tr>
+<tr><td>Transferencia a una comunidad autónoma para construir un hospital</td><td>Resolución de 20/01/2014</td><td>Capítulo 7</td></tr>
+<tr><td>Faltan 5.000 € en el concepto 230 pero sobran 8.000 € en el 231, del mismo artículo 23</td><td>Art. 43.1 LGP</td><td>Hay crédito: en el Estado el capítulo 2 vincula a nivel de artículo</td></tr>
+<tr><td>Faltan 10.000 € en el concepto 227.06 (estudios y trabajos técnicos) y sobran en el artículo 22</td><td>Arts. 43.2 y 46 LGP y Ley de Presupuestos</td><td>No hay crédito: ese concepto vincula a nivel propio; hace falta una transferencia de crédito</td></tr>
+<tr><td>Un organismo autónomo con un déficit en el artículo 22 y sobrante en el 21</td><td>Art. 44 LGP</td><td>Hay crédito: en los organismos el capítulo 2 vincula a nivel de capítulo</td></tr>
+<tr><td>Factura de diciembre de 2026 recibida en enero de 2027 por un servicio prestado en noviembre de 2026</td><td>Arts. 34 y 49 LGP</td><td>Si no se reconoció la obligación en 2026, se aplica al presupuesto de 2027 como compromiso adquirido en ejercicio anterior, con autorización de Hacienda si no hay crédito</td></tr>
+<tr><td>Se pregunta qué es «15.01.923M.202»</td><td>Art. 40 LGP</td><td>Sección 15, servicio 01, programa 923M, concepto 202 (arrendamiento de edificios)</td></tr>
+</table></div>
+<h3>9.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+La Subsecretaría de un ministerio, con el presupuesto de 2023 prorrogado, quiere encargar en marzo de 2027 un <strong>estudio técnico</strong> sobre eficiencia energética de sus sedes por <strong>30.000 €</strong> (IVA incluido) y comprar <strong>10 ordenadores</strong> por <strong>9.000 €</strong>. En la aplicación del concepto <strong>227.06</strong> quedan <strong>20.000 €</strong>; en el resto del artículo 22 quedan <strong>50.000 €</strong> sin comprometer, y en el capítulo 6 del programa, <strong>15.000 €</strong>.
+<br><br><strong>Cuestiones:</strong> a) ¿Puede encargarse el estudio con el crédito disponible? b) ¿Dónde se imputa la compra de ordenadores y hay crédito?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 9.1.] Con carácter previo, procede calificar el gasto. Se trata de un estudio técnico, que se imputa al capítulo 2, artículo 22, concepto 227.06, «Estudios y trabajos técnicos». La cuestión a) solicita determinar si hay crédito adecuado y suficiente. El artículo 43.1 de la LGP especifica los gastos corrientes en bienes y servicios del Estado a nivel de artículo, pero el artículo 43.2 permite que la Ley de Presupuestos declare determinados conceptos vinculantes a su propio nivel, y la Ley de Presupuestos prorrogada lo hace con los estudios y trabajos técnicos. El enunciado no precisa si la Ley prorrogada mantiene esa vinculación para el concepto 227.06, por lo que suponemos que sí, como ha sido habitual. En el concepto quedan 20.000 €, 10.000 € menos de los 30.000 € necesarios, y el sobrante de 50.000 € del artículo 22 no puede utilizarse porque no comparte vinculación. No obstante lo anterior, cabría pensar que basta con el crédito del artículo, si bien la solución más adecuada es atenerse a la vinculación específica, porque el artículo 46 de la LGP declara nulos de pleno derecho los compromisos que superen el crédito autorizado. Por tanto, se concluye que no puede encargarse el estudio por 30.000 € con el crédito disponible, y que procede tramitar previamente una transferencia de crédito de al menos 10.000 € desde el artículo 22 al concepto 227.06.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea la imputación de los ordenadores. Al ser bienes inventariables de duración superior al ejercicio, según la Resolución de 20 de enero de 2014 se imputan al capítulo 6, «Inversiones reales», que en el Estado se especifica a nivel de capítulo conforme al artículo 43.1 de la LGP. El gasto es de 9.000 € y el capítulo 6 dispone de 15.000 €, de modo que quedarían 6.000 €. Por tanto, se concluye que la compra se imputa al capítulo 6 y existe crédito adecuado y suficiente, por lo que procede expedir un documento RC por 9.000 €.</p>
+</div>
+<h3>9.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> el gasto y su nivel de vinculación → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 30.000 − 20.000 = 10.000 €; 15.000 − 9.000 = 6.000 € → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre la vinculación del 227.06 en la ley prorrogada → admitida.<br>
+<strong>Alternativa evaluada</strong> (usar el crédito del artículo) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> LGP, Ley de Presupuestos y Resolución de 2014 → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con la vía (transferencia) y el documento contable (RC).</div>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Ley de Presupuestos</td><td>Naturaleza, contenido según el TC, prórroga, tramitación</td><td>Ley ordinaria, iniciativa exclusiva, ejemplos de contenido eventual, art. 134 por apartados</td><td>Fusionado y precisado (1 y 2)</td></tr>
+<tr><td>Contenido y créditos</td><td>Art. 33, imputación temporal, especificación y art. 46</td><td>Gastos máximos e ingresos estimados, especialidad, ejemplo de vinculación</td><td>Corregido con los arts. 43 y 44 (3)</td></tr>
+<tr><td>Principios</td><td>Arts. 26 a 31 y 69</td><td>Mnemotecnia, escenarios, límite de gasto, fechas de informes</td><td>Fusionado (4)</td></tr>
+<tr><td>Elaboración</td><td>Orden, órganos, anteproyectos, documentación</td><td>Fases, Orden HAC/557/2026</td><td>Fusionado (5)</td></tr>
+<tr><td>Estructura y aplicaciones</td><td>Cuatro clasificaciones, capítulos de gastos e ingresos, ejemplos de aplicaciones</td><td>Niveles, secciones no ministeriales, ingresos sin programas, desglose y redistribución</td><td>Fusionado (6 y 7)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 9 (criterio de la Comisión)</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 01/12/2026)</span>
+<strong>Temario 2026:</strong> el capítulo 2 del Estado se especifica a nivel de artículo, no de capítulo (art. 43.1 LGP) · el Senado dispone de dos meses, y solo veinte días si hay urgencia · la exclusión de la iniciativa popular no viene del art. 87.3 CE, sino de la iniciativa exclusiva del Gobierno y la LO 3/1984.<br>
+<strong>Material visual:</strong> las fechas de informes (1 de agosto, 15 de abril y 15 de octubre) no se han contrastado · el ejemplo de vinculación es válido para el Estado (artículo), no para los organismos (capítulo).<br>
+<strong>Añadido de vigencia:</strong> Orden HAC/557/2026 (BOE de 5/6/2026) · rechazo de la senda y elecciones del 29/11/2026 · nueva prórroga en 2027.</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 2 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 01/12/2026.<br>
+Normas: CE (arts. 66.2, 75.3, 87.3, 90 y 134) · Ley 47/2003 (arts. 26 a 50 y 69) · LO 2/2012 (art. 15) · LO 3/1984 · Ley 31/2022 · Orden HAC/557/2026 · Resolución de la Dirección General de Presupuestos de 20/01/2014 · Orden de 1 de febrero de 1996 · SSTC 76/1992, 274/2000 y 3/2003.
+</footer>
+</div>
+</body>
+</html>
