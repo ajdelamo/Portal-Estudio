@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 1 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque VI · Tema 1 · El presupuesto, la LGP y la estabilidad presupuestaria</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "Según el art. 32 LGP, los Presupuestos Generales del Estado son la expresión cifrada, conjunta y sistemática de:", "o": ["Los ingresos efectivamente recaudados y los pagos realizados durante el ejercicio por la Administración General del Estado", "Los derechos y obligaciones a liquidar durante el ejercicio por los órganos y entidades del sector público estatal", "Las previsiones macroeconómicas del Gobierno", "Los compromisos plurianuales del Estado"], "c": 1, "e": "Art. 32 LGP."}, {"u": 1, "t": "En su dimensión jurídica, la Ley de Presupuestos autoriza los gastos con carácter:", "o": ["Estimativo y orientativo", "Limitativo y vinculante", "Indicativo", "Facultativo"], "c": 1, "e": "Los ingresos tienen carácter estimativo."}, {"u": 1, "t": "Los ingresos del presupuesto tienen carácter:", "o": ["Limitativo, igual que los créditos de gasto", "Estimativo", "Vinculante", "Imperativo"], "c": 1, "e": "Son previsiones, no garantía."}, {"u": 1, "t": "Tienen presupuesto de carácter estimativo:", "o": ["Los organismos autónomos", "Las entidades públicas empresariales y las sociedades mercantiles estatales", "La Administración General del Estado", "Las entidades gestoras de la Seguridad Social"], "c": 1, "e": "Sector público empresarial y fundacional."}, {"u": 1, "t": "El concepto de equilibrio que utilizan el art. 135 CE y la LOEPSF es el:", "o": ["Equilibrio formal o contable, que se limita a exigir que el total de gastos coincida con el total de ingresos del documento", "Equilibrio estructural", "Equilibrio económico", "Equilibrio de caja"], "c": 1, "e": "Saldo corregido del ciclo."}, {"u": 1, "t": "El presupuesto a posteriori del Estado es:", "o": ["El proyecto de Ley de Presupuestos", "La Cuenta General del Estado", "El límite de gasto no financiero", "El escenario plurianual"], "c": 1, "e": "Rendición y control."}, {"u": 2, "t": "La técnica presupuestaria utilizada en los PGE desde 1984 es el presupuesto:", "o": ["Base cero", "Por programas", "Clásico o administrativo", "Por resultados"], "c": 1, "e": "Orden de 17 de junio de 1983."}, {"u": 2, "t": "El presupuesto base cero se caracteriza por:", "o": ["Partir de los créditos del ejercicio anterior incrementados según la inflación prevista", "Justificar cada año la totalidad del gasto desde cero, con paquetes de decisión por prioridad", "Clasificar el gasto solo por órganos", "Fijar el gasto a cero en los programas no prioritarios"], "c": 1, "e": "Rompe el incrementalismo."}, {"u": 2, "t": "El presupuesto clásico o administrativo pone el acento en:", "o": ["Para qué se gasta y los resultados obtenidos", "La legalidad y en qué se gasta", "El análisis coste-beneficio plurianual", "La estabilización del ciclo económico"], "c": 1, "e": "Clasificación orgánica y económica."}, {"u": 2, "t": "El principio de universalidad implica:", "o": ["Que todos los ingresos y gastos estén en un único documento", "Que el presupuesto recoja la totalidad de ingresos y gastos sin compensaciones, sin afectar ingresos a gastos", "Que el presupuesto dure un año", "Que se publique"], "c": 1, "e": "Unidad = un solo documento."}, {"u": 2, "t": "La especialidad temporal de los créditos significa que:", "o": ["Solo pueden destinarse a la finalidad específica para la que fueron autorizados", "Solo pueden aplicarse a obligaciones del ejercicio", "No pueden superar su importe", "Se aprueban para varios años"], "c": 1, "e": "Art. 49 LGP."}, {"u": 2, "t": "La especialidad cuantitativa de los créditos está en el art.:", "o": ["42 LGP, junto con la especialidad cualitativa", "46 LGP", "49 LGP", "50 LGP"], "c": 1, "e": "Cualitativa: 42; temporal: 49."}, {"u": 2, "t": "Las revisiones del gasto (spending reviews) en España las ha realizado:", "o": ["El Tribunal de Cuentas, como parte de su función fiscalizadora", "La AIReF, por encargo del Gobierno", "La Intervención General", "El Banco de España"], "c": 1, "e": "Presupuestación por resultados."}, {"u": 3, "t": "La elaboración de los Presupuestos Generales del Estado corresponde a:", "o": ["Las Cortes Generales", "El Gobierno", "El Ministerio de Hacienda en exclusiva", "El Congreso de los Diputados"], "c": 1, "e": "Art. 134.1 CE (examen GACE 2024)."}, {"u": 3, "t": "El Gobierno debe presentar los PGE ante el Congreso al menos:", "o": ["Un mes antes de que expiren los del año anterior, y en todo caso antes del 1 de diciembre", "Tres meses antes de que expiren los del año anterior", "Seis meses antes", "Antes del 31 de diciembre"], "c": 1, "e": "Art. 134.3 CE; la LGP fija el 1 de octubre."}, {"u": 3, "t": "Si la Ley de Presupuestos no se aprueba antes del primer día del ejercicio:", "o": ["Se aplica un presupuesto provisional aprobado por real decreto-ley", "Se prorrogan automáticamente los del ejercicio anterior", "No puede realizarse gasto alguno", "El Gobierno debe dimitir"], "c": 1, "e": "Art. 134.4 CE."}, {"u": 3, "t": "Toda proposición o enmienda que suponga aumento de los créditos presupuestarios requiere:", "o": ["La mayoría absoluta del Congreso en una votación de totalidad previa", "La conformidad del Gobierno para su tramitación", "Informe del Tribunal de Cuentas", "Aprobación del Senado"], "c": 1, "e": "Art. 134.6 CE."}, {"u": 3, "t": "La Ley de Presupuestos:", "o": ["Puede crear tributos si así lo justifica la situación económica del ejercicio", "No puede crear tributos; puede modificarlos si una ley tributaria sustantiva lo prevé", "Puede crear y suprimir tributos libremente", "No puede modificar tributos en ningún caso"], "c": 1, "e": "Art. 134.7 CE."}, {"u": 3, "t": "Aprobados los Presupuestos, el Gobierno puede presentar proyectos de ley que impliquen aumento del gasto del mismo ejercicio según el art.:", "o": ["134.4 CE, que regula la prórroga de los Presupuestos", "134.5 CE", "134.6 CE", "135.3 CE"], "c": 1, "e": "Art. 134.5 CE."}, {"u": 3, "t": "La reforma del art. 135 CE se aprobó el:", "o": ["15 de febrero de 2024, junto con la reforma del art. 49", "27 de septiembre de 2011", "27 de abril de 2012", "27 de agosto de 1992"], "c": 1, "e": "Desarrollada por la LO 2/2012."}, {"u": 3, "t": "Según el art. 135 CE, los límites de déficit estructural y de deuda solo pueden superarse si lo aprecia:", "o": ["El Gobierno por real decreto", "La mayoría absoluta del Congreso", "La mayoría simple de las Cortes", "El Consejo de Política Fiscal y Financiera"], "c": 1, "e": "Catástrofes, recesión o emergencia extraordinaria (examen GACE 2019)."}, {"u": 3, "t": "El pago de los intereses y el capital de la deuda pública goza, según el art. 135.3 CE, de:", "o": ["Preferencia relativa frente a los gastos de personal", "Prioridad absoluta", "Igual rango que el resto de obligaciones", "Prioridad solo si hay superávit"], "c": 1, "e": "Art. 135.3 CE."}, {"u": 3, "t": "Las entidades locales, según el art. 135.2 CE, deben presentar:", "o": ["Un déficit máximo del 0,4 %", "Equilibrio presupuestario", "Superávit del 1 %", "Un déficit máximo del 3 %"], "c": 1, "e": "Art. 135.2 CE."}, {"u": 3, "t": "Los Presupuestos Generales del Estado se aprueban:", "o": ["Por la Comisión de Presupuestos con competencia legislativa plena", "Siempre en el Pleno de las Cámaras", "Por real decreto-ley convalidado", "Por real decreto legislativo"], "c": 1, "e": "Art. 75.3 CE."}, {"u": 3, "t": "Tras las elecciones generales de 29/11/2026, si no hay PGE aprobados para 2027:", "o": ["Rige un presupuesto provisional del Gobierno en funciones", "Se prorrogan automáticamente los de 2023", "Se aplican los del último proyecto rechazado", "No puede pagarse la nómina"], "c": 1, "e": "Art. 134.4 CE; el Gobierno en funciones no puede aprobar el proyecto."}, {"u": 4, "t": "La Ley General Presupuestaria es la:", "o": ["Ley 38/2003", "Ley 47/2003", "Ley 40/2015", "Ley Orgánica 2/2012"], "c": 1, "e": "Ley 47/2003, de 26 de noviembre."}, {"u": 4, "t": "La LGP se estructura en:", "o": ["Un título preliminar y nueve títulos", "Siete títulos", "Cinco títulos", "Diez capítulos"], "c": 1, "e": "Sin título preliminar."}, {"u": 4, "t": "El control de la gestión económico-financiera por la IGAE se regula en el título:", "o": ["IV de la LGP", "VI de la LGP", "II de la LGP", "VII de la LGP"], "c": 1, "e": "Título VI."}, {"u": 4, "t": "Los principios y reglas de programación y gestión presupuestaria (arts. 26 a 31) están en el título:", "o": ["I de la LGP", "II de la LGP", "III de la LGP", "V de la LGP"], "c": 1, "e": "Capítulo I del título II."}, {"u": 4, "t": "Integran el sector público administrativo estatal, con presupuesto limitativo:", "o": ["Las sociedades mercantiles estatales", "Los organismos autónomos y las entidades gestoras de la Seguridad Social", "Las fundaciones del sector público", "Las entidades públicas empresariales"], "c": 1, "e": "Art. 3 LGP."}, {"u": 4, "t": "No es uno de los principios del art. 26 LGP:", "o": ["Plurianualidad", "Neutralidad fiscal", "Lealtad institucional", "Sostenibilidad financiera"], "c": 1, "e": "Exámenes GACE 2019 y 2022."}, {"u": 4, "t": "El procedimiento de elaboración y la estructura de los programas plurianuales se establecen por:", "o": ["Real decreto del Consejo de Ministros", "Orden ministerial", "Ley de Presupuestos", "Resolución de la Intervención General"], "c": 1, "e": "Art. 29 LGP (examen GACE 2022)."}, {"u": 4, "t": "El Fondo de Contingencia de Ejecución Presupuestaria asciende al:", "o": ["1 % del total del presupuesto de gastos", "2 % del total de gastos para operaciones no financieras, excluida la financiación de comunidades autónomas y entidades locales", "3 % del gasto corriente", "2 % del total de ingresos"], "c": 1, "e": "Art. 50 LGP (examen GACE 2022)."}, {"u": 4, "t": "El Fondo de Contingencia puede financiar:", "o": ["Cualquier modificación de crédito, incluidas las transferencias discrecionales", "Modificaciones no discrecionales e imprevistas: ampliaciones, créditos extraordinarios, suplementos e incorporaciones", "Solo gastos de personal", "Gastos plurianuales"], "c": 1, "e": "Art. 50 LGP."}, {"u": 4, "t": "El remanente de crédito del Fondo de Contingencia a final de ejercicio:", "o": ["Se incorpora automáticamente al ejercicio siguiente para nuevas contingencias", "No puede incorporarse a ejercicios posteriores", "Se transfiere a la Seguridad Social", "Reduce la deuda pública"], "c": 1, "e": "Art. 50 LGP."}, {"u": 4, "t": "La prórroga de los Presupuestos no afecta, según el art. 38 LGP, a los créditos de:", "o": ["Gastos de personal", "Programas o actuaciones que terminen en el ejercicio cuyos presupuestos se prorrogan", "Intereses de la deuda", "Transferencias a la Seguridad Social"], "c": 1, "e": "Art. 38.2 LGP."}, {"u": 4, "t": "Según la LGP, la gestión del sector público estatal se orienta por:", "o": ["Legalidad, jerarquía, coordinación y desconcentración de funciones", "Eficacia, eficiencia, economía y calidad", "Unidad, universalidad y anualidad", "Desconcentración y descentralización"], "c": 1, "e": "Art. 69 LGP."}, {"u": 5, "t": "La LOEPSF es la:", "o": ["Ley Orgánica 2/2024, de 1 de agosto, de estabilidad", "Ley Orgánica 2/2012", "Ley Orgánica 6/2013", "Ley 47/2003"], "c": 1, "e": "De 27 de abril de 2012."}, {"u": 5, "t": "La LOEPSF entiende por estabilidad presupuestaria:", "o": ["La ausencia de deuda pública en todas las Administraciones", "La situación de equilibrio o superávit estructural", "El cumplimiento de la regla de gasto", "El equilibrio de caja anual"], "c": 1, "e": "Art. 3 (examen GACE 2022)."}, {"u": 5, "t": "La sostenibilidad de la deuda comercial se mide por:", "o": ["El ratio de deuda pública sobre el producto interior bruto", "El periodo medio de pago a proveedores", "El déficit estructural", "La regla de gasto"], "c": 1, "e": "Art. 4 LOEPSF."}, {"u": 5, "t": "Por el principio de responsabilidad de la LOEPSF:", "o": ["El Estado responde de los compromisos de las comunidades autónomas", "Las comunidades autónomas no asumen ni responden de los compromisos de las corporaciones locales", "Las corporaciones locales responden de la deuda autonómica", "Todas las Administraciones responden solidariamente"], "c": 1, "e": "Art. 8 (examen GACE 2019)."}, {"u": 5, "t": "En caso de reformas estructurales con efectos a largo plazo, el conjunto de Administraciones puede alcanzar un déficit estructural del:", "o": ["0,5 % del PIB, como en el Tratado de Estabilidad", "0,4 % del PIB", "3 % del PIB", "1 % del PIB"], "c": 1, "e": "Art. 11 LOEPSF."}, {"u": 5, "t": "El límite de deuda pública del conjunto de Administraciones es:", "o": ["El 3 % del PIB", "El 60 % del PIB", "El 100 % del PIB", "El 44 % del PIB"], "c": 1, "e": "Art. 13 (examen GACE 2024)."}, {"u": 5, "t": "El límite de deuda se reparte así:", "o": ["30 % Estado, 20 % comunidades, 10 % entidades locales", "44 % Administración central, 13 % comunidades autónomas, 3 % corporaciones locales", "50 % Estado, 10 % comunidades", "40 %, 15 % y 5 %"], "c": 1, "e": "Art. 13 LOEPSF."}, {"u": 5, "t": "La regla de gasto establece que la variación del gasto computable no puede superar:", "o": ["El 60 % del PIB, igual que el límite de deuda del conjunto de Administraciones", "La tasa de referencia de crecimiento del PIB de medio plazo", "La inflación del ejercicio", "El 2 % anual"], "c": 1, "e": "Art. 12 LOEPSF."}, {"u": 5, "t": "Los ingresos obtenidos por encima de lo previsto, según la regla de gasto, se destinan a:", "o": ["Nuevos gastos de inversión financieramente sostenibles", "Reducir el nivel de deuda pública", "El Fondo de Contingencia", "Transferencias a las comunidades"], "c": 1, "e": "Art. 12 LOEPSF."}, {"u": 5, "t": "La Seguridad Social, según la LOEPSF, debe mantener:", "o": ["Un déficit máximo del 0,4 %", "Equilibrio o superávit", "Un superávit del 1 %", "Libertad de endeudamiento"], "c": 1, "e": "Art. 11 LOEPSF."}, {"u": 5, "t": "La AIReF fue creada por:", "o": ["La LO 2/2012", "La LO 6/2013", "La Ley 47/2003", "La LO 2/2024"], "c": 1, "e": "Presidida desde 2026 por Inés Olóndriz."}, {"u": 6, "t": "Los objetivos de estabilidad y deuda se fijan referidos a:", "o": ["El ejercicio siguiente", "Los tres ejercicios siguientes", "Los cinco ejercicios siguientes", "La legislatura"], "c": 1, "e": "Art. 15 (examen GACE 2024)."}, {"u": 6, "t": "Los objetivos de estabilidad los fija el Gobierno:", "o": ["En el segundo semestre, sin informes previos", "En el primer semestre, previo informe del Consejo de Política Fiscal y Financiera y de la Comisión Nacional de Administración Local", "Por ley orgánica", "A propuesta del Banco de España"], "c": 1, "e": "Art. 15.1 LOEPSF."}, {"u": 6, "t": "Tras la LO 2/2024, si el Senado rechaza unos objetivos aprobados por el Congreso:", "o": ["Decaen y el Gobierno debe esperar un año para presentar unos nuevos objetivos de estabilidad", "El Congreso puede ratificarlos en nueva votación por mayoría simple", "Se requiere mayoría absoluta del Senado", "Decide el Tribunal Constitucional"], "c": 1, "e": "Art. 15.6 LOEPSF."}, {"u": 6, "t": "Si las Cortes rechazan los objetivos, el Gobierno remite un nuevo acuerdo en el plazo máximo de:", "o": ["Quince días", "Un mes", "Tres meses", "Seis meses"], "c": 1, "e": "Art. 15 LOEPSF."}, {"u": 6, "t": "Cuando la deuda se sitúa por encima del 95 % de los límites, la Administración solo puede concertar:", "o": ["Operaciones de inversión", "Operaciones de tesorería", "Préstamos a largo plazo", "Emisiones de deuda en el exterior"], "c": 1, "e": "Art. 18 (examen GACE 2019)."}, {"u": 6, "t": "Formulada la advertencia de riesgo de incumplimiento, la Administración advertida tiene para adoptar medidas:", "o": ["Quince días", "Un mes", "Tres meses", "Seis meses"], "c": 1, "e": "Art. 19 (examen GACE 2024)."}, {"u": 6, "t": "El plan económico-financiero debe presentarse desde la constatación del incumplimiento en el plazo máximo de:", "o": ["Quince días", "Un mes", "Dos meses", "Tres meses"], "c": 1, "e": "Art. 23 (examen GACE 2019)."}, {"u": 6, "t": "La puesta en marcha del plan económico-financiero no puede exceder de:", "o": ["Un mes desde la constatación del incumplimiento", "Tres meses desde la constatación del incumplimiento", "Seis meses desde su aprobación", "Un año"], "c": 1, "e": "Art. 23 LOEPSF."}, {"u": 6, "t": "Como último recurso ante el incumplimiento persistente de una comunidad autónoma, el Gobierno puede adoptar:", "o": ["Una multa coercitiva diaria impuesta directamente por el Ministerio de Hacienda", "Las medidas del art. 155 CE", "La disolución del parlamento autonómico por decreto", "La intervención del Banco de España"], "c": 1, "e": "Art. 26 LOEPSF."}, {"u": 6, "t": "El nuevo marco europeo de gobernanza económica entró en vigor el:", "o": ["1 de enero de 2025", "30 de abril de 2024", "27 de septiembre de 2011", "1 de enero de 2020"], "c": 1, "e": "Reglamentos 2024/1263 y 2024/1264, Directiva 2024/1265."}, {"u": 6, "t": "La variable operativa única del nuevo marco europeo es:", "o": ["El déficit estructural, corregido del ciclo económico", "La senda de gasto primario neto", "La deuda bruta", "El saldo primario"], "c": 1, "e": "Fijada en los planes fiscales y estructurales de medio plazo."}, {"u": 6, "t": "El nuevo marco europeo de 2024 respecto de la LOEPSF:", "o": ["La deroga expresamente", "No la deroga, pero desplaza en la práctica su regla de gasto", "La sustituye en todas sus reglas", "Solo afecta a las entidades locales"], "c": 1, "e": "Convivencia de ambos marcos."}, {"u": 7, "t": "Un programa de gasto terminaba el 31/12/2026 y no hay PGE para 2027. Procede concluir que:", "o": ["Su crédito se prorroga automáticamente", "Su crédito no pasa al presupuesto prorrogado", "Su crédito se duplica", "Debe aprobarse por decreto-ley"], "c": 1, "e": "Art. 38.2 LGP."}, {"u": 7, "t": "Gasto no financiero de 196.000 millones, de los que 46.000 financian a comunidades y entidades locales. El Fondo de Contingencia es:", "o": ["3.920 millones, el 2 % de todo el gasto no financiero", "3.000 millones", "4.600 millones", "2.000 millones"], "c": 1, "e": "2 % de 150.000."}, {"u": 7, "t": "Incumplimiento constatado el 15 de abril de 2027. El plan económico-financiero debe presentarse como tarde el:", "o": ["15 de abril de 2027", "15 de mayo de 2027", "15 de junio de 2027", "15 de julio de 2027"], "c": 1, "e": "Un mes desde la constatación."}, {"u": 7, "t": "Ante un supuesto presupuestario, lo primero que debe escribirse es:", "o": ["La conclusión", "«Con carácter previo, procede calificar la situación presupuestaria»: ejercicio, presupuesto aprobado o prorrogado, Administración y regla en juego", "La historia del presupuesto por programas", "Las cifras de déficit de 2025"], "c": 1, "e": "Calificación previa del Tema 1."}, {"u": 7, "t": "Si el enunciado no aclara si hay otro crédito adecuado y suficiente, la redacción correcta es:", "o": ["«Podríamos entender que existe, salvo mejor criterio»", "«El enunciado no precisa si existe otro crédito, por lo que suponemos que no»", "Omitirlo", "Concluir que el gasto es válido"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "El complemento de la introducción presupuestaria propio del Tema 1 añade:", "o": ["La Ley 39/2015", "La LOEPSF y la mención a la Ley de Presupuestos de 2023 prorrogada", "La Ley 9/2017", "El TREBEP"], "c": 1, "e": "Complemento propio del Tema 1."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Concepto y clases",2:"Técnicas y principios",3:"Constitución y prórroga",4:"Ley General Presupuestaria",5:"LOEPSF: principios y reglas",6:"Objetivos, medidas y marco europeo",7:"Supuesto práctico"};
+const TABS={1:"Concepto",2:"Técnicas",3:"Constitución",4:"LGP",5:"LOEPSF",6:"Medidas",7:"Supuesto"};
+const SK="gace27_bvi_t01_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
