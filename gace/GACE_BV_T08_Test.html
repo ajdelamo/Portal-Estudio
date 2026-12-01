@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 8 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque V · Tema 8 · Negociación colectiva, representación y huelga</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "Según el art. 31.2 TREBEP, la negociación colectiva es el derecho a:", "o": ["Participar, a través de los sindicatos, en los órganos de control y seguimiento de las entidades u organismos públicos", "Negociar la determinación de condiciones de trabajo de los empleados de la Administración", "Elegir representantes y constituir órganos unitarios", "Convocar reuniones en el centro de trabajo"], "c": 1, "e": "Art. 31.2 TREBEP (examen GACE 2024)."}, {"u": 1, "t": "La participación institucional consiste en el derecho a participar, a través de las organizaciones sindicales, en:", "o": ["Las Mesas Sectoriales de cada departamento", "Los órganos de control y seguimiento de las entidades u organismos que legalmente se determine", "Los tribunales de selección", "Las Juntas de Personal"], "c": 1, "e": "Art. 31.4 TREBEP."}, {"u": 1, "t": "Están legitimadas para recurrir las resoluciones de los órganos de selección:", "o": ["Todas las organizaciones sindicales inscritas", "Las organizaciones sindicales más representativas en el ámbito de la función pública", "Solo las Juntas de Personal", "Los Delegados de Personal mancomunadamente"], "c": 1, "e": "Art. 31.6 TREBEP."}, {"u": 1, "t": "El TREBEP regula la negociación colectiva, la representación, la participación institucional y la reunión en sus artículos:", "o": ["15 a 30, dentro del capítulo dedicado a los derechos individuales", "31 a 46", "47 a 54", "55 a 68"], "c": 1, "e": "Capítulo IV del título III, arts. 31 a 46."}, {"u": 1, "t": "El art. 127.1 CE prohíbe a jueces, magistrados y fiscales en activo:", "o": ["Formar asociaciones profesionales", "Pertenecer a sindicatos", "Ejercer el derecho de reunión", "Votar en elecciones generales"], "c": 1, "e": "Art. 127.1 CE; sí pueden asociarse profesionalmente."}, {"u": 1, "t": "La LOLS excluye de su ámbito a:", "o": ["Los funcionarios públicos de las comunidades autónomas", "Los miembros de las Fuerzas Armadas y de los Institutos Armados de carácter militar", "El personal laboral de la AGE", "El personal estatutario"], "c": 1, "e": "LO 11/1985."}, {"u": 1, "t": "La reserva de ley para las peculiaridades del ejercicio del derecho de sindicación de los funcionarios está en el artículo de la Constitución:", "o": ["28.2", "103.3", "37.1", "149.1.7.ª"], "c": 1, "e": "Art. 103.3 CE."}, {"u": 2, "t": "No es uno de los principios del art. 33.1 TREBEP:", "o": ["Cobertura presupuestaria", "Jerarquía normativa", "Buena fe negocial", "Publicidad y transparencia"], "c": 1, "e": "Principios: legalidad, cobertura presupuestaria, obligatoriedad, buena fe, publicidad y transparencia."}, {"u": 2, "t": "El principio de obligatoriedad de la negociación colectiva significa que:", "o": ["La Administración debe llegar siempre a un acuerdo con los sindicatos sobre todas las materias que se sometan a la Mesa", "La Administración debe negociar las materias del art. 37.1, aunque no esté obligada a acordar", "Los Pactos se imponen a las leyes", "Los sindicatos deben aceptar la propuesta final de la Administración"], "c": 1, "e": "Se obliga a negociar, no a acordar."}, {"u": 2, "t": "La Mesa General de Negociación de las Administraciones Públicas está presidida por:", "o": ["La Federación Española de Municipios y Provincias", "La Administración General del Estado", "La comunidad autónoma que ostente la presidencia rotatoria", "El sindicato más representativo"], "c": 1, "e": "Art. 36.1 TREBEP."}, {"u": 2, "t": "La Mesa General que negocia las condiciones comunes al personal funcionario, estatutario y laboral de cada Administración es la del:", "o": ["Art. 34.1, que regula la Mesa General conjunta de funcionarios y laborales", "Art. 36.3", "Art. 34.4", "Art. 36.1"], "c": 1, "e": "Art. 36.3 TREBEP: Mesa General conjunta."}, {"u": 2, "t": "La Mesa General de Negociación de cada Administración, para el personal funcionario, se regula en el:", "o": ["Art. 36.3, que regula la Mesa General de cada Administración pública", "Art. 34.1", "Art. 35.3", "Art. 38.1"], "c": 1, "e": "Art. 34.1 TREBEP."}, {"u": 2, "t": "Además de los más representativos, están legitimados para estar en las Mesas Generales los sindicatos que hayan obtenido en las unidades electorales de su ámbito:", "o": ["El 5 % o más de los representantes", "El 10 % o más de los representantes", "El 15 % o más de los representantes", "La mayoría absoluta de los representantes"], "c": 1, "e": "Art. 33.1 TREBEP."}, {"u": 2, "t": "Las Mesas quedan válidamente constituidas cuando los sindicatos representan, como mínimo:", "o": ["El 10 % de los miembros de los órganos unitarios", "La mayoría absoluta de los miembros de los órganos unitarios del ámbito", "Dos tercios de los funcionarios del ámbito", "La mitad de los sindicatos inscritos"], "c": 1, "e": "Art. 35.1 TREBEP."}, {"u": 2, "t": "Cada una de las partes de una Mesa de negociación no puede superar:", "o": ["Diez miembros", "Quince miembros", "Veinte miembros", "Treinta miembros"], "c": 1, "e": "Art. 35.3 TREBEP."}, {"u": 2, "t": "A falta de acuerdo sobre la fecha, la negociación debe iniciarse en el plazo máximo de:", "o": ["Quince días desde que lo pida cualquier sindicato con representación en el ámbito, aunque no sea mayoritario", "Un mes desde que lo promueva la mayoría de una de las partes legitimadas", "Tres meses desde la constitución de la Mesa", "Diez días hábiles desde la publicación de la convocatoria"], "c": 1, "e": "Art. 34.6 TREBEP."}, {"u": 2, "t": "Las Mesas Sectoriales:", "o": ["Son independientes de las Mesas Generales y pueden negociar cualquier materia común a todo el personal del ámbito", "Dependen de las Mesas Generales y tratan materias específicas de un sector", "Solo existen para el personal laboral", "Sustituyen a la Mesa General conjunta"], "c": 1, "e": "Art. 34.4 TREBEP."}, {"u": 3, "t": "Es materia objeto de negociación según el art. 37.1 TREBEP:", "o": ["Las condiciones de trabajo del personal directivo", "Los criterios generales de acción social", "Los poderes de dirección y control propios de la relación jerárquica", "La regulación concreta de los procedimientos de acceso"], "c": 1, "e": "Art. 37.1.i)."}, {"u": 3, "t": "Queda excluida de la obligatoriedad de la negociación:", "o": ["La aplicación del incremento retributivo de la Ley de Presupuestos", "La determinación de condiciones de trabajo del personal directivo", "Los planes de previsión social complementaria", "Los criterios generales sobre ofertas de empleo público"], "c": 1, "e": "Art. 37.2.c) (examen GACE 2019)."}, {"u": 3, "t": "Según el art. 37.2, queda excluida de la negociación obligatoria, en materia de acceso:", "o": ["La fijación de los criterios generales de acceso y carrera", "La regulación y determinación concreta, en cada caso, de los sistemas, criterios, órganos y procedimientos de acceso", "La planificación de recursos humanos en su conjunto", "La oferta de empleo público y sus criterios generales"], "c": 1, "e": "Art. 37.2.e) (examen GACE 2022)."}, {"u": 3, "t": "No figura entre las materias del art. 37 TREBEP:", "o": ["La evaluación del desempeño", "Los criterios de aplicación de las indemnizaciones por razón del servicio", "El calendario laboral y los permisos", "La formación y la promoción interna"], "c": 1, "e": "Examen GACE 2022."}, {"u": 3, "t": "Si una decisión de organización repercute en las condiciones de trabajo:", "o": ["Se negocia la decisión de organización en su conjunto", "Procede negociar esas condiciones de trabajo", "No cabe negociación alguna", "Decide la Junta de Personal"], "c": 1, "e": "Art. 37.2.a) TREBEP."}, {"u": 3, "t": "Un Pacto se caracteriza por:", "o": ["Necesitar la aprobación expresa y formal del Consejo de Ministros o del órgano de gobierno correspondiente para ser eficaz", "Versar sobre materias del ámbito competencial del órgano que lo suscribe y aplicarse directamente", "Tener rango de ley", "Requerir informe de la Junta de Personal"], "c": 1, "e": "Art. 38.2 TREBEP."}, {"u": 3, "t": "Un Acuerdo sobre materias reservadas a la ley obliga al órgano de gobierno a:", "o": ["Publicarlo directamente en el BOE como norma con rango de ley, sin necesidad de tramitación parlamentaria", "Elaborar, aprobar y remitir el correspondiente proyecto de ley", "Aplicarlo en el ejercicio siguiente sin más trámite", "Someterlo a referéndum de los empleados"], "c": 1, "e": "Art. 38.3 TREBEP."}, {"u": 3, "t": "Si un Acuerdo no se ratifica, la renegociación debe iniciarse:", "o": ["De inmediato y de oficio por la Administración, sin necesidad de que ninguna de las partes lo solicite expresamente", "En el plazo de un mes, si lo solicita al menos la mayoría de una de las partes", "En el plazo de tres meses", "En la siguiente legislatura"], "c": 1, "e": "Art. 38.3 TREBEP."}, {"u": 3, "t": "Sin acuerdo tras la negociación y la renegociación, las condiciones de trabajo de los funcionarios:", "o": ["Quedan congeladas hasta un nuevo acuerdo", "Las establece el órgano de gobierno", "Las fija un árbitro obligatoriamente", "Las decide la Junta de Personal"], "c": 1, "e": "Art. 38.7 TREBEP."}, {"u": 3, "t": "Los órganos de gobierno pueden suspender o modificar Pactos y Acuerdos firmados:", "o": ["Cuando cambie la composición del Gobierno", "Excepcionalmente, por causa grave de interés público derivada de una alteración sustancial de las circunstancias económicas", "Cuando lo pida un sindicato minoritario", "Nunca, porque tienen fuerza de ley"], "c": 1, "e": "Art. 38.10 TREBEP."}, {"u": 3, "t": "Salvo acuerdo en contrario, los Pactos y Acuerdos:", "o": ["Expiran al año de su firma sin posibilidad de prórroga, salvo que se firme expresamente un nuevo texto", "Se prorrogan de año en año si no media denuncia expresa", "Duran cuatro años en todo caso", "Se prorrogan por seis meses"], "c": 1, "e": "Art. 38.12 TREBEP."}, {"u": 3, "t": "En la solución extrajudicial de conflictos del art. 45 TREBEP:", "o": ["El arbitraje es obligatorio y la mediación voluntaria", "La mediación es obligatoria si la solicita una parte y el arbitraje es voluntario", "Ambos son obligatorios", "Ambos se excluyen en materia retributiva"], "c": 1, "e": "Art. 45 TREBEP."}, {"u": 3, "t": "El Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía (2025) fue suscrito por:", "o": ["El Gobierno con UGT, CSIF, CIG y ELA, sin la participación de Comisiones Obreras", "El Gobierno con UGT y CSIF, y la adhesión de CCOO", "El Gobierno y CIG", "Solo la FEMP y los sindicatos"], "c": 1, "e": "Resolución SEFP de 22/01/2026 (BOE de 07/02/2026)."}, {"u": 3, "t": "El Real Decreto-ley 14/2025 fijó para 2026 un incremento retributivo de:", "o": ["2,5 % consolidable, el mismo porcentaje que en 2025, sin cláusula adicional ligada al IPC", "1,5 % más un 0,5 % adicional si el IPC de 2026 llega al 1,5 %", "3 % consolidable", "1 % fijo"], "c": 1, "e": "Real Decreto-ley 14/2025, convalidado el 11/12/2025."}, {"u": 4, "t": "Corresponde la representación a los Delegados de Personal en unidades electorales de:", "o": ["11 a 49 funcionarios", "6 a 49 funcionarios", "1 a 30 funcionarios", "50 a 100 funcionarios"], "c": 1, "e": "Art. 39.2 TREBEP."}, {"u": 4, "t": "En una unidad electoral de 40 funcionarios se eligen:", "o": ["Un Delegado de Personal", "Tres Delegados de Personal", "Una Junta de cinco miembros", "Dos Delegados de Personal"], "c": 1, "e": "De 31 a 49, tres Delegados (art. 39.2)."}, {"u": 4, "t": "En una unidad electoral de 101 a 250 funcionarios corresponde:", "o": ["Tres Delegados de Personal que actúan mancomunadamente, como en las unidades de 31 a 49", "Una Junta de Personal de nueve miembros", "Una Junta de Personal de trece miembros", "Una Junta de Personal de cinco miembros"], "c": 1, "e": "Art. 39.5 (examen GACE 2019)."}, {"u": 4, "t": "El número máximo de miembros de una Junta de Personal es:", "o": ["50", "75", "100", "21"], "c": 1, "e": "Art. 39.5 TREBEP."}, {"u": 4, "t": "Una Junta de Personal aprueba su reglamento de procedimiento por:", "o": ["Mayoría simple de los miembros presentes, siempre que asista al menos la mitad", "Dos tercios de sus miembros", "Unanimidad", "Mayoría absoluta del censo"], "c": 1, "e": "Art. 39.6 TREBEP."}, {"u": 4, "t": "Juntas de Personal y comités de empresa:", "o": ["Tienen escalas de miembros totalmente distintas, porque unas se rigen por el TREBEP y otros por el ET", "Comparten la misma escala de miembros desde 50 personas", "Solo coinciden hasta 100 personas", "Se rigen ambos por el TREBEP"], "c": 1, "e": "Art. 39.5 TREBEP y art. 66 ET."}, {"u": 4, "t": "El crédito horario mensual de un representante en una unidad de 260 funcionarios es de:", "o": ["20 horas, que corresponden a las unidades de 251 a 500 funcionarios", "30 horas", "35 horas", "15 horas"], "c": 1, "e": "Art. 41.1.d): de 251 a 500, 30 horas."}, {"u": 4, "t": "La garantía de audiencia en expedientes disciplinarios de los representantes alcanza:", "o": ["Solo al tiempo del mandato", "El mandato y el año siguiente", "El mandato y los dos años siguientes", "Solo a las faltas muy graves"], "c": 1, "e": "Art. 41.1.c) TREBEP."}, {"u": 4, "t": "La Junta y los Delegados deben ser informados de:", "o": ["Todas las sanciones impuestas por faltas leves y graves, pero no las muy graves", "Todas las sanciones impuestas por faltas muy graves", "Solo las sanciones de separación del servicio", "Ninguna sanción, por protección de datos"], "c": 1, "e": "Art. 40.1 TREBEP."}, {"u": 4, "t": "El mandato de los Delegados y Juntas de Personal es de:", "o": ["Dos años, prorrogables automáticamente por otros dos si no se convocan elecciones", "Cuatro años, con posibilidad de reelección", "Cinco años, prorrogable una vez", "Cuatro años, sin reelección"], "c": 1, "e": "Art. 42 TREBEP (exámenes GACE 2019 y 2022)."}, {"u": 4, "t": "Los representantes con mandato prorrogado:", "o": ["Pierden su crédito horario", "No se contabilizan para determinar la capacidad representativa de los sindicatos", "No pueden ejercer acciones judiciales", "Deben convocar elecciones en un mes"], "c": 1, "e": "Art. 42 TREBEP."}, {"u": 4, "t": "Pueden promover elecciones a Delegados y Juntas, entre otros, los sindicatos que hayan obtenido en la unidad electoral al menos:", "o": ["El 5 % de los representantes", "El 10 % de los representantes", "El 15 % de los representantes", "La mayoría de los representantes"], "c": 1, "e": "Art. 43.1.d) (examen GACE 2019)."}, {"u": 4, "t": "Las Juntas de Personal se eligen mediante:", "o": ["Listas abiertas y sistema mayoritario, igual que los Delegados de Personal", "Listas cerradas y sistema proporcional corregido", "Listas abiertas y sistema proporcional", "Designación sindical directa"], "c": 1, "e": "Art. 44 TREBEP."}, {"u": 4, "t": "El reglamento de elecciones a órganos de representación del personal de la AGE es el:", "o": ["Real Decreto 364/1995, Reglamento General de Ingreso y provisión", "Real Decreto 1846/1994", "Real Decreto 33/1986", "Real Decreto 365/1995"], "c": 1, "e": "RD 1846/1994, de 9 de septiembre."}, {"u": 5, "t": "Un sindicato adquiere personalidad jurídica:", "o": ["En el momento de su constitución, sin necesidad de depositar los estatutos en la oficina pública", "Transcurridos veinte días hábiles desde el depósito de sus estatutos", "Al mes de su inscripción", "Cuando obtiene representación"], "c": 1, "e": "Art. 4.7 LOLS."}, {"u": 5, "t": "Es sindicato más representativo a nivel estatal el que acredita, en todo el Estado:", "o": ["El 15 % de los representantes en todo el Estado y un mínimo de 1.500 delegados", "El 10 % del total de representantes", "1.500 representantes", "El 5 % de los votos"], "c": 1, "e": "Art. 6.2.a) LOLS."}, {"u": 5, "t": "Para ser más representativo de comunidad autónoma se exige:", "o": ["El 10 % en la comunidad", "El 15 % en la comunidad con un mínimo de 1.500 representantes, sin federación estatal", "El 20 % de los votos", "El 15 % sin mínimo de representantes"], "c": 1, "e": "Art. 7.1 LOLS."}, {"u": 5, "t": "Las secciones sindicales tienen derecho a un local adecuado en centros con más de:", "o": ["100 trabajadores, aunque no tengan presencia en los órganos de representación", "250 trabajadores", "500 trabajadores", "50 trabajadores"], "c": 1, "e": "Art. 8.2.c) LOLS."}, {"u": 5, "t": "La sección sindical de un sindicato que no alcanza el 10 % de los votos en un centro de más de 250 trabajadores tiene:", "o": ["Ningún delegado sindical", "Un solo delegado sindical", "Dos delegados sindicales", "Un delegado si supera el 5 %"], "c": 1, "e": "Art. 10.2 LOLS: un solo delegado."}, {"u": 5, "t": "En el IV Convenio Único, la representación sindical está integrada por:", "o": ["Las Juntas de Personal y los Delegados de Personal de cada centro de trabajo", "Las secciones sindicales que constituyan los sindicatos", "Los comités intercentros", "La Comisión Paritaria"], "c": 1, "e": "Examen GACE 2022."}, {"u": 5, "t": "Pueden convocar una reunión los empleados públicos en número no inferior al:", "o": ["25 % del colectivo convocado, siempre que lo comuniquen con antelación", "40 % del colectivo convocado", "50 % del colectivo convocado", "33 % del colectivo convocado"], "c": 1, "e": "Art. 46 TREBEP."}, {"u": 5, "t": "Las reuniones en el centro de trabajo se autorizan:", "o": ["Siempre dentro de la jornada, porque es un derecho retribuido", "Fuera de la jornada, salvo acuerdo", "Solo en días festivos", "Solo con autorización del Ministro"], "c": 1, "e": "Art. 46 TREBEP."}, {"u": 5, "t": "Es un ejemplo de participación institucional:", "o": ["La presencia sindical en el Consejo General de MUFACE", "La elección de la Junta de Personal de la unidad electoral por sufragio directo", "La convocatoria de una huelga", "La firma de un Pacto"], "c": 0, "e": "Órganos de control y seguimiento de entidades."}, {"u": 6, "t": "El art. 15.c) TREBEP configura la huelga como:", "o": ["Un derecho colectivo cuya titularidad corresponde en exclusiva a los sindicatos más representativos", "Un derecho individual que se ejerce colectivamente", "Una facultad de la Junta de Personal", "Un derecho exclusivo del personal laboral"], "c": 1, "e": "Art. 15 TREBEP."}, {"u": 6, "t": "La norma que regula el ejercicio de la huelga es:", "o": ["La Ley Orgánica de huelga de 1985", "El Real Decreto-ley 17/1977, interpretado por la STC 11/1981", "El Real Decreto Legislativo 17/1977", "El TREBEP en exclusiva"], "c": 1, "e": "Sigue sin aprobarse la ley orgánica de huelga."}, {"u": 6, "t": "La comunicación de la huelga debe hacerse:", "o": ["Verbalmente al superior jerárquico", "Por escrito", "Por cualquier medio, incluso tácito", "Mediante publicación en el diario oficial"], "c": 1, "e": "Examen GACE 2019."}, {"u": 6, "t": "El preaviso de una huelga en una empresa encargada de servicios públicos es de:", "o": ["Cinco días naturales", "Diez días naturales", "Diez días hábiles", "Quince días naturales"], "c": 1, "e": "Art. 4 Real Decreto-ley 17/1977."}, {"u": 6, "t": "El comité de huelga:", "o": ["Puede incluir a personas ajenas a la empresa designadas por los sindicatos convocantes, sin límite de miembros", "Lo forman trabajadores del centro afectado, con un máximo de doce", "Tiene un máximo de quince miembros", "Lo designa la autoridad laboral"], "c": 1, "e": "Art. 5 Real Decreto-ley 17/1977."}, {"u": 6, "t": "La deducción de haberes por huelga a un funcionario:", "o": ["Es una sanción disciplinaria leve", "No tiene carácter de sanción ni afecta a sus prestaciones sociales", "Afecta al cómputo de trienios", "Exige expediente previo"], "c": 1, "e": "Art. 30.2 TREBEP (examen GACE 2022)."}, {"u": 6, "t": "El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga es falta muy grave del art. 95.2, letra:", "o": ["l), que tipifica el incumplimiento de los servicios esenciales", "m)", "k)", "n)"], "c": 1, "e": "Art. 95.2.m); la l) es coartar el derecho de huelga."}, {"u": 6, "t": "Los servicios mínimos en un servicio público deben fijarlos:", "o": ["El órgano o la entidad que gestiona el servicio afectado", "La autoridad gubernativa con responsabilidad política sobre el servicio, de forma imparcial", "El comité de huelga", "La Junta de Personal"], "c": 1, "e": "Doctrina constitucional desde la STC 26/1981."}, {"u": 6, "t": "Es ilegal la huelga:", "o": ["Convocada por los propios trabajadores", "Que tenga por objeto alterar lo pactado en un convenio durante su vigencia", "Que afecte a un servicio público", "Que dure más de un día"], "c": 1, "e": "Art. 11.c) Real Decreto-ley 17/1977."}, {"u": 6, "t": "Según la STC 11/1981, en las huelgas rotatorias y de sectores estratégicos:", "o": ["La ilicitud es absoluta y no admite prueba en contrario, según el art. 7.2 del Real Decreto-ley", "Se presume el abuso, pero admite prueba en contrario", "Son siempre lícitas", "Requieren autorización gubernativa"], "c": 1, "e": "Interpretación del art. 7.2."}, {"u": 6, "t": "Durante una huelga legal:", "o": ["El empresario puede sustituir libremente a los huelguistas por trabajadores contratados para ese fin", "Está prohibido sustituir a los huelguistas por personas ajenas", "El trabajador mantiene el salario", "Se extingue el contrato"], "c": 1, "e": "Art. 6.5 Real Decreto-ley 17/1977."}, {"u": 6, "t": "El cierre patronal es lícito cuando:", "o": ["Busca presionar a los trabajadores durante la negociación del convenio colectivo, aunque no haya riesgos", "Hay notorio peligro de violencia o daños graves, entre otras causas defensivas", "Lo acuerda la dirección sin más", "Se comunica con cinco días de antelación"], "c": 1, "e": "Art. 12; se comunica en doce horas (art. 13)."}, {"u": 6, "t": "Sobre la huelga de jueces y fiscales, es correcto que:", "o": ["Una ley orgánica se la prohíbe expresamente", "La LOPJ no la regula ni la prohíbe expresamente, y el CGPJ consideró en 2025 que carece de soporte normativo", "Tienen el mismo derecho que los funcionarios", "El art. 127.1 CE se la prohíbe"], "c": 1, "e": "Huelga de 1 a 3 de julio de 2025."}, {"u": 6, "t": "Tienen prohibido en todo caso el derecho de huelga:", "o": ["Los funcionarios de la AGE que prestan servicios en servicios públicos esenciales", "Los miembros de las Fuerzas y Cuerpos de Seguridad", "El personal laboral de la AGE", "El personal estatutario"], "c": 1, "e": "LO 2/1986, art. 6.8."}, {"u": 7, "t": "Una huelga en un servicio público se comunica el 7 de diciembre para el 15 de diciembre. La conclusión correcta es:", "o": ["Es válida, porque basta un preaviso de cinco días naturales en cualquier caso, también en los servicios públicos", "Es ilegal: median ocho días naturales y se exigen diez", "Es válida si la autoridad no se opone", "Es ilegal porque se exigen quince días"], "c": 1, "e": "Art. 4 y 11.d) Real Decreto-ley 17/1977."}, {"u": 7, "t": "Si el enunciado no dice si la comunicación de la huelga se hizo por escrito, la redacción correcta es:", "o": ["«Podríamos entender que se hizo por escrito, salvo mejor criterio»", "«El enunciado no precisa la forma de la comunicación, por lo que suponemos que se hizo por escrito»", "No mencionar la cuestión", "Concluir que la huelga es nula por falta de datos"], "c": 1, "e": "Suposición declarada antes de la conclusión."}, {"u": 7, "t": "Ante un caso sobre una Mesa de negociación, lo primero que debe escribirse es:", "o": ["La conclusión", "«Con carácter previo, procede calificar la situación»: qué derecho, quién lo ejerce y a qué personal afecta", "La historia de la negociación colectiva en España", "El texto íntegro del art. 37"], "c": 1, "e": "Calificación previa del Tema 8."}, {"u": 7, "t": "La conclusión correcta sobre unos servicios mínimos fijados por el jefe de la oficina afectada es:", "o": ["«Podría entenderse que son válidos»", "«Por tanto, se concluye que la resolución no es conforme a Derecho y puede impugnarse por el procedimiento de protección de los derechos fundamentales»", "«Salvo mejor criterio fundado en Derecho, son válidos»", "«Habría que consultar al comité de huelga»"], "c": 1, "e": "Conclusión afirmativa con la vía."}, {"u": 7, "t": "Un sindicato con el 8 % de los representantes del ámbito, que no es más representativo, pide estar en la Mesa General:", "o": ["Tiene derecho a estar presente porque supera el 5 % de los representantes del ámbito de la Mesa", "No está legitimado: no alcanza el 10 % del art. 33.1", "Tiene derecho con voz y sin voto", "Puede entrar si lo acuerda la Junta"], "c": 1, "e": "Art. 33.1 TREBEP."}, {"u": 7, "t": "Se descuenta un día de huelga a un funcionario y se anota como sanción en su expediente. Procede concluir que:", "o": ["Ambas cosas son correctas", "El descuento es correcto, pero la anotación como sanción debe suprimirse", "Ni el descuento ni la anotación proceden", "Solo procede la anotación"], "c": 1, "e": "Art. 30.2 TREBEP."}, {"u": 7, "t": "El complemento de la introducción para supuestos de derechos colectivos debe citar, además del TREBEP:", "o": ["La Ley 39/2015 y la Ley 40/2015", "El art. 28 CE, la LOLS y el Real Decreto-ley 17/1977 con la STC 11/1981", "El Estatuto de los Trabajadores únicamente", "La Ley 53/1984"], "c": 1, "e": "Complemento propio del Tema 8."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Marco y conceptos",2:"Principios y Mesas",3:"Materias, Pactos y Acuerdos",4:"Representación unitaria",5:"Libertad sindical y reunión",6:"Derecho de huelga",7:"Supuesto práctico"};
+const TABS={1:"Marco",2:"Mesas",3:"Materias",4:"Representación",5:"Sindical",6:"Huelga",7:"Supuesto"};
+const SK="gace27_bv_t08_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
