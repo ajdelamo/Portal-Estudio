@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 1 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 1 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Definición legal de los PGE (art. 32 LGP)", "b": "Expresión cifrada, conjunta y sistemática de los derechos y obligaciones a liquidar durante el ejercicio por los órganos y entidades del sector público estatal."}, {"u": 1, "f": "Triple dimensión del presupuesto", "b": "Jurídica (gastos limitativos y vinculantes; ingresos estimativos) · política (prioridades y control parlamentario) · económica (asignación, distribución, estabilización)."}, {"u": 1, "f": "Presupuestos limitativos y estimativos", "b": "Limitativos: Estado, organismos autónomos, Seguridad Social. Estimativos: entidades públicas empresariales, sociedades y fundaciones (explotación y capital)."}, {"u": 1, "f": "Tipos de equilibrio", "b": "Formal (gastos = ingresos) · económico (sin endeudamiento) · estructural (corregido del ciclo; el del art. 135 CE). Déficit total = estructural + coyuntural."}, {"u": 2, "f": "Presupuesto por programas", "b": "Programas con objetivos e indicadores; clasificaciones orgánica, por programas y económica. En los PGE desde 1984 (Orden de 17/06/1983)."}, {"u": 2, "f": "Presupuesto base cero", "b": "Justificar cada año todo el gasto desde cero, con paquetes de decisión por prioridad (mínimo, corriente, mejora). Rompe el incrementalismo."}, {"u": 2, "f": "Presupuesto clásico y keynesiano", "b": "Clásico: legalidad y en qué se gasta; neutral y equilibrado. Keynesiano: compensatorio, cíclico o de estabilizadores automáticos."}, {"u": 2, "f": "Principios clásicos", "b": "Unidad · universalidad (sin compensaciones, no afectación) · anualidad · especialidad cualitativa, cuantitativa y temporal · equilibrio · publicidad · legalidad."}, {"u": 2, "f": "Especialidad en la LGP", "b": "Cualitativa (art. 42) · cuantitativa (art. 46) · temporal (art. 49)."}, {"u": 3, "f": "Art. 134.1 a 134.3 CE", "b": "Gobierno elabora (2024); Cortes examinan, enmiendan y aprueban · anuales, universales, con beneficios fiscales · presentación 3 meses antes (LGP: 1 de octubre)."}, {"u": 3, "f": "Art. 134.4 a 134.7 CE", "b": "Prórroga automática · proyectos posteriores de aumento de gasto · enmiendas con más gasto o menos ingreso: conformidad del Gobierno · no crea tributos; los modifica si lo prevé una ley sustantiva."}, {"u": 3, "f": "Reglas de tramitación de los PGE", "b": "Reserva absoluta de ley (no decreto-ley) · siempre en Pleno (art. 75.3 CE) · contenido necesario y eventual con conexión directa."}, {"u": 3, "f": "Art. 135 CE (27/09/2011)", "b": "Estabilidad para todas las AAPP · déficit estructural dentro de márgenes UE; entidades locales en equilibrio · prioridad absoluta de la deuda · excepciones por catástrofe, recesión o emergencia con mayoría absoluta del Congreso (2019) · ley orgánica."}, {"u": 4, "f": "PGE vigentes", "b": "Ley 31/2022 (PGE 2023), prorrogados en 2024, 2025 y 2026; nueva prórroga en 2027 salvo aprobación previa."}, {"u": 4, "f": "Senda 2027-2029", "b": "Rechazada por el Congreso el 14 y el 23/07/2026: déficit 1,8 %, 1,6 % y 1,5 %; límite de gasto 226.032 M€. Senda 2026: límite de 212.026 M€."}, {"u": 4, "f": "Elecciones del 29/11/2026", "b": "RD 806/2026 de disolución. Resultado provisional: PP 134, PSOE 116, Vox 52. Constitución de las Cortes: 23/12/2026."}, {"u": 4, "f": "Gobierno en funciones y PGE", "b": "No puede aprobar el proyecto de PGE (art. 21.5 Ley 50/1997)."}, {"u": 5, "f": "Estructura de la LGP", "b": "Siete títulos, sin preliminar: I ámbito y Hacienda Pública · II Presupuestos · III relaciones financieras · IV Tesoro y deuda · V contabilidad · VI control IGAE · VII responsabilidades."}, {"u": 5, "f": "Sector público estatal (art. 3 LGP)", "b": "Administrativo (limitativo: AGE, OOAA, Seguridad Social, agencias) · empresarial (EPE, sociedades) · fundacional."}, {"u": 5, "f": "Principios del art. 26 LGP", "b": "Estabilidad, sostenibilidad financiera, plurianualidad, transparencia, eficiencia, responsabilidad y lealtad institucional (2019 y 2022)."}, {"u": 5, "f": "Programas plurianuales (art. 29)", "b": "Su elaboración y estructura se fijan por orden ministerial (2022)."}, {"u": 5, "f": "Prórroga (art. 38 LGP)", "b": "Automática; no afecta a programas que terminaron en el ejercicio prorrogado ni a obligaciones extinguidas en él. Estructura orgánica adaptada sin variar el total."}, {"u": 5, "f": "Fondo de Contingencia (art. 50 LGP)", "b": "2 % del gasto no financiero sin la financiación autonómica y local (2022). Solo ampliaciones, extraordinarios, suplementos e incorporaciones. Remanente no incorporable."}, {"u": 5, "f": "Principios de gestión (art. 69 LGP)", "b": "Eficacia, eficiencia, economía y calidad."}, {"u": 6, "f": "LOEPSF y AIReF", "b": "LO 2/2012, de 27 de abril, desarrolla el art. 135 CE. AIReF: LO 6/2013; presidenta Inés Olóndriz (2026). LO 2/2024 solo modifica el art. 15.6."}, {"u": 6, "f": "Principios de la LOEPSF (arts. 3 a 9)", "b": "Estabilidad (equilibrio o superávit estructural) · sostenibilidad (incluida deuda comercial: periodo medio de pago) · plurianualidad · transparencia · eficiencia · responsabilidad · lealtad institucional."}, {"u": 6, "f": "Principio de responsabilidad (art. 8)", "b": "El Estado no responde de compromisos autonómicos ni locales; las CCAA no responden de los de las corporaciones locales (2019)."}, {"u": 6, "f": "Regla de estabilidad (art. 11)", "b": "Sin déficit estructural; 0,4 % del PIB por reformas estructurales; excepciones del 135.4 CE. Locales y Seguridad Social: equilibrio o superávit."}, {"u": 6, "f": "Regla de gasto (art. 12)", "b": "Gasto computable ≤ tasa de referencia del PIB de medio plazo (Ministerio de Economía). Ingresos extra a reducir deuda."}, {"u": 6, "f": "Límite de deuda (art. 13)", "b": "60 % del PIB (2024): 44 % central · 13 % CCAA (y 13 % del PIB regional) · 3 % locales."}, {"u": 6, "f": "Prioridad absoluta (art. 14)", "b": "Créditos de deuda siempre incluidos, no enmendables si se ajustan a la ley de emisión; pago prioritario (2019)."}, {"u": 6, "f": "Datos 2025", "b": "Déficit 2,18 % del PIB (2,39 % con la DANA); deuda en torno al 101 %."}, {"u": 7, "f": "Fijación de objetivos (art. 15)", "b": "Primer semestre; Consejo de Ministros previo informe del CPFF y la CNAL; 3 ejercicios (2024); incluye el límite de gasto no financiero; remisión a las Cortes."}, {"u": 7, "f": "Novedad de la LO 2/2024", "b": "Si el Senado rechaza objetivos aprobados por el Congreso, el Congreso los ratifica por mayoría simple. Rechazo de las Cortes: nuevo acuerdo en un mes."}, {"u": 7, "f": "Medidas preventivas", "b": "Seguimiento y ajuste · deuda > 95 % del límite: solo tesorería (2019) · periodo medio de pago excesivo: seguimiento y retención."}, {"u": 7, "f": "Advertencia (art. 19)", "b": "Riesgo de incumplimiento de CCAA o EELL: advertencia motivada; un mes para medidas (2024)."}, {"u": 7, "f": "Plan económico-financiero (arts. 21 y 23)", "b": "Cumplir en el año en curso y el siguiente. Presentación en 1 mes (2019), aprobación en 2 meses desde la presentación, puesta en marcha en ≤ 3 meses desde la constatación."}, {"u": 7, "f": "Medidas coercitivas (arts. 25 y 26)", "b": "No disponibilidad de créditos, depósito en el Banco de España, comisión de expertos y, en último término, art. 155 CE."}, {"u": 7, "f": "Destino del superávit (art. 32)", "b": "Reducir endeudamiento neto (Estado, CCAA, EELL); Seguridad Social: Fondo de Reserva. Real Decreto-ley 15/2025: inversiones sostenibles hasta 2027."}, {"u": 7, "f": "Marco europeo de 2024", "b": "Reglamentos 2024/1263 y 2024/1264 y Directiva 2024/1265, en vigor el 30/04/2024. Senda de gasto primario neto; planes de 4 años ampliables a 7; mantiene 3 % y 60 %."}, {"u": 7, "f": "Plan fiscal español", "b": "Presentado el 15/10/2024 (7 años), validado por la Comisión el 26/11/2024 y por el Consejo el 21/01/2025. No deroga la LOEPSF."}, {"u": 8, "f": "Introducción de la materia: las piezas", "b": "Arts. 31.2, 134, 135 y 149.1.14.ª CE · LGP «(en adelante)», Ley de Presupuestos vigente, Orden HFP/147/2022, Instrucción de 1996 · complemento: LOEPSF «(en adelante)» y PGE 2023 prorrogados · objeto."}, {"u": 8, "f": "Calificación previa del Tema 1", "b": "«Con carácter previo, procede calificar la situación presupuestaria»: ejercicio, presupuesto aprobado o prorrogado, Administración y regla en juego."}, {"u": 8, "f": "Programa terminado en 2026 y prórroga en 2027", "b": "Su crédito no pasa al presupuesto prorrogado (art. 38.2 LGP); comprometer sin crédito es nulo (art. 46)."}, {"u": 8, "f": "Fondo de Contingencia con 196.000 y 46.000 M€", "b": "2 % de 150.000 = 3.000 millones."}, {"u": 8, "f": "Incumplimiento constatado el 15/04/2027", "b": "Plan económico-financiero antes del 15/05 y en marcha antes del 15/07/2027; endeudamiento con autorización del Estado."}, {"u": 8, "f": "Enmienda que aumenta un crédito", "b": "Necesita la conformidad del Gobierno (art. 134.6 CE)."}];
+const UNAMES={"1": "Concepto y clases", "2": "Técnicas y principios", "3": "Constitución", "4": "Situación actual", "5": "LGP", "6": "LOEPSF", "7": "Medidas y Europa", "8": "Supuesto"};
+const SK="gace27_bvi_t01_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
