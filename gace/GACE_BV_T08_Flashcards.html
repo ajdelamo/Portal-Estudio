@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 8 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque V · Tema 8 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Fundamento constitucional del tema", "b": "Art. 28.1 (libertad sindical, con límites para Fuerzas armadas y peculiaridades de funcionarios) · 28.2 (huelga con servicios esenciales) · 37.1 (negociación laboral) · 103.3 (reserva de ley) · 127.1 (jueces y fiscales no se sindican)."}, {"u": 1, "f": "Negociación colectiva (art. 31.2 TREBEP)", "b": "Derecho a negociar la determinación de condiciones de trabajo de los empleados de la Administración pública (examen 2024)."}, {"u": 1, "f": "Representación y participación institucional (art. 31.3 y 31.4)", "b": "Representación: elegir representantes y constituir órganos unitarios de interlocución. Participación institucional: participar, a través de los sindicatos, en los órganos de control y seguimiento de entidades públicas."}, {"u": 1, "f": "Legitimación del art. 31.6", "b": "Los sindicatos más representativos en la función pública pueden recurrir, en vía administrativa y judicial, las resoluciones de los órganos de selección."}, {"u": 1, "f": "Los dos límites del tema", "b": "Legalidad presupuestaria (art. 134.2 CE, cobertura presupuestaria) y reserva de ley (art. 103.3 CE). Si fracasa la negociación, la Administración conserva su potestad normativa."}, {"u": 2, "f": "Seis principios (art. 33.1)", "b": "Legalidad · cobertura presupuestaria (examen 2019) · obligatoriedad (de negociar, no de acordar) · buena fe negocial · publicidad · transparencia."}, {"u": 2, "f": "Las cuatro Mesas y su artículo", "b": "Mesa General de las AAPP (36.1, preside la AGE) · Mesa General de cada Administración, funcionarios (34.1) · Mesa General conjunta, funcionarios + estatutarios + laborales (36.3) · Mesas Sectoriales (34.4)."}, {"u": 2, "f": "Legitimación en las Mesas Generales (art. 33.1)", "b": "Administración + sindicatos más representativos estatales y autonómicos + sindicatos con el 10 % o más de los representantes en las unidades electorales del ámbito."}, {"u": 2, "f": "Constitución y tamaño de las Mesas (art. 35)", "b": "Válida si los sindicatos representan como mínimo la mayoría absoluta de los miembros de los órganos unitarios del ámbito. Máximo 15 miembros por parte."}, {"u": 2, "f": "Inicio de la negociación (art. 34.6)", "b": "En la fecha acordada; si no, máximo un mes desde que lo promueva la mayoría de una de las partes legitimadas."}, {"u": 2, "f": "Recursos sindicales en la AGE hoy", "b": "Acuerdo de la MGNAGE de 18/06/2025, modificado el 22/04/2026 (BOE 30/05/2026): entra LAB y la SEFP puede asignar hasta un 10 % más de dispensas para negociar."}, {"u": 3, "f": "Materias negociables (art. 37.1): las trece", "b": "Incremento LPGE · complementarias · criterios generales de acceso, carrera, provisión y planificación · evaluación del desempeño · previsión social · formación y promoción interna · prestaciones y clases pasivas · derechos sindicales · acción social · prevención · lo que exija ley · criterios de OEP · calendario, horarios, jornada, permisos y movilidad."}, {"u": 3, "f": "Materias excluidas (art. 37.2): las cinco", "b": "Potestades de organización (salvo sus efectos en condiciones) · derechos de ciudadanos y procedimiento de actos y disposiciones · condiciones del personal directivo (2019) · poderes de dirección y control · regulación concreta del acceso y la promoción (2022)."}, {"u": 3, "f": "Indemnizaciones por razón del servicio", "b": "No figuran entre las materias del art. 37 (examen 2022)."}, {"u": 3, "f": "Criterios generales vs. regulación concreta del acceso", "b": "Criterios generales: se negocian (37.1.c). Regulación concreta de cada proceso: excluida (37.2.e)."}, {"u": 4, "f": "Pacto (art. 38.2)", "b": "Materias del ámbito competencial del órgano administrativo que lo suscribe. Se aplica directamente, sin ratificación."}, {"u": 4, "f": "Acuerdo (art. 38.3)", "b": "Materias de los órganos de gobierno. Necesita aprobación expresa y formal. Si hay reserva de ley, el Gobierno solo se compromete a elaborar y remitir el proyecto de ley."}, {"u": 4, "f": "Acuerdo no ratificado y fracaso", "b": "Renegociación en un mes si la pide la mayoría de una parte (38.3). Sin acuerdo y agotada la mediación o arbitraje, el órgano de gobierno fija las condiciones (38.7)."}, {"u": 4, "f": "Suspensión de Pactos y Acuerdos (art. 38.10)", "b": "Excepcional: causa grave de interés público por alteración sustancial de las circunstancias económicas, en lo estrictamente necesario e informando a los sindicatos."}, {"u": 4, "f": "Ultraactividad (art. 38.12)", "b": "Prórroga de año en año si no hay denuncia expresa; denunciados, siguen vigentes hasta uno nuevo."}, {"u": 4, "f": "Mediación y arbitraje (art. 45)", "b": "Mediación: obligatoria si la pide una parte; propuestas libres. Arbitraje: voluntario, laudo vinculante. No caben en materias con reserva de ley."}, {"u": 4, "f": "Acuerdo Marco 2025-2028", "b": "UGT y CSIF lo firman el 27/11/2025; CCOO se adhiere el 5/12/2025. BOE 07/02/2026. Retribuciones: Real Decreto-ley 14/2025 (2,5 % en 2025; 1,5 % + 0,5 % por IPC en 2026)."}, {"u": 4, "f": "Personal laboral (art. 32)", "b": "Legislación laboral + preceptos del TREBEP aplicables. Convenios garantizados salvo suspensión excepcional por causa grave de interés público."}, {"u": 5, "f": "Delegados de Personal (art. 39.2)", "b": "Unidades de 6 a 49 funcionarios: hasta 30, uno; de 31 a 49, tres. Actúan mancomunadamente."}, {"u": 5, "f": "Juntas de Personal: escala (art. 39.5)", "b": "50-100: 5 · 101-250: 9 (examen 2019) · 251-500: 13 · 501-750: 17 · 751-1.000: 21 · desde 1.001, dos más por cada 1.000 o fracción, máximo 75."}, {"u": 5, "f": "Laborales: delegados y comités (ET)", "b": "Delegados: 11-49 trabajadores (1 o 3); de 6 a 10, uno si lo decide la mayoría. Comités: desde 50, misma escala que las Juntas."}, {"u": 5, "f": "Crédito horario (art. 41.1.d)", "b": "Hasta 100: 15 h · 101-250: 20 h · 251-500: 30 h · 501-750: 35 h · desde 751: 40 h. Acumulable en la misma candidatura."}, {"u": 5, "f": "Garantías de los representantes (art. 41)", "b": "Libre acceso y circulación · publicaciones · audiencia en expedientes durante el mandato y el año siguiente · crédito horario · no traslado ni sanción por el mandato · no discriminación."}, {"u": 5, "f": "Funciones (art. 40.1)", "b": "Información sobre personal, retribuciones y empleo · informes sobre traslados, formación y métodos · conocer sanciones muy graves · ser oídos sobre jornada, horario, vacaciones y permisos · vigilancia · colaboración."}, {"u": 5, "f": "Mandato (art. 42)", "b": "Cuatro años, con reelección (2019 y 2022). Se prorroga si no hay elecciones, pero los prorrogados no cuentan para la representatividad."}, {"u": 5, "f": "Quién promueve elecciones (art. 43)", "b": "Más representativos estatales · autonómicos en su ámbito · 10 % en el conjunto de las AAPP · 10 % en la unidad electoral (2019) · los funcionarios por mayoría."}, {"u": 5, "f": "Sistema electoral (art. 44)", "b": "Voto personal, directo, libre y secreto (también por correo o telemático). Electores y elegibles: en servicio activo. Juntas: listas cerradas, proporcional corregido. Delegados: listas abiertas, mayoritario. Reglamento: RD 1846/1994."}, {"u": 6, "f": "Personalidad jurídica del sindicato", "b": "A los veinte días hábiles desde el depósito de los estatutos (art. 4.7 LOLS)."}, {"u": 6, "f": "Más representativo: estatal y autonómico", "b": "Estatal: 10 % de los representantes en todo el Estado (CCOO y UGT). Autonómico: 15 % en la comunidad con mínimo de 1.500 y sin federación estatal (ELA, CIG)."}, {"u": 6, "f": "Delegados sindicales (art. 10 LOLS)", "b": "Centros de más de 250 y presencia en órganos unitarios. Con el 10 % de votos: 250-750: 1 · 751-2.000: 2 · 2.001-5.000: 3 · desde 5.001: 4. Sin el 10 %: un solo delegado."}, {"u": 6, "f": "Representación sindical en el IV Convenio", "b": "La integran las secciones sindicales (examen 2022)."}, {"u": 6, "f": "Derecho de reunión (art. 46)", "b": "Convocan: sindicatos, Delegados, Juntas, comités y el 40 % del colectivo. Fuera de la jornada salvo acuerdo; sin perjudicar el servicio."}, {"u": 7, "f": "Naturaleza y norma de la huelga", "b": "Derecho individual de ejercicio colectivo (art. 15.c TREBEP). Real Decreto-ley 17/1977 (no Legislativo), interpretado por la STC 11/1981. No hay ley orgánica de huelga."}, {"u": 7, "f": "Excluidos de la huelga", "b": "Fuerzas Armadas y Guardia Civil; Policía y demás Fuerzas y Cuerpos de Seguridad (LO 2/1986, art. 6.8). Jueces y fiscales: la LOPJ no la regula ni la prohíbe; huelga de 1-3 de julio de 2025 sin soporte normativo según el CGPJ."}, {"u": 7, "f": "Procedimiento de huelga", "b": "Comunicación por escrito (2019) a la Administración y a la autoridad laboral · preaviso de 5 días naturales, 10 en servicios públicos con publicidad a usuarios · comité de 12 trabajadores del centro."}, {"u": 7, "f": "Efectos de la huelga legal", "b": "Suspensión: ni trabajo ni salario · alta especial · sin sanción · prohibido sustituir a huelguistas por personas ajenas."}, {"u": 7, "f": "Deducción de haberes (art. 30.2 TREBEP)", "b": "No se devenga ni percibe el tiempo de huelga; la deducción no es sanción ni afecta a prestaciones sociales (2022)."}, {"u": 7, "f": "Huelgas ilegales (art. 11) y abusivas (art. 7.2)", "b": "Ilegales: políticas · solidaridad sin interés profesional directo · alterar convenio vigente · contra el propio RDL. Abusivas: rotatorias, estratégicas, de celo (presunción que admite prueba)."}, {"u": 7, "f": "Servicios mínimos", "b": "Los fija la autoridad gubernativa con responsabilidad política, imparcial, nunca el gestor del servicio. Resolución motivada y proporcionada. Impugnación por el procedimiento de derechos fundamentales."}, {"u": 7, "f": "Faltas muy graves ligadas a la huelga (art. 95.2)", "b": "k) obstaculizar libertades públicas y derechos sindicales · l) coartar el derecho de huelga · m) no atender los servicios esenciales (2019). El temario decía «l»: es la m."}, {"u": 7, "f": "Arbitraje obligatorio y cierre patronal", "b": "Arbitraje: el Gobierno, por duración, consecuencias y perjuicio grave a la economía, con árbitro imparcial. Cierre: solo defensivo; comunicación en 12 horas."}, {"u": 8, "f": "Introducción de la materia: las piezas", "b": "Arts. 103.3 y 149.1.18.ª CE · TREBEP «(en adelante)» y Ley 30/1984 · complemento: art. 28 CE, arts. 15 y 31 a 46 TREBEP, LOLS «(en adelante)» y Real Decreto-ley 17/1977 con la STC 11/1981 · objeto."}, {"u": 8, "f": "Calificación previa del Tema 8", "b": "«Con carácter previo, procede calificar la situación»: qué derecho colectivo, quién lo ejerce, a qué personal afecta y en qué Mesa o unidad electoral."}, {"u": 8, "f": "Huelga comunicada el 7/12 para el 15/12 en un servicio público", "b": "Ocho días naturales; se exigen diez: ilegal por falta de preaviso (art. 11.d), aunque su fin sea legítimo."}, {"u": 8, "f": "Servicios mínimos del 100 % fijados por el jefe de la oficina", "b": "No conformes a Derecho: órgano gestor (incompetente) y desproporción. Recurso por el procedimiento de derechos fundamentales."}, {"u": 8, "f": "Sindicato con el 8 % pide entrar en la Mesa General", "b": "No legitimado, salvo que sea más representativo: le faltan dos puntos para el 10 %."}];
+const UNAMES={"1": "Marco y conceptos", "2": "Principios y Mesas", "3": "Materias", "4": "Pactos y Acuerdos", "5": "Representación", "6": "Libertad sindical y reunión", "7": "Huelga", "8": "Supuesto"};
+const SK="gace27_bv_t08_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
