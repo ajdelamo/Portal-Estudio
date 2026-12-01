@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 2 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 2 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Naturaleza de la Ley de Presupuestos", "b": "Ley ordinaria (no orgánica: no está en el art. 81 CE), con procedimiento especial y tramitación preferente."}, {"u": 1, "f": "Iniciativa y aprobación", "b": "Iniciativa exclusiva del Gobierno (art. 134.1 CE). Siempre en Pleno: no delegable en comisiones (art. 75.3 CE)."}, {"u": 1, "f": "Iniciativa legislativa popular", "b": "Excluida: deriva de la iniciativa exclusiva del Gobierno y lo recoge la LO 3/1984. El art. 87.3 CE no menciona los presupuestos (precisión al temario)."}, {"u": 1, "f": "Contenido mínimo, necesario e indisponible", "b": "Previsión de ingresos y habilitación de gastos; totalidad del sector público estatal; beneficios fiscales (art. 134.2 CE)."}, {"u": 1, "f": "Contenido eventual (SSTC 76/1992, 274/2000, 3/2003)", "b": "Relación directa con ingresos, gastos o política económica y complemento necesario para su inteligencia y ejecución. La temporalidad sola no decide."}, {"u": 1, "f": "Ejemplos de contenido eventual", "b": "Actualización de pensiones, retribuciones del sector público, interés legal del dinero, IPREM, bases y tipos de cotización."}, {"u": 1, "f": "Contenido prohibido", "b": "Materias ajenas a la disciplina presupuestaria. No puede crear tributos; los modifica si lo prevé una ley tributaria sustantiva (art. 134.7 CE)."}, {"u": 1, "f": "Gastos frente a ingresos", "b": "Gastos: cifras máximas, créditos limitativos. Ingresos: estimaciones sin límite jurídico."}, {"u": 2, "f": "Prórroga (art. 134.4 CE y art. 38 LGP)", "b": "Automática, de los presupuestos iniciales del ejercicio anterior, hasta la publicación de los nuevos."}, {"u": 2, "f": "Qué no se prorroga", "b": "Créditos de programas o actuaciones que terminen en el ejercicio prorrogado y obligaciones que se extingan en él (examen 2022). Estructura orgánica adaptada sin alterar el total."}, {"u": 2, "f": "Situación presupuestaria a 01/12/2026", "b": "Ley 31/2022 (PGE 2023) prorrogada desde 1/1/2024; RDL 14/2025 para lo que exige rango de ley; nueva prórroga en 2027."}, {"u": 2, "f": "Por qué habrá prórroga en 2027", "b": "Senda 2027-2029 rechazada (14 y 23/07/2026), disolución, elecciones 29/11/2026, Cortes el 23/12/2026; el Gobierno en funciones no puede aprobar el proyecto (art. 21.5 Ley 50/1997)."}, {"u": 2, "f": "Plazo de presentación", "b": "Antes del 1 de octubre (LGP) y al menos tres meses antes de que expiren los vigentes (art. 134.3 CE). Antes, objetivos y límite de gasto (art. 15 LOEPSF)."}, {"u": 2, "f": "Debate de totalidad en el Congreso", "b": "Fija las cuantías globales de los estados; si prospera una enmienda de totalidad, el proyecto vuelve al Gobierno."}, {"u": 2, "f": "Enmiendas en la Comisión de Presupuestos", "b": "Las que aumentan un concepto: baja de igual cuantía en la misma sección. Las que aumentan gasto o reducen ingresos: conformidad del Gobierno (art. 134.6 CE)."}, {"u": 2, "f": "Plazo del Senado", "b": "Dos meses (art. 90.2 CE); veinte días naturales si el proyecto se declara urgente (art. 90.3 CE)."}, {"u": 2, "f": "Veto y enmiendas del Senado", "b": "Enmiendas: el Congreso decide por mayoría simple. Veto: mayoría absoluta, o simple pasados dos meses."}, {"u": 3, "f": "Contenido de los PGE (art. 33 LGP)", "b": "Sector público administrativo (limitativo) · explotación y capital del empresarial y fundacional (estimativo) · fondos sin personalidad jurídica."}, {"u": 3, "f": "Ejercicio e imputación (art. 34 LGP)", "b": "Año natural. Derechos liquidados en el ejercicio; obligaciones reconocidas hasta fin de diciembre por prestaciones del año."}, {"u": 3, "f": "Excepciones del art. 49.2 LGP", "b": "Atrasos de personal · compromisos de ejercicios anteriores (sin crédito: autorización del ministro de Hacienda) · resoluciones judiciales."}, {"u": 3, "f": "Especificación en el Estado (art. 43.1 LGP)", "b": "Concepto, salvo personal (cap. 1) y bienes corrientes (cap. 2): artículo; e inversiones (cap. 6): capítulo."}, {"u": 3, "f": "Especificación en OOAA y Seguridad Social (art. 44)", "b": "Concepto, salvo personal, bienes corrientes e inversiones: capítulo."}, {"u": 3, "f": "Excepciones a la especificación (arts. 43.2 y 44.2)", "b": "A su nivel económico: arrendamientos de edificios, ampliables, nominativas, extraordinarios y los que fije la Ley de Presupuestos (estudios y trabajos técnicos, protocolo, publicidad, incentivos, reservados)."}, {"u": 3, "f": "Art. 46 LGP", "b": "No pueden adquirirse compromisos por encima del crédito; los actos que lo incumplan son nulos de pleno derecho."}, {"u": 3, "f": "Triple especialidad", "b": "Cualitativa (art. 42) · cuantitativa (art. 46) · temporal (art. 49)."}, {"u": 3, "f": "Ejemplo de vinculación a nivel de artículo", "b": "Art. 23: dietas 40.000 + locomoción 20.000 = 60.000 €. Pueden gastarse 35.000 y 25.000 sin infringir el art. 46."}, {"u": 4, "f": "Principios de programación (art. 26 LGP)", "b": "E-S-P-T-E-R-L: estabilidad, sostenibilidad, plurianualidad, transparencia, eficiencia, responsabilidad, lealtad institucional."}, {"u": 4, "f": "Instrumentos de programación", "b": "Escenarios plurianuales: 3 ejercicios (art. 28) · programas plurianuales (art. 29) · límite de gasto no financiero (art. 30), sin la financiación autonómica y local."}, {"u": 4, "f": "Principios de gestión (art. 69 LGP)", "b": "Eficacia, eficiencia, economía y calidad; gestión por objetivos; responsabilidad de los centros gestores."}, {"u": 4, "f": "Orden de elaboración", "b": "La dicta el ministro de Hacienda en el primer semestre. Para 2027: Orden HAC/557/2026, de 3 de junio (BOE 5/6/2026)."}, {"u": 4, "f": "Órganos de elaboración", "b": "Comisión de Políticas de Gasto (preside Hacienda) · Comisiones de Análisis de Programas (una por ministerio) · Comisión de Ingresos · Dirección General de Presupuestos (anteproyecto)."}, {"u": 4, "f": "Documentación que acompaña al proyecto", "b": "Memorias de programas y de beneficios fiscales, anexos de inversiones, informe económico-financiero, impacto de género, infancia y ODS, liquidación y avance."}, {"u": 5, "f": "Cuatro clasificaciones del gasto (art. 40)", "b": "Orgánica (quién) · por programas (para qué) · económica (en qué) · territorial (dónde)."}, {"u": 5, "f": "Clasificaciones del ingreso (art. 41)", "b": "Solo orgánica y económica: no hay clasificación por programas."}, {"u": 5, "f": "Secciones no ministeriales", "b": "01 Casa del Rey · 02 Cortes (autonomía) · 06 Deuda Pública y 07 Clases Pasivas (ampliables) · 35 Fondo de Contingencia (929N)."}, {"u": 5, "f": "Capítulos de gastos", "b": "1 personal · 2 bienes corrientes · 3 financieros · 4 transf. corrientes · 5 Fondo de Contingencia · 6 inversiones · 7 transf. capital · 8 activos · 9 pasivos financieros."}, {"u": 5, "f": "Capítulo 1: casos de examen", "b": "Transporte colectivo del personal y retribuciones en especie (2024); formación 162.00; trienios 120.05."}, {"u": 5, "f": "Capítulo 2: casos de examen", "b": "Primas de seguros, art. 22 (2022) · dietas, art. 23 (2024) · bienes fungibles (2024) · arrendamientos, art. 20."}, {"u": 5, "f": "Responsabilidad patrimonial", "b": "Capítulo 4, si no debe imputarse a otro capítulo (examen 2019)."}, {"u": 5, "f": "Capítulos de ingresos", "b": "1 directos y cotizaciones · 2 indirectos · 3 tasas y otros · 4 transf. corrientes · 5 patrimoniales · 6 enajenación · 7 transf. capital · 8 activos · 9 pasivos."}, {"u": 5, "f": "Ingresos: casos de examen", "b": "Tasas, multas y reintegros en el cap. 3 (2019); cuotas de derechos pasivos 120.00; separación corrientes, capital y financieras (2024)."}, {"u": 5, "f": "Fuente de la clasificación económica", "b": "Resolución de la Dirección General de Presupuestos de 20/01/2014."}, {"u": 6, "f": "Aplicación presupuestaria", "b": "Expresión cifrada que combina las clasificaciones orgánica, por programas y económica: objeto del gasto más cuantía máxima."}, {"u": 6, "f": "Lectura de 15.01.923M.202", "b": "Sección 15 (Hacienda) · servicio 01 · programa 923M · concepto 202 (arrendamiento de edificios; cap. 2, art. 20)."}, {"u": 6, "f": "Servicio de tres dígitos", "b": "Organismo (15.202.463A.120.05); el primer dígito indica el tipo de organismo."}, {"u": 6, "f": "Lectura de 19.01.281M.162.00", "b": "Orgánica 19.01; programa 281M; económica 162.00 a nivel de subconcepto."}, {"u": 6, "f": "Desglose, reasignación y redistribución", "b": "No son modificaciones presupuestarias. Sí lo son las del art. 51 y ss. LGP (Tema 3)."}, {"u": 7, "f": "Introducción de la materia presupuestaria: las piezas", "b": "Arts. 31.2, 134, 135 y 149.1.14.ª CE · LGP «(en adelante)», Ley de Presupuestos vigente, Orden HFP/147/2022, Instrucción de 1996 · complemento: Resolución DGP 20/01/2014 y Ley 31/2022 prorrogada · objeto."}, {"u": 7, "f": "Calificación previa del Tema 2", "b": "«Con carácter previo, procede calificar el gasto»: capítulo, artículo, concepto, aplicación y nivel de vinculación; después, si hay crédito adecuado y suficiente."}, {"u": 7, "f": "Faltan 5.000 € en el 230 y sobran 8.000 € en el 231", "b": "Hay crédito: en el Estado el capítulo 2 vincula a nivel de artículo (art. 43.1)."}, {"u": 7, "f": "Estudio de 30.000 € con 20.000 € en su concepto", "b": "No hay crédito si el concepto vincula a su nivel: transferencia previa de al menos 10.000 € (arts. 43.2 y 46)."}, {"u": 7, "f": "Ordenadores por 9.000 € con 15.000 € en el cap. 6", "b": "Capítulo 6; hay crédito; RC por 9.000 €; quedan 6.000 €."}, {"u": 7, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…» antes de concluir, y conclusión afirmativa: «Por tanto, se concluye que…»."}];
+const UNAMES={"1": "Naturaleza y contenido", "2": "Prórroga y tramitación", "3": "Contenido y créditos", "4": "Programación y elaboración", "5": "Clasificaciones y capítulos", "6": "Aplicaciones", "7": "Supuesto"};
+const SK="gace27_bvi_t02_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
