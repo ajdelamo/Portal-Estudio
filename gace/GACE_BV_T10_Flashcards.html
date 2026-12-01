@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 10 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque V · Tema 10 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Reforma del art. 49 CE", "b": "15/02/2024 (BOE 17/02/2024), tercera reforma constitucional. Sustituye «disminuidos» por un enfoque de derechos."}, {"u": 1, "f": "Contenido del nuevo art. 49 CE", "b": "Derechos del título I en libertad e igualdad reales y efectivas · políticas de plena autonomía personal e inclusión social en entornos universalmente accesibles (examen 2024) · atención a mujeres y menores con discapacidad."}, {"u": 1, "f": "Otros preceptos constitucionales", "b": "9.2 (igualdad real), 10 (dignidad e interpretación conforme a tratados), 14 (no discriminación), 23.2 (acceso a funciones públicas)."}, {"u": 1, "f": "Convención de la ONU (2006)", "b": "13/12/2006; obliga a emplear a personas con discapacidad en el sector público y a hacer ajustes razonables. Tratado (art. 96.1 CE), función interpretativa (10.2). No es ley orgánica."}, {"u": 2, "f": "Normas del tema", "b": "Real Decreto Legislativo 1/2013 (TRLGDPD) · art. 59 TREBEP · Real Decreto-ley 6/2023 (arts. 108, 113, 115) · RD 2271/2004 · Orden PJC/804/2025 · Ley 4/2026."}, {"u": 2, "f": "Concepto (art. 4 TRLGDPD)", "b": "Deficiencias físicas, mentales, intelectuales o sensoriales previsiblemente permanentes que, con barreras, impiden la participación plena. A todos los efectos: grado ≥ 33 %."}, {"u": 2, "f": "Equiparados al 33 %", "b": "Pensionistas de la Seguridad Social con IP total, absoluta o gran invalidez; de Clases Pasivas por incapacidad para el servicio. Cautela: el TS (2018) limitó su alcance «a todos los efectos»."}, {"u": 2, "f": "Ley 4/2026: dependencia y discapacidad", "b": "Grado I = 33 %; grados II y III = 65 %. Solo donde la norma lo prevea; nunca en lo tributario. En vigor el 23/10/2026 (BOE 3/10/2026)."}, {"u": 2, "f": "Principios", "b": "Igualdad de oportunidades · no discriminación directa e indirecta · accesibilidad universal · compensación de desventajas. La acción positiva no rebaja la exigencia."}, {"u": 2, "f": "Trampa de las normas", "b": "Cupo: art. 108 del Real Decreto-ley 6/2023. Adaptaciones: art. 113. Es Real Decreto-ley, no Legislativo."}, {"u": 3, "f": "Reserva básica (art. 59 TREBEP)", "b": "≥ 7 % de las vacantes; al menos el 2 % de las plazas ofertadas para discapacidad intelectual; objetivo: 2 % de los efectivos de cada Administración."}, {"u": 3, "f": "Reserva en la AGE", "b": "≥ 10 % (art. 108.4 Real Decreto-ley 6/2023), con al menos el 2 % para discapacidad intelectual."}, {"u": 3, "f": "Requisitos del aspirante del cupo", "b": "Superar el proceso, acreditar la discapacidad (≥ 33 %) y la compatibilidad con las tareas, teniendo en cuenta las adaptaciones."}, {"u": 3, "f": "OEP 2026", "b": "RD 387/2026, de 6 de mayo: 27.232 plazas; 2.689 reservadas (10 %); 538 para discapacidad intelectual."}, {"u": 3, "f": "Plazas no cubiertas (art. 3 RD 2271/2004)", "b": "Si lo cubierto no llega al 3 % de lo convocado, se acumulan a la oferta siguiente con tope del 10 %. No en las independientes de discapacidad intelectual."}, {"u": 3, "f": "Promoción interna y temporales (RD 2271/2004)", "b": "PI: ≥ 5 %, desiertas al turno ordinario de PI (art. 5). Temporales: ≥ 5 % con fase de oposición y 20+ plazas; vacantes al turno libre (art. 6)."}, {"u": 3, "f": "RD 2271/2004 y su 5 %", "b": "Texto original con cupo del 5 %, superado por el 7 % del TREBEP y el 10 % del Real Decreto-ley 6/2023."}, {"u": 3, "f": "Empresas privadas", "b": "50 o más trabajadores: 2 % de la plantilla (art. 42 TRLGDPD)."}, {"u": 4, "f": "Modalidades de convocatoria", "b": "Ordinaria con turno de reserva (relación única final) · independiente (pruebas equivalentes; plazas dentro del cupo) · pruebas específicas para discapacidad intelectual."}, {"u": 4, "f": "Trasvase al turno general", "b": "Aspirante del cupo que supera los ejercicios sin plaza y tiene más puntuación que otros del turno general: se le incluye por su orden en el turno general."}, {"u": 4, "f": "Admisión (art. 7 RD 2271/2004)", "b": "En igualdad de condiciones; quien opta al cupo lo indica en la solicitud y declara y acredita el grado."}, {"u": 5, "f": "Adaptaciones: cuándo", "b": "Se piden en la solicitud; proceden si la discapacidad guarda relación directa con la prueba; no automáticas; no alteran la exigencia. También en formación y prácticas (art. 8)."}, {"u": 5, "f": "Adaptaciones de medios", "b": "Medios materiales y humanos, ayudas técnicas, tecnologías de apoyo, accesibilidad, personal de apoyo, perro de asistencia, prótesis (incluidas auditivas) sin restricciones."}, {"u": 5, "f": "Orden PJC/804/2025", "b": "De 23 de julio (BOE 25/07/2025). Criterios generales de adaptación de tiempos y medios y otros ajustes razonables."}, {"u": 5, "f": "Tiempos de la Orden (test de 60 min)", "b": "Ceguera total 60 · visual 15-60 · intelectual 60 (30-59 %) o 90 (60 %+) · hipoacusia 15 (25-37 %) o 30 (38-49 %) · mental 10-45 · epilepsia 15-30 si hay crisis."}, {"u": 5, "f": "Pruebas de otra duración o varias discapacidades", "b": "El tiempo se ajusta proporcionalmente; los tiempos se suman sin superar la duración de la prueba, salvo que la tabla prevea más."}, {"u": 6, "f": "Alteración del orden de elección (art. 9 RD 2271/2004)", "b": "Admitidos por el cupo en convocatoria ordinaria; dentro del ámbito territorial; por dependencia, desplazamiento u otros acreditados; mínima modificación (examen 2022)."}, {"u": 6, "f": "¿Derecho a elegir primero?", "b": "No: solicitud motivada, acreditación y decisión fundada del órgano convocante."}, {"u": 6, "f": "Adaptación del puesto (art. 10)", "b": "En adjudicación de destino o provisión, con informe del órgano competente. El ministerio u organismo del puesto valora, realiza y financia."}, {"u": 7, "f": "Formación (art. 11)", "b": "Discapacidad ≥ 33 % como criterio de acceso a cursos; adaptaciones salvo carga desproporcionada; se piden al solicitar el curso; cursos reservados posibles."}, {"u": 7, "f": "Órganos de selección", "b": "Deben promover la participación de personas con discapacidad (art. 115.2 Real Decreto-ley 6/2023)."}, {"u": 7, "f": "Informe anual (art. 13 RD 2271/2004)", "b": "Indicadores e informe balance elevado a la Comisión Superior de Personal y al Consejo Nacional de la Discapacidad."}, {"u": 7, "f": "Jornada y Ley 4/2026", "b": "Flexibilidad horaria (Resolución 14/04/2026). Art. 49.e) TREBEP: reducción por hijo con gran discapacidad o gran dependencia más allá del límite de edad, repartible hasta el 100 %."}, {"u": 7, "f": "Otras medidas", "b": "Evaluación del desempeño con adaptaciones · movilidad por salud (art. 66 bis RD 364/1995) · empleo con apoyo (art. 12) · 22 unidades de inclusión desde junio de 2026."}, {"u": 7, "f": "Proyecto de RD (en tramitación)", "b": "Derogará el RD 2271/2004. Acuerdo de la MGNAGE el 27/03/2026; memoria de 31/07/2026. Declaración responsable, ajustes bajo el 33 %, recolocación, discapacidad sobrevenida."}, {"u": 8, "f": "Introducción de la materia: las piezas", "b": "Arts. 103.3 y 149.1.18.ª CE + TREBEP «(en adelante)» · complemento: arts. 14, 23.2 y 49 CE; art. 59 TREBEP; arts. 108 y 113 del Real Decreto-ley 6/2023; RD 2271/2004; TRLGDPD «(en adelante)» · objeto."}, {"u": 8, "f": "Calificación previa del Tema 10", "b": "«Con carácter previo, procede calificar la situación del aspirante»: grado reconocido, tipo de discapacidad, turno y tipo de convocatoria."}, {"u": 8, "f": "Hipoacusia del 35 % en test de 90 minutos", "b": "15 × 90 / 60 = 22,5 minutos adicionales, si la pidió en la solicitud."}, {"u": 8, "f": "Cupo: 68 puntos sin plaza; último del general, 64", "b": "Pasa al turno general por su puntuación y obtiene plaza (art. 3 RD 2271/2004)."}, {"u": 8, "f": "Convocatoria de la AGE con un 7 % reservado", "b": "Insuficiente: en la AGE rige el 10 % (art. 108.4). En un ayuntamiento, el 7 % cumple el mínimo básico."}, {"u": 8, "f": "Tribunal que prohíbe un audífono", "b": "No conforme: prótesis auditivas permitidas sin restricciones (Orden PJC/804/2025)."}, {"u": 8, "f": "Aprobada por el cupo pide elegir antes", "b": "Procede si acredita dependencia o dificultad de desplazamiento; el órgano altera el orden lo mínimo, dentro del ámbito territorial."}, {"u": 8, "f": "Adaptación de un curso denegada sin motivo", "b": "No conforme: solo cabe denegarla por carga desproporcionada (art. 11)."}, {"u": 8, "f": "Aspirante con un 30 % pide el cupo", "b": "No puede: el umbral es el 33 %."}, {"u": 8, "f": "Convocatoria independiente «adicional»", "b": "Sus plazas computan dentro del cupo de la oferta (art. 4)."}];
+const UNAMES={"1": "Marco", "2": "Normas y concepto", "3": "Reserva", "4": "Convocatorias", "5": "Adaptaciones", "6": "Destino y puesto", "7": "Otras medidas", "8": "Supuesto"};
+const SK="gace27_bv_t10_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
