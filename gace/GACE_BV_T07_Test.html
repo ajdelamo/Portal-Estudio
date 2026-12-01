@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 7 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque V · Tema 7 · Personal laboral y IV Convenio Único</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "Según el art. 11.1 TREBEP, el personal laboral presta servicios en virtud de:", "o": ["Nombramiento legal", "Contrato de trabajo formalizado por escrito", "Acuerdo verbal con la Administración, ratificado después por el órgano de personal", "Resolución de la Subsecretaría"], "c": 1, "e": "Art. 11.1 TREBEP."}, {"u": 1, "t": "En función de la duración del contrato, el personal laboral puede ser:", "o": ["Fijo o temporal solamente", "Fijo, por tiempo indefinido o temporal", "De carrera o interino", "Fijo, eventual o interino"], "c": 1, "e": "Art. 11.1 TREBEP (examen 2019)."}, {"u": 1, "t": "Las funciones que impliquen participación en el ejercicio de potestades públicas corresponden:", "o": ["A cualquier empleado público", "Exclusivamente a los funcionarios", "Al personal laboral fijo y a los funcionarios", "Al personal eventual"], "c": 1, "e": "Art. 9.2 TREBEP."}, {"u": 1, "t": "En la AGE, la norma que enumera los puestos que pueden cubrirse con personal laboral es:", "o": ["El art. 11.2 TREBEP, que contiene la lista cerrada de puestos", "El art. 15.1.c) de la Ley 30/1984", "El art. 1 del IV Convenio", "El RD 364/1995"], "c": 1, "e": "Art. 15.1.c) Ley 30/1984."}, {"u": 1, "t": "Puede cubrirse con personal laboral en la AGE un puesto de:", "o": ["Instrucción de expedientes sancionadores", "Mantenimiento y conservación de edificios", "Inspección tributaria", "Recaudación ejecutiva"], "c": 1, "e": "Art. 15.1.c) Ley 30/1984: puestos instrumentales."}, {"u": 1, "t": "Tras la reforma laboral, las modalidades de contrato temporal del Estatuto de los Trabajadores son:", "o": ["Obra o servicio y eventual", "Por circunstancias de la producción y de sustitución, además de los formativos", "Solo el de interinidad", "El contrato para obra o servicio determinado y el eventual por circunstancias del mercado, que siguen vigentes"], "c": 1, "e": "Real Decreto-ley 32/2021."}, {"u": 1, "t": "La reforma laboral de 2021 se aprobó por:", "o": ["Real Decreto Legislativo 32/2021", "Real Decreto-ley 32/2021", "Ley 32/2021", "Real Decreto 32/2021"], "c": 1, "e": "Es un real decreto-ley, norma de urgencia."}, {"u": 1, "t": "La selección del personal laboral temporal debe respetar, según la Ley 20/2021:", "o": ["Solo la publicidad", "Igualdad, mérito, capacidad y celeridad", "La libre designación entre quienes figuren inscritos en el servicio público de empleo", "La antigüedad"], "c": 1, "e": "Art. 11.3 TREBEP."}, {"u": 1, "t": "Según la doctrina del Pleno de la Sala Social del TS de 30/06/2026, a un temporal en abuso que no superó ningún proceso para plaza fija:", "o": ["Se le declara fijo", "Se le declara indefinido no fijo", "Se declara el abuso, con indemnización compensatoria y remisión a la Inspección", "No se le reconoce nada"], "c": 2, "e": "Doctrina del TS tras la STJUE Obadal (14/04/2026)."}, {"u": 1, "t": "Según la STS de Pleno de 11/05/2026, procede reconocer la fijeza a quien:", "o": ["Lleva más de un año como temporal en la misma Administración pública, sin necesidad de haber superado proceso alguno", "Superó antes un proceso selectivo para plaza fija aunque no obtuvo plaza", "Fue contratado por bolsa", "Lo pide el comité de empresa"], "c": 1, "e": "Doctrina del TS de 2026."}, {"u": 2, "t": "Según el art. 7 TREBEP, el personal laboral se rige:", "o": ["Solo por el Estatuto de los Trabajadores, sin que le sea aplicable ningún precepto del Estatuto Básico del Empleado Público, ni siquiera el código de conducta", "Por la legislación laboral, normas convencionales y los preceptos del TREBEP que así lo dispongan", "Solo por el TREBEP", "Solo por el convenio colectivo"], "c": 1, "e": "Art. 7 TREBEP."}, {"u": 2, "t": "Los sistemas selectivos del personal laboral fijo son:", "o": ["Solo oposición", "Oposición, concurso-oposición o concurso de valoración de méritos", "Libre designación y concurso", "Entrevista personal y concurso de méritos, a elección del órgano convocante según la plaza"], "c": 1, "e": "Art. 61.7 TREBEP."}, {"u": 2, "t": "Las retribuciones del personal laboral se determinan por:", "o": ["La Ley de Presupuestos exclusivamente, que fija el salario de cada trabajador con su nombre y apellidos", "La legislación laboral, el convenio y el contrato, respetando el art. 21 TREBEP", "El art. 24 TREBEP", "La relación de puestos únicamente"], "c": 1, "e": "Art. 27 TREBEP."}, {"u": 2, "t": "La provisión de puestos del personal laboral se rige por:", "o": ["El RD 364/1995 en todo caso", "Los convenios colectivos y, en su defecto, el sistema del personal funcionario", "La libre designación", "El Estatuto de los Trabajadores exclusivamente, sin intervención de los convenios ni del sistema funcionarial"], "c": 1, "e": "Art. 83 TREBEP."}, {"u": 2, "t": "Si se declara improcedente el despido de un laboral fijo por falta muy grave:", "o": ["Se abona la indemnización", "Procede la readmisión", "Elige la Administración", "Se convierte en suspensión"], "c": 1, "e": "Art. 96.2 TREBEP y art. 111 del IV Convenio."}, {"u": 2, "t": "La Ley 53/1984 de incompatibilidades se aplica:", "o": ["Solo a los funcionarios de carrera, ya que el personal laboral se rige por la legislación laboral y puede compatibilizar libremente", "A todo el personal al servicio de las Administraciones públicas, incluido el laboral", "Solo al personal directivo", "Solo al personal eventual"], "c": 1, "e": "Ley 53/1984."}, {"u": 2, "t": "Las situaciones del personal laboral se rigen por:", "o": ["El TREBEP exclusivamente", "El Estatuto de los Trabajadores y los convenios, que pueden aplicar las del TREBEP en lo compatible", "La Ley 30/1984 en todo caso, porque el TREBEP no se aplica al personal laboral en ninguna materia ni por remisión de los convenios", "El RD 365/1995 en todo caso"], "c": 1, "e": "Art. 92 TREBEP."}, {"u": 2, "t": "Desde el Real Decreto-ley 9/2025, el permiso por nacimiento del personal laboral se rige por:", "o": ["El Estatuto de los Trabajadores", "El TREBEP", "El IV Convenio", "La Ley de Presupuestos"], "c": 1, "e": "Art. 7, párrafo segundo, TREBEP."}, {"u": 3, "t": "El IV Convenio Único se suscribió el:", "o": ["17 de mayo de 2019", "4 de marzo de 2019", "1 de enero de 2019", "13 de mayo de 2019"], "c": 1, "e": "Publicado en el BOE el 17/05/2019."}, {"u": 3, "t": "Firmaron el IV Convenio Único, por la parte social:", "o": ["Solo CCOO y UGT", "CCOO, UGT, CSIF y CIG", "CSIF y ELA", "UGT, CSIF y USO"], "c": 1, "e": "IV Convenio Único."}, {"u": 3, "t": "La vigencia inicial del IV Convenio terminaba el:", "o": ["31/12/2020", "31/12/2021", "31/12/2022", "Sin límite"], "c": 1, "e": "Art. 3."}, {"u": 3, "t": "Denunciado el Convenio, según su art. 3:", "o": ["Decae de inmediato", "Mantiene todo su contenido hasta que lo sustituya un acuerdo expreso", "Se mantiene solo un año desde la denuncia y después decae", "Se aplica el III Convenio"], "c": 1, "e": "Ultraactividad (art. 3)."}, {"u": 3, "t": "UGT y CCOO denunciaron el IV Convenio Único en:", "o": ["Diciembre de 2021", "Noviembre de 2024", "Abril de 2026", "Nunca"], "c": 1, "e": "Denuncia presentada el 4/11/2024."}, {"u": 3, "t": "La Comisión Negociadora del IV Convenio Único tiene:", "o": ["20 miembros", "30 miembros con voz y voto", "15 miembros", "40 miembros"], "c": 1, "e": "Art. 13 (examen GACE 2024)."}, {"u": 3, "t": "El máximo órgano de interpretación, vigilancia y aplicación del IV Convenio es:", "o": ["La CIVEA", "La Comisión Paritaria", "La Comisión Negociadora", "La CECIR"], "c": 1, "e": "La CIVEA era el órgano del III Convenio."}, {"u": 3, "t": "Los acuerdos de la Comisión Paritaria requieren:", "o": ["Unanimidad", "Más del 50 % de cada una de las dos representaciones", "Mayoría simple del total de miembros presentes, sin distinguir por representaciones", "Dos tercios"], "c": 1, "e": "Art. 17."}, {"u": 3, "t": "Los acuerdos de la Comisión Paritaria con contenido económico necesitan la aprobación de:", "o": ["El Consejo de Ministros", "La Comisión Ejecutiva de la Comisión Interministerial de Retribuciones", "El Tribunal de Cuentas", "La Dirección General de Trabajo, que los registra y publica en el BOE como modificación del Convenio Único"], "c": 1, "e": "Art. 17.5."}, {"u": 4, "t": "Está excluido del IV Convenio Único:", "o": ["El personal laboral de los organismos autónomos de la AGE con sede en Madrid", "El personal laboral que presta servicios en el exterior", "El personal laboral del Consejo de Seguridad Nuclear", "El personal laboral de la Seguridad Social"], "c": 1, "e": "Art. 2 (examen 2019)."}, {"u": 4, "t": "También está excluido del IV Convenio:", "o": ["El personal de la AEPD", "El personal de alta dirección", "El personal del Museo Reina Sofía", "El personal de Trabajo Penitenciario"], "c": 1, "e": "Art. 2 (examen 2019)."}, {"u": 4, "t": "Se incluye en el ámbito del IV Convenio Único el personal laboral de:", "o": ["Las Comunidades Autónomas que no tengan convenio colectivo propio vigente", "La Administración de Justicia no transferida", "Las Entidades Locales", "Las universidades públicas"], "c": 1, "e": "Art. 1."}, {"u": 4, "t": "El IV Convenio excluye al profesorado de religión:", "o": ["No, lo incluye", "Sí, es uno de los supuestos del art. 2", "Solo en Canarias", "Solo si es temporal"], "c": 1, "e": "Art. 2."}, {"u": 4, "t": "El ámbito territorial del IV Convenio Único es:", "o": ["Madrid", "Todo el territorio del Estado", "Las Comunidades sin convenio propio", "El exterior"], "c": 1, "e": "IV Convenio Único."}, {"u": 5, "t": "El sistema de clasificación del IV Convenio se estructura en:", "o": ["Grupos y categorías profesionales, como en el III Convenio Único de 2009 y sus revisiones", "Grupos profesionales, familias profesionales y especialidades", "Cuerpos y escalas", "Niveles y tramos"], "c": 1, "e": "Art. 7 (examen 2022)."}, {"u": 5, "t": "El elemento que agrupa unitariamente las aptitudes profesionales, las titulaciones y el contenido general de la prestación es:", "o": ["La especialidad", "El grupo profesional", "La familia profesional", "El puesto"], "c": 1, "e": "Art. 8 (examen 2022)."}, {"u": 5, "t": "Para ingresar en el grupo E2 se exige:", "o": ["Graduado en ESO", "Título de Bachiller o Técnico", "Técnico Superior", "Grado"], "c": 1, "e": "Art. 8 (examen 2019)."}, {"u": 5, "t": "El grupo M1 exige:", "o": ["Máster", "Título de nivel 1 del MECES (Técnico Superior)", "Título de Grado universitario o equivalente del nivel 2 del MECES", "Grado"], "c": 1, "e": "Art. 8."}, {"u": 5, "t": "El grupo M3 exige:", "o": ["Grado", "Título de nivel 3 del MECES, como el Máster", "Título de Grado o de Doctor, según la especialidad del puesto convocado", "Técnico Superior"], "c": 1, "e": "Art. 8."}, {"u": 5, "t": "El grupo E1 exige:", "o": ["Bachiller", "Graduado en ESO o Título Profesional Básico", "Título de Bachiller o de Técnico de formación profesional de grado medio", "Técnico"], "c": 1, "e": "Art. 8."}, {"u": 5, "t": "La especialidad:", "o": ["Determina el salario base y la titulación de ingreso de todos los puestos del mismo grupo profesional", "Define el contenido concreto de la prestación y las funciones del puesto", "Agrupa sectores de actividad", "Es opcional"], "c": 1, "e": "Art. 10."}, {"u": 5, "t": "Las familias profesionales se definen por referencia a:", "o": ["La relación de puestos de trabajo que aprueba cada ministerio, con el informe de la Comisión Paritaria", "El Sistema Nacional de Cualificaciones y Formación Profesional", "El Convenio de 2009", "La Comisión Negociadora"], "c": 1, "e": "Art. 9."}, {"u": 6, "t": "En el IV Convenio, la oposición:", "o": ["Puede no incluir prueba práctica", "Incluye en todo caso una prueba práctica", "Es solo un test", "Puede no incluir prueba práctica si el tribunal lo decide"], "c": 1, "e": "Art. 29."}, {"u": 6, "t": "La selección de personal temporal:", "o": ["Exige siempre una fase de oposición, igual que la del personal laboral fijo, para garantizar el mérito", "Usa procedimientos ágiles que no exigen siempre una fase de oposición", "Se hace por libre designación", "Exige concurso-oposición"], "c": 1, "e": "Examen GACE 2019."}, {"u": 6, "t": "El período de prueba del grupo M2 es de:", "o": ["Un mes", "Tres meses", "Seis meses", "Quince días"], "c": 1, "e": "Art. 32."}, {"u": 6, "t": "El orden de cobertura de vacantes es:", "o": ["Ingreso libre en primer lugar, después promoción y por último el concurso", "Concurso abierto y permanente, promoción profesional e ingreso libre", "Promoción, concurso e ingreso libre", "Solo ingreso libre"], "c": 1, "e": "Art. 27.2."}, {"u": 6, "t": "Para participar en el concurso abierto y permanente se exige permanecer en el último puesto definitivo:", "o": ["Un año", "Dos años, salvo puestos de la misma Secretaría de Estado o departamento", "Tres años en todo caso, sin excepciones por razón del departamento, organismo o Secretaría de Estado del puesto solicitado", "No se exige permanencia"], "c": 1, "e": "Art. 36 (examen 2019)."}, {"u": 6, "t": "El concurso abierto y permanente tiene:", "o": ["Una resolución al año", "Cuatro resoluciones al año", "Doce resoluciones al año", "Resoluciones bienales"], "c": 1, "e": "Art. 35."}, {"u": 6, "t": "El desplazamiento temporal del personal laboral no puede superar:", "o": ["Seis meses", "Doce meses", "Doce meses en tres años", "Dos años"], "c": 1, "e": "Art. 51.2: en ningún caso más de doce meses."}, {"u": 6, "t": "La jornada del art. 64 del IV Convenio es de:", "o": ["35 horas semanales, porque la Resolución de 2026 modificó literalmente el art. 64", "37 horas y media semanales de promedio", "40 horas semanales", "38 horas"], "c": 1, "e": "Art. 64 (1.642 h/año)."}, {"u": 6, "t": "La Resolución de 14/04/2026 de la Secretaría de Estado de Función Pública fija la jornada general de la AGE en:", "o": ["37,5 h semanales", "35 h semanales (1.533 anuales)", "36 h semanales", "32 h semanales"], "c": 1, "e": "Efectos desde el 16/04/2026."}, {"u": 6, "t": "La excedencia por cuidado de hijos en el IV Convenio:", "o": ["No computa a efectos de antigüedad ni de promoción y no reserva el puesto de trabajo en ningún momento", "Computa antigüedad y reserva el mismo puesto los dos primeros años", "Exige un año de antigüedad", "Dura como máximo un año"], "c": 1, "e": "Art. 95.2."}, {"u": 6, "t": "La excedencia voluntaria por interés particular exige:", "o": ["Ninguna antigüedad", "Un año de antigüedad continuada", "Tres años de antigüedad", "Ser personal temporal"], "c": 1, "e": "Art. 95.1."}, {"u": 6, "t": "Las horas extraordinarias se compensan preferentemente con:", "o": ["Una hora de descanso por cada hora realizada, a disfrutar dentro del mismo mes natural", "Dos horas de descanso por hora (dos y media si son nocturnas o festivas)", "Dinero en todo caso", "No se compensan"], "c": 1, "e": "Art. 72."}, {"u": 6, "t": "Desde una excedencia sin reserva de puesto, el reingreso del laboral fijo se produce:", "o": ["Automáticamente", "Por el concurso abierto y permanente", "Por libre designación", "Por nueva oposición"], "c": 1, "e": "Art. 96."}, {"u": 7, "t": "Ante una cuestión sobre personal laboral, lo primero que se escribe es:", "o": ["La conclusión", "«Con carácter previo, procede calificar la relación de servicio»: vínculo, ámbito del Convenio, grupo y destino", "Una exposición de la historia de los Convenios Únicos desde 1998 para enmarcar la respuesta", "«Salvo mejor criterio»"], "c": 1, "e": "Calificación previa."}, {"u": 7, "t": "Laboral fijo con destino definitivo desde el 1/6/2025 que el 1/12/2026 pide un puesto de otro ministerio. Lleva:", "o": ["24 meses y puede concursar", "18 meses y no puede concursar para ese puesto", "12 meses", "30 meses"], "c": 1, "e": "Faltan 6 meses para los 24 (art. 36)."}, {"u": 7, "t": "Ese mismo trabajador podrá pedir puestos de otro ministerio a partir del:", "o": ["1/12/2027", "1/6/2027", "1/1/2027", "1/6/2026"], "c": 1, "e": "Dos años desde el 1/6/2025."}, {"u": 7, "t": "Se propone cubrir con personal laboral un puesto de instructor de reintegros de subvenciones. Se concluye que:", "o": ["Procede si es M2", "No procede: implica ejercicio de potestades públicas reservadas a funcionarios (art. 9.2 TREBEP)", "Procede, porque el art. 15.1.c) de la Ley 30/1984 permite cubrir con personal laboral cualquier puesto que requiera conocimientos técnicos", "Depende de la Comisión Paritaria"], "c": 1, "e": "Art. 9.2 TREBEP."}, {"u": 7, "t": "El enunciado no dice cómo obtuvo el trabajador su destino actual. Lo correcto es:", "o": ["No contestar", "«El enunciado no precisa…, por lo que suponemos que…» y razonar si cambia la conclusión", "«Podríamos entender que…»", "«Podríamos entender que lo obtuvo por concurso, salvo mejor criterio fundado en Derecho»"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "La introducción propia del personal laboral añade, junto al TREBEP:", "o": ["La Ley 39/2015, de procedimiento administrativo común, y el Real Decreto 364/1995, de ingreso del personal", "El Estatuto de los Trabajadores (art. 149.1.7.ª CE) y el IV Convenio Único", "El RD 462/2002", "La LCSP"], "c": 1, "e": "Complemento del Tema 7."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Concepto y clases",2:"Régimen jurídico",3:"IV Convenio y órganos",4:"Ámbito de aplicación",5:"Sistema de clasificación",6:"Ingreso, provisión, jornada y excedencias",7:"Supuesto práctico"};
+const TABS={1:"Clases",2:"Régimen",3:"Convenio",4:"Ámbito",5:"Clasificación",6:"Provisión",7:"Supuesto"};
+const SK="gace27_bv_t07_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
