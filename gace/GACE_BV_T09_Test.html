@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 9 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque V · Tema 9 · Seguridad Social de los funcionarios: MUFACE y Clases Pasivas</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "El régimen especial de Seguridad Social de los funcionarios civiles del Estado se compone de:", "o": ["Solo el mutualismo administrativo gestionado por MUFACE, desde que Clases Pasivas se integró en el Régimen General", "El Régimen de Clases Pasivas y el mutualismo administrativo", "El Régimen General y el régimen de autónomos", "MUFACE, ISFAS y MUGEJU en exclusiva"], "c": 1, "e": "Art. 2 del Real Decreto Legislativo 4/2000."}, {"u": 1, "t": "El texto refundido de la Ley de Clases Pasivas del Estado se aprobó por:", "o": ["Real Decreto Legislativo 4/2000, de 23 de junio", "Real Decreto Legislativo 670/1987", "Real Decreto 375/2003", "Real Decreto Legislativo 8/2015"], "c": 1, "e": "Real Decreto Legislativo 670/1987, de 30 de abril."}, {"u": 1, "t": "El texto refundido de la Ley sobre Seguridad Social de los Funcionarios Civiles del Estado se aprobó por:", "o": ["Real Decreto Legislativo 670/1987", "Real Decreto Legislativo 4/2000", "Real Decreto 577/1997", "Ley 30/1984"], "c": 1, "e": "Real Decreto Legislativo 4/2000, de 23 de junio."}, {"u": 1, "t": "El Reglamento General del Mutualismo Administrativo se aprobó por:", "o": ["Real Decreto 577/1997, de 18 de abril, modificado en 2026", "Real Decreto 375/2003", "Real Decreto 466/2026", "Real Decreto 364/1995"], "c": 1, "e": "RD 375/2003, de 28 de marzo."}, {"u": 1, "t": "Quien accede a funcionario de carrera de la Administración civil del Estado desde el 1/1/2011 queda incluido, a efectos de pensiones, en:", "o": ["El Régimen de Clases Pasivas, si así lo solicita al tomar posesión", "El Régimen General de la Seguridad Social", "MUFACE", "El régimen que elija"], "c": 1, "e": "Art. 20 del Real Decreto-ley 13/2010."}, {"u": 1, "t": "Los funcionarios civiles del Estado que ingresan desde 2011, para la asistencia sanitaria y la incapacidad temporal:", "o": ["Pasan al Régimen General en todas las contingencias", "Siguen en MUFACE", "Se integran en el INSS", "Eligen entre MUFACE y el Régimen General"], "c": 1, "e": "La reforma de 2011 solo afecta a las pensiones."}, {"u": 1, "t": "El precepto constitucional que obliga a mantener un régimen público de Seguridad Social es el:", "o": ["Art. 43", "Art. 41", "Art. 50", "Art. 103.3"], "c": 1, "e": "Art. 41 CE."}, {"u": 2, "t": "Tras el RD 466/2026, la denominación oficial de MUFACE es:", "o": ["Mutualidad General de Funcionarios Civiles del Estado", "Mutualidad General de Funcionarias y Funcionarios Civiles del Estado, O.A.", "Mutualidad de Empleados Públicos del Estado", "Instituto de Mutualismo Administrativo"], "c": 1, "e": "RD 466/2026, de 10 de junio (BOE 12/06/2026)."}, {"u": 2, "t": "MUFACE es:", "o": ["Una entidad pública empresarial", "Un organismo autónomo de la Ley 40/2015", "Una entidad gestora de la Seguridad Social", "Una agencia estatal"], "c": 1, "e": "Art. 98.1 Ley 40/2015."}, {"u": 2, "t": "La Presidencia de MUFACE corresponde a:", "o": ["El Ministro de Inclusión, Seguridad Social y Migraciones, por ser régimen de Seguridad Social", "La persona titular de la Secretaría de Estado de Función Pública", "El Director General de MUFACE", "El Subsecretario de Hacienda"], "c": 1, "e": "RD 577/1997 modificado por el RD 466/2026."}, {"u": 2, "t": "El órgano colegiado de gobierno de MUFACE, que es el Consejo Rector de la Ley 40/2015, se denomina:", "o": ["Junta de Gobierno", "Consejo General", "Comisión Permanente", "Consejo de Administración"], "c": 1, "e": "RD 466/2026."}, {"u": 2, "t": "El RD 466/2026 suprimió en MUFACE:", "o": ["La Presidencia, cuyas funciones asume ahora la Dirección del organismo", "La Comisión Permanente del Consejo General", "Los servicios provinciales", "La Dirección General"], "c": 1, "e": "Órgano paritario existente desde 1997."}, {"u": 2, "t": "Quedan incluidos obligatoriamente en el mutualismo administrativo de MUFACE:", "o": ["Los funcionarios de la Administración local", "Los funcionarios en prácticas para el ingreso en cuerpos de la Administración civil del Estado", "Los funcionarios propios de las comunidades autónomas", "El personal laboral de la AGE"], "c": 1, "e": "Arts. 3 a 6 del Real Decreto Legislativo 4/2000 (examen GACE 2022)."}, {"u": 2, "t": "Los funcionarios que pasan a excedencia voluntaria en cualquiera de sus modalidades:", "o": ["Mantienen el alta obligatoria y la cotización ordinaria durante toda la excedencia", "Causan baja como mutualistas obligatorios", "Pasan automáticamente al Régimen General", "Siguen cotizando el 1,69 %"], "c": 1, "e": "Examen GACE 2022; pueden seguir como voluntarios."}, {"u": 2, "t": "Los funcionarios del Estado transferidos a comunidades autónomas siguen en MUFACE:", "o": ["En todo caso y sin posibilidad de opción, porque conservan su cuerpo de origen en la AGE", "Si no han optado por integrarse en el régimen de la comunidad", "Nunca", "Solo si son del subgrupo A1"], "c": 1, "e": "Art. 3 del Real Decreto Legislativo 4/2000."}, {"u": 2, "t": "MUFACE está adscrita al ministerio correspondiente a través de:", "o": ["La Subsecretaría de Hacienda", "La Secretaría de Estado de Función Pública", "El INSS", "La Dirección General de Ordenación de la Seguridad Social"], "c": 1, "e": "RD 466/2026."}, {"u": 3, "t": "El tipo de cotización de los mutualistas a MUFACE lo fija:", "o": ["El Consejo General de MUFACE", "La Ley de Presupuestos Generales del Estado", "El Reglamento General del Mutualismo", "La Secretaría de Estado de Función Pública por resolución"], "c": 1, "e": "Examen GACE 2019."}, {"u": 3, "t": "El tipo de cotización del mutualista en activo es del:", "o": ["3,86 %, igual que la cuota de derechos pasivos", "1,69 %", "4,10 %", "5,79 %"], "c": 1, "e": "Presupuestos de 2023, prorrogados."}, {"u": 3, "t": "La cuota mensual a MUFACE se calcula:", "o": ["Haber regulador anual × tipo ÷ 12", "Haber regulador anual × tipo ÷ 14, con cuota doble en junio y diciembre", "Sueldo base mensual × tipo", "Retribuciones íntegras × tipo ÷ 14"], "c": 1, "e": "MUFACE, cotizaciones."}, {"u": 3, "t": "Están exentos de cotizar a MUFACE, sin perder la condición de mutualista:", "o": ["Los funcionarios en prácticas", "Los funcionarios en excedencia para el cuidado de hijos o familiares", "Los mutualistas voluntarios", "Los funcionarios en comisión de servicios"], "c": 1, "e": "Examen GACE 2024."}, {"u": 3, "t": "El mutualista voluntario cotiza:", "o": ["El 1,69 %, igual que el mutualista en activo, sin asumir la aportación estatal", "El 5,79 %, que suma su cuota y la aportación del Estado", "Nada", "El 3,86 %"], "c": 1, "e": "1,69 % + 4,10 %."}, {"u": 3, "t": "La cuota de derechos pasivos del funcionario en Clases Pasivas es del:", "o": ["1,69 % del haber regulador", "3,86 % del haber regulador", "4,7 % de la base de cotización", "2,7 % de las retribuciones"], "c": 1, "e": "Ley de Presupuestos."}, {"u": 3, "t": "Las cuotas a MUFACE se aplican sobre:", "o": ["Las retribuciones íntegras del mes", "El haber regulador a efectos de cotización de derechos pasivos", "El salario mínimo", "La base de cotización del Régimen General"], "c": 1, "e": "Real Decreto Legislativo 4/2000."}, {"u": 4, "t": "No es una prestación de MUFACE del art. 12 del Real Decreto Legislativo 4/2000:", "o": ["La asistencia sanitaria", "El termalismo social", "El subsidio por incapacidad temporal", "Las prestaciones familiares por hijo a cargo con discapacidad"], "c": 1, "e": "Examen GACE 2019."}, {"u": 4, "t": "La asistencia sanitaria de MUFACE se presta:", "o": ["Solo por el Sistema Nacional de Salud", "Por concierto con entidades de seguro o por los servicios públicos de salud, a elección del mutualista", "Solo por entidades concertadas", "Por las mutuas colaboradoras"], "c": 1, "e": "Art. 12 y concierto."}, {"u": 4, "t": "La aportación del mutualista en la prestación farmacéutica en oficina de farmacia es, con carácter general, del:", "o": ["10 %, con un tope mensual como en el Régimen General", "30 %", "40 %", "0 %"], "c": 1, "e": "Gratuita en instituciones sanitarias y en accidente de servicio."}, {"u": 4, "t": "Durante los primeros 90 días de incapacidad temporal, el funcionario de la AGE percibe:", "o": ["El subsidio de MUFACE desde el primer día, sin intervención de su Administración", "Sus retribuciones a cargo de su Administración", "Solo las retribuciones básicas", "El 75 % de las complementarias"], "c": 1, "e": "Primeros tres meses."}, {"u": 4, "t": "Desde el día 91 de incapacidad temporal:", "o": ["MUFACE paga todas las retribuciones", "La Administración mantiene las básicas y MUFACE abona un subsidio", "El funcionario deja de percibir retribuciones", "Se declara la incapacidad permanente"], "c": 1, "e": "Régimen de la IT del mutualismo."}, {"u": 4, "t": "La duración máxima ordinaria de la incapacidad temporal es de:", "o": ["180 días, sin posibilidad de prórroga en ningún caso", "365 días, prorrogables 180 más", "730 días sin prórroga", "90 días"], "c": 1, "e": "Reglas del Régimen General."}, {"u": 4, "t": "En la gran invalidez, MUFACE abona una prestación de:", "o": ["El 25 % de la pensión, con un mínimo garantizado anual", "El 50 % de la pensión de jubilación por incapacidad", "El 100 % del haber regulador", "Una cantidad a tanto alzado"], "c": 1, "e": "Para remunerar a quien atiende al mutualista."}, {"u": 4, "t": "El concierto de asistencia sanitaria de MUFACE vigente se firmó con:", "o": ["Adeslas, Asisa y DKV", "Adeslas y Asisa", "Asisa y DKV", "Sanitas y Adeslas"], "c": 1, "e": "30/04/2025."}, {"u": 4, "t": "La vigencia del concierto sanitario actual de MUFACE es:", "o": ["1/01/2025 a 31/12/2026, prorrogable un año más por acuerdo", "1/05/2025 a 31/12/2027", "1/05/2025 a 30/04/2028", "1/01/2026 a 31/12/2028"], "c": 1, "e": "Concierto 2025-2027."}, {"u": 4, "t": "Las indemnizaciones por lesiones, mutilaciones o deformidades definitivas y no invalidantes proceden cuando están causadas:", "o": ["Por cualquier accidente no laboral o enfermedad común del mutualista", "Por enfermedad profesional o en acto de servicio", "Por enfermedad común", "Por tratamientos estéticos"], "c": 1, "e": "Art. 12."}, {"u": 5, "t": "El Régimen de Clases Pasivas protege frente a los riesgos de:", "o": ["Enfermedad común, maternidad, desempleo e incapacidad temporal", "Vejez, incapacidad y muerte y supervivencia", "Desempleo e incapacidad temporal", "Accidente no laboral"], "c": 1, "e": "Examen GACE 2022."}, {"u": 5, "t": "Está incluido en Clases Pasivas, si ingresó antes de 2011:", "o": ["El personal laboral de la AGE", "El personal militar de carrera", "El funcionario de la Administración local", "El personal eventual"], "c": 1, "e": "Art. 2 del Real Decreto Legislativo 670/1987."}, {"u": 5, "t": "La gestión de Clases Pasivas corresponde hoy:", "o": ["Al Ministerio de Hacienda, por la Dirección General de Costes de Personal", "Al Ministerio de Inclusión, Seguridad Social y Migraciones", "A MUFACE", "A la Secretaría de Estado de Función Pública"], "c": 1, "e": "Traspaso del Real Decreto-ley 15/2020."}, {"u": 5, "t": "Transitoriamente, la gestión de Clases Pasivas la ejerce:", "o": ["La Tesorería General de la Seguridad Social, en nombre del INSS", "La Dirección General de Ordenación de la Seguridad Social", "MUFACE", "La Intervención General"], "c": 1, "e": "Disposición transitoria del Real Decreto-ley 15/2020."}, {"u": 5, "t": "La STC 111/2021 declaró inconstitucionales los preceptos del Real Decreto-ley 15/2020 sobre Clases Pasivas porque:", "o": ["Invadían competencias autonómicas", "Faltaba el presupuesto de extraordinaria y urgente necesidad", "Vulneraban el derecho a la igualdad", "Afectaban a derechos fundamentales"], "c": 1, "e": "Art. 86.1 CE; nulidad diferida al 1/1/2022."}, {"u": 5, "t": "El efecto de la nulidad declarada por la STC 111/2021 se difirió hasta:", "o": ["Su publicación en el BOE, sin diferir sus efectos", "El 1 de enero de 2022", "El 1 de enero de 2023", "Nunca tuvo efectos"], "c": 1, "e": "Para evitar un vacío normativo."}, {"u": 5, "t": "Las pensiones de Clases Pasivas se financian:", "o": ["Con las cuotas a MUFACE y la aportación del Estado al mutualismo", "Con cargo a los Presupuestos Generales del Estado", "Con cargo a la TGSS exclusivamente", "Con el Fondo de Reserva"], "c": 1, "e": "Más la cuota de derechos pasivos."}, {"u": 5, "t": "Los servicios prestados en un segundo puesto declarado compatible:", "o": ["Computan doble para derechos pasivos", "No se computan a efectos de trienios ni de derechos pasivos", "Computan solo para trienios", "Computan si se cotiza aparte"], "c": 1, "e": "Art. 7.2 de la Ley 53/1984."}, {"u": 6, "t": "Para la pensión ordinaria de jubilación forzosa se exigen al menos:", "o": ["10 años de servicios efectivos, como en el Régimen General", "15 años de servicios efectivos", "20 años de servicios efectivos", "30 años de servicios efectivos"], "c": 1, "e": "Carencia de Clases Pasivas."}, {"u": 6, "t": "La jubilación voluntaria en Clases Pasivas exige:", "o": ["65 años y 15 años de servicios, como la jubilación forzosa", "60 años y 30 años de servicios efectivos", "61 años y 35 años de servicios", "55 años y 30 años de servicios"], "c": 1, "e": "Real Decreto Legislativo 670/1987."}, {"u": 6, "t": "Si para llegar a 30 años se suman periodos de otros regímenes, la jubilación voluntaria exige que:", "o": ["Todos los años computados sean de Clases Pasivas, sin excepción", "Los últimos cinco años computables estén en Clases Pasivas", "Se cotice un año más", "El funcionario tenga 65 años"], "c": 1, "e": "Cómputo recíproco."}, {"u": 6, "t": "Se alcanza el 100 % del haber regulador con:", "o": ["30 años de servicios, que es el mismo periodo de la jubilación voluntaria", "35 o más años de servicios", "40 años de servicios", "37 años de servicios"], "c": 1, "e": "Tabla de porcentajes."}, {"u": 6, "t": "La jubilación por incapacidad permanente para el servicio:", "o": ["Exige 15 años de servicios", "No exige periodo mínimo y computa los años hasta la jubilación forzosa", "Exige 5 años de servicios", "Solo procede tras 730 días de baja"], "c": 1, "e": "Real Decreto Legislativo 670/1987."}, {"u": 6, "t": "Si la jubilación por incapacidad se produce con menos de 20 años de servicios, la pensión:", "o": ["Se reduce un 10 % por año", "Se reduce un 5 % por año que falte hasta 20, con un máximo del 25 %", "No se reduce nunca", "Se reduce a la mitad"], "c": 1, "e": "Salvo inhabilitación para toda profesión o accidente de servicio."}, {"u": 6, "t": "Las pensiones extraordinarias se calculan:", "o": ["Con el mismo haber regulador que las ordinarias", "Con el haber regulador multiplicado por dos", "Con el 150 % del haber", "Con la base mínima"], "c": 1, "e": "Acto de servicio o terrorismo; sin carencia."}, {"u": 6, "t": "La pensión de viudedad de Clases Pasivas es del:", "o": ["25 % de la base reguladora", "50 % de la base reguladora", "60 % de la base reguladora", "100 % de la pensión del causante"], "c": 1, "e": "Sin carencia."}, {"u": 6, "t": "La pensión de orfandad con un solo huérfano es del:", "o": ["10 %, más un 15 % adicional a repartir entre todos", "25 %", "50 %", "15 %"], "c": 1, "e": "Con varios, 10 % cada uno más un 15 % a repartir."}, {"u": 6, "t": "La revalorización de las pensiones de Clases Pasivas para 2026 la estableció:", "o": ["El Real Decreto-ley 16/2025, de 23 de diciembre, convalidado por el Congreso", "El Real Decreto-ley 3/2026, desarrollado por el RD 241/2026", "La Ley de Presupuestos de 2026", "El RD 466/2026"], "c": 1, "e": "El RDL 16/2025 no se convalidó."}, {"u": 6, "t": "El límite máximo de las pensiones públicas en 2026 es de:", "o": ["3.267,60 € al mes", "3.359,60 € al mes", "3.500 € al mes", "47.034,40 € al mes"], "c": 1, "e": "47.034,40 € al año."}, {"u": 6, "t": "La revalorización general de las pensiones en 2026 es del:", "o": ["2,5 %, el mismo porcentaje que la subida salarial de 2025", "2,7 %", "3,8 %", "1,5 %"], "c": 1, "e": "Real Decreto-ley 3/2026."}, {"u": 6, "t": "Tras la reforma de 2023, en Clases Pasivas la jubilación activa:", "o": ["Permite cobrar siempre el 50 % de la pensión", "Exige demorar la jubilación y la pensión va del 45 % al 100 % según los años de demora", "Está prohibida", "Permite cobrar el 100 % desde el primer año"], "c": 1, "e": "Régimen de la jubilación activa."}, {"u": 7, "t": "Una funcionaria del Estado que tomó posesión en 2014 causará su pensión de jubilación en:", "o": ["Clases Pasivas, porque el Cuerpo de Gestión pertenece a la Administración civil del Estado", "El Régimen General de la Seguridad Social", "MUFACE", "El régimen que elija al jubilarse"], "c": 1, "e": "Art. 20 del Real Decreto-ley 13/2010."}, {"u": 7, "t": "Ante un supuesto de pensiones, lo primero que debe escribirse es:", "o": ["El cálculo de la pensión", "«Con carácter previo, procede calificar la situación del funcionario»: cuerpo, fecha de ingreso frente al 1/1/2011, situación y años de servicio", "La historia de MUFACE", "La conclusión"], "c": 1, "e": "Calificación previa del Tema 9."}, {"u": 7, "t": "Si el enunciado no aclara si los años en la empresa privada constan cotizados, la redacción correcta es:", "o": ["«Podríamos entender que sí, salvo mejor criterio»", "«El enunciado no precisa si constan cotizados, por lo que suponemos que sí»", "No mencionarlo", "Concluir que no puede jubilarse"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "Una baja por enfermedad común iniciada el 3 de septiembre alcanza el día 91 el:", "o": ["1 de diciembre", "2 de diciembre", "3 de diciembre", "30 de noviembre"], "c": 1, "e": "Del 3/9 al 1/12 transcurren 90 días."}, {"u": 7, "t": "Un funcionario de 60 años con 21 años y 10 meses en Clases Pasivas y 10 años cotizados antes en el Régimen General pide la jubilación voluntaria. Procede concluir:", "o": ["«Podría jubilarse si la Administración lo autoriza»", "«Por tanto, se concluye que puede jubilarse voluntariamente, por cómputo recíproco»", "«No puede, porque no tiene 30 años al Estado»", "«Debe esperar a los 65»"], "c": 1, "e": "60 + 30 con los últimos 5 años en Clases Pasivas."}, {"u": 7, "t": "El complemento de la introducción para supuestos de protección social debe citar, además del TREBEP:", "o": ["La Ley 39/2015 y la Ley 40/2015", "El art. 41 CE, el Real Decreto Legislativo 4/2000 con su Reglamento y el Real Decreto Legislativo 670/1987", "El Estatuto de los Trabajadores", "La Ley 53/1984 únicamente"], "c": 1, "e": "Complemento propio del Tema 9."}, {"u": 7, "t": "Un funcionario municipal reclama asistencia sanitaria a MUFACE. Procede concluir que:", "o": ["Tiene derecho como cualquier funcionario de carrera de cualquier Administración", "No está incluido en el campo de aplicación de MUFACE", "Tiene derecho si cotiza como voluntario", "Tiene derecho solo a la farmacia"], "c": 1, "e": "Arts. 3 a 6 del Real Decreto Legislativo 4/2000."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Estructura del régimen",2:"MUFACE: organización y campo",3:"Cotización",4:"Acción protectora",5:"Clases Pasivas: ámbito y gestión",6:"Pensiones",7:"Supuesto práctico"};
+const TABS={1:"Estructura",2:"MUFACE",3:"Cotización",4:"Prestaciones",5:"Clases Pasivas",6:"Pensiones",7:"Supuesto"};
+const SK="gace27_bv_t09_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
