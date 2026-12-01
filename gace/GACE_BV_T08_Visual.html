@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BV T8 — Negociación colectiva, representación y huelga</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque V · Administración de Recursos Humanos · Tema 8</small>
+    <h1>Negociación colectiva, representación y participación institucional de los empleados públicos. El derecho de huelga y su ejercicio</h1>
+    <p>Versión fusionada: el Tema 8 del Bloque V del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico. Título según el programa de la convocatoria 2027 (BOE de 26/11/2026), idéntico al de 2026.</p>
+    <span class="verif">Vigencia revisada a 01/12/2026 · CE arts. 28, 37, 103.3 y 127 · TREBEP arts. 15, 30, 31 a 46 y 95.2 · LO 11/1985 de Libertad Sindical · Real Decreto-ley 17/1977 y STC 11/1981 · RD 1846/1994 · Estatuto de los Trabajadores · Real Decreto-ley 14/2025 · Acuerdo Marco de 2025 (BOE de 07/02/2026) · Acuerdo de la MGNAGE de 22/04/2026 (BOE de 30/05/2026)</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Marco general y conceptos</a></li>
+    <li><a href="#s2">La negociación colectiva</a></li>
+    <li><a href="#s3">La representación unitaria</a></li>
+    <li><a href="#s4">Libertad sindical, participación institucional y reunión</a></li>
+    <li><a href="#s5">El derecho de huelga</a></li>
+    <li><a href="#s6">Lo que preguntan y trampas</a></li>
+    <li><a href="#s7">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s8">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. El tema tiene tres piezas que no se mezclan: <strong>negociar</strong> (Mesas, Pactos y Acuerdos), <strong>representar</strong> (Delegados y Juntas) y <strong>presionar</strong> (huelga).</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: seis principios del art. 33; quince miembros por parte; trece materias negociables y cinco excluidas; 6-49 y 50; 5, 9, 13, 17, 21 y hasta 75; cuatro años de mandato; 40 % para reunirse; 5 y 10 días de preaviso; 12 en el comité de huelga.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s7">apartado 7</a> tapando la columna derecha. El supuesto suele dar un preaviso de huelga con fechas, unos servicios mínimos mal fijados o un sindicato que quiere sentarse en una Mesa.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o norma en tramitación ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Marco general y conceptos</h2>
+<h3>1.1 Fundamento constitucional</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Precepto CE</th><th>Contenido</th></tr>
+<tr><td><strong>Art. 28.1</strong></td><td>Derecho de todos a <strong>sindicarse libremente</strong>. La ley puede limitarlo o exceptuarlo para las Fuerzas o Institutos armados y demás cuerpos sometidos a disciplina militar, y regular las peculiaridades de su ejercicio para los funcionarios públicos</td></tr>
+<tr><td><strong>Art. 28.2</strong></td><td>Derecho a la <strong>huelga</strong> de los trabajadores para la defensa de sus intereses; la ley debe asegurar el mantenimiento de los <strong>servicios esenciales</strong> de la comunidad</td></tr>
+<tr><td><strong>Art. 37.1</strong></td><td>Derecho a la negociación colectiva laboral y fuerza vinculante de los convenios</td></tr>
+<tr><td><strong>Art. 103.3</strong></td><td>Reserva de ley para las peculiaridades del ejercicio del derecho de sindicación de los funcionarios</td></tr>
+<tr><td><strong>Art. 127.1</strong></td><td>Jueces, magistrados y fiscales en activo <strong>no pueden pertenecer a sindicatos</strong> (sí a asociaciones profesionales)</td></tr>
+<tr><td><strong>Art. 134.2</strong></td><td>Legalidad presupuestaria: ningún acuerdo puede crear gasto sin cobertura en la Ley de Presupuestos</td></tr>
+</table></div>
+<p>La <strong>Ley Orgánica 11/1985, de Libertad Sindical (LOLS)</strong> incluye a los funcionarios en su ámbito, excluye a los miembros de las Fuerzas Armadas y de los Institutos Armados de carácter militar y remite a una ley específica para las Fuerzas y Cuerpos de Seguridad. El <strong>TREBEP</strong> regula estos derechos en el capítulo IV del título III (<strong>arts. 31 a 46</strong>).</p>
+<div class="box clave"><span class="box-h">Dos límites que recorren todo el tema</span>1) <strong>Legalidad presupuestaria</strong> (art. 134.2 CE y principio de cobertura presupuestaria del art. 33): lo que cueste dinero necesita crédito. 2) <strong>Reserva de ley</strong> (art. 103.3 CE): más amplia en lo funcionarial que en lo laboral. Si la negociación fracasa, la Administración conserva su potestad normativa. El personal laboral negocia por la legislación laboral y el art. 32 TREBEP; el funcionario, por el TREBEP.</div>
+<h3>1.2 Conceptos (art. 31 TREBEP)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Derecho</th><th>Concepto legal</th></tr>
+<tr><td><strong>Negociación colectiva</strong> (art. 31.2)</td><td>Derecho a negociar la <strong>determinación de condiciones de trabajo</strong> de los empleados de la Administración pública (examen GACE 2024)</td></tr>
+<tr><td><strong>Representación</strong> (art. 31.3)</td><td>Facultad de elegir representantes y constituir órganos unitarios a través de los cuales se instrumente la interlocución entre las Administraciones y sus empleados</td></tr>
+<tr><td><strong>Participación institucional</strong> (art. 31.4)</td><td>Derecho a participar, a través de las organizaciones sindicales, en los <strong>órganos de control y seguimiento</strong> de las entidades u organismos que legalmente se determine</td></tr>
+<tr><td><strong>Reunión</strong> (arts. 31.5 y 46)</td><td>Se garantiza el ejercicio del derecho de reunión en los términos del art. 46</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Legitimación para recurrir (art. 31.6)</span>Las organizaciones sindicales <strong>más representativas</strong> en el ámbito de la función pública están legitimadas para interponer recursos en vía administrativa y jurisdiccional contra las resoluciones de los <strong>órganos de selección</strong>.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> La negociación colectiva</h2>
+<h3>2.1 Principios (art. 33.1)</h3>
+<div class="box clave"><span class="box-h">Seis principios</span>1. <strong>Legalidad</strong> · 2. <strong>Cobertura presupuestaria</strong> (examen GACE 2019) · 3. <strong>Obligatoriedad</strong> (de negociar, no de acordar) · 4. <strong>Buena fe negocial</strong> · 5. <strong>Publicidad</strong> · 6. <strong>Transparencia</strong>. Se ejerce mediante la capacidad representativa que la LOLS y el TREBEP reconocen a las organizaciones sindicales.</div>
+<h3>2.2 Mesas de negociación (arts. 33 a 36)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Mesa</th><th>Ámbito</th></tr>
+<tr><td><strong>Mesa General de Negociación de las Administraciones Públicas</strong> (art. 36.1)</td><td>Materias comunes a los empleados de <strong>todas</strong> las Administraciones, como el incremento global de retribuciones que se incluya en el proyecto de Ley de Presupuestos. Por las Administraciones: la <strong>AGE, que la preside</strong>, las comunidades autónomas y la Federación Española de Municipios y Provincias. La representación sindical se distribuye según los resultados electorales en el conjunto de las Administraciones</td></tr>
+<tr><td><strong>Mesa General de Negociación de cada Administración</strong> (art. 34.1)</td><td>Todas las materias y condiciones de trabajo comunes al <strong>personal funcionario</strong> de su ámbito. Hay una en la AGE, en cada comunidad autónoma, en Ceuta y Melilla y en cada entidad local</td></tr>
+<tr><td><strong>Mesa General conjunta</strong> (art. 36.3)</td><td>Materias y condiciones comunes al personal <strong>funcionario, estatutario y laboral</strong> de cada Administración</td></tr>
+<tr><td><strong>Mesas Sectoriales</strong> (art. 34.4)</td><td>Dependientes de las Mesas Generales, para materias específicas de un sector o que requieran tratamiento singularizado por sus peculiaridades o por el número de efectivos (por ejemplo, las Mesas Delegadas de los ministerios)</td></tr>
+</table></div>
+<ul>
+<li><strong>Legitimación (art. 33.1):</strong> además de la Administración, las organizaciones sindicales más representativas a nivel estatal y de comunidad autónoma y los sindicatos que hayan obtenido el <strong>10 % o más</strong> de los representantes en las elecciones a Delegados y Juntas de Personal en las unidades electorales del ámbito de la Mesa.</li>
+<li><strong>Constitución válida (art. 35.1):</strong> además de la Administración, las organizaciones sindicales deben representar, como mínimo, la <strong>mayoría absoluta</strong> de los miembros de los órganos unitarios de representación del ámbito.</li>
+<li><strong>Tamaño (art. 35.3):</strong> cada parte, como máximo, <strong>quince miembros</strong>.</li>
+<li><strong>Inicio (art. 34.6):</strong> en la fecha que acuerden las partes o, a falta de acuerdo, en el plazo máximo de <strong>un mes</strong> desde que la mayoría de una de las partes legitimadas lo promueva, salvo causas legales o pactadas que lo impidan.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual llamaba «Mesas Generales por Administración (art. 36.3)» a la Mesa de cada Administración. La Mesa General de cada Administración es la del <strong>art. 34.1</strong>; la del <strong>art. 36.3</strong> es la <strong>conjunta</strong> de funcionarios, estatutarios y laborales. También afirmaba que el art. 35 lo modificó «el Real Decreto-ley 1/2015»: no se ha podido comprobar y no aparece en el temario; no lo memorices.</div>
+<div class="box act"><span class="box-h">En la AGE hoy (Acuerdo de la MGNAGE de 22/04/2026, BOE de 30/05/2026)</span>La estructura de la negociación y los recursos sindicales (dispensas y créditos horarios) de la AGE se ordenan por el <strong>Acuerdo de 18 de junio de 2025</strong> de la Mesa General de Negociación de la AGE, modificado el 22 de abril de 2026 para incorporar al sindicato <strong>LAB</strong> a las Mesas de los arts. 34.1 y 36.3 y permitir a la Secretaría de Estado de Función Pública asignar hasta un 10 % adicional de dispensas mientras se negocian nuevos acuerdos.</div>
+<h3>2.3 Materias objeto de negociación (art. 37.1) · trece</h3>
+<ol>
+<li>La <strong>aplicación del incremento</strong> de retribuciones que fijen las Leyes de Presupuestos del Estado y de las comunidades autónomas.</li>
+<li>La determinación y aplicación de las <strong>retribuciones complementarias</strong> de los funcionarios.</li>
+<li>Las normas que fijen los <strong>criterios generales</strong> de acceso, carrera, provisión, clasificación de puestos y planificación de recursos humanos.</li>
+<li>Los criterios y mecanismos generales de <strong>evaluación del desempeño</strong>.</li>
+<li>Los planes de <strong>previsión social complementaria</strong>.</li>
+<li>Los criterios generales de los planes y fondos para la <strong>formación</strong> y la promoción interna.</li>
+<li>Los criterios generales para determinar <strong>prestaciones sociales y pensiones de clases pasivas</strong>.</li>
+<li>Las propuestas sobre <strong>derechos sindicales</strong> y de participación.</li>
+<li>Los criterios generales de <strong>acción social</strong>.</li>
+<li>Las que establezca la normativa de <strong>prevención de riesgos laborales</strong>.</li>
+<li>Las que afecten a condiciones de trabajo y retribuciones cuya regulación exija <strong>norma con rango de ley</strong>.</li>
+<li>Los criterios generales sobre <strong>ofertas de empleo público</strong>.</li>
+<li><strong>Calendario laboral, horarios, jornadas, permisos</strong>, movilidad funcional y geográfica y criterios generales de planificación estratégica que afecten a condiciones de trabajo.</li>
+</ol>
+<h3>2.4 Materias excluidas de la obligatoriedad (art. 37.2) · cinco</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:6%">#</th><th>Materia excluida</th></tr>
+<tr><td>a</td><td>Las decisiones que afecten a las <strong>potestades de organización</strong>. Si repercuten en condiciones de trabajo, se negocian esas condiciones</td></tr>
+<tr><td>b</td><td>La regulación de los derechos de los <strong>ciudadanos y usuarios</strong> de los servicios públicos y el procedimiento de formación de actos y disposiciones</td></tr>
+<tr><td>c</td><td>Las condiciones de trabajo del <strong>personal directivo</strong> (examen GACE 2019)</td></tr>
+<tr><td>d</td><td>Los <strong>poderes de dirección y control</strong> propios de la relación jerárquica</td></tr>
+<tr><td>e</td><td>La regulación y determinación <strong>concreta</strong>, en cada caso, de los sistemas, criterios, órganos y procedimientos de <strong>acceso</strong> y promoción (examen GACE 2022)</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampas de las materias</span><ul>
+<li>Los <strong>criterios generales</strong> de acceso se negocian (37.1.c); la regulación <strong>concreta</strong> de cada proceso, no (37.2.e).</li>
+<li>Los criterios de aplicación de las <strong>indemnizaciones por razón del servicio</strong> no figuran en el art. 37 (examen GACE 2022).</li>
+<li>La potestad de organización no se negocia, pero sus consecuencias sobre condiciones de trabajo sí.</li>
+</ul></div>
+<h3>2.5 Pactos y Acuerdos (art. 38)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">Instrumento</th><th style="width:36%">Objeto</th><th>Eficacia</th></tr>
+<tr><td><strong>Pacto</strong></td><td>Materias que correspondan estrictamente al ámbito competencial del <strong>órgano administrativo</strong> que lo suscribe</td><td>Se aplica <strong>directamente</strong> al personal del ámbito; no necesita ratificación</td></tr>
+<tr><td><strong>Acuerdo</strong></td><td>Materias competencia de los <strong>órganos de gobierno</strong></td><td>Necesita <strong>aprobación expresa y formal</strong> del órgano de gobierno. Si versa sobre materias reservadas a la ley, el órgano de gobierno solo puede comprometerse a elaborar, aprobar y remitir el proyecto de ley</td></tr>
+</table></div>
+<ul>
+<li><strong>Contenido (art. 38.5):</strong> partes, ámbito personal, funcional, territorial y temporal, y forma, plazo de preaviso y condiciones de denuncia.</li>
+<li><strong>Publicidad (art. 38.6):</strong> remisión a la oficina pública que determine cada Administración y publicación en el diario oficial correspondiente.</li>
+<li><strong>Falta de ratificación (art. 38.3):</strong> si un Acuerdo no se ratifica, o se rechaza incluir su contenido en el proyecto de ley, se renegocia en el plazo de <strong>un mes</strong> si lo pide al menos la mayoría de una de las partes.</li>
+<li><strong>Fracaso (art. 38.7):</strong> sin acuerdo tras la negociación o la renegociación, y agotada en su caso la solución extrajudicial, el órgano de gobierno <strong>establece unilateralmente</strong> las condiciones de trabajo de los funcionarios.</li>
+<li><strong>Suspensión o modificación (art. 38.10):</strong> excepcionalmente y por <strong>causa grave de interés público</strong> derivada de una <strong>alteración sustancial de las circunstancias económicas</strong>, en la medida estrictamente necesaria. Desde el Real Decreto-ley 20/2012 se entiende que concurre, entre otras, cuando hay que adoptar medidas de ajuste o de estabilidad presupuestaria; se informa a los sindicatos.</li>
+<li><strong>Ultraactividad (art. 38.12):</strong> salvo acuerdo en contrario, prórroga de año en año si no hay denuncia expresa; denunciados, siguen vigentes hasta que se alcance uno nuevo.</li>
+<li><strong>Materias comunes a funcionarios y laborales (art. 38.8):</strong> tienen los efectos del art. 38 para los funcionarios y del art. 83 del Estatuto de los Trabajadores para los laborales.</li>
+</ul>
+<h3>2.6 Solución extrajudicial de conflictos (art. 45)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Mecanismo</th><th>Régimen</th></tr>
+<tr><td><strong>Mediación</strong></td><td><strong>Obligatoria</strong> cuando la solicite una de las partes; sus propuestas pueden aceptarse o rechazarse libremente</td></tr>
+<tr><td><strong>Arbitraje</strong></td><td><strong>Voluntario</strong>: las partes se comprometen de antemano a aceptar el laudo, que es vinculante y recurrible en los casos previstos</td></tr>
+</table></div>
+<p>No caben en materias sujetas a <strong>reserva de ley</strong>. Lo acordado en mediación o arbitraje tiene la eficacia de un Pacto o Acuerdo si quienes lo firman tenían legitimación para ello.</p>
+<h3>2.7 Personal laboral (art. 32)</h3>
+<p>Se rige por la <strong>legislación laboral</strong>, sin perjuicio de los preceptos del TREBEP que le son aplicables. Se garantiza el cumplimiento de los convenios y acuerdos, salvo suspensión o modificación excepcional por causa grave de interés público derivada de una alteración sustancial de las circunstancias económicas (redacción del Real Decreto-ley 20/2012). En la AGE, el instrumento es el <strong>IV Convenio Único</strong> (Tema 7).</p>
+<h3>2.8 Un ejemplo vivo: el Acuerdo Marco de 2025</h3>
+<div class="box act"><span class="box-h">Acuerdo Marco por la mejora del empleo público y el servicio a la ciudadanía</span>
+<ul>
+<li>Firmado por el Gobierno con <strong>UGT y CSIF el 27 de noviembre de 2025</strong>; <strong>CCOO se adhirió el 5 de diciembre</strong>. Presentado en la Mesa General de Negociación de las Administraciones Públicas (art. 36.1) el 1 de diciembre de 2025 y publicado por Resolución de la Secretaría de Estado de Función Pública de 22 de enero de 2026 (BOE de 7 de febrero).</li>
+<li>Periodo 2025-2028: retribuciones, promoción interna, agilización de procesos selectivos, digitalización e inteligencia artificial, salud laboral, igualdad y planificación. Crea una comisión de seguimiento paritaria.</li>
+<li>Sus cláusulas retributivas pasaron al <strong>Real Decreto-ley 14/2025, de 2 de diciembre</strong>, convalidado por el Congreso el 11 de diciembre de 2025: <strong>2,5 %</strong> para 2025, <strong>1,5 %</strong> para 2026 y un <strong>0,5 %</strong> adicional si el IPC de 2026 alcanza el 1,5 %.</li>
+</ul>
+Es un <strong>Acuerdo</strong>, no un Pacto: versa sobre materias de los órganos de gobierno y, en lo retributivo, reservadas a la ley; por eso necesitó una norma con rango de ley.</div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario dice que el Acuerdo Marco se firmó «entre el Gobierno y las organizaciones sindicales UGT y CSIF». Lo firmaron UGT y CSIF el 27/11/2025, pero <strong>CCOO se adhirió el 5/12/2025</strong>, y así consta en la Resolución publicada en el BOE de 7 de febrero de 2026.</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> La representación unitaria</h2>
+<h3>3.1 Órganos de los funcionarios (art. 39)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Órgano</th><th style="width:22%">Unidad electoral</th><th>Número de miembros</th></tr>
+<tr><td><strong>Delegados de Personal</strong> (art. 39.2)</td><td>De <strong>6 a 49</strong> funcionarios</td><td>Hasta 30 funcionarios: <strong>1</strong>; de 31 a 49: <strong>3</strong>. Actúan <strong>mancomunadamente</strong></td></tr>
+<tr><td><strong>Juntas de Personal</strong> (art. 39.3 y 39.5)</td><td><strong>50 o más</strong> funcionarios</td><td>50-100: <strong>5</strong> · 101-250: <strong>9</strong> (examen GACE 2019) · 251-500: <strong>13</strong> · 501-750: <strong>17</strong> · 751-1.000: <strong>21</strong> · desde 1.001: dos más por cada 1.000 o fracción, <strong>máximo 75</strong></td></tr>
+</table></div>
+<p>Las Juntas eligen de entre sus miembros un <strong>presidente y un secretario</strong> y aprueban su reglamento de procedimiento por <strong>dos tercios</strong> de sus miembros. En la AGE, las unidades electorales las fija la normativa estatal (por ejemplo, una por departamento en servicios centrales y por provincia en periféricos).</p>
+<h3>3.2 Órganos del personal laboral (Estatuto de los Trabajadores)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Órgano</th><th>Regla</th></tr>
+<tr><td><strong>Delegados de personal</strong> (art. 62 ET)</td><td>De 11 a 49 trabajadores: hasta 30, <strong>1</strong>; de 31 a 49, <strong>3</strong>. De 6 a 10, uno <strong>si lo deciden por mayoría</strong></td></tr>
+<tr><td><strong>Comités de empresa</strong> (arts. 63 y 66 ET)</td><td>50 o más trabajadores; <strong>la misma escala</strong> que las Juntas (5, 9, 13, 17, 21… máximo 75); mandato de cuatro años</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual decía que Juntas de Personal y comités de empresa tienen «escalas diferentes». La escala de miembros es <strong>la misma</strong>. Lo que cambia es el umbral inferior de los delegados: los funcionarios tienen Delegado desde <strong>6</strong>; los laborales, desde <strong>11</strong> (entre 6 y 10, solo si lo decide la mayoría).</div>
+<h3>3.3 Funciones y legitimación (art. 40)</h3>
+<ul>
+<li>Recibir información sobre la política de personal, la evolución de las retribuciones, la evolución probable del empleo y los programas de mejora del rendimiento.</li>
+<li>Emitir informe, a solicitud de la Administración, sobre el traslado total o parcial de las instalaciones, los planes de formación y la implantación o revisión de sistemas de organización y métodos de trabajo.</li>
+<li>Ser informados de todas las <strong>sanciones por faltas muy graves</strong>.</li>
+<li>Tener conocimiento y ser oídos sobre la jornada, el horario, las vacaciones y los permisos.</li>
+<li>Vigilar el cumplimiento de las normas de condiciones de trabajo, prevención de riesgos, Seguridad Social y empleo.</li>
+<li>Colaborar con la Administración para el mantenimiento e incremento de la productividad.</li>
+</ul>
+<p><strong>Legitimación (art. 40.2):</strong> la Junta, colegiadamente y por mayoría, y los Delegados, mancomunadamente, pueden iniciar procedimientos como interesados y ejercer acciones administrativas y judiciales en el ámbito de sus funciones.</p>
+<h3>3.4 Garantías (art. 41)</h3>
+<ul>
+<li>Acceso y libre circulación por las dependencias, sin entorpecer el funcionamiento.</li>
+<li>Distribución libre de publicaciones de interés profesional y sindical.</li>
+<li><strong>Audiencia</strong> en los expedientes disciplinarios que se les instruyan durante el mandato y el <strong>año siguiente</strong>.</li>
+<li><strong>Crédito de horas mensuales</strong> retribuidas (art. 41.1.d): hasta 100 funcionarios, <strong>15</strong>; 101-250, <strong>20</strong>; 251-500, <strong>30</strong>; 501-750, <strong>35</strong>; desde 751, <strong>40</strong>. Los de una misma candidatura pueden acumularlo, previa comunicación.</li>
+<li>No ser trasladados ni sancionados por causas relacionadas con su mandato, durante él ni en el año siguiente, ni discriminados en su formación o promoción.</li>
+</ul>
+<h3>3.5 Mandato y elecciones (arts. 42 a 44)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Elemento</th><th>Regla</th></tr>
+<tr><td><strong>Mandato</strong> (art. 42)</td><td><strong>Cuatro años</strong>, con reelección (exámenes GACE 2019 y 2022). Se prorroga si no se promueven nuevas elecciones, pero los representantes con mandato prorrogado <strong>no cuentan</strong> para medir la representatividad de los sindicatos</td></tr>
+<tr><td><strong>Promoción</strong> (art. 43)</td><td>a) Sindicatos más representativos a nivel estatal · b) los de comunidad autónoma, en su ámbito · c) los que, sin serlo, tengan al menos el <strong>10 %</strong> de los representantes en el conjunto de todas las Administraciones · d) los que tengan al menos el <strong>10 % en la unidad electoral</strong> (examen GACE 2019) · e) los funcionarios de la unidad, por acuerdo mayoritario</td></tr>
+<tr><td><strong>Procedimiento</strong> (art. 44)</td><td>Sufragio personal, directo, libre y secreto, también por correo o medios telemáticos. Electores y elegibles: funcionarios en <strong>servicio activo</strong>. Juntas: <strong>listas cerradas y sistema proporcional corregido</strong>; Delegados: <strong>listas abiertas y sistema mayoritario</strong>. Las impugnaciones van por arbitraje</td></tr>
+<tr><td><strong>Reglamento</strong></td><td>Real Decreto 1846/1994, de elecciones a órganos de representación del personal de la AGE</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampas</span><ul>
+<li>Delegados: <strong>6</strong> funcionarios para tenerlos; Juntas: <strong>50</strong>. Con 260 funcionarios, Junta de <strong>13</strong> y crédito de <strong>30 horas</strong>.</li>
+<li>El 10 % del art. 43.c se mide en el <strong>conjunto de todas las Administraciones</strong>; el del 43.d, en la <strong>unidad electoral</strong>.</li>
+<li>Mandato prorrogado: sigue representando, pero no computa para la representatividad.</li>
+</ul></div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Libertad sindical, participación institucional y reunión</h2>
+<h3>4.1 Libertad sindical (LOLS)</h3>
+<ul>
+<li><strong>Excluidos</strong> de la sindicación: Fuerzas Armadas e Institutos armados de carácter militar (art. 28.1 CE y LOLS); jueces, magistrados y fiscales en activo (art. 127.1 CE). Las Fuerzas y Cuerpos de Seguridad tienen su ley propia.</li>
+<li><strong>Personalidad jurídica:</strong> el sindicato la adquiere transcurridos <strong>veinte días hábiles</strong> desde el depósito de sus estatutos (art. 4.7 LOLS).</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Sindicato más representativo</th><th>Umbral</th></tr>
+<tr><td><strong>Estatal</strong> (art. 6.2.a LOLS)</td><td>Al menos el <strong>10 %</strong> del total de delegados de personal, miembros de comités de empresa y órganos de las Administraciones en todo el Estado (hoy, CCOO y UGT)</td></tr>
+<tr><td><strong>De comunidad autónoma</strong> (art. 7.1 LOLS)</td><td>Al menos el <strong>15 %</strong> en la comunidad, con un mínimo de <strong>1.500</strong> representantes, y sin estar federado en una organización estatal (por ejemplo, ELA-STV y CIG)</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Secciones sindicales (LOLS)</th><th>Derechos</th></tr>
+<tr><td>Todas (art. 8.1)</td><td>Constituir secciones, celebrar reuniones, recaudar cuotas, distribuir información sindical fuera de las horas de trabajo</td></tr>
+<tr><td>De sindicatos más representativos o con representación en los órganos unitarios (art. 8.2)</td><td>Tablón de anuncios, negociación colectiva y <strong>local</strong> en centros de más de <strong>250</strong> trabajadores</td></tr>
+<tr><td><strong>Delegados sindicales</strong> (art. 10)</td><td>En centros de más de <strong>250</strong> trabajadores, para secciones de sindicatos con presencia en los órganos unitarios. Escala para los que tengan al menos el 10 % de los votos: 250-750, <strong>1</strong>; 751-2.000, <strong>2</strong>; 2.001-5.000, <strong>3</strong>; desde 5.001, <strong>4</strong>. Los que no lleguen al 10 %, <strong>un solo delegado</strong></td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Idea clave (examen GACE 2022)</span>En el IV Convenio Único, la representación sindical está integrada por las <strong>secciones sindicales</strong> que constituyan los sindicatos conforme a sus estatutos, la LOLS y el Convenio.</div>
+<div class="box fix"><span class="box-h">Correcciones al visual</span><ul>
+<li>La personalidad jurídica del sindicato llega a los veinte días <strong>hábiles</strong>, no simplemente «20 días».</li>
+<li>El visual daba un delegado sindical a quien tiene «menos del 10 % pero al menos el 5 %». La LOLS no fija ese 5 %: quien no llega al 10 % tiene <strong>un solo delegado</strong>.</li>
+<li>El visual citaba una «escala AGE 2017». Los recursos sindicales de la AGE se rigen hoy por el Acuerdo de la MGNAGE de 18/06/2025, modificado el 22/04/2026.</li>
+</ul></div>
+<h3>4.2 Participación institucional</h3>
+<p>Permite a los sindicatos formar parte de órganos de control y seguimiento de entidades públicas, como el <strong>Consejo General de MUFACE</strong> o el Observatorio del Empleo Público, cuya composición el Acuerdo Marco de 2025 se compromete a actualizar para reflejar la representación sindical de la Mesa General.</p>
+<h3>4.3 Derecho de reunión (art. 46)</h3>
+<div class="box clave"><span class="box-h">Quién puede convocar</span>a) Las organizaciones sindicales, directamente o a través de sus delegados sindicales · b) los Delegados de Personal · c) las Juntas de Personal · d) los comités de empresa · e) los empleados públicos en número <strong>no inferior al 40 %</strong> del colectivo convocado.<br>Las reuniones en el centro se autorizan <strong>fuera de la jornada</strong>, salvo acuerdo; no pueden perjudicar la prestación de los servicios y los convocantes responden de su normal desarrollo. Se comunican con antelación.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> El derecho de huelga</h2>
+<h3>5.1 Régimen jurídico</h3>
+<p>El art. 15.c) TREBEP reconoce la huelga como <strong>derecho individual que se ejerce colectivamente</strong>, con la garantía del mantenimiento de los servicios esenciales. A falta de la ley orgánica que exige el art. 28.2 en relación con el art. 81.1 CE, se rige por el <strong>Real Decreto-ley 17/1977, de 4 de marzo</strong>, sobre relaciones de trabajo, depurado e interpretado por la <strong>STC 11/1981, de 8 de abril</strong>.</p>
+<div class="box fix"><span class="box-h">Nombre exacto</span>Es <strong>Real Decreto-ley</strong> 17/1977, no «Real Decreto Legislativo». Lo mismo para los Reales Decretos-leyes 20/2012 y 14/2025: los tres son normas de urgencia, no textos refundidos.</div>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Excluidos</th><th>Fundamento</th></tr>
+<tr><td>Fuerzas Armadas y Guardia Civil</td><td>Sus leyes orgánicas de derechos y deberes, por la disciplina militar</td></tr>
+<tr><td>Policía Nacional y demás Fuerzas y Cuerpos de Seguridad</td><td>Ley Orgánica 2/1986, art. 6.8 («en ningún caso»), y Ley Orgánica 9/2015 de Régimen de Personal de la Policía Nacional</td></tr>
+<tr><td>Jueces, magistrados y fiscales</td><td>Discutido: ver la caja siguiente</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Precisión al temario · jueces y fiscales</span>El temario los da por excluidos «conforme a la interpretación de la LOPJ». La LOPJ <strong>no regula ni prohíbe expresamente</strong> su huelga, y el art. 127.1 CE solo les prohíbe sindicarse. Jueces y fiscales hicieron huelga del <strong>1 al 3 de julio de 2025</strong>; el Pleno del CGPJ declaró que carece de soporte normativo, no fijó servicios mínimos y no previó sanciones. Para el test: no tienen un derecho de huelga reconocido por la ley; no digas que una ley se lo prohíbe.</div>
+<h3>5.2 Procedimiento (Real Decreto-ley 17/1977)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Elemento</th><th>Regla</th></tr>
+<tr><td>Declaración (art. 3)</td><td>Por los representantes de los trabajadores o por los propios trabajadores afectados</td></tr>
+<tr><td>Comunicación</td><td><strong>Por escrito</strong> (examen GACE 2019) a la empresa o Administración y a la autoridad laboral, con los objetivos, las gestiones realizadas, la fecha de inicio y la composición del comité de huelga</td></tr>
+<tr><td>Preaviso general</td><td><strong>Cinco días naturales</strong></td></tr>
+<tr><td>Preaviso en servicios públicos</td><td><strong>Diez días naturales</strong>, y los representantes deben dar publicidad a la huelga para que la conozcan los usuarios</td></tr>
+<tr><td>Comité de huelga (art. 5)</td><td>Solo trabajadores del centro afectado; <strong>máximo doce</strong> personas</td></tr>
+<tr><td>Servicios de seguridad y mantenimiento (art. 6.7)</td><td>El comité garantiza los necesarios para la seguridad de personas y cosas y el mantenimiento de locales e instalaciones (no son los servicios mínimos)</td></tr>
+<tr><td>Fin (art. 8)</td><td>El pacto que pone fin a la huelga tiene la eficacia de lo acordado en convenio colectivo</td></tr>
+</table></div>
+<h3>5.3 Efectos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Huelga</th><th>Efectos</th></tr>
+<tr><td><strong>Legal</strong></td><td>Se suspende el contrato o la relación: ni trabajo ni salario. No extingue la relación ni puede sancionarse, salvo falta cometida durante ella. <strong>Alta especial</strong> en la Seguridad Social. Prohibida la <strong>sustitución</strong> de los huelguistas por personas ajenas (art. 6.5)</td></tr>
+<tr><td><strong>Ilegal o abusiva</strong></td><td>También se deja de cobrar, pero sin protección: la participación activa puede sancionarse (en el laboral, incluso con despido) y los perjuicios pueden reclamarse</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Efectos retributivos (art. 30.2 TREBEP)</span>Los empleados que ejercen la huelga <strong>no devengan ni perciben</strong> las retribuciones del tiempo en huelga, sin que la deducción tenga <strong>carácter de sanción</strong> ni afecte a sus <strong>prestaciones sociales</strong> (examen GACE 2022).</div>
+<h3>5.4 Huelgas ilegales y abusivas</h3>
+<ul>
+<li><strong>Ilegales (art. 11):</strong> a) por motivos políticos o finalidad ajena al interés profesional; b) de solidaridad, salvo que afecte directamente al interés profesional de quienes la secundan; c) para alterar lo pactado en un convenio durante su vigencia; d) las que contravengan el propio Real Decreto-ley o lo pactado para solucionar conflictos.</li>
+<li><strong>Abusivas (art. 7.2):</strong> rotatorias, las de sectores estratégicos para interrumpir el proceso productivo, la de celo o reglamento y cualquier alteración colectiva distinta de la huelga. Tras la STC 11/1981, en las rotatorias y estratégicas se <strong>presume</strong> el abuso, que admite prueba en contrario.</li>
+<li><strong>Conflicto colectivo (art. 17.2):</strong> mientras dure el procedimiento, no puede hacerse huelga sobre la misma cuestión.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Clasificación doctrinal</th><th>Rasgo</th></tr>
+<tr><td>Legítima y legal</td><td>Finalidad profesional y requisitos formales cumplidos: plena protección</td></tr>
+<tr><td>Legítima pero ilegal</td><td>Finalidad profesional, pero falta un requisito formal (por ejemplo, el preaviso)</td></tr>
+<tr><td>Ilegítima pero legal en la forma</td><td>Requisitos formales cumplidos, finalidad ajena al interés profesional (huelga política)</td></tr>
+<tr><td>Ilegítima e ilegal</td><td>Faltan ambos</td></tr>
+</table></div>
+<h3>5.5 Servicios esenciales y servicios mínimos</h3>
+<div class="box clave"><span class="box-h">Doctrina constitucional (desde la STC 26/1981)</span>Los servicios mínimos los fija la <strong>autoridad gubernativa</strong> con responsabilidad política sobre el servicio, que debe ser <strong>imparcial</strong>: nunca el órgano o la entidad que <strong>gestiona</strong> el servicio afectado, porque es parte del conflicto. La resolución debe ser <strong>motivada</strong>, <strong>proporcionada</strong> y notificarse con antelación. La designación de las personas concretas se hace sin atender a su afiliación. Se impugna en vía contencioso-administrativa por el procedimiento de protección de los derechos fundamentales.</div>
+<div class="box trampa"><span class="box-h">Dos faltas muy graves distintas (art. 95.2 TREBEP)</span><strong>Letra l):</strong> realizar actos encaminados a <strong>coartar</strong> el libre ejercicio del derecho de huelga. <strong>Letra m):</strong> incumplir la obligación de <strong>atender los servicios esenciales</strong> en caso de huelga (examen GACE 2019). La letra k) es la obstaculización de las libertades públicas y los derechos sindicales.</div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario sitúa el incumplimiento de los servicios esenciales en el «art. 95.2.l TREBEP». Es la <strong>letra m)</strong>; la l) es coartar el derecho de huelga.</div>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual atribuía la regla de la autoridad gubernativa a la «STC 123/1990». No se ha podido comprobar esa cita; la doctrina se formula desde la STC 26/1981 y se repite en sentencias posteriores. Cita la doctrina, no un número dudoso.</div>
+<h3>5.6 Arbitraje obligatorio y cierre patronal</h3>
+<ul>
+<li><strong>Arbitraje obligatorio (art. 10.1):</strong> el Gobierno puede imponerlo atendiendo a la duración o consecuencias de la huelga, las posiciones de las partes y el perjuicio grave a la economía nacional. Es constitucional si el árbitro es imparcial.</li>
+<li><strong>Cierre patronal (arts. 12 y 13):</strong> solo lícito si es <strong>defensivo</strong>: notorio peligro de violencia o daños graves, ocupación ilegal del centro o peligro cierto de ella, o inasistencia o irregularidades que impidan gravemente la producción. Se comunica a la autoridad laboral en <strong>doce horas</strong> y dura lo indispensable.</li>
+</ul>
+<div class="box act"><span class="box-h">En tramitación a 01/12/2026 · no vigente</span>
+<ul>
+<li>Sigue sin aprobarse una <strong>ley orgánica de huelga</strong>.</li>
+<li><strong>Proposición de Ley para la protección de la libertad sindical y el derecho de huelga en el ámbito del trabajo</strong> (Grupo Sumar; BOCG de 4/05/2026): no regula el ejercicio de la huelga ni los servicios mínimos; prohíbe las listas de trabajadores por su actividad sindical o de huelga.</li>
+<li><strong>Proposición de Ley Orgánica sobre derechos de sindicación y negociación colectiva de la Policía Nacional</strong> (Grupo Sumar; BOCG de 17/07/2026): mantiene la prohibición de huelga.</li>
+</ul>
+El visual citaba una «Proposición de Ley 122/000276»: no se ha podido comprobar.</div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+<strong>6</strong> principios (art. 33) · <strong>15</strong> miembros por parte en las Mesas · <strong>10 %</strong> para sentarse en la Mesa General · <strong>13</strong> materias negociables y <strong>5</strong> excluidas · renegociación en <strong>1 mes</strong> · Delegados de <strong>6 a 49</strong> (1 o 3) · Juntas desde <strong>50</strong>: 5, 9, 13, 17, 21, máximo <strong>75</strong> · crédito de <strong>15 a 40</strong> horas · mandato de <strong>4 años</strong> · <strong>40 %</strong> para convocar reunión · personalidad sindical a los <strong>20 días hábiles</strong> · <strong>10 %</strong> estatal y <strong>15 % + 1.500</strong> autonómico · delegados sindicales en centros de más de <strong>250</strong> · preaviso de <strong>5 / 10</strong> días naturales · comité de huelga de <strong>12</strong> · cierre patronal: <strong>12 horas</strong> · subida de <strong>2,5 %</strong> (2025) y <strong>1,5 % + 0,5 %</strong> (2026).</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>Concepto de negociación colectiva (2024).</li>
+<li>Principio de cobertura presupuestaria (2019).</li>
+<li>Materias excluidas: personal directivo (2019) y acceso concreto (2022).</li>
+<li>Indemnizaciones por razón del servicio fuera del art. 37 (2022).</li>
+<li>Promoción de elecciones con el 10 % en la unidad (2019).</li>
+<li>Junta de Personal de 101 a 250 (2019).</li>
+<li>Mandato de cuatro años con reelección (2019 y 2022).</li>
+<li>Secciones sindicales en el IV Convenio (2022).</li>
+<li>Huelga: comunicación por escrito (2019), deducción sin carácter de sanción (2022), servicios esenciales como falta muy grave (2019).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Obligatorio es negociar, no acordar.</li>
+<li>El Pacto no se ratifica; el Acuerdo sí.</li>
+<li>Mediación obligatoria a petición de parte; arbitraje siempre voluntario.</li>
+<li>Mesa de cada Administración = art. 34.1; conjunta = art. 36.3.</li>
+<li>Juntas y comités tienen la misma escala.</li>
+<li>Servicios mínimos: la autoridad gubernativa, no el gestor.</li>
+<li>Servicios esenciales: art. 95.2.<strong>m</strong>.</li>
+<li>Real Decreto-ley 17/1977, no «Legislativo».</li>
+<li>CCOO también está en el Acuerdo Marco de 2025.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas: arts. 28, 103.3 y 149.1.18.ª CE; TREBEP «(en adelante)»; LOLS y Real Decreto-ley 17/1977; objeto.</li>
+<li>La calificación previa: qué derecho colectivo está en juego, quién actúa (Administración, sindicato, órgano unitario o empleado), si es funcionario o laboral y en qué ámbito o Mesa.</li>
+<li>Los seis principios del art. 33.</li>
+<li>Las cuatro clases de Mesas con su artículo.</li>
+<li>Las trece materias negociables y las cinco excluidas.</li>
+<li>Pacto frente a Acuerdo, y qué pasa si el Acuerdo no se ratifica.</li>
+<li>La escala de Delegados y Juntas y la del crédito horario.</li>
+<li>Los cinco legitimados para promover elecciones.</li>
+<li>El procedimiento de huelga (escrito, 5 o 10 días, comité de 12) y quién fija los servicios mínimos.</li>
+</ol>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>7.1 Introducción de la materia (plantillas v2, sección 10)</h3>
+<div class="model">
+<p>«En materia de función pública, el artículo 103.3 de la Constitución reserva a la ley el estatuto de los funcionarios públicos y el acceso a la función pública de acuerdo con los principios de mérito y capacidad, y el artículo 149.1.18.ª atribuye al Estado las bases de su régimen estatutario. Resulta de aplicación el Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público (en adelante, TREBEP), y, en lo que no se oponga a él, la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública, y sus reglamentos de desarrollo, que se mantienen en vigor conforme a su disposición final cuarta.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 8</span>«Tratándose de derechos colectivos, el artículo 28 de la Constitución reconoce la libertad sindical y el derecho de huelga, con la garantía de los servicios esenciales de la comunidad. El TREBEP los regula en sus artículos 15 y 31 a 46. Resulta asimismo de aplicación la Ley Orgánica 11/1985, de 2 de agosto, de Libertad Sindical (en adelante, LOLS), y el Real Decreto-ley 17/1977, de 4 de marzo, sobre relaciones de trabajo, en la interpretación de la Sentencia del Tribunal Constitucional 11/1981, de 8 de abril.» Añadido para las plantillas: la sección 10 no tenía este párrafo.</div>
+<h3>7.2 Calificación previa propia del Tema 8</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la situación. Se trata del ejercicio del derecho de [negociación colectiva / representación / reunión / huelga] por [la organización sindical X / la Junta de Personal / los empleados] en el ámbito de [la Mesa General / la Mesa Delegada / la unidad electoral] de [departamento], que afecta a personal [funcionario / laboral / de ambos], por lo que la norma aplicable es [el TREBEP / la legislación laboral y el artículo 32 del TREBEP].»</p>
+</div>
+<h3>7.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:26%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Un sindicato con el 8 % de los representantes del ámbito pide sentarse en la Mesa General</td><td>Art. 33.1 TREBEP</td><td>No está legitimado, salvo que sea más representativo estatal o autonómico: le faltan dos puntos para el 10 %</td></tr>
+<tr><td>La Administración aprueba una nueva RPT que cambia los horarios sin negociar</td><td>Art. 37.2.a) y 37.1.m)</td><td>La RPT es potestad de organización, pero los horarios debían negociarse; procede negociar esas condiciones</td></tr>
+<tr><td>El Gobierno aprueba las bases concretas de una oposición sin pasarlas por la Mesa</td><td>Art. 37.2.e)</td><td>Es válido: la regulación concreta del acceso está excluida de la negociación obligatoria</td></tr>
+<tr><td>Un Subsecretario firma con los sindicatos un texto sobre horarios de su ministerio</td><td>Art. 38.2</td><td>Es un Pacto: se aplica directamente, sin ratificación</td></tr>
+<tr><td>El Consejo de Ministros no ratifica un Acuerdo de la Mesa General</td><td>Art. 38.3 y 38.7</td><td>Si lo pide la mayoría de una parte, se renegocia en un mes; si fracasa, el Gobierno fija las condiciones</td></tr>
+<tr><td>Por una crisis presupuestaria, el Gobierno suspende la subida pactada</td><td>Art. 38.10</td><td>Es posible por causa grave de interés público y alteración sustancial de las circunstancias económicas, en lo estrictamente necesario e informando a los sindicatos</td></tr>
+<tr><td>Una unidad electoral tiene 260 funcionarios</td><td>Arts. 39 y 41.1.d)</td><td>Junta de Personal de 13 miembros, con 30 horas mensuales de crédito cada uno</td></tr>
+<tr><td>Una oficina tiene 35 funcionarios</td><td>Art. 39.2</td><td>Tres Delegados de Personal, que actúan mancomunadamente</td></tr>
+<tr><td>Se abre expediente disciplinario a un miembro de la Junta cuyo mandato terminó hace seis meses</td><td>Art. 41.1.c)</td><td>Tiene derecho a audiencia: la garantía dura el año siguiente al mandato</td></tr>
+<tr><td>El 30 % de los empleados de un servicio convoca una reunión</td><td>Art. 46</td><td>No está legitimado: hace falta el 40 % del colectivo, o que convoque un sindicato o un órgano de representación</td></tr>
+<tr><td>Huelga en un servicio público comunicada con ocho días naturales</td><td>Art. 4 Real Decreto-ley 17/1977</td><td>Incumple el preaviso de diez días: es ilegal (art. 11.d)</td></tr>
+<tr><td>El director del centro afectado fija los servicios mínimos</td><td>Doctrina constitucional (STC 26/1981)</td><td>No es conforme a Derecho: corresponde a la autoridad gubernativa imparcial. Recurso por el procedimiento de protección de derechos fundamentales</td></tr>
+<tr><td>Un funcionario designado en servicios mínimos no acude</td><td>Art. 95.2.m) TREBEP</td><td>Falta muy grave</td></tr>
+<tr><td>Se descuenta la nómina a los huelguistas y se anota como sanción</td><td>Art. 30.2 TREBEP</td><td>El descuento procede, pero no es sanción ni puede anotarse como tal ni afectar a sus prestaciones sociales</td></tr>
+</table></div>
+<h3>7.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+Las organizaciones sindicales con representación en la Delegación del Gobierno en una comunidad autónoma convocan una huelga de los empleados públicos de la Oficina de Extranjería para el <strong>15 de diciembre de 2026</strong>, en protesta por la falta de personal. La comunicación se presenta el <strong>7 de diciembre de 2026</strong>. Ese mismo día, el <strong>jefe de la Oficina de Extranjería</strong> dicta una resolución que fija como servicios mínimos el 100 % de la plantilla en todos los turnos. Luis, funcionario del Cuerpo General Administrativo, secunda la huelga el día 15; en la nómina de enero se le descuenta ese día y la unidad de personal lo anota en su expediente como «sanción por inasistencia».
+<br><br><strong>Cuestiones:</strong> a) ¿Se ha convocado correctamente la huelga? b) ¿Son válidos los servicios mínimos? c) ¿Es correcto el tratamiento dado a Luis?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 7.1.] Con carácter previo, procede calificar la situación. Se trata del ejercicio del derecho de huelga, reconocido en el artículo 28.2 de la Constitución y en el artículo 15.c) del TREBEP, por empleados públicos de una unidad de la Administración General del Estado que presta un servicio público. La cuestión a) solicita determinar si la huelga se ha convocado correctamente. El artículo 4 del Real Decreto-ley 17/1977 exige comunicarla por escrito con un preaviso mínimo de cinco días naturales, que son diez cuando afecta a servicios públicos, y obliga a darle publicidad entre los usuarios. Del 7 al 15 de diciembre de 2026 median ocho días naturales, dos menos de los diez exigidos. El enunciado no precisa si la comunicación se hizo por escrito y si se dirigió también a la autoridad laboral, por lo que suponemos que sí se hizo por escrito ante ambas; aun así, el plazo no se cumple. No obstante lo anterior, cabría sostener que basta el preaviso general de cinco días, si bien la solución más adecuada es aplicar el de diez, porque la Oficina de Extranjería presta un servicio público. Por tanto, se concluye que la huelga no se ha convocado correctamente y es ilegal conforme al artículo 11.d) del Real Decreto-ley 17/1977, aunque su finalidad profesional sea legítima.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea la validez de los servicios mínimos. Conforme al artículo 10 del Real Decreto-ley 17/1977, interpretado por el Tribunal Constitucional desde la Sentencia 26/1981, su fijación corresponde a la autoridad gubernativa con responsabilidad política sobre el servicio, que debe ser imparcial, mediante resolución motivada y proporcionada. El jefe de la Oficina gestiona el servicio afectado y es parte del conflicto, y fijar el 100 % de la plantilla vacía de contenido el derecho de huelga. Por tanto, se concluye que la resolución no es conforme a Derecho, por falta de competencia y por desproporción, y que los sindicatos pueden impugnarla ante la jurisdicción contencioso-admin<p><strong>Cuestión c).</strong> La cuestión c) solicita determinar si es correcto el tratamiento dado a Luis. El artículo 30.2 del TREBEP dispone que quienes ejercen el derecho de huelga no devengan ni perciben las retribuciones del tiempo en que hayan permanecido en esa situación, sin que la deducción tenga carácter de sanción ni afecte a sus prestaciones sociales. El descuento del día 15 es, por tanto, procedente. Que la huelga sea ilegal por el defecto de preaviso no convierte a Luis en infractor: no consta que participara activamente en su organización ni que estuviera designado en servicios mínimos válidos, por lo que suponemos que se limitó a secundarla. Por tanto, se concluye que el descuento es correcto, pero la anotación como sanción no lo es y debe suprimirse de su expediente, porque la deducción por huelga carece de naturaleza sancionadora.</p>bajado se le descuenta conforme al artículo 30.2 del TREBEP, sin carácter de sanción.</p>
+</div>
+<h3>7.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> el derecho, los sujetos y el tipo de servicio → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: del 7 al 15 de diciembre = 8 días; faltan 2 para los 10 → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposiciones declaradas</strong> sobre la forma escrita y sobre la participación de Luis → admitidas.<br>
+<strong>Alternativa evaluada</strong> (preaviso de cinco días) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> Constitución, TREBEP, Real Decreto-ley 17/1977 y doctrina constitucional → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong> en las tres cuestiones, con la vía de impugnación y la corrección del expediente.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Marco y conceptos</td><td>Arts. 28, 37, 103.3 y 127 CE; LOLS; art. 31 y legitimación del 31.6</td><td>Dos límites: art. 134.2 y reserva de ley</td><td>Fusionado (1)</td></tr>
+<tr><td>Negociación</td><td>Principios, cuatro Mesas, legitimación, materias completas, Pactos y Acuerdos, Acuerdo Marco 2025, art. 32</td><td>Principios, Mesas, inicio en un mes, renegociación, mediación y arbitraje</td><td>Fusionado y corregido + Acuerdo MGNAGE 2026 (2)</td></tr>
+<tr><td>Representación</td><td>Escalas, funciones, garantías, mandato, promoción de elecciones, RD 1846/1994</td><td>Crédito horario, sistemas de elección, ET, LOLS</td><td>Fusionado + arts. 39.6, 40.2 y 42 (3)</td></tr>
+<tr><td>Libertad sindical y reunión</td><td>Participación institucional (MUFACE) y reunión</td><td>Representatividad, secciones, delegados sindicales, personalidad jurídica</td><td>Fusionado y corregido (4)</td></tr>
+<tr><td>Huelga</td><td>Régimen, exclusiones, procedimiento, efectos, ilegales, servicios mínimos, art. 30.2</td><td>Clasificación doctrinal, abusivas, cierre patronal, arbitraje obligatorio, tramitación</td><td>Fusionado + caja de jueces (5)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 7 (criterio de la Comisión)</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 01/12/2026)</span>
+<strong>Temario 2026:</strong> servicios esenciales = art. 95.2.<strong>m</strong>, no l · CCOO se adhirió al Acuerdo Marco el 5/12/2025 · jueces y fiscales: la LOPJ no les prohíbe expresamente la huelga.<br>
+<strong>Material visual:</strong> la Mesa de cada Administración es la del art. 34.1, no la del 36.3 · Juntas y comités tienen la misma escala · personalidad sindical a los 20 días hábiles · sin umbral del 5 % para el delegado sindical · escala AGE 2017 sustituida por el Acuerdo de 18/06/2025 · «RDL 1/2015», «STC 123/1990» y «Proposición 122/000276», no comprobados.<br>
+<strong>Añadido de vigencia:</strong> Resolución de 22/01/2026 (Acuerdo Marco) · Real Decreto-ley 14/2025 y su convalidación · Acuerdo de la MGNAGE de 22/04/2026 · huelga de jueces de julio de 2025 · proposiciones de ley de 2026 en tramitación.</div>
+
+<footer>
+GACE 2027 · Bloque V · Tema 8 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 01/12/2026.<br>
+Normas: CE (arts. 28, 37, 103.3, 127 y 134.2) · Real Decreto Legislativo 5/2015 (arts. 15, 30, 31 a 46 y 95.2) · LO 11/1985 · Real Decreto-ley 17/1977 y STC 11/1981 · RD 1846/1994 · Real Decreto Legislativo 2/2015 (arts. 62 a 66) · Real Decreto-ley 20/2012 · Real Decreto-ley 14/2025 · Resolución SEFP de 22/01/2026 · Resolución SEFP de 19/05/2026.
+</footer>
+</div>
+</body>
+</html>
