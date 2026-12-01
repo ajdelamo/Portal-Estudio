@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque V · Tema 7 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque V · Tema 7 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Definición de personal laboral (art. 11.1 TREBEP)", "b": "Presta servicios retribuidos por las Administraciones en virtud de contrato de trabajo formalizado por escrito, en cualquier modalidad laboral."}, {"u": 1, "f": "Clases de personal laboral (art. 11.1)", "b": "Según la duración del contrato: fijo, por tiempo indefinido o temporal (examen 2019)."}, {"u": 1, "f": "Personal laboral fijo", "b": "Ha superado un proceso selectivo de igualdad, mérito y capacidad; contrato indefinido con fijeza; único que participa en el concurso abierto y permanente."}, {"u": 1, "f": "Indefinido no fijo (figura clásica)", "b": "Creación jurisprudencial para la temporalidad irregular; no adquiere fijeza; se extingue al cubrirse o amortizarse la plaza, con indemnización. Plazas incluidas en la estabilización de la Ley 20/2021."}, {"u": 1, "f": "Abuso de temporalidad: doctrina 2026", "b": "STJUE Obadal (14/04/2026). TS Pleno Social: 11/05/2026, fijeza si superó antes un proceso para plaza fija, abuso a partir de 3 años; 30/06/2026, sin proceso superado, ni fijeza ni indefinido no fijo: abuso declarado, indemnización compensatoria, Inspección de Trabajo."}, {"u": 1, "f": "Temporal tras el Real Decreto-ley 32/2021", "b": "Contrato por circunstancias de la producción y de sustitución, además de los formativos. Selección con igualdad, mérito, capacidad y celeridad (art. 11.3 TREBEP)."}, {"u": 1, "f": "Reserva funcionarial (art. 9.2 TREBEP)", "b": "Las funciones con participación directa o indirecta en potestades públicas o salvaguardia de intereses generales corresponden exclusivamente a funcionarios."}, {"u": 1, "f": "Puestos laboralizables en la AGE (art. 15.1.c Ley 30/1984)", "b": "No permanentes o periódicos; oficios, vigilancia, custodia, porteo; instrumentales (mantenimiento, artes gráficas, encuestas, protección civil, comunicación social); artísticos, servicios sociales, menores; técnicos especializados sin cuerpo idóneo; auxiliares en el extranjero."}, {"u": 2, "f": "Régimen del laboral (art. 7 TREBEP)", "b": "Legislación laboral + normas convencionales + preceptos del TREBEP que así lo dispongan. Desde el RDL 9/2025, los permisos de nacimiento, adopción, lactancia y parental van por el TREBEP."}, {"u": 2, "f": "Regla de la doble capa", "b": "Contrato, jornada, extinción → Estatuto de los Trabajadores y Convenio. Acceso, código de conducta, incompatibilidades, disciplina → TREBEP."}, {"u": 2, "f": "Selección del laboral fijo (art. 61.7)", "b": "Oposición, concurso-oposición o concurso de valoración de méritos."}, {"u": 2, "f": "Retribuciones, provisión y situaciones", "b": "Retribuciones: legislación laboral, convenio y contrato, con el límite del art. 21 (art. 27). Provisión: convenios y, en su defecto, sistema funcionarial (art. 83). Situaciones: ET y convenios (art. 92)."}, {"u": 2, "f": "Despido improcedente del laboral fijo (art. 96.2)", "b": "Si el despido por falta muy grave se declara improcedente, procede la readmisión, no la indemnización (también art. 111 del Convenio)."}, {"u": 2, "f": "Incompatibilidades del laboral", "b": "Ley 53/1984: se aplica a todo el personal, también al laboral."}, {"u": 2, "f": "Jurisdicción en materia de personal laboral", "b": "Orden social, salvo en selección y provisión, donde se admite el contencioso-administrativo."}, {"u": 3, "f": "IV Convenio Único: fechas", "b": "Firma 4/3/2019 (AGE + CCOO, UGT, CSIF, CIG) · Resolución DG Trabajo 13/5/2019 · BOE 17/5/2019 · vigor 18/5/2019 · efectos económicos 1/1/2019. Sustituyó al III de 2009."}, {"u": 3, "f": "Vigencia del IV Convenio (art. 3)", "b": "Hasta 31/12/2021; prórroga anual salvo denuncia en los dos meses anteriores; denunciado, mantiene todo su contenido hasta un acuerdo expreso. Denunciado por UGT y CCOO el 4/11/2024. V Convenio sin acuerdo a 12/2026."}, {"u": 3, "f": "Comisión Negociadora (art. 13)", "b": "30 miembros con voz y voto: 15 de la Administración y 15 del personal laboral, designados por los sindicatos según su representatividad (examen 2024)."}, {"u": 3, "f": "Comisión Paritaria", "b": "15 + 15. Máximo órgano de interpretación, vigilancia y aplicación. Acuerdos: más del 50 % de cada representación; los económicos, aprobación de la CECIR. Resuelve en 3 meses. Subcomisiones departamentales."}, {"u": 3, "f": "¿CIVEA o Comisión Paritaria?", "b": "La CIVEA era el órgano del III Convenio. En el IV es la Comisión Paritaria (corrección al temario)."}, {"u": 4, "f": "Incluidos en el IV Convenio (art. 1)", "b": "AGE y organismos autónomos; Justicia no transferida; Seguridad Social; Consejo de Seguridad Nuclear; AEPD; Museo Reina Sofía; Trabajo Penitenciario y Formación para el Empleo. Ámbito: todo el Estado."}, {"u": 4, "f": "Excluidos del IV Convenio (art. 2): ocho supuestos", "b": "Exterior · otros convenios AGE · alta dirección · contratos administrativos o del sector público · minuta o presupuesto · contrataciones fuera de convenio · entidades no citadas · profesorado de religión."}, {"u": 5, "f": "Los tres elementos de la clasificación (arts. 7-10)", "b": "Grupo profesional + familia profesional + especialidad (examen 2022)."}, {"u": 5, "f": "Grupo profesional (art. 8)", "b": "Agrupa las aptitudes profesionales, las titulaciones y el contenido general de la prestación. Determina la titulación y el salario base (examen 2022)."}, {"u": 5, "f": "Familia profesional y especialidad (arts. 9 y 10)", "b": "Familia: cualificaciones de un sector con afinidad de competencia (Sistema Nacional de Cualificaciones). Especialidad: contenido concreto y funciones del puesto; todo puesto tiene una."}, {"u": 5, "f": "Grupos M (educación superior)", "b": "M3: nivel 3 MECES (Máster). M2: nivel 2 (Grado). M1: nivel 1 (Técnico Superior)."}, {"u": 5, "f": "Grupos E", "b": "E2: Bachiller o Técnico (examen 2019). E1: Graduado en ESO o Título Profesional Básico. E0: sin titulación."}, {"u": 6, "f": "Sistemas selectivos en el Convenio (art. 29)", "b": "Oposición (siempre con prueba práctica) · concurso (méritos y antigüedad) · concurso-oposición (hay que superar la oposición para pasar al concurso)."}, {"u": 6, "f": "Contratación temporal en el Convenio", "b": "Bolsas (máximo 3 años salvo prórroga) o convocatorias específicas; procedimientos ágiles sin fase de oposición obligatoria (examen 2019). Estacionales: SEPE preselecciona 5 por puesto."}, {"u": 6, "f": "Período de prueba (art. 32)", "b": "M3 y M2: 3 meses · M1, E2, E1: 1 mes · E0: 15 días laborables. Nulo si ya hizo las mismas funciones en el Convenio."}, {"u": 6, "f": "Orden de cobertura de vacantes (art. 27.2)", "b": "1.º concurso abierto y permanente · 2.º promoción profesional · 3.º ingreso libre."}, {"u": 6, "f": "Concurso abierto y permanente (arts. 35-37)", "b": "Ordinario para el laboral fijo; 4 resoluciones al año; permanencia de 2 años en el último puesto definitivo, salvo puestos de la misma Secretaría de Estado o, en su defecto, del mismo departamento u organismo."}, {"u": 6, "f": "Baremo del concurso (art. 36.2)", "b": "Antigüedad y méritos; +20 % por coincidencia de grupo, familia o especialidad; +20 % por traslado obligatorio; 1 punto por lengua cooficial."}, {"u": 6, "f": "Movilidad funcional", "b": "A grupo superior: máximo 8 meses en 2 años (art. 48.4). A grupo inferior: necesidades perentorias, máximo 1 mes al año (art. 48.3)."}, {"u": 6, "f": "Desplazamiento temporal (art. 51.2)", "b": "Aviso con 15 días; en ningún caso más de 12 meses (el «en 3 años» del visual no está en el Convenio)."}, {"u": 7, "f": "Jornada: dos cifras", "b": "Art. 64 Convenio: 37,5 h/semana (1.642 h/año), hasta 40 h con complemento. Resolución SEFP 14/04/2026: 35 h (1.533 h/año) desde el 16/04/2026; especial dedicación 37,5 h; en el laboral, a través del Convenio."}, {"u": 7, "f": "Horas extraordinarias (art. 72)", "b": "Compensación preferente en descanso: 2 h por hora (2,5 h nocturnas o festivas), en 4 meses. Máximo 60 al año."}, {"u": 7, "f": "Pagas extraordinarias (art. 58)", "b": "Dos: primer día hábil de junio y de diciembre; salario base y antigüedad; proporcionales si no se trabajaron los 6 meses previos."}, {"u": 7, "f": "Excedencia por interés particular (art. 95.1)", "b": "Un año de antigüedad; mínimo 4 meses, máximo indefinido; nueva tras 3 años; sin reserva ni cómputo; no con expediente disciplinario."}, {"u": 7, "f": "Excedencia por cuidado de hijos (art. 95.2)", "b": "Hasta 3 años por hijo (5 con discapacidad); mismo puesto los 2 primeros años; después mismo grupo y localidad; computa antigüedad."}, {"u": 7, "f": "Excedencias por agrupación familiar y violencia", "b": "Agrupación: mínimo 2 años, sin reserva. Violencia de género o terrorista: 2 meses con retribución íntegra; reserva 6 meses prorrogable hasta 18; computa."}, {"u": 7, "f": "Reingreso (art. 96)", "b": "Con reserva: al puesto reservado. Sin reserva: por el concurso abierto y permanente."}, {"u": 7, "f": "Disciplina en el Convenio", "b": "Faltas leves, graves, muy graves. Prescripción: 3 años, 2 años, 6 meses. Procedimiento máximo 6 meses. Readmisión del fijo si el despido por falta muy grave es improcedente (art. 111)."}, {"u": 8, "f": "Introducción del Tema 7: las piezas", "b": "CE 103.3, 149.1.18.ª y 149.1.7.ª · TREBEP (en adelante) y Ley 30/1984 en lo no opuesto · Estatuto de los Trabajadores (RDLeg 2/2015) · IV Convenio Único, en vigor tras su denuncia (art. 3) · objeto."}, {"u": 8, "f": "Calificación previa del Tema 7", "b": "«Con carácter previo, procede calificar la relación de servicio»: fijo, temporal o indefinido; ámbito del Convenio (art. 1); grupo, familia y especialidad; destino definitivo desde qué fecha y en qué Secretaría de Estado."}, {"u": 8, "f": "Laboral con 18 meses en su destino que pide otro ministerio", "b": "No puede concursar: faltan 6 meses para los 2 años (art. 36). Podrá hacerlo cuando los cumpla o, antes, para su misma Secretaría de Estado."}, {"u": 8, "f": "¿Puesto con potestades públicas para un laboral?", "b": "No: art. 9.2 TREBEP. Ejemplos: instrucción de sancionadores o de reintegros, inspección, recaudación ejecutiva."}];
+const UNAMES={"1": "Concepto y clases", "2": "Régimen jurídico", "3": "Convenio y órganos", "4": "Ámbito", "5": "Clasificación", "6": "Ingreso y provisión", "7": "Jornada y excedencias", "8": "Supuesto"};
+const SK="gace27_bv_t07_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
