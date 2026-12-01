@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BV T10 — Empleo público de las personas con discapacidad</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque V · Administración de Recursos Humanos · Tema 10</small>
+    <h1>Acceso al empleo público y provisión de puestos de trabajo de las personas con discapacidad</h1>
+    <p>Versión fusionada: el Tema 10 del Bloque V del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico. Título según el programa de la convocatoria 2027 (BOE de 26/11/2026).</p>
+    <span class="verif">Vigencia revisada a 01/12/2026 · CE arts. 9.2, 10, 14, 23.2 y 49 (reforma de 2024) · Convención de la ONU de 2006 · Real Decreto Legislativo 1/2013 y Ley 4/2026 · TREBEP art. 59 · Real Decreto-ley 6/2023, arts. 108, 113 y 115 · RD 2271/2004 · Orden PJC/804/2025 · RD 387/2026 (OEP 2026) · proyecto de real decreto en tramitación</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Marco constitucional e internacional</a></li>
+    <li><a href="#s2">Normativa, concepto y principios</a></li>
+    <li><a href="#s3">La reserva de plazas</a></li>
+    <li><a href="#s4">Convocatorias, admisión y adaptaciones en las pruebas</a></li>
+    <li><a href="#s5">Destino, adaptación del puesto y otras medidas</a></li>
+    <li><a href="#s6">Lo que preguntan y trampas</a></li>
+    <li><a href="#s7">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s8">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. El tema sigue el recorrido de una persona: <strong>quién es</strong> persona con discapacidad, <strong>cuántas plazas</strong> se reservan, <strong>cómo se examina</strong>, <strong>cómo elige destino</strong> y <strong>cómo se adapta su puesto</strong>.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: 33 %; 7 % en el TREBEP y 10 % en la AGE; 2 % para discapacidad intelectual; objetivo del 2 % de efectivos; 3 % y 10 % en la acumulación; 2.689 y 538 plazas en 2026; arts. 108, 113 y 115 del Real Decreto-ley 6/2023; arts. 8, 9 y 10 del RD 2271/2004.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s7">apartado 7</a> tapando la columna derecha. El supuesto suele dar un aspirante del cupo que saca buena nota pero no obtiene plaza, una petición de tiempo adicional o una elección de destino.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o norma en tramitación ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Marco constitucional e internacional</h2>
+<div class="box act"><span class="box-h">El nuevo art. 49 CE (reforma de 15 de febrero de 2024, BOE del 17)</span>Tercera reforma de la Constitución de 1978. Sustituye la vieja referencia a los «disminuidos físicos, sensoriales y psíquicos» por un enfoque de derechos:
+<ul>
+<li>Las personas con discapacidad ejercen los derechos del título I en condiciones de <strong>libertad e igualdad reales y efectivas</strong>.</li>
+<li>Los poderes públicos impulsarán las políticas que garanticen su <strong>plena autonomía personal e inclusión social</strong>, en <strong>entornos universalmente accesibles</strong>, fomentando la participación de sus organizaciones (examen GACE 2024).</li>
+<li>Se atenderán particularmente las necesidades específicas de las <strong>mujeres y los menores</strong> con discapacidad.</li>
+</ul></div>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Fundamento</th><th>Contenido</th></tr>
+<tr><td>Art. 9.2 CE</td><td>Promover las condiciones para que la igualdad sea real y efectiva</td></tr>
+<tr><td>Art. 10 CE</td><td>Dignidad de la persona; interpretación de los derechos conforme a los tratados (art. 10.2)</td></tr>
+<tr><td>Art. 14 CE</td><td>Prohibición de discriminación</td></tr>
+<tr><td>Art. 23.2 CE</td><td>Acceso en condiciones de igualdad a las funciones públicas</td></tr>
+<tr><td><strong>Convención de la ONU sobre los derechos de las personas con discapacidad</strong> (13/12/2006)</td><td>Ratificada por España (en vigor en 2008). Obliga a emplear a personas con discapacidad en el sector público y a realizar <strong>ajustes razonables</strong>. Es un tratado internacional (art. 96.1 CE) con función interpretativa reforzada (art. 10.2 CE); <strong>no tiene rango de ley orgánica</strong></td></tr>
+</table></div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Normativa, concepto y principios</h2>
+<h3>2.1 Normas del tema</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:36%">Norma</th><th>Contenido</th></tr>
+<tr><td><strong>Real Decreto Legislativo 1/2013</strong>, texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (TRLGDPD)</td><td>Concepto de persona con discapacidad; igualdad de oportunidades, no discriminación y accesibilidad universal; medidas de empleo (incluida la cuota del 2 % en empresas de 50 o más trabajadores, art. 42)</td></tr>
+<tr><td><strong>TREBEP, art. 59</strong></td><td>Reserva <strong>básica</strong> en las ofertas de empleo público para todas las Administraciones, y adaptaciones</td></tr>
+<tr><td><strong>Real Decreto-ley 6/2023</strong>, de 19 de diciembre</td><td>Régimen de la AGE: <strong>art. 108.4</strong>, reserva del 10 %; <strong>art. 113</strong>, acceso de las personas con discapacidad y adaptaciones; <strong>art. 115.2</strong>, participación en los órganos de selección</td></tr>
+<tr><td><strong>RD 2271/2004</strong>, de 3 de diciembre</td><td>Desarrollo reglamentario en la AGE: convocatorias, admisión, adaptaciones, elección de plaza, adaptación del puesto, formación e indicadores</td></tr>
+<tr><td><strong>Orden PJC/804/2025</strong>, de 23 de julio (BOE de 25/07/2025)</td><td>Criterios generales de adaptación de <strong>tiempos y medios</strong> y otros ajustes razonables en los procesos selectivos</td></tr>
+<tr><td><strong>Ley 4/2026</strong>, de 1 de octubre (BOE de 3/10/2026)</td><td>Modifica el TRLGDPD y la Ley 39/2006 de dependencia para adaptarlas al nuevo art. 49 CE. En vigor desde el <strong>23/10/2026</strong></td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Dos artículos distintos del Real Decreto-ley 6/2023</span>El cupo del 10 % está en el <strong>art. 108</strong>; las adaptaciones y ajustes razonables, en el <strong>art. 113</strong>. Y es <strong>Real Decreto-ley</strong> 6/2023, no «Legislativo».</div>
+<h3>2.2 Concepto de persona con discapacidad (art. 4 TRLGDPD)</h3>
+<div class="box clave"><span class="box-h">Definición y umbral</span>Personas con deficiencias <strong>físicas, mentales, intelectuales o sensoriales</strong>, previsiblemente permanentes, que, al interactuar con diversas barreras, puedan impedir su participación plena y efectiva en igualdad de condiciones. A todos los efectos lo son quienes tienen reconocido un grado igual o superior al <strong>33 %</strong>.</div>
+<ul>
+<li><strong>Equiparados al 33 %:</strong> pensionistas de la Seguridad Social con incapacidad permanente <strong>total, absoluta o gran invalidez</strong>, y pensionistas de <strong>Clases Pasivas</strong> con pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.</li>
+<li>Terminología vigente: «persona con discapacidad», no «minusválido» ni «disminuido».</li>
+<li><strong>Cautela:</strong> la Sala de lo Social del Tribunal Supremo (2018) consideró que el texto refundido se excedió al extender esa equiparación «a todos los efectos». Para el test, recita la regla del art. 4; en el supuesto, apóyate en el grado reconocido.</li>
+</ul>
+<div class="box act"><span class="box-h">Ley 4/2026 · equivalencia con la dependencia (desde el 23/10/2026)</span>Dependencia reconocida en <strong>grado I = 33 %</strong>; en <strong>grados II o III = 65 %</strong>. Produce efectos solo donde la ley o las normas específicas lo prevean, <strong>nunca en el ámbito tributario</strong>, y la persona puede pedir que se valore su grado real.</div>
+<div class="box fix"><span class="box-h">Precisión al temario</span>El temario presenta la equivalencia de la Ley 4/2026 como general. No lo es: solo opera donde una norma lo prevea y queda fuera del ámbito tributario.</div>
+<h3>2.3 Principios</h3>
+<p>Igualdad de oportunidades · no discriminación (directa e indirecta) · accesibilidad universal · compensación de desventajas (acción positiva).</p>
+<div class="box clave"><span class="box-h">Clave de examen</span>La acción positiva <strong>no rebaja el nivel de exigencia</strong> de las pruebas: garantiza que el mérito y la capacidad se midan en igualdad de condiciones.</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> La reserva de plazas</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Ámbito</th><th style="width:12%">Cupo</th><th style="width:22%">Norma</th><th>Regla</th></tr>
+<tr><td>Ofertas de empleo público, <strong>todas las Administraciones</strong></td><td><strong>≥ 7 %</strong></td><td>Art. 59 TREBEP (básico)</td><td>Al menos el <strong>2 % de las plazas ofertadas</strong> para discapacidad <strong>intelectual</strong>; el resto, para cualquier otra. Objetivo: llegar progresivamente al <strong>2 % de los efectivos</strong> de cada Administración</td></tr>
+<tr><td>Ofertas de la <strong>AGE</strong></td><td><strong>≥ 10 %</strong></td><td>Art. 108.4 Real Decreto-ley 6/2023</td><td>Al menos el 2 % para discapacidad intelectual. Mejora el mínimo básico, así que en la AGE rige el 10 %</td></tr>
+<tr><td>Promoción interna en la AGE</td><td>≥ 5 % (texto del RD)</td><td>Art. 5 RD 2271/2004</td><td>Las desiertas se acumulan al turno ordinario de promoción interna</td></tr>
+<tr><td>Personal temporal en la AGE</td><td>≥ 5 % (texto del RD)</td><td>Art. 6 RD 2271/2004</td><td>Solo en convocatorias con fase de oposición y <strong>20 o más plazas</strong> en un mismo ámbito; las vacantes pasan al turno libre</td></tr>
+<tr><td>Empresas de 50 o más trabajadores</td><td>2 % de la plantilla</td><td>Art. 42 TRLGDPD</td><td>Fuera del empleo público; con medidas alternativas excepcionales</td></tr>
+</table></div>
+<ul>
+<li>Requisitos del aspirante: superar el proceso selectivo, <strong>acreditar la discapacidad</strong> (33 % o más) y la <strong>compatibilidad</strong> con las tareas, valorada teniendo en cuenta las adaptaciones posibles.</li>
+<li>La reserva se aplica al acceso libre y a la promoción interna, y al personal funcionario y laboral.</li>
+</ul>
+<div class="box act"><span class="box-h">Oferta de empleo público de 2026 (RD 387/2026, de 6 de mayo)</span>27.232 plazas, de las que <strong>2.689</strong> (10 %) se reservan a personas con discapacidad y <strong>538</strong> a discapacidad intelectual. En 2012 se convocaron 33 para este último colectivo.</div>
+<h3>3.1 Plazas no cubiertas (art. 3 RD 2271/2004)</h3>
+<p>Si las plazas cubiertas por el cupo no llegan al <strong>3 %</strong> de las convocadas, las no cubiertas se acumulan al cupo de la oferta siguiente, con un <strong>límite máximo del 10 %</strong>. No se acumulan las de las convocatorias independientes para discapacidad intelectual.</p>
+<div class="box fix"><span class="box-h">Precisión a los dos documentos</span>El RD 2271/2004 conserva su redacción original, con un cupo general del <strong>5 %</strong>; esa cifra está superada por el 7 % del TREBEP y el 10 % del Real Decreto-ley 6/2023, que tienen rango superior. La regla del 3 % / 10 % sigue en el texto del reglamento, pero se pensó para un cupo del 5 %; el proyecto de nuevo real decreto la revisará.</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Convocatorias, admisión y adaptaciones en las pruebas</h2>
+<h3>4.1 Modalidades (arts. 3 y 4 RD 2271/2004; art. 113 Real Decreto-ley 6/2023)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Modalidad</th><th>Régimen</th></tr>
+<tr><td><strong>Convocatoria ordinaria con turno de reserva</strong></td><td>Turno diferenciado durante el proceso y <strong>relación única</strong> final de aprobados por puntuación. El Ministerio distribuye el cupo dando más plazas a los cuerpos cuyas funciones son más compatibles</td></tr>
+<tr><td><strong>Convocatoria independiente</strong></td><td>Todas las plazas reservadas; pruebas de <strong>contenido y exigencia equivalentes</strong>; las plazas <strong>computan dentro del cupo</strong>, no son adicionales</td></tr>
+<tr><td><strong>Discapacidad intelectual</strong></td><td>Con un grado del 33 % o más, <strong>pruebas selectivas específicas</strong> adaptadas a sus características</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Trasvase al turno general (art. 3 RD 2271/2004)</span>Si un aspirante del turno de reserva supera los ejercicios sin obtener plaza en su turno y su puntuación es <strong>superior</strong> a la de otros aspirantes del turno general, se le incluye por su orden de puntuación en el sistema de acceso general.</div>
+<p><strong>Admisión (art. 7):</strong> los aspirantes con discapacidad se admiten en igualdad de condiciones; quien opta al cupo lo indica en la solicitud, declarando y acreditando el grado.</p>
+<h3>4.2 Adaptaciones y ajustes razonables (art. 8 RD 2271/2004 y art. 113 Real Decreto-ley 6/2023)</h3>
+<ul>
+<li>Se establecen en las pruebas, <strong>incluidos los cursos de formación y los periodos de prácticas</strong>, para quienes lo soliciten.</li>
+<li><strong>Tiempos:</strong> tiempo adicional según los criterios de la Orden PJC/804/2025.</li>
+<li><strong>Medios:</strong> medios materiales y humanos, asistencias, apoyos, ayudas técnicas, tecnologías asistidas, accesibilidad de la información y del recinto, personal de apoyo, perro de asistencia y uso sin restricciones de <strong>prótesis</strong>, incluidas las auditivas.</li>
+<li><strong>No son automáticas:</strong> se piden en la solicitud y solo proceden si la discapacidad guarda <strong>relación directa</strong> con la prueba; el órgano puede pedir certificado o informe. No alteran el contenido ni el nivel de exigencia.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">Orden PJC/804/2025 · ejemplos (test de 60 minutos)</th><th>Tiempo adicional</th></tr>
+<tr><td>Ceguera total (66 % o más)</td><td>60 minutos</td></tr>
+<tr><td>Deficiencia visual</td><td>15 a 60 minutos según el grado</td></tr>
+<tr><td>Discapacidad intelectual</td><td>60 minutos (30-59 %) o 90 minutos (60 % o más)</td></tr>
+<tr><td>Hipoacusia</td><td>15 minutos (25-37 %) o 30 minutos (38-49 %)</td></tr>
+<tr><td>Trastornos mentales</td><td>10 a 45 minutos según el grado</td></tr>
+<tr><td>Epilepsia</td><td>15 a 30 minutos, solo si hay crisis durante la prueba</td></tr>
+</table></div>
+<p>Si la prueba no dura 60 minutos, el tiempo se ajusta <strong>proporcionalmente</strong>; si concurren varias discapacidades, los tiempos se suman sin superar la duración de la prueba, salvo que la tabla prevea más.</p>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Destino, adaptación del puesto y otras medidas</h2>
+<h3>5.1 Alteración del orden de elección de plaza (art. 9 RD 2271/2004)</h3>
+<div class="box clave"><span class="box-h">Regla (examen GACE 2022)</span>Quienes ingresan en la AGE habiendo sido admitidos por el <strong>cupo de reserva en convocatoria ordinaria</strong> pueden pedir al órgano convocante la alteración del orden de prelación para elegir plaza, <strong>dentro del ámbito territorial</strong> fijado en la convocatoria, por <strong>dependencia personal, dificultades de desplazamiento</strong> u otros motivos análogos debidamente acreditados. El órgano decide si está justificado y hace la <strong>mínima modificación</strong> necesaria.</div>
+<div class="box trampa"><span class="box-h">No es un derecho a elegir primero</span>Exige solicitud motivada, acreditación y decisión fundada del órgano convocante.</div>
+<h3>5.2 Adaptación del puesto (art. 10 RD 2271/2004)</h3>
+<p>En la adjudicación de destino tras el ingreso o la promoción interna y en los procesos de provisión, el empleado con discapacidad puede pedir la adaptación del puesto, acompañando un <strong>informe</strong> del órgano competente que acredite su procedencia y la compatibilidad con las funciones. El <strong>ministerio u organismo</strong> al que está adscrito el puesto <strong>valora, realiza y financia</strong> las adaptaciones (accesibilidad, ajustes razonables y otros apoyos).</p>
+<h3>5.3 Formación, carrera y otras medidas</h3>
+<ul>
+<li><strong>Formación (art. 11):</strong> la discapacidad del 33 % o más es criterio de valoración para acceder a los cursos; las adaptaciones se conceden salvo <strong>carga desproporcionada</strong> (la denegación es la excepción) y deben pedirse al solicitar el curso. Pueden organizarse cursos reservados.</li>
+<li><strong>Evaluación del desempeño:</strong> tiene en cuenta las adaptaciones del puesto y las capacidades, en especial en puestos adaptados para discapacidad intelectual (Real Decreto-ley 6/2023).</li>
+<li><strong>Movilidad</strong> por razones de salud o rehabilitación (art. 66 bis RD 364/1995, Tema 4).</li>
+<li><strong>Jornada:</strong> la Resolución de 14/04/2026 da flexibilidad horaria adicional al personal con discapacidad y a los progenitores de hijos con discapacidad. La Ley 4/2026 añade al <strong>art. 49.e) TREBEP</strong> que la reducción de jornada por cuidado de un hijo con <strong>gran discapacidad o gran dependencia</strong> que requiera cuidados continuos puede mantenerse más allá del límite de edad, y que ambos progenitores pueden repartirla hasta el 100 %.</li>
+<li><strong>Órganos de selección:</strong> deben promover la participación de personas con discapacidad, sobre todo con turno de reserva (<strong>art. 115.2</strong> Real Decreto-ley 6/2023).</li>
+<li><strong>Empleo con apoyo y colaboración</strong> con entidades especializadas (art. 12 RD 2271/2004).</li>
+<li><strong>Indicadores e informe anual (art. 13):</strong> el ministerio competente en función pública elabora un informe balance que se eleva a la <strong>Comisión Superior de Personal</strong> y al <strong>Consejo Nacional de la Discapacidad</strong>.</li>
+</ul>
+<div class="box act"><span class="box-h">Unidades de inclusión (junio de 2026)</span>Las <strong>22 unidades de inclusión</strong> del personal con discapacidad, una en cada ministerio, están operativas desde finales de junio de 2026 para apoyar la incorporación al puesto.</div>
+<div class="box act"><span class="box-h">En tramitación a 01/12/2026 · no vigente</span>Proyecto de real decreto de acceso al empleo público y provisión de puestos de las personas con discapacidad, que <strong>derogará el RD 2271/2004</strong>. Acuerdo en la Mesa General de Negociación de la AGE el <strong>27/03/2026</strong>; memoria de 31/07/2026; quedan audiencia pública, informes y dictamen del Consejo de Estado. Novedades previstas: reserva del 10 % integrada en las convocatorias ordinarias y turno independiente solo excepcional; admisión con declaración responsable; ajustes de medios también para quien no llegue al 33 % si acredita la necesidad; recolocación por orden de proximidad si el puesto no puede adaptarse; <strong>discapacidad sobrevenida</strong>; y regulación de las unidades de inclusión.</div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Reforma del art. 49 CE: <strong>15/02/2024</strong> (BOE del 17) · umbral <strong>33 %</strong> · dependencia: grado I = <strong>33 %</strong>, II y III = <strong>65 %</strong> (Ley 4/2026, desde el 23/10/2026) · cupo <strong>7 %</strong> (TREBEP) y <strong>10 %</strong> (AGE) · <strong>2 %</strong> de las plazas para intelectual · objetivo <strong>2 %</strong> de efectivos · RD 2271/2004: 5 % en promoción interna y en temporales (20 o más plazas) · acumulación si no se cubre el <strong>3 %</strong>, con tope del <strong>10 %</strong> · OEP 2026: <strong>2.689</strong> y <strong>538</strong> · empresas de 50 o más: <strong>2 %</strong> · test de 60 minutos: de 10 a 90 minutos más.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan</span><ul>
+<li>Contenido del nuevo art. 49 CE (2024).</li>
+<li>Alteración del orden de elección de plaza (2022).</li>
+<li>Porcentajes de reserva y su norma.</li>
+<li>Equiparaciones al 33 %.</li>
+<li>Adaptaciones no automáticas y uso de prótesis.</li>
+<li>Trasvase al turno general.</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>7 % es el mínimo básico; en la AGE, 10 %.</li>
+<li>El 2 % para intelectual es de las plazas ofertadas; el otro 2 % es de los efectivos.</li>
+<li>Cupo en el art. 108; adaptaciones en el art. 113.</li>
+<li>Real Decreto-ley 6/2023, no «Legislativo».</li>
+<li>Las plazas de la convocatoria independiente computan en el cupo.</li>
+<li>Elegir destino alterando el orden no es automático.</li>
+<li>La Convención no tiene rango de ley orgánica.</li>
+<li>La equivalencia dependencia-discapacidad no vale en lo tributario.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas: arts. 23.2, 49, 103.3 y 149.1.18.ª CE; TREBEP «(en adelante)», art. 59; Real Decreto-ley 6/2023 y RD 2271/2004; objeto.</li>
+<li>La calificación previa: grado reconocido (o equiparación), tipo de discapacidad, turno por el que concurre y tipo de convocatoria.</li>
+<li>El nuevo art. 49 CE en tres ideas.</li>
+<li>El concepto del art. 4 TRLGDPD y sus equiparaciones.</li>
+<li>Los cupos: 7 %, 10 %, 2 % intelectual, 2 % de efectivos.</li>
+<li>Las modalidades de convocatoria y el trasvase.</li>
+<li>Las adaptaciones: tiempos, medios, no automatismo.</li>
+<li>Los arts. 9 y 10 del RD 2271/2004.</li>
+</ol>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>7.1 Introducción de la materia (plantillas v2, sección 10)</h3>
+<div class="model">
+<p>«En materia de función pública, el artículo 103.3 de la Constitución reserva a la ley el estatuto de los funcionarios públicos y el acceso a la función pública de acuerdo con los principios de mérito y capacidad, y el artículo 149.1.18.ª atribuye al Estado las bases de su régimen estatutario. Resulta de aplicación el Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público (en adelante, TREBEP), y, en lo que no se oponga a él, la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública, y sus reglamentos de desarrollo, que se mantienen en vigor conforme a su disposición final cuarta.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 10</span>«Tratándose del acceso de personas con discapacidad, los artículos 14, 23.2 y 49 de la Constitución, este último en la redacción dada por la reforma de 15 de febrero de 2024, garantizan la igualdad real y efectiva y la inclusión. Resultan de aplicación el artículo 59 del TREBEP, los artículos 108 y 113 del Real Decreto-ley 6/2023, de 19 de diciembre, y el Real Decreto 2271/2004, de 3 de diciembre, por el que se regula el acceso al empleo público y la provisión de puestos de trabajo de las personas con discapacidad, así como el Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social (en adelante, TRLGDPD).» Añadido para las plantillas: la sección 10 no tenía este párrafo.</div>
+<h3>7.2 Calificación previa propia del Tema 10</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la situación del aspirante. [Nombre] tiene reconocido un grado de discapacidad del [..] % [o está equiparado conforme al artículo 4 del TRLGDPD], por lo que tiene la consideración de persona con discapacidad; concurre por el turno de [reserva / acceso general] de una convocatoria [ordinaria / independiente] de la Administración General del Estado, en la que rige la reserva del 10 % del artículo 108 del Real Decreto-ley 6/2023.»</p>
+</div>
+<h3>7.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:26%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Aspirante con un 30 % de discapacidad pide el turno de reserva</td><td>Art. 4 TRLGDPD</td><td>No puede: el umbral es el 33 %</td></tr>
+<tr><td>La convocatoria independiente para discapacidad se presenta como «plazas adicionales» al cupo</td><td>Art. 4 RD 2271/2004</td><td>No lo son: computan dentro del cupo de la oferta</td></tr>
+<tr><td>Persona con dependencia de grado II reconocida después del 23/10/2026</td><td>Ley 4/2026</td><td>Se le considera un 65 %, en los ámbitos en que la norma lo prevea</td></tr>
+<tr><td>Una convocatoria de la AGE reserva el 7 % de las plazas</td><td>Art. 108.4 Real Decreto-ley 6/2023</td><td>Insuficiente: en la AGE el mínimo es el 10 %</td></tr>
+<tr><td>Un ayuntamiento reserva el 7 %</td><td>Art. 59 TREBEP</td><td>Cumple el mínimo básico, salvo que su normativa autonómica exija más</td></tr>
+<tr><td>Aspirante del cupo con 68 puntos sin plaza en su turno; el último del turno general aprobó con 64</td><td>Art. 3 RD 2271/2004</td><td>Pasa al turno general por su puntuación y obtiene plaza</td></tr>
+<tr><td>Se piden 30 minutos más para un examen sin indicar discapacidad relacionada</td><td>Art. 8 RD 2271/2004</td><td>No procede: las adaptaciones no son automáticas, exigen relación directa con la prueba</td></tr>
+<tr><td>Aspirante con hipoacusia del 35 % en un test de 90 minutos</td><td>Orden PJC/804/2025</td><td>15 minutos por cada 60: 22,5 minutos adicionales</td></tr>
+<tr><td>El tribunal prohíbe un audífono durante el examen</td><td>Art. 113 Real Decreto-ley 6/2023 y Orden PJC/804/2025</td><td>No es conforme: el uso de prótesis auditivas está permitido sin restricciones</td></tr>
+<tr><td>Aprobada por el cupo pide elegir plaza antes por dificultades de desplazamiento</td><td>Art. 9 RD 2271/2004</td><td>Procede si lo acredita: el órgano altera el orden lo mínimo necesario dentro del ámbito territorial</td></tr>
+<tr><td>Funcionario con discapacidad pide adaptar su puesto en un concurso</td><td>Art. 10 RD 2271/2004</td><td>Con informe del órgano competente; el ministerio del puesto la valora, realiza y financia</td></tr>
+<tr><td>Se deniega la adaptación de un curso de formación sin motivar</td><td>Art. 11 RD 2271/2004</td><td>No es conforme: solo puede denegarse por carga desproporcionada</td></tr>
+</table></div>
+<h3>7.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+<strong>Elena</strong> concurre por el turno de reserva a la convocatoria ordinaria de acceso libre al Cuerpo de Gestión de la Administración Civil del Estado. Tiene reconocida una <strong>hipoacusia</strong> con un grado de discapacidad del <strong>35 %</strong>. El primer ejercicio es un test de <strong>90 minutos</strong>. Al terminar el proceso obtiene <strong>68 puntos</strong>; las plazas del cupo se cubren con aspirantes de mayor puntuación, y el último aprobado del turno general obtiene <strong>64</strong>.
+<br><br><strong>Cuestiones:</strong> a) ¿Puede Elena concurrir por el turno de reserva y qué adaptación de tiempo le corresponde? b) ¿Obtiene plaza?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 7.1.] Con carácter previo, procede calificar la situación de Elena. Tiene reconocido un grado de discapacidad del 35 %, superior al 33 % que exige el artículo 4 del TRLGDPD, por lo que tiene la consideración de persona con discapacidad. La cuestión a) solicita determinar si puede concurrir por el cupo y qué tiempo adicional le corresponde. Por ello puede optar al turno de reserva del 10 % del artículo 108 del Real Decreto-ley 6/2023, acreditando además la compatibilidad con las funciones. En cuanto a la adaptación, el artículo 8 del RD 2271/2004 y la Orden PJC/804/2025 la condicionan a que la discapacidad guarde relación directa con la prueba; para una hipoacusia del 25 % al 37 % la Orden prevé 15 minutos por cada 60 de prueba, de modo que en un test de 90 minutos le corresponden 22,5 minutos adicionales. El enunciado no indica si Elena pidió la adaptación en su solicitud, por lo que suponemos que lo hizo, ya que es requisito para obtenerla. No obstante lo anterior, cabría plantear que en un test escrito la hipoacusia no guarda relación directa con la prueba, si bien la solución más adecuada es conceder el tiempo, porque las instrucciones orales y los avisos del tribunal forman parte del desarrollo del ejercicio y la Orden lo prevé expresamente para esta discapacidad. Por tanto, se concluye que Elena puede concurrir por el turno de reserva y que le corresponden 22,5 minutos adicionales en el primer ejercicio.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea si obtiene plaza. El artículo 3 del RD 2271/2004 dispone que el aspirante del turno de reserva que supere los ejercicios sin obtener plaza en su turno y tenga una puntuación superior a la de otros aspirantes del turno general se incluye, por su orden de puntuación, en el sistema de acceso general. Elena obtiene 68 puntos, cuatro más que los 64 del último aprobado del turno general. Por tanto, se concluye que Elena obtiene plaza por el turno general, en el lugar que le corresponda por su puntuación en la relación única de aprobados.</p>
+</div>
+<h3>7.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> el grado frente al umbral del 33 % → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 15 × 90 / 60 = 22,5 minutos; 68 frente a 64 → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre la solicitud de adaptación → admitida.<br>
+<strong>Alternativa evaluada</strong> (falta de relación directa) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> TRLGDPD, Real Decreto-ley 6/2023, RD 2271/2004 y la Orden → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con el tiempo exacto y la vía por la que obtiene plaza.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Marco</td><td>Nuevo art. 49, arts. 9.2, 14 y 23.2, Convención</td><td>BOE de la reforma, art. 10, rango de la Convención</td><td>Fusionado (1)</td></tr>
+<tr><td>Normas y concepto</td><td>Tabla de normas, art. 4, Ley 4/2026</td><td>Umbral, equiparaciones, principios, acción positiva</td><td>Fusionado y precisado (2)</td></tr>
+<tr><td>Reserva</td><td>7 %, 10 %, 2 % intelectual, OEP 2026, acumulación</td><td>Promoción interna, temporales, empresas, regla del 3 % / 10 %</td><td>Fusionado + texto del RD (3)</td></tr>
+<tr><td>Convocatorias y pruebas</td><td>Modalidades, compatibilidad, adaptaciones, trasvase</td><td>Independiente, Orden PJC/804/2025, no automatismo</td><td>Fusionado + tabla de tiempos (4)</td></tr>
+<tr><td>Destino y puesto</td><td>Arts. 9 y 10, formación, movilidad, jornada, art. 115</td><td>Arts. 9 y 10, formación, empleo con apoyo, informe balance, proyecto de RD</td><td>Fusionado + unidades de inclusión y estado del proyecto (5)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 7 (criterio de la Comisión)</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 01/12/2026)</span>
+<strong>Temario 2026:</strong> la equivalencia dependencia-discapacidad de la Ley 4/2026 no es general ni opera en lo tributario · el cupo del RD 2271/2004 (5 %) está superado por normas de rango superior · la prolongación de la reducción de jornada se introduce en el art. 49.e) TREBEP sin fijar una nueva edad.<br>
+<strong>Material visual:</strong> el proyecto de RD no estaba solo «respaldado»: hubo acuerdo en la Mesa General el 27/03/2026 y la memoria es de 31/07/2026, pero sigue sin aprobarse · la regla del 3 % / 10 % es la del texto original del RD 2271/2004.<br>
+<strong>Añadido de vigencia:</strong> Ley 4/2026 en vigor el 23/10/2026 · OEP 2026 · unidades de inclusión · tabla de la Orden PJC/804/2025.</div>
+
+<footer>
+GACE 2027 · Bloque V · Tema 10 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 01/12/2026.<br>
+Normas: CE (arts. 9.2, 10, 14, 23.2 y 49) · Convención de la ONU de 2006 · Real Decreto Legislativo 1/2013 (arts. 4 y 42) · Ley 4/2026 · Real Decreto Legislativo 5/2015 (arts. 49.e y 59) · Real Decreto-ley 6/2023 (arts. 108, 113 y 115) · RD 2271/2004 · Orden PJC/804/2025 · RD 387/2026 · Resolución SEFP de 14/04/2026.
+</footer>
+</div>
+</body>
+</html>
