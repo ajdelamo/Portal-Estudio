@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 5 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 5 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Normas de la ejecución del gasto", "b": "LGP arts. 72-79 · Orden de 1/2/1996 (IOC y documentos contables) · Orden PRE/1576/2002 (pago) · SIC de la IGAE."}, {"u": 1, "f": "Gastar frente a pagar", "b": "Gastar: aprobación, compromiso, obligación (sin fondos). Pagar: ordenación y pago material. En el Estado gasta el ministerio y paga el Tesoro: por eso existe K."}, {"u": 1, "f": "Las cinco fases (art. 73 LGP)", "b": "Aprobación (A) → compromiso (D) → reconocimiento de la obligación (O/OK) → ordenación del pago (P) → pago material (R). Orden: examen 2022."}, {"u": 1, "f": "Aprobación del gasto", "b": "Autoriza un gasto por cuantía cierta o aproximada reservando crédito; acto interno; única fase con importe aproximado (examen 2024)."}, {"u": 1, "f": "Compromiso del gasto", "b": "Importe determinado o determinable; vincula frente a terceros. Documento D (examen 2024)."}, {"u": 1, "f": "Reconocimiento de la obligación", "b": "Crédito exigible, previa acreditación de la prestación (certificación, acta de recepción, factura conformada)."}, {"u": 1, "f": "Ordenación y pago material", "b": "P: orden de pago por el importe líquido. R: salida de fondos que extingue la obligación (ROTB en el Estado)."}, {"u": 1, "f": "Estado frente a organismos autónomos", "b": "Estado: OK, ADOK (con K). Organismos: O, ADO (sin K, mismo órgano gasta y paga)."}, {"u": 2, "f": "Retención de crédito", "b": "La certificación de existencia de crédito produce automáticamente la RC, antes de aprobar el gasto."}, {"u": 2, "f": "RC 100, 102 y 110", "b": "100: ordinaria · 102: no disponibilidad (examen 2022) · 110: presupuesto del cajero de caja fija (examen 2022)."}, {"u": 2, "f": "No disponibilidad", "b": "La acuerda el Ministro de Hacienda o el Consejo de Ministros; el crédito no puede usarse mientras dure."}, {"u": 2, "f": "Saldos presupuestarios", "b": "Disponible = crédito − retenido − aprobado · autorizaciones = aprobado − comprometido · disposiciones = comprometido − reconocido · remanente = crédito − reconocido · pendiente de pago = reconocido − pagado."}, {"u": 3, "f": "Quién gasta en el Estado (art. 74)", "b": "Ministros y titulares de órganos con dotaciones diferenciadas, salvo lo reservado al Consejo de Ministros; interesan el pago del ordenador general."}, {"u": 3, "f": "Ordenador general de pagos (art. 75)", "b": "Director General del Tesoro y Política Financiera, bajo la autoridad del ministro de Economía (examen 2019)."}, {"u": 3, "f": "Organismos autónomos y Seguridad Social", "b": "OOAA: presidentes o directores gastan y pagan · SS: gastan los directores de entidades gestoras; paga el Director General de la TGSS."}, {"u": 3, "f": "Delegación y desconcentración", "b": "Delegación: traslada el ejercicio · desconcentración: traslada la titularidad."}, {"u": 3, "f": "Consejo de Ministros: contratos (art. 324 LCSP)", "b": "Valor estimado ≥ 12.000.000 € · arrendamientos con opción de compra o financieros > 4 anualidades · acuerdos marco y SDA de ese valor."}, {"u": 3, "f": "Consejo de Ministros: subvenciones y convenios", "b": "Subvenciones > 12.000.000 € (art. 10.2 LGS; en concurrencia, la convocatoria) · convenios y contratos-programa > 12.000.000 € (art. 74.5 LGP)."}, {"u": 3, "f": "Efecto de la autorización del Consejo", "b": "Antes de aprobar el expediente; no aprueba el gasto, que corresponde al órgano de contratación (art. 324.2 LCSP)."}, {"u": 3, "f": "900.000 € (DT 2.ª LCSP)", "b": "Autorización del titular del departamento para entidades estatales poder adjudicador que no son Administración (art. 324.5). No es umbral del Consejo de Ministros."}, {"u": 3, "f": "Plan de disposición de fondos (art. 106)", "b": "Lo fija el ministro de Economía; prioridad a gastos de personal y obligaciones de ejercicios anteriores."}, {"u": 4, "f": "Documentos contables básicos", "b": "RC retención · A aprobación · D compromiso · O obligación · K propuesta · P ordenación · R pago · barrados: anulaciones · MC modificaciones."}, {"u": 4, "f": "Documentos acumulados", "b": "AD · OK · ADOK (aprobación, compromiso, obligación y propuesta de pago)."}, {"u": 4, "f": "Contrato: secuencia contable", "b": "Inicio: RC · aprobación expediente: A · formalización: D (examen 2022), A/ por la baja · facturas: OK · pago: P y R."}, {"u": 4, "f": "Contrato menor", "b": "Sin fiscalización previa: ADOK al recibir la factura."}, {"u": 4, "f": "Tramitación anticipada de contratos", "b": "Art. 117.2 LCSP, regla 42 IOC: hasta adjudicación y formalización, con condición suspensiva de crédito; nunca obligación."}, {"u": 4, "f": "Umbrales SARA 2026", "b": "Obras 5.404.000 € · suministros y servicios AGE, OOAA y SS 140.000 € · resto 216.000 € · servicios sociales 750.000 € (Orden HAC/1517/2025)."}, {"u": 5, "f": "Subvención en concurrencia: secuencia", "b": "Bases: sin efectos contables · antes de la convocatoria: A (examen 2019) · concesión: D (examen 2022) · justificación o anticipo: OK."}, {"u": 5, "f": "Subvenciones nominativas", "b": "Dictado el acuerdo de concesión: AD o ADOK (regla 83 IOC; examen 2019)."}, {"u": 5, "f": "Subvenciones paccionadas", "b": "RC → A → D al formalizar el convenio → OK."}, {"u": 5, "f": "Tramitación anticipada de subvenciones", "b": "Regla 43 IOC: solo hasta antes del compromiso; se aprueba la convocatoria, nunca la concesión."}, {"u": 6, "f": "Tesoro Público (art. 90)", "b": "Todos los recursos financieros de la AGE y sus OOAA, presupuestarios y extrapresupuestarios."}, {"u": 6, "f": "Funciones del Tesoro (art. 91)", "b": "Recaudar y pagar · unidad de caja · distribuir disponibilidades en tiempo y territorio · responder de avales · demás relacionadas."}, {"u": 6, "f": "Unidad de caja", "b": "Función del Tesoro del art. 91 LGP, no del art. 26 (error del visual)."}, {"u": 6, "f": "Gestión de la tesorería", "b": "Dirección General del Tesoro (Economía); fondos en el Banco de España y entidades colaboradoras; presupuesto monetario y plan de disposición; operaciones a corto (art. 108)."}, {"u": 6, "f": "Pago material (Orden PRE/1576/2002)", "b": "Transferencia a la cuenta del acreedor en firme. Excepciones: cheque nominativo, pago en formalización; pagos a justificar y caja fija (Tema 6)."}, {"u": 6, "f": "Intereses de demora (art. 24)", "b": "Si no se paga en 3 meses desde la notificación de la sentencia o del reconocimiento: intereses desde la reclamación escrita."}, {"u": 6, "f": "Prescripción (art. 25)", "b": "4 años: reconocimiento de obligaciones no solicitadas y exigencia del pago de las reconocidas."}, {"u": 6, "f": "Deuda pública", "b": "Su creación exige autorización por ley; la gestiona el Tesoro (arts. 92-105)."}, {"u": 7, "f": "Introducción de la materia: las piezas", "b": "Sección 8 (arts. 31.2, 134, 135, 149.1.14.ª CE; LGP «(en adelante)»; Ley de Presupuestos; Orden HFP/147/2022; IOC) + complemento: LCSP y Orden PRE/1576/2002."}, {"u": 7, "f": "Calificación previa del Tema 5", "b": "«Con carácter previo, procede calificar la actuación»: qué actuación es, a qué fase corresponde y qué documento se expide."}, {"u": 7, "f": "Contrato de valor estimado de 14.000.000 €", "b": "Autorización del Consejo de Ministros antes de aprobar el expediente; después, A por el órgano de contratación."}, {"u": 7, "f": "Mini-supuesto: saldos", "b": "Crédito 20.000.000; A tras baja 13.310.000 → disponible 6.690.000 · OK 3.000.000 → disposiciones 10.310.000 · remanente 17.000.000 · pendiente de pago 3.000.000."}, {"u": 7, "f": "Sentencia sin pagar 4 meses", "b": "Intereses de demora desde la reclamación escrita del acreedor (art. 24 LGP)."}, {"u": 7, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…» y conclusión afirmativa: «Por tanto, se concluye que…»."}];
+const UNAMES={"1": "Marco y fases", "2": "Retención y saldos", "3": "Órganos", "4": "Documentos y contratos", "5": "Subvenciones", "6": "Tesorería y plazos", "7": "Supuesto"};
+const SK="gace27_bvi_t05_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
