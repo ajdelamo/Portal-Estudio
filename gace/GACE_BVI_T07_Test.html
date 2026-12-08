@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 7 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque VI · Tema 7 · Ingresos públicos, sistema tributario, tasas y precios públicos</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "La Hacienda Pública estatal está constituida, según el art. 5 LGP, por:", "o": ["Solo los ingresos tributarios y no tributarios que figuran en el presupuesto anual de ingresos del Estado", "El conjunto de derechos y obligaciones de contenido económico de la AGE y sus organismos autónomos", "Los fondos depositados en el Banco de España", "Los créditos del presupuesto de gastos"], "c": 1, "e": "Art. 5 LGP."}, {"u": 1, "t": "La potestad originaria para establecer tributos corresponde:", "o": ["A las Cortes y a los Parlamentos autonómicos por igual", "Exclusivamente al Estado, mediante ley", "Al Gobierno, mediante real decreto-ley", "Al Ministerio de Hacienda, por orden"], "c": 1, "e": "Art. 133.1 CE (examen GACE 2019)."}, {"u": 1, "t": "Un reglamento:", "o": ["Puede establecer tributos si lo autoriza el Consejo de Ministros", "No puede establecer tributos", "Puede establecer tasas, pero no impuestos", "Puede crear tributos de carácter temporal"], "c": 1, "e": "Examen GACE 2022."}, {"u": 1, "t": "La Ley de Presupuestos Generales del Estado:", "o": ["Puede crear tributos de vigencia anual si su recaudación se destina a financiar créditos del propio presupuesto", "No puede crear tributos; solo modificarlos si lo prevé una ley tributaria sustantiva", "Puede crear tributos con mayoría absoluta", "Puede crear tasas pero no impuestos"], "c": 1, "e": "Art. 134.7 CE."}, {"u": 1, "t": "Según el art. 31.1 CE, el sistema tributario nunca tendrá alcance:", "o": ["Progresivo", "Confiscatorio", "Redistributivo", "Finalista"], "c": 1, "e": "Principio de no confiscatoriedad."}, {"u": 1, "t": "Las comunidades autónomas y las corporaciones locales tienen potestad tributaria:", "o": ["Originaria, igual que el Estado, cuando se trate de tributos propios aprobados por su parlamento", "Derivada, de acuerdo con la Constitución y las leyes", "Ilimitada en sus tributos propios", "Solo para establecer precios públicos"], "c": 1, "e": "Art. 133.2 CE."}, {"u": 1, "t": "La regla general de los ingresos públicos en cuanto a su destino es:", "o": ["La afectación a gastos concretos que determine cada ley de presupuestos anual para el ejercicio", "La no afectación (art. 27 LGP), salvo que una ley los afecte", "La afectación a la Seguridad Social", "La afectación a la deuda pública"], "c": 1, "e": "Principio de no afectación."}, {"u": 1, "t": "Las tasas y los precios públicos son ingresos:", "o": ["De capital", "Corrientes", "Financieros", "Extrapresupuestarios"], "c": 1, "e": "Capítulo 3 (exámenes GACE 2019 y 2022)."}, {"u": 1, "t": "Los impuestos directos y las cotizaciones sociales se imputan al capítulo de ingresos:", "o": ["2", "1", "3", "5"], "c": 1, "e": "Examen GACE 2024."}, {"u": 1, "t": "La venta de un edificio público es un ingreso:", "o": ["Corriente del capítulo 5, ingresos patrimoniales por la cesión del inmueble", "De capital del capítulo 6", "Financiero del capítulo 8", "Tributario del capítulo 3"], "c": 1, "e": "Enajenación de inversiones reales."}, {"u": 2, "t": "Los tributos se clasifican en:", "o": ["Impuestos, tasas, contribuciones especiales y precios públicos", "Impuestos, tasas y contribuciones especiales", "Impuestos y tasas", "Tasas, precios públicos y multas"], "c": 1, "e": "Art. 2.2 LGT (examen GACE 2024)."}, {"u": 2, "t": "El tributo exigido sin contraprestación cuyo hecho imponible revela capacidad económica es:", "o": ["La tasa", "El impuesto", "La contribución especial", "El precio público"], "c": 1, "e": "Examen GACE 2019."}, {"u": 2, "t": "El tributo cuyo hecho imponible es el beneficio o aumento de valor de bienes por obras públicas es:", "o": ["La tasa", "La contribución especial", "El impuesto, porque no existe contraprestación directa del obligado al pago", "El precio público"], "c": 1, "e": "Art. 2.2.b LGT."}, {"u": 2, "t": "El uso privativo o aprovechamiento especial del dominio público genera:", "o": ["Un impuesto", "Una tasa", "Un precio público", "Una contribución especial"], "c": 1, "e": "Art. 2.2.a LGT."}, {"u": 2, "t": "Las tarifas por servicios gestionados mediante concesionarios o sociedades públicas son:", "o": ["Tasas", "Prestaciones patrimoniales de carácter público no tributario", "Precios privados sin régimen público", "Contribuciones especiales"], "c": 1, "e": "DA 1.ª LGT (Ley 9/2017)."}, {"u": 2, "t": "Es un principio de ordenación del sistema tributario (art. 3 LGT):", "o": ["La eficacia administrativa", "La no confiscatoriedad", "La limitación de costes indirectos", "La proporcionalidad de la gestión"], "c": 1, "e": "Los otros son principios de aplicación."}, {"u": 2, "t": "Es un principio de aplicación del sistema tributario (art. 3 LGT):", "o": ["La progresividad del sistema en su conjunto, tal como exige el artículo 31.1 CE", "La limitación de costes indirectos derivados de obligaciones formales", "La equitativa distribución de la carga", "La generalidad"], "c": 1, "e": "Proporcionalidad, eficacia y limitación de costes indirectos."}, {"u": 2, "t": "Según el art. 8 LGT, se regula necesariamente por ley:", "o": ["El modelo de autoliquidación", "El hecho imponible, la base, el tipo y las exenciones", "El plazo de presentación telemática de las autoliquidaciones y el lugar de su ingreso", "El lugar de pago"], "c": 1, "e": "Reserva de ley."}, {"u": 3, "t": "El Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados es:", "o": ["Directo", "Indirecto", "Medioambiental", "Local"], "c": 1, "e": "Exámenes GACE 2022 y 2024."}, {"u": 3, "t": "Son impuestos directos:", "o": ["IVA e impuestos especiales", "Patrimonio, Sucesiones y Sociedades", "Transmisiones Patrimoniales y primas de seguros", "Servicios digitales y transacciones financieras"], "c": 1, "e": "Exámenes GACE 2022 y 2024."}, {"u": 3, "t": "El Impuesto Temporal de Solidaridad de las Grandes Fortunas lo creó la:", "o": ["Ley 7/2024", "Ley 38/2022", "Ley 35/2006", "Ley 19/1991"], "c": 1, "e": "Examen GACE 2022."}, {"u": 3, "t": "El Impuesto Temporal de Solidaridad de las Grandes Fortunas grava patrimonios netos superiores a:", "o": ["1.000.000 €", "3.000.000 €", "700.000 €", "10.000.000 €"], "c": 1, "e": "Ley 38/2022."}, {"u": 3, "t": "El Impuesto Complementario (tributación mínima global del 15 %) lo creó la:", "o": ["Ley 38/2022", "Ley 7/2024", "Ley 27/2014", "Ley 4/2020"], "c": 1, "e": "Junto al impuesto sobre el margen de intereses y comisiones."}, {"u": 3, "t": "NO está cedido a las comunidades autónomas:", "o": ["El Impuesto sobre el Patrimonio", "El Impuesto sobre Sociedades", "El Impuesto sobre Sucesiones y Donaciones", "El Impuesto sobre Transmisiones Patrimoniales"], "c": 1, "e": "Tampoco No Residentes."}, {"u": 3, "t": "En el régimen común se cede a las comunidades autónomas el IVA en un:", "o": ["33 %", "50 %", "58 %", "100 %"], "c": 1, "e": "Ley 22/2009; IRPF también 50 %."}, {"u": 3, "t": "Los ingresos tributarios gestionados por la Agencia Tributaria en 2025 alcanzaron:", "o": ["298.000 millones", "325.356 millones", "350.000 millones", "271.935 millones"], "c": 1, "e": "Informe anual de recaudación 2025."}, {"u": 3, "t": "El nuevo modelo de financiación autonómica aprobado por el CPFF el 4/09/2026:", "o": ["Ya está en vigor por acuerdo del Consejo desde el 1 de enero de 2027 sin necesidad de ley", "Necesita una ley para aplicarse; rige mientras la Ley 22/2009", "Se aprobó por real decreto-ley", "Solo afecta a las comunidades forales"], "c": 1, "e": "Acuerdo 1/2026."}, {"u": 3, "t": "El País Vasco contribuye al Estado mediante:", "o": ["La aportación del Convenio", "El cupo del Concierto Económico", "El Fondo de Compensación Interterritorial", "La participación en los tributos del Estado"], "c": 1, "e": "Navarra: aportación del Convenio."}, {"u": 3, "t": "Es un impuesto local de exacción obligatoria:", "o": ["El Impuesto sobre Construcciones, Instalaciones y Obras", "El Impuesto sobre Bienes Inmuebles", "El Impuesto sobre el Incremento de Valor de los Terrenos", "El impuesto sobre gastos suntuarios"], "c": 1, "e": "Obligatorios: IBI, IAE, IVTM."}, {"u": 4, "t": "Si se presenta una autoliquidación sin requerimiento 4 meses tarde, el recargo es del:", "o": ["4 %", "5 % (1 % + 4 %)", "15 %, porque se supera el plazo de tres meses del régimen ordinario", "20 %"], "c": 1, "e": "Art. 27 LGT."}, {"u": 4, "t": "Pasados 12 meses sin requerimiento previo, el recargo por presentación extemporánea es del:", "o": ["12 %", "15 %, con intereses de demora desde entonces", "20 %", "25 %"], "c": 1, "e": "Art. 27 LGT."}, {"u": 4, "t": "Pagar toda la deuda tras el periodo voluntario y antes de la providencia de apremio supone:", "o": ["Recargo de apremio reducido del 10 %, con intereses de demora desde el vencimiento", "Recargo ejecutivo del 5 % sin intereses", "Recargo del 20 %", "Ningún recargo"], "c": 1, "e": "Art. 28 LGT (examen GACE 2019)."}, {"u": 4, "t": "El recargo de apremio reducido es del:", "o": ["5 %", "10 %", "15 %", "20 %"], "c": 1, "e": "Pago en el plazo de la providencia."}, {"u": 4, "t": "El recargo de apremio ordinario es del 20 % y:", "o": ["Excluye los intereses de demora devengados desde el inicio del periodo ejecutivo", "Es compatible con los intereses de demora", "Sustituye a la sanción", "Solo se aplica a tasas"], "c": 1, "e": "Art. 28 LGT."}, {"u": 4, "t": "Los recargos por declaración extemporánea sin requerimiento dentro de los 12 meses:", "o": ["Llevan intereses de demora", "No llevan intereses de demora", "Llevan sanción del 50 % de la cuota, reducible por conformidad del obligado", "Exigen apremio"], "c": 1, "e": "Art. 27 LGT."}, {"u": 5, "t": "Las tasas se establecen:", "o": ["Por orden ministerial", "Por ley", "Por real decreto", "Por resolución del organismo"], "c": 1, "e": "Art. 10 LTPP (examen GACE 2022)."}, {"u": 5, "t": "No pueden exigirse tasas por:", "o": ["La expedición de certificados", "Servicios de origen contractual", "La inscripción en registros oficiales", "El uso privativo del dominio público"], "c": 1, "e": "Art. 13 LTPP (examen GACE 2022)."}, {"u": 5, "t": "Por el principio de equivalencia, las tasas en su conjunto:", "o": ["Deben cubrir como mínimo el coste del servicio, para no requerir subvención presupuestaria", "No pueden superar el coste real o previsible del servicio", "Deben generar beneficio", "No tienen relación con el coste"], "c": 1, "e": "Art. 7 LTPP."}, {"u": 5, "t": "Toda nueva tasa o modificación de su cuantía exige:", "o": ["Informe del Consejo de Estado", "Una memoria económico-financiera", "Autorización del Consejo de Ministros", "Informe del Tribunal de Cuentas"], "c": 1, "e": "Art. 20 LTPP."}, {"u": 5, "t": "La gestión de una tasa estatal corresponde:", "o": ["Siempre al Ministerio de Economía, Comercio y Empresa, que centraliza todas las tasas estatales", "Al departamento u organismo que presta el servicio, con ingreso en el Tesoro", "A la Agencia Tributaria en todo caso", "A la IGAE"], "c": 1, "e": "Error del visual."}, {"u": 5, "t": "La Ley 8/1989 se modificó en profundidad tras la sentencia del Tribunal Constitucional:", "o": ["76/1992", "185/1995", "3/2003", "274/2000"], "c": 1, "e": "Por la Ley 25/1998."}, {"u": 5, "t": "Exigir voluntaria y culpablemente una tasa indebida es:", "o": ["Falta leve", "Falta disciplinaria muy grave", "Falta grave", "Solo responsabilidad civil"], "c": 1, "e": "Art. 4 LTPP (examen GACE 2022)."}, {"u": 6, "t": "Son precios públicos las contraprestaciones por servicios en régimen de Derecho público que:", "o": ["Solo presta la Administración y son obligatorios, sin alternativa en el mercado privado", "Prestados también por el sector privado, son de solicitud voluntaria", "Gravan la capacidad económica", "Derivan de contratos administrativos"], "c": 1, "e": "Art. 24 LTPP."}, {"u": 6, "t": "La cuantía de los precios públicos debe cubrir:", "o": ["Como máximo el coste del servicio, igual que en las tasas, por el principio de equivalencia", "Como mínimo los costes económicos del servicio, salvo razones sociales", "Exactamente el coste", "Lo que fije el mercado"], "c": 1, "e": "Art. 25 LTPP."}, {"u": 6, "t": "Un precio público por debajo del coste por razones culturales exige:", "o": ["Autorización del Consejo de Ministros", "Previsión presupuestaria para cubrir la parte subvencionada", "Una ley", "Informe del Tribunal de Cuentas"], "c": 1, "e": "Precios políticos."}, {"u": 6, "t": "Los precios públicos se establecen:", "o": ["Por ley", "Por orden del departamento del que depende el órgano que los percibe, a propuesta de este", "Por real decreto del Consejo de Ministros, a propuesta del Ministro de Hacienda y previo informe", "Por la Agencia Tributaria"], "c": 1, "e": "Art. 26 LTPP (examen GACE 2024)."}, {"u": 6, "t": "Las deudas por precios públicos:", "o": ["Solo se reclaman ante la jurisdicción civil, porque no son tributos sino ingresos de Derecho privado", "Pueden exigirse por el procedimiento de apremio", "Prescriben en un año", "No son exigibles coactivamente"], "c": 1, "e": "Aunque no son tributos."}, {"u": 6, "t": "Tasas y precios públicos se imputan en el presupuesto de ingresos al capítulo:", "o": ["1", "3", "5", "2"], "c": 1, "e": "Ambos."}, {"u": 7, "t": "Un organismo quiere cobrar por expedir certificados de su archivo. Procede:", "o": ["Un precio público fijado por orden del departamento del que depende el organismo autónomo", "Una tasa establecida por ley", "Un impuesto", "Una contribución especial"], "c": 1, "e": "Arts. 6, 10 y 13 LTPP."}, {"u": 7, "t": "Talleres voluntarios que también ofrecen academias privadas, coste 200 €, precio propuesto 120 €. La conclusión correcta es:", "o": ["No puede cobrar menos de 200 € en ningún caso", "Puede cobrar 120 € como precio público si se presupuesta la parte subvencionada (80 €/plaza)", "Debe crear una tasa por ley", "Debe cobrar 200 € como tasa"], "c": 1, "e": "Art. 25 LTPP."}, {"u": 7, "t": "Autoliquidación de 10.000 € presentada sin requerimiento 5 meses tarde. El recargo es de:", "o": ["500 €", "600 €, sin intereses", "1.500 €", "2.000 €"], "c": 1, "e": "1 % + 5 %."}, {"u": 7, "t": "Antes de contestar en un supuesto de ingresos, el método de la Comisión exige:", "o": ["Copiar literalmente el art. 2 LGT y la definición de tasa del art. 6 de la Ley 8/1989 antes de cada cuestión", "Calificar la prestación: tasa, precio público o impuesto, y por qué", "Calcular la recaudación anual", "Citar la STC 185/1995 en todo caso"], "c": 1, "e": "«Con carácter previo, procede calificar la prestación»."}, {"u": 7, "t": "El enunciado no dice si hay previsión presupuestaria para el precio político. Según el método de la Comisión, se escribe:", "o": ["«Salvo mejor criterio, podríamos entender que existe»", "«El enunciado no precisa…, por lo que suponemos que…» y se razona sobre esa base", "Se deja sin contestar", "Se dan dos soluciones sin elegir"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "La conclusión de cada cuestión debe ser:", "o": ["Condicional", "Afirmativa: «Por tanto, se concluye que…», con norma y cuantía", "Una remisión al tribunal", "Una cita sin aplicación"], "c": 1, "e": "Criterio de la Comisión."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Ingresos y fundamento",2:"Tributos",3:"Sistema tributario",4:"Recargos",5:"Tasas",6:"Precios públicos",7:"Supuesto práctico"};
+const TABS={1:"Ingresos",2:"Tributos",3:"Sistema",4:"Recargos",5:"Tasas",6:"Precios",7:"Supuesto"};
+const SK="gace27_bvi_t07_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
