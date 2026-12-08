@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 6 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 6 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Las cuatro notas del capítulo 2", "b": "Fungible · duración inferior al ejercicio · no inventariable · reiterativo (examen 2024). Sin aumento del patrimonio."}, {"u": 1, "f": "Artículos del capítulo 2", "b": "20 arrendamientos y cánones · 21 reparaciones y conservación · 22 material, suministros y otros · 23 indemnizaciones por razón del servicio · 24 publicaciones · 25 y ss. específicos."}, {"u": 1, "f": "Artículo 22 por conceptos", "b": "220 material de oficina · 221 suministros · 222 comunicaciones · 223 transportes · 224 primas de seguros (examen 2022) · 225 tributos · 226 diversos · 227 trabajos de otras empresas."}, {"u": 1, "f": "Artículo 23", "b": "Dietas 230 · locomoción 231 · traslado 232 · otras 233 (asistencias). Capítulo 2, no 1 (examen 2024)."}, {"u": 1, "f": "Reparación frente a inversión", "b": "Sin aumento de capacidad o vida útil: art. 21 · con aumento: capítulo 6."}, {"u": 1, "f": "Seguros y leasing", "b": "Seguros de bienes: cap. 2 (224); del personal: cap. 1 · arrendamiento sin opción de compra: cap. 2 (art. 20); con opción: cap. 6."}, {"u": 1, "f": "Vinculación del capítulo 2", "b": "Estado: artículo (art. 43.1 LGP) · organismos autónomos y SS: capítulo (art. 44). Error del temario."}, {"u": 1, "f": "Fuente de la clasificación económica", "b": "Resolución de la Dirección General de Presupuestos de 20/01/2014."}, {"u": 2, "f": "Capítulo 6: concepto", "b": "Infraestructuras, bienes inventariables y gastos amortizables (sirven a ejercicios futuros), incluidos inmateriales."}, {"u": 2, "f": "Artículos del capítulo 6", "b": "60 nueva en infraestructuras de uso general · 61 reposición de esas · 62 nueva de funcionamiento (ordenador; examen 2019) · 63 reposición de funcionamiento · 64 inmateriales · 65 y ss. militares."}, {"u": 2, "f": "Capítulo 2 frente a capítulo 6", "b": "Funcionamiento, no amortizable, reiterativo · patrimonio, amortizable, puntual. Vinculación en el Estado: artículo frente a capítulo."}, {"u": 2, "f": "Inmateriales del capítulo 6", "b": "Estudios y proyectos vinculados a inversiones, I+D, propiedad industrial e intelectual y aplicaciones informáticas (art. 64)."}, {"u": 2, "f": "Anexo de inversiones", "b": "El proyecto de PGE lleva un anexo de inversiones reales con programación plurianual y distribución territorial."}, {"u": 3, "f": "Transferencias: concepto", "b": "Pagos sin contrapartida directa; cap. 4 si financian operaciones corrientes, cap. 7 si de capital."}, {"u": 3, "f": "Criterio de distinción", "b": "El destino de los fondos, no el destinatario. Hospital de una comunidad autónoma: cap. 7 (examen 2019)."}, {"u": 3, "f": "Tabla por destinatarios", "b": "40/70 Estado · 41/71 OOAA · 42/72 SS · 43/73 agencias · 44/74 resto del sector público · 45/75 CCAA · 46/76 EELL · 47/77 empresas · 48/78 familias e ISFL · 49/79 exterior."}, {"u": 3, "f": "Indemnización por funcionamiento de un servicio", "b": "Capítulo 4, si no corresponde a otro (examen 2019)."}, {"u": 3, "f": "Transferencia frente a subvención", "b": "Transferencia: no afectada, financia globalmente (LGP) · subvención: afectada a un objetivo de utilidad pública (art. 2 LGS)."}, {"u": 3, "f": "Procedimientos de subvención", "b": "Ordinario: concurrencia competitiva · excepcional: concesión directa (nominativas, por ley, interés público). >12 M€: Consejo de Ministros."}, {"u": 3, "f": "Interés de demora en subvenciones", "b": "Con la Ley 31/2022 prorrogada: 4,0625 % (interés legal 3,25 % + 25 %)."}, {"u": 4, "f": "Caja fija: naturaleza", "b": "Provisiones extrapresupuestarias y permanentes (examen 2022) para gastos periódicos o repetitivos del capítulo 2 (art. 78 LGP, RD 725/1989)."}, {"u": 4, "f": "Caja fija: establecimiento", "b": "Ministro o presidente/director del organismo, previo informe de la Intervención, con cajas, conceptos y cuantías."}, {"u": 4, "f": "Caja fija: límite global", "b": "7 % de los créditos del capítulo 2 vigentes en el ministerio u organismo (exámenes 2019 y 2022)."}, {"u": 4, "f": "Caja fija: límite por pago", "b": "Máx. 5.000 € por pago, salvo teléfono, energía eléctrica, combustibles e indemnizaciones por razón del servicio (RD 1469/2001)."}, {"u": 4, "f": "Caja fija: 600 €", "b": "Establecido el sistema, los pagos de menos de 600 € a perceptores directos van obligatoriamente por caja fija; entre 600 y 5.000 €, a elección."}, {"u": 4, "f": "Caja fija: prohibiciones", "b": "No acumular varios gastos en un justificante ni fraccionar un gasto en varios pagos."}, {"u": 4, "f": "Caja fija: contabilidad e imputación", "b": "RC 110 · imputación al ejercicio en que se pagan (examen 2019) · registro presupuestario al reponer."}, {"u": 4, "f": "Caja fija: reposición", "b": "Rendición cuando se necesite y siempre en diciembre; aprueba el órgano gestor previo informe de la Intervención; ADOK (regla 36 IOC; examen 2019)."}, {"u": 5, "f": "Pagos a justificar: concepto", "b": "Pagos presupuestarios librados excepcionalmente sin justificantes previos (art. 79 LGP, RD 640/1987); el caso típico, el extranjero."}, {"u": 5, "f": "Pagos a justificar: plazos de rendición", "b": "3 meses · 6 en expropiaciones y extranjero (exámenes 2019 y 2022) · ampliables excepcionalmente a 6 y 12."}, {"u": 5, "f": "Pagos a justificar: aprobación", "b": "La autoridad competente aprueba o repara en 2 meses desde la aportación de justificantes, previo informe de la Intervención (examen 2024)."}, {"u": 5, "f": "Pagos a justificar: estados de situación", "b": "Primeras quincenas de enero, abril, julio y octubre, referidos al trimestre anterior (examen 2022)."}, {"u": 5, "f": "Pagos a justificar: límites", "b": "Solo obligaciones del ejercicio (art. 79.3) · gastos ≥ 5.000 € en el extranjero: fiscalización previa."}, {"u": 5, "f": "Pagos a justificar: sobrantes", "b": "Se reintegran al Tesoro; responsabilidad contable por alcance."}, {"u": 6, "f": "Caja fija frente a pago a justificar", "b": "Extrapresupuestario y permanente / presupuestario y excepcional · solo cap. 2 / cualquier capítulo · 5.000 € y 7 % / sin límites · imputación al reponer / al librar."}, {"u": 6, "f": "Justificación de libramientos", "b": "Acreditación documental de la aplicación de los fondos; regla general: justificar antes de reconocer la obligación (art. 73.4 LGP)."}, {"u": 6, "f": "Justificantes habituales", "b": "Facturas electrónicas en FACe (Ley 25/2013) · certificaciones y actas · nóminas · cuentas de caja fija y a justificar · cuenta justificativa de subvenciones."}, {"u": 6, "f": "Falta de justificación", "b": "Reintegro y, en su caso, responsabilidad contable; documentación a disposición de la Intervención y del Tribunal de Cuentas."}, {"u": 7, "f": "Introducción de la materia: las piezas", "b": "Sección 8 (arts. 31.2, 134, 135, 149.1.14.ª CE; LGP «(en adelante)»…) + complemento: Resolución DGP 20/01/2014, RD 725/1989 y RD 640/1987."}, {"u": 7, "f": "Calificación previa del Tema 6", "b": "«Con carácter previo, procede calificar el gasto»: naturaleza económica, capítulo y artículo, procedimiento de pago."}, {"u": 7, "f": "10.000.000 € en el capítulo 2", "b": "Caja fija máxima: 700.000 € (7 %)."}, {"u": 7, "f": "Electricidad de 7.000 € con caja fija", "b": "Sí por caja fija: la energía eléctrica es excepción al límite de 5.000 €."}, {"u": 7, "f": "Mantenimiento de 6.000 € o 20 ordenadores", "b": "Procedimiento ordinario: el primero supera 5.000 € sin excepción; los segundos son capítulo 6."}, {"u": 7, "f": "Fondos a justificar recibidos el 15/09/2027 (extranjero)", "b": "Cuenta antes del 15/03/2028; solo obligaciones de 2027; aprobación en 2 meses."}, {"u": 7, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…» y conclusión afirmativa: «Por tanto, se concluye que…»."}];
+const UNAMES={"1": "Capítulo 2", "2": "Capítulo 6", "3": "Transferencias", "4": "Caja fija", "5": "Pagos a justificar", "6": "Comparativa y justificación", "7": "Supuesto"};
+const SK="gace27_bvi_t06_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
