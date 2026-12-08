@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T3 — Gastos plurianuales y modificaciones de crédito</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 3</small>
+    <h1>Gastos plurianuales. Modificaciones de los créditos iniciales. Transferencias de crédito. Créditos extraordinarios. Suplementos de crédito. Ampliaciones de créditos. Incorporaciones de créditos. Generaciones de créditos</h1>
+    <p>Versión fusionada: el Tema 3 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 08/12/2026 · Ley 47/2003 (arts. 27, 43, 47, 47 bis, 49 a 63 y DA 19.ª) · Ley 31/2022 (PGE 2023, prorrogados) · Orden HFP/147/2022 · Orden de 1 de febrero de 1996 (IOC) · RDL 36/2020 · Ley 38/2003 (art. 22.2.a)</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Marco: principios que se excepcionan y Fondo de Contingencia</a></li>
+    <li><a href="#s2">Gastos plurianuales</a></li>
+    <li><a href="#s3">Modificaciones de crédito: visión general</a></li>
+    <li><a href="#s4">Transferencias de crédito</a></li>
+    <li><a href="#s5">Generaciones de crédito</a></li>
+    <li><a href="#s6">Ampliaciones de crédito</a></li>
+    <li><a href="#s7">Créditos extraordinarios, suplementos y anticipos de tesorería</a></li>
+    <li><a href="#s8">Incorporaciones de crédito</a></li>
+    <li><a href="#s9">Cuadro resumen, lo que preguntan y trampas</a></li>
+    <li><a href="#s10">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s11">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. El tema es una colección de figuras parecidas: lo que puntúa es saber cuál procede, quién la autoriza y cómo se financia.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: 4 ejercicios y 70-60-50-50; las tres prohibiciones del art. 52.1; las seis fuentes de generación; los cuatro supuestos de incorporación; 10 % y 500.000 €, 20 % y 1.000.000 € en los organismos; 1 % del anticipo de tesorería; MC 030 a 080.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s10">apartado 10</a> tapando la columna derecha. La pregunta tipo da un gasto que no cabe en el crédito y pide la figura, el órgano y la financiación.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Marco: principios que se excepcionan y Fondo de Contingencia</h2>
+<p>Todas las figuras del tema son excepciones tasadas a los principios presupuestarios. Localizar qué principio rompe cada una es la forma más rápida de no confundirlas.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:38%">Principio</th><th>Figura que lo excepciona</th></tr>
+<tr><td>Especialidad cuantitativa: el crédito es un límite máximo (art. 46)</td><td>Créditos extraordinarios, suplementos, ampliaciones y generaciones</td></tr>
+<tr><td>Especialidad cualitativa: el crédito tiene una finalidad concreta (art. 42)</td><td>Transferencias de crédito</td></tr>
+<tr><td>Especialidad temporal o anualidad (art. 49)</td><td>Incorporaciones de remanentes y gastos plurianuales</td></tr>
+<tr><td>No afectación de ingresos (presupuesto bruto)</td><td>Generaciones de crédito</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Fondo de Contingencia de ejecución presupuestaria (art. 50 LGP)</span>Se dota en el capítulo 5 con el <strong>2 %</strong> del gasto no financiero del Estado, excluida la financiación de comunidades autónomas y entidades locales. Solo financia <strong>ampliaciones</strong> (art. 54), <strong>créditos extraordinarios y suplementos</strong> (art. 55) e <strong>incorporaciones</strong> (art. 58). Su aplicación la aprueba el <strong>Consejo de Ministros</strong>, a propuesta del titular de Hacienda, antes de autorizar la modificación. No financia gastos que deriven de decisiones discrecionales sin cobertura, y su remanente no se incorpora al ejercicio siguiente.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Gastos plurianuales (arts. 47, 47 bis y DA 19.ª LGP)</h2>
+<p>Son compromisos de gasto con cargo a ejercicios futuros: una excepción a la anualidad que permite contratar obras, suministros o servicios de más de un año, arrendamientos o subvenciones plurianuales, con límites que protegen la capacidad de decisión de los presupuestos futuros.</p>
+<h3>2.1 Régimen general (art. 47)</h3>
+<ul>
+<li><strong>La ejecución debe iniciarse en el propio ejercicio</strong> en que se autoriza el compromiso (examen GACE 2019).</li>
+<li><strong>Número de ejercicios:</strong> no más de <strong>cuatro</strong> posteriores.</li>
+<li><strong>Límites por anualidad</strong>, sobre el crédito inicial del año en que se adquiere el compromiso, al nivel de vinculación:</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>Anualidad</th><th>x+1</th><th>x+2</th><th>x+3</th><th>x+4</th></tr>
+<tr><td>Máximo sobre el crédito inicial</td><td><strong>70 %</strong></td><td><strong>60 %</strong></td><td><strong>50 %</strong></td><td><strong>50 %</strong></td></tr>
+<tr><td>Ejemplo: crédito inicial de 1.000.000 €</td><td>700.000 €</td><td>600.000 €</td><td>500.000 €</td><td>500.000 €</td></tr>
+</table></div>
+<p>Si ya se comprometieron 400.000 € para x+1, quedan 300.000 € de margen en esa anualidad.</p>
+<ul>
+<li><strong>Retención adicional del 10 %</strong> en los contratos de obra plurianuales, salvo abono total del precio, que se imputa al último ejercicio o al siguiente (documento RC 108, según el visual).</li>
+<li><strong>Excepciones a los límites:</strong> la carga financiera de la deuda y los <strong>arrendamientos de inmuebles</strong>, incluidos los mixtos de arrendamiento y adquisición (examen GACE 2019).</li>
+<li><strong>Flexibilización (art. 47.3):</strong> en casos especiales, el <strong>Gobierno</strong>, a propuesta del titular de Hacienda e iniciativa del departamento, puede elevar los porcentajes, ampliar el número de anualidades o autorizar compromisos sin crédito inicial.</li>
+<li><strong>Contabilidad:</strong> los compromisos se recogen en los escenarios plurianuales y se contabilizan por separado.</li>
+<li><strong>Prohibición (art. 47.5):</strong> no caben compromisos plurianuales para subvenciones del art. 22.2.a) de la Ley General de Subvenciones (nominativas).</li>
+<li><strong>Tramitación anticipada (art. 47.6 y reglas 41 a 43 de la Instrucción de operatoria contable):</strong> el expediente puede iniciarse en el ejercicio anterior con la condición suspensiva de que exista crédito adecuado y suficiente; en contratos se puede llegar a la adjudicación y formalización; en subvenciones, solo hasta el momento anterior al compromiso.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario llama «tramitación anticipada» al art. 47 bis. El art. 47 bis, introducido por la Ley 17/2012, regula la <strong>modificación y resolución de compromisos plurianuales</strong>. La tramitación anticipada está en el art. 47 (apartado 6) y en las reglas 41 a 43 de la Instrucción de operatoria contable.</div>
+<h3>2.2 Insuficiencia sobrevenida de crédito (art. 47 bis)</h3>
+<p>Si una Ley de Presupuestos posterior no autoriza crédito suficiente para cumplir el compromiso: <strong>1)</strong> se comunica al tercero cuanto antes; <strong>2)</strong> se reprograman las obligaciones con un reajuste de anualidades, si es posible; <strong>3)</strong> si no, se resuelve el negocio jurídico con las compensaciones que procedan. La DA 19.ª LGP imputa cada año las anualidades ya comprometidas a los créditos del nuevo presupuesto.</p>
+<div class="box act"><span class="box-h">Vigencia y regímenes especiales</span>
+<strong>Fondos del Mecanismo de Recuperación (servicio 50):</strong> el RDL 36/2020 flexibilizó los límites (según el visual, tres anualidades con 70, 60 y 50 %, y elevaciones previo informe de la Dirección General del Plan y del MRR).<br>
+<strong>Ejemplo real reciente:</strong> el Consejo de Ministros del 29/09/2026 elevó los límites y el número de anualidades del art. 47 para reajustar convenios de carreteras del Ministerio de Transportes.<br>
+<strong>Arrendamientos:</strong> el visual afirma que la Ley 31/2022 les fija un techo propio (diez anualidades y hasta el 100 %). No lo he contrastado: no lo uses en el test sin confirmarlo.</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Modificaciones de crédito: visión general (arts. 51 y 57 LGP)</h2>
+<p>Alteran la cuantía o la finalidad de los créditos iniciales aprobados por las Cortes. Solo caben durante el ejercicio y con arreglo a la LGP y a la Ley de Presupuestos. Toda modificación indica la sección, el servicio u organismo, el programa y la clasificación económica afectados.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Figura</th><th style="width:12%">Art. LGP</th><th style="width:16%">Documento MC</th><th>Efecto</th></tr>
+<tr><td>Transferencias</td><td>52</td><td>060 / 061</td><td>Traspasan dotaciones entre créditos; el total no cambia</td></tr>
+<tr><td>Generaciones</td><td>53</td><td>080</td><td>Aumentan créditos por ingresos no previstos o superiores</td></tr>
+<tr><td>Ampliaciones</td><td>54</td><td>050</td><td>Aumentan créditos declarados ampliables (examen GACE 2022)</td></tr>
+<tr><td>Créditos extraordinarios</td><td>55 y 56</td><td>030</td><td>Crean un crédito para un gasto inaplazable sin dotación</td></tr>
+<tr><td>Suplementos de crédito</td><td>55 y 56</td><td>040</td><td>Aumentan un crédito insuficiente y no ampliable</td></tr>
+<tr><td>Incorporaciones</td><td>58</td><td>070</td><td>Trasladan remanentes del ejercicio anterior</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario incluye los <strong>anticipos de tesorería</strong> en la lista de modificaciones. No lo son: el art. 51 no los enumera y son una operación de tesorería, no presupuestaria (art. 60).</div>
+<p><strong>Tramitación (Orden HFP/147/2022):</strong> la inicia la unidad gestora con una memoria justificativa (clase de modificación, normas que la amparan, estudio económico, aplicaciones afectadas, financiación y efectos en ejercicios futuros), informe de la Oficina Presupuestaria y de la Intervención Delegada, y tramitación electrónica. Se refleja en contabilidad con los documentos MC; las bajas por anulación o rectificación usan MC 090 y 095, y las retenciones previas, documentos RC (por ejemplo, RC 101 en transferencias).</p>
+<div class="box trampa"><span class="box-h">Transferencia no es redistribución</span>Si el crédito de origen y el de destino están en la misma vinculación, el movimiento es una <strong>redistribución</strong> y no es modificación presupuestaria. Si cambian de vinculación (orgánica, por programas o económica), es una <strong>transferencia</strong>. Y no son generaciones los traspasos de un departamento a otro (examen GACE 2022).</div>
+<div class="box fix"><span class="box-h">Corrección al visual</span>La tabla del visual dice que el capítulo 2 vincula a nivel de concepto y el 6 a nivel de artículo. En el Estado es al revés de lo que parece: capítulos 1 y 2 a nivel de <strong>artículo</strong> y capítulo 6 a nivel de <strong>capítulo</strong> (art. 43.1 LGP; Tema 2).</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Transferencias de crédito (art. 52 LGP)</h2>
+<p>Traspasos de dotaciones entre créditos, incluso creando créditos nuevos. Es la modificación más frecuente y la excepción a la especialidad cualitativa.</p>
+<div class="box clave"><span class="box-h">Las tres prohibiciones del art. 52.1</span>
+<strong>a)</strong> No desde créditos para operaciones <strong>financieras</strong> al resto, ni desde créditos de <strong>capital</strong> a créditos <strong>corrientes</strong>.<br>
+<strong>b)</strong> No entre créditos de <strong>distintas secciones</strong>, salvo los créditos de contratación centralizada.<br>
+<strong>c)</strong> No <strong>minorar</strong> créditos extraordinarios ni créditos suplementados o ampliados en el ejercicio (examen GACE 2024). No se aplica a los créditos ampliables de la Seguridad Social ni a la sección 06, Deuda Pública.</div>
+<p>Además, las transferencias no pueden crear ni aumentar subvenciones nominativas, salvo que lo permita la Ley General de Subvenciones o se trate de aportaciones a otros entes del sector público. El art. 52.2 excluye de las limitaciones, entre otras, las transferencias por reorganizaciones administrativas, por traspaso de competencias a comunidades autónomas y las del 1 % cultural de la Ley 16/1985 del Patrimonio Histórico Español.</p>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario reproduce limitaciones de la redacción antigua: «no afectarán a los créditos ampliables», «no incrementarán créditos minorados por otras transferencias» y la salvedad «salvo créditos de personal». La LGP vigente las sustituyó por las tres letras de arriba.</div>
+<h3>4.1 Competencia (arts. 61 a 63 LGP)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:28%">Órgano</th><th>Transferencias que autoriza</th></tr>
+<tr><td><strong>Ministro del departamento</strong> (art. 63)</td><td>Dentro de un mismo servicio o entre programas de un mismo servicio, siempre que no afecten a gastos de personal ni a créditos vinculantes o de la relación legal</td></tr>
+<tr><td><strong>Ministro de Hacienda</strong> (art. 62)</td><td>Las que no puedan autorizar los ministros (personal, créditos vinculantes, distintos servicios)</td></tr>
+<tr><td><strong>Gobierno</strong> (art. 61)</td><td>Entre secciones, por reorganizaciones administrativas, a propuesta del titular de Hacienda</td></tr>
+</table></div>
+<div class="box act"><span class="box-h">Durante la prórroga de la Ley 31/2022</span>La Ley de Presupuestos de 2023 concentra en el Ministro de Hacienda las modificaciones de los capítulos 4, 7 y 8, crea los servicios 50 (Mecanismo de Recuperación) y 51 (React-EU) con reglas más flexibles y permite al Consejo de Ministros transferencias entre secciones para necesidades ineludibles. Esa práctica está en discusión política: el Congreso admitió a trámite una proposición de ley para prohibir las transferencias entre secciones sin presupuesto nuevo (BOCG 15-B-286). Situación coyuntural, no doctrina estable.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Generaciones de crédito (art. 53 LGP)</h2>
+<p>Aumentan créditos por ingresos no previstos o superiores a los previstos. No necesitan otra financiación: la pone el ingreso. Excepcionan la especialidad cuantitativa y la no afectación.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:6%">Letra</th><th style="width:48%">Ingreso que genera crédito (art. 53.2)</th><th>Competencia</th></tr>
+<tr><td>a)</td><td>Aportaciones del Estado a organismos y de otras personas, públicas o privadas, para financiar con el Estado gastos de su competencia</td><td>Ministro del departamento</td></tr>
+<tr><td>b)</td><td>Ventas de bienes y prestación de servicios</td><td>Ministro de Hacienda</td></tr>
+<tr><td>c)</td><td>Enajenaciones de inmovilizado</td><td>Ministro de Hacienda</td></tr>
+<tr><td>d)</td><td>Reembolsos de préstamos</td><td>Ministro del departamento</td></tr>
+<tr><td>e)</td><td>Ingresos legalmente afectados a actuaciones determinadas (examen GACE 2019)</td><td>Ministro de Hacienda</td></tr>
+<tr><td>f)</td><td>Reintegros de pagos indebidos con cargo a créditos del presupuesto corriente</td><td>Ministro del departamento</td></tr>
+</table></div>
+<p><strong>Requisito temporal:</strong> como regla, solo se genera crédito cuando se ha efectuado el ingreso. Excepcionalmente, los ingresos del <strong>último trimestre del ejercicio anterior</strong> pueden generar crédito en el corriente (examen GACE 2019). El visual añade que en las aportaciones basta el reconocimiento del derecho o el compromiso firme; tómalo como matiz no contrastado.</p>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario incluye entre las fuentes los «créditos del exterior para inversiones públicas» y los «fondos de la Unión Europea». No figuran en la lista cerrada del art. 53.2 vigente, que tiene seis letras; los fondos europeos generan crédito como aportaciones o ingresos afectados.</div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Ampliaciones de crédito (art. 54 LGP)</h2>
+<p>Requisitos: gasto inaplazable, crédito previsto pero insuficiente y, sobre todo, <strong>que el crédito sea legalmente ampliable</strong>. Si es ampliable, procede la ampliación; si no, el suplemento.</p>
+<ul>
+<li><strong>Ampliables:</strong> los de la relación anexa a la Ley de Presupuestos y, por la propia LGP, las pensiones de Clases Pasivas, los de la deuda del Estado y de los organismos y ciertos créditos de la Seguridad Social. Relación típica: sección 06 Deuda Pública y 07 Clases Pasivas; cuotas sociales (160.00 a 160.03); trienios por servicios realmente prestados; créditos modulados por la recaudación de tributos o tasas afectados; quebrantos de operaciones financieras; ejecución de sentencias firmes.</li>
+<li><strong>Financiación:</strong> en el Estado, con cargo al <strong>Fondo de Contingencia</strong> o con baja en otros créditos no financieros (examen GACE 2022); las de deuda pública, con emisión de deuda.</li>
+<li><strong>Competencia:</strong> el <strong>Ministro de Hacienda</strong> (art. 62).</li>
+<li>Todos los créditos ampliables son <strong>vinculantes</strong> al nivel con que figuran.</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Créditos extraordinarios, suplementos y anticipos de tesorería (arts. 55, 56 y 60 LGP)</h2>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Crédito extraordinario («EXTRA = no hay»)</span>Gasto inaplazable para el que <strong>no existe crédito</strong> adecuado y que no puede cubrirse con otra figura.</div>
+<div class="box clave" style="margin:0"><span class="box-h">Suplemento («SUPLE = hay poco»)</span>El crédito existe pero es <strong>insuficiente y no ampliable</strong>, y no se cubre con transferencia ni generación.</div>
+</div>
+<h3>7.1 En el presupuesto del Estado (art. 55)</h3>
+<p><strong>Financiación:</strong> si la necesidad es de operaciones no financieras, con baja en el <strong>Fondo de Contingencia</strong> o en otros créditos no financieros (examen GACE 2019); si es de operaciones financieras, con deuda pública o baja en créditos de la misma naturaleza.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:44%">Supuesto</th><th>Quién lo aprueba</th></tr>
+<tr><td>Crédito extraordinario para obligaciones del <strong>ejercicio corriente</strong>, financiado con el Fondo de Contingencia</td><td><strong>Consejo de Ministros</strong></td></tr>
+<tr><td>Suplemento financiado con el <strong>Fondo de Contingencia</strong></td><td><strong>Consejo de Ministros</strong></td></tr>
+<tr><td>Extraordinario o suplemento financiado con <strong>baja en otros créditos</strong></td><td><strong>Ley</strong>: el titular de Hacienda, con informe de la Dirección General de Presupuestos y dictamen del Consejo de Estado, propone al Consejo de Ministros remitir un proyecto de ley</td></tr>
+<tr><td>Crédito extraordinario para obligaciones de <strong>ejercicios anteriores</strong></td><td><strong>Ley</strong></td></tr>
+<tr><td>Cualquiera que afecte a <strong>operaciones financieras</strong></td><td><strong>Ley</strong></td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Corrección al temario (dato de rango [Probable])</span>El temario dice que los créditos extraordinarios y suplementos del Estado para operaciones no financieras «se autorizan por ley» en todo caso. El art. 55 distingue: cuando se financian con el Fondo de Contingencia y atienden obligaciones del ejercicio, los aprueba el Consejo de Ministros. Contrastado con el texto de la LGP publicado por la Intervención General (actualización de 2013); no he podido leer el consolidado del BOE de 2026, así que si una pregunta de test lo plantea así, quédate con esta distinción. En la práctica, los créditos de mayor importe suelen concederse por real decreto-ley.</div>
+<h3>7.2 En los organismos autónomos (art. 56)</h3>
+<p>Si no suponen aumento de la aportación del Estado:</p>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Órgano</th><th>Límite</th></tr>
+<tr><td><strong>Presidente o director</strong> del organismo</td><td>Hasta el <strong>10 %</strong> del capítulo del presupuesto inicial y sin superar <strong>500.000 €</strong>; excluidos personal y los créditos del art. 44.2 (examen GACE 2022). Informa a su ministro y al de Hacienda</td></tr>
+<tr><td><strong>Ministro de Hacienda</strong></td><td>Por encima de lo anterior, hasta el <strong>20 %</strong> del capítulo y sin superar <strong>1.000.000 €</strong>; incluye personal y art. 44.2 dentro de esos límites</td></tr>
+<tr><td><strong>Consejo de Ministros</strong></td><td>Restantes casos</td></tr>
+<tr><td><strong>Ley</strong></td><td>Obligaciones de ejercicios anteriores para las que no se anuló crédito</td></tr>
+</table></div>
+<p>Si el capítulo no existe en el presupuesto inicial del organismo, los umbrales son solo de importe: 500.000 € (presidente), 1.000.000 € (Hacienda), resto (Consejo de Ministros). Si suponen aumento de la aportación del Estado, siguen las reglas del Estado. El titular de Hacienda informa trimestralmente a las Cortes.</p>
+<h3>7.3 Anticipos de tesorería (art. 60)</h3>
+<ul>
+<li>Excepcionales y para gastos <strong>inaplazables</strong>, mientras se tramita un crédito extraordinario o un suplemento. No son modificación presupuestaria.</li>
+<li>Los concede el <strong>Gobierno</strong>, con el límite anual del <strong>1 %</strong> de los créditos autorizados por la Ley de Presupuestos.</li>
+<li>Dos supuestos: <strong>a)</strong> iniciado el expediente de extraordinario o suplemento, el <strong>Consejo de Estado ha dictaminado favorablemente</strong>; <strong>b)</strong> se ha promulgado una <strong>ley</strong> que establece obligaciones cuyo cumplimiento exige el crédito.</li>
+<li>Si las Cortes no aprueban el proyecto de ley, el Gobierno cancela el anticipo con cargo a los créditos del departamento u organismo cuya reducción cause menos trastorno al servicio.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección a los dos documentos</span><strong>Temario:</strong> el segundo supuesto no es un «informe de la Dirección General de Presupuestos», sino una <strong>ley</strong> que establezca las obligaciones; y la cancelación no va «con cargo al Fondo de Contingencia o mediante transferencia», sino a los créditos cuya reducción cause menos trastorno.<br><strong>Ministro que propone:</strong> el texto legal dice «Ministro de Economía» (redacción de 2003, cuando eran ministerios distintos), como recoge el visual; el temario dice Hacienda. Si el test lo pregunta literal, la respuesta es Economía.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Incorporaciones de crédito (art. 58 LGP)</h2>
+<p>Pese a la anulación de los créditos no utilizados al cierre (art. 49), pueden incorporarse al ejercicio los remanentes del anterior, solo en cuatro supuestos:</p>
+<ol>
+<li><strong>a)</strong> Cuando lo disponga una <strong>norma con rango de ley</strong>.</li>
+<li><strong>b)</strong> Los remanentes de <strong>generaciones</strong> de las letras a) y e) del art. 53.2 (aportaciones e ingresos afectados).</li>
+<li><strong>c)</strong> Los de retenciones hechas para financiar extraordinarios o suplementos cuyo pago se adelantó con un <strong>anticipo de tesorería</strong> y que seguían en tramitación al cierre.</li>
+<li><strong>d)</strong> Los de <strong>créditos extraordinarios y suplementos</strong> concedidos por norma con rango de ley en el <strong>último mes</strong> del ejercicio anterior (examen GACE 2019).</li>
+</ol>
+<p><strong>Financiación:</strong> en el Estado, baja en el Fondo de Contingencia o en otros créditos no financieros; en los organismos, remanente de tesorería. <strong>Autoriza:</strong> el Ministro de Hacienda en todo caso. El remanente del propio Fondo de Contingencia no se incorpora.</p>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario enumera cinco supuestos de la redacción antigua (transferencias del último mes, compromisos contraídos antes del último mes, operaciones de capital, generaciones y los que diga la Ley de Presupuestos). La LGP vigente solo admite los <strong>cuatro</strong> de arriba.</div>
+<div class="box act"><span class="box-h">Durante la prórroga</span>La Ley 31/2022 deja <strong>sin efecto el art. 58.b)</strong>: no se incorporan remanentes de generaciones, salvo los del servicio 50 (Mecanismo de Recuperación), que el RDL 36/2020 permite incorporar financiándolos con deuda.</div>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Cuadro resumen, lo que preguntan y trampas</h2>
+<div class="tablewrap"><table>
+<tr><th>Figura</th><th>Art.</th><th>Excepciona</th><th>Financiación</th><th>Autoriza (Estado)</th></tr>
+<tr><td>Transferencia</td><td>52</td><td>Especialidad cualitativa</td><td>Neutra</td><td>Ministro, Hacienda o Gobierno</td></tr>
+<tr><td>Generación</td><td>53</td><td>Cuantitativa y no afectación</td><td>El ingreso</td><td>Ministro (a, d, f) o Hacienda (b, c, e)</td></tr>
+<tr><td>Ampliación</td><td>54</td><td>Cuantitativa</td><td>Fondo o baja</td><td>Hacienda</td></tr>
+<tr><td>Extraordinario / suplemento</td><td>55</td><td>Cuantitativa (y cualitativa)</td><td>Fondo o baja; deuda si financieras</td><td>Consejo de Ministros o ley</td></tr>
+<tr><td>Incorporación</td><td>58</td><td>Anualidad</td><td>Fondo o baja</td><td>Hacienda</td></tr>
+<tr><td>Anticipo de tesorería</td><td>60</td><td>No es modificación</td><td>Tesorería</td><td>Gobierno</td></tr>
+</table></div>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+<strong>4</strong> ejercicios · <strong>70-60-50-50 %</strong> · retención adicional del <strong>10 %</strong> en obras · Fondo de Contingencia <strong>2 %</strong> · organismos: <strong>10 % y 500.000 €</strong> (presidente), <strong>20 % y 1.000.000 €</strong> (Hacienda) · anticipo <strong>1 %</strong> · último <strong>trimestre</strong> para generar · último <strong>mes</strong> para incorporar · MC <strong>030</strong> extraordinario, <strong>040</strong> suplemento, <strong>050</strong> ampliación, <strong>060/061</strong> transferencia, <strong>070</strong> incorporación, <strong>080</strong> generación.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>Plurianuales: inicio en el ejercicio y arrendamientos fuera de límites (2019).</li>
+<li>MC 050 = ampliación; traspasos entre departamentos no son generaciones (2022).</li>
+<li>Transferencias: no minorar extraordinarios ni suplementados o ampliados (2024); crear créditos nuevos (2022).</li>
+<li>Generaciones: ingresos afectados y último trimestre (2019).</li>
+<li>Ampliaciones con Fondo o baja (2022).</li>
+<li>Extraordinarios con Fondo o baja (2019); organismos 10 % y 500.000 € (2022).</li>
+<li>Incorporación del último mes (2019).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Ampliable → ampliación, nunca suplemento.</li>
+<li>Generación no necesita financiación.</li>
+<li>Redistribución no es modificación.</li>
+<li>Anticipo de tesorería no es modificación.</li>
+<li>Art. 47 bis = insuficiencia sobrevenida, no tramitación anticipada.</li>
+<li>Incorporaciones: cuatro supuestos, no cinco.</li>
+<li>Generaciones: seis fuentes, lista cerrada.</li>
+<li>RDL 16/2025: no convalidado, derogado (no lo cites como vigente).</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia presupuestaria con sus piezas: arts. 31.2, 134, 135 y 149.1.14.ª CE; LGP «(en adelante)», Ley de Presupuestos vigente, Orden HFP/147/2022 e Instrucción de 1996; objeto.</li>
+<li>La calificación previa: qué figura procede, por qué no otra, quién la autoriza y cómo se financia.</li>
+<li>Los requisitos y porcentajes del art. 47.</li>
+<li>Las tres prohibiciones del art. 52.1.</li>
+<li>Las seis fuentes de generación y su competencia.</li>
+<li>Extraordinario frente a suplemento frente a ampliación.</li>
+<li>Los umbrales del art. 56.</li>
+<li>Los cuatro supuestos de incorporación.</li>
+</ol>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>10.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 3</span>«La Ley de Presupuestos vigente es la Ley 31/2022, de 23 de diciembre, de Presupuestos Generales del Estado para 2023, prorrogada conforme al artículo 38 de la LGP, cuyos artículos 8 a 10 contienen normas específicas de modificación de créditos.» Este tema no obliga a cambiar la introducción: la Orden HFP/147/2022 ya está en ella.</div>
+<h3>10.2 Calificación previa propia del Tema 3</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la modificación. El gasto [no tiene crédito / tiene crédito insuficiente / tiene crédito ampliable / se cubre con un ingreso / se cubre con dotaciones de otro crédito], por lo que la figura adecuada es [la que proceda] del artículo [..] de la LGP, y no [la figura descartada], porque [motivo]. Su autorización corresponde a [órgano] y se financia con [fuente].»</p>
+</div>
+<h3>10.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:24%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Contrato de obras de tres años cuya ejecución empieza el año siguiente</td><td>Art. 47.1 LGP</td><td>No cabe como plurianual: la ejecución debe iniciarse en el ejercicio; tramitación anticipada con condición suspensiva</td></tr>
+<tr><td>Anualidad de x+1 por encima del 70 % del crédito inicial</td><td>Art. 47.2 y 47.3 LGP</td><td>Excede el límite: hace falta acuerdo del Gobierno a propuesta de Hacienda, o reajustar anualidades</td></tr>
+<tr><td>Arrendamiento de una sede por cinco años</td><td>Art. 47.2 LGP</td><td>No le aplican los límites de anualidades ni porcentajes</td></tr>
+<tr><td>Subvención nominativa que se quiere comprometer para tres años</td><td>Art. 47.5 LGP</td><td>Prohibido el compromiso plurianual</td></tr>
+<tr><td>Falta crédito en un concepto y sobra en otro programa del mismo servicio, sin tocar personal</td><td>Arts. 52 y 63 LGP</td><td>Transferencia autorizada por el ministro del departamento</td></tr>
+<tr><td>Se quiere pasar crédito del capítulo 6 al capítulo 2</td><td>Art. 52.1.a) LGP</td><td>Prohibido: de capital a corrientes</td></tr>
+<tr><td>Se quiere minorar un crédito suplementado este año</td><td>Art. 52.1.c) LGP</td><td>Prohibido, salvo ampliables de la Seguridad Social o sección 06</td></tr>
+<tr><td>Ingreso por venta de publicaciones del ministerio</td><td>Art. 53.2.b) LGP</td><td>Generación de crédito autorizada por el Ministro de Hacienda, una vez efectuado el ingreso</td></tr>
+<tr><td>Faltan créditos para cuotas a MUFACE (concepto ampliable)</td><td>Art. 54 LGP</td><td>Ampliación, financiada con el Fondo de Contingencia o baja; la autoriza Hacienda</td></tr>
+<tr><td>Gasto inaplazable sin crédito en el ejercicio, con cargo al Fondo de Contingencia</td><td>Arts. 50 y 55 LGP</td><td>Crédito extraordinario aprobado por el Consejo de Ministros</td></tr>
+<tr><td>Organismo autónomo necesita un suplemento de 400.000 € en un capítulo de 5.000.000 €</td><td>Art. 56 LGP</td><td>8 % y menos de 500.000 €: lo autoriza su presidente o director (si no es personal)</td></tr>
+<tr><td>Suplemento concedido por ley el 15 de diciembre sin ejecutar al cierre</td><td>Art. 58.d) LGP</td><td>Incorporable al ejercicio siguiente; lo autoriza Hacienda</td></tr>
+</table></div>
+<h3>10.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+En 2027, con los presupuestos de 2023 prorrogados, una Dirección General de un ministerio necesita:
+<br>1) Licitar en mayo un contrato de obras de 2.200.000 € con anualidades de 400.000 € en 2027, 900.000 € en 2028 y 900.000 € en 2029. El crédito inicial del capítulo 6 del programa es de <strong>1.000.000 €</strong>.
+<br>2) Atender 150.000 € de dietas que no caben en su crédito, mientras otro programa del mismo servicio tiene 200.000 € libres en su artículo 23.
+<br>3) Gastar 40.000 € ingresados por la venta de una publicación.
+<br><br><strong>Cuestiones:</strong> a) ¿Puede comprometerse el contrato con esas anualidades? b) ¿Qué figura cubre las dietas y quién la autoriza? c) ¿Cómo se habilita el gasto de 40.000 €?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 10.1.] Con carácter previo, procede calificar la modificación. Se trata de un compromiso de gasto con cargo a ejercicios futuros, sujeto al artículo 47 de la LGP. La cuestión a) solicita determinar si las anualidades respetan sus límites. La ejecución se inicia en 2027, por lo que se cumple el primer requisito, y el número de ejercicios futuros es dos. Sobre el crédito inicial de 1.000.000 €, el máximo es de 700.000 € para 2028 (70 %) y de 600.000 € para 2029 (60 %); las anualidades previstas, de 900.000 € cada una, superan ambos límites en 200.000 € y 300.000 €. El enunciado no precisa si existen compromisos anteriores sobre esas anualidades, por lo que suponemos que no. Además, al ser un contrato de obras, debe retenerse un 10 % adicional del importe de adjudicación. No obstante lo anterior, cabría reajustar las anualidades alargando el contrato, si bien la solución más adecuada es mantener el calendario técnico y solicitar la elevación de los porcentajes, porque el artículo 47.3 lo permite en casos especiales. Por tanto, se concluye que el contrato no puede comprometerse con esas anualidades sin que el Gobierno, a propuesta del Ministro de Hacienda e iniciativa del departamento, acuerde elevar los porcentajes del artículo 47 de la LGP.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea cómo cubrir 150.000 € de dietas, imputadas al capítulo 2, artículo 23. Los dos créditos están en el mismo servicio pero en distintos programas, de modo que no comparten vinculación y el movimiento es una transferencia de crédito del artículo 52 de la LGP, no una redistribución. No vulnera ninguna prohibición del artículo 52.1: es entre créditos corrientes de la misma sección y el crédito de origen no ha sido suplementado ni ampliado. Por tanto, se concluye que procede una transferencia de 150.000 € y que la autoriza el ministro del departamento conforme al artículo 63 de la LGP, al ser entre programas de un mismo servicio y no afectar a gastos de personal.</p>
+<p><strong>Cuestión c).</strong> La cuestión c) se refiere a un ingreso por venta de bienes, fuente de generación de crédito del artículo 53.2.b) de la LGP. Por tanto, se concluye que procede una generación de crédito de 40.000 €, autorizada por el Ministro de Hacienda, una vez efectuado el ingreso, sin necesidad de otra financiación.</p>
+</div>
+<h3>10.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> qué figura procede y descartar la otra (transferencia frente a redistribución) → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 70 % y 60 % de 1.000.000 €; excesos de 200.000 € y 300.000 € → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre compromisos anteriores → admitida.<br>
+<strong>Alternativa evaluada</strong> (reajustar anualidades) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> arts. 47, 52, 53 y 63 LGP → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con órgano y vía.</div>
+
+<!-- 11 -->
+<h2 id="s11"><span class="n">11.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Plurianuales</td><td>Art. 47, MRR; «47 bis» como tramitación anticipada</td><td>Retención del 10 %, art. 47 bis, prohibición de nominativas, reglas 41-43</td><td>Fusionado y corregido (2)</td></tr>
+<tr><td>Visión general</td><td>Tabla de figuras con anticipos; MC 050</td><td>Principios excepcionados, Fondo, documentos MC, tramitación</td><td>Fusionado; anticipo fuera de la lista (1 y 3)</td></tr>
+<tr><td>Transferencias</td><td>Limitaciones de la redacción antigua</td><td>Art. 52.1 vigente, 52.2, competencias, prórroga</td><td>Corregido con el art. 52 vigente (4)</td></tr>
+<tr><td>Generaciones</td><td>Ocho fuentes</td><td>Seis fuentes con competencias</td><td>Seis fuentes (5)</td></tr>
+<tr><td>Extraordinarios</td><td>Siempre por ley en el Estado; organismos 10 %</td><td>Consejo de Ministros con Fondo; organismos 10 % y 20 %</td><td>Art. 55 y 56 desglosados (7)</td></tr>
+<tr><td>Anticipos</td><td>Hacienda; Consejo de Estado o informe de la DGP</td><td>Economía; Consejo de Estado o ley</td><td>Texto legal (7.3)</td></tr>
+<tr><td>Incorporaciones</td><td>Cinco supuestos antiguos</td><td>Cuatro supuestos; 58.b sin efecto</td><td>Cuatro supuestos (8)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 10</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 08/12/2026)</span>
+<strong>Temario 2026:</strong> art. 47 bis (no es tramitación anticipada) · art. 52.1 (redacción antigua) · art. 53.2 (seis fuentes, no ocho) · art. 55 (el Consejo de Ministros aprueba los financiados con el Fondo para obligaciones del ejercicio) · art. 58 (cuatro supuestos, no cinco) · art. 60 (segundo supuesto: ley; cancelación) · anticipos fuera de la lista del art. 51.<br>
+<strong>Material visual:</strong> niveles de vinculación de los capítulos 2 y 6 · techo de los arrendamientos y regímenes MRR sin contrastar, marcados como tales.<br>
+<strong>Fuentes de contraste:</strong> texto de la LGP de la Intervención General (actualización de 2013), tema de INAP sobre modificaciones (2025), Orden HFP/147/2022 consolidada y nota del Ministerio de Hacienda de 29/09/2026.</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 3 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 08/12/2026.<br>
+Normas: Ley 47/2003 (arts. 27, 42 a 63 y DA 19.ª) · Ley 31/2022 · Orden HFP/147/2022 · Orden de 1 de febrero de 1996 · RDL 36/2020 · Ley 38/2003 · Ley 16/1985.
+</footer>
+</div>
+</body>
+</html>
