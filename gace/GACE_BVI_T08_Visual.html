@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T8 — Retribuciones, nóminas, ingresos en formalización y devengo</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 8</small>
+    <h1>Retribuciones de los funcionarios públicos. Nóminas: estructura y normas de confección. Altas y bajas, su justificación. Ingresos en formalización. Devengo y liquidación de derechos económicos</h1>
+    <p>Versión fusionada: el Tema 8 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 08/12/2026 · TREBEP arts. 21 a 30 · Ley 30/1984 art. 23 · RDL 6/2023 art. 122 · RDL 14/2025 · RDL 37/2026 · Ley 31/2022 (prorrogada), título III · Ley 47/2003 arts. 25, 34.2 y 77 · Orden de 30/07/1992 · Orden de 1/02/1996 · RD 456/1986</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Las retribuciones de los funcionarios</a></li>
+    <li><a href="#s2">La nómina: concepto, estructura y normas de confección</a></li>
+    <li><a href="#s3">Altas, bajas y variaciones: su justificación</a></li>
+    <li><a href="#s4">Los ingresos en formalización</a></li>
+    <li><a href="#s5">Devengo y liquidación de derechos económicos</a></li>
+    <li><a href="#s6">Lo que preguntan y trampas</a></li>
+    <li><a href="#s7">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s8">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. El tema cierra el Bloque VI y enlaza con el Tema 6 del Bloque V (retribuciones): aquí lo que importa es cómo se paga y se justifica una nómina.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: conceptos del art. 23 Ley 30/1984; qué llevan las pagas extra; cierre el día 5; documentos de alta; qué deducción va a presupuesto y cuál no; mes completo frente a días; 1/182 o 1/183; 4 años (art. 25 LGP); atrasos al presupuesto vigente (art. 34.2 LGP).</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s7">apartado 7</a> tapando la columna derecha. El supuesto típico da una fecha de alta o de cese y pide calcular lo que se abona en el mes y en la paga extra, o qué documento justifica el alta.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Las retribuciones de los funcionarios</h2>
+<h3>1.1 Régimen aplicable</h3>
+<p>El TREBEP (arts. 21 a 30) distingue retribuciones <strong>básicas</strong> (sueldo y trienios, más su parte de las pagas extraordinarias) y <strong>complementarias</strong>. Las cuantías de las básicas y el incremento de las cuantías globales de las complementarias, así como el de la masa salarial del personal laboral, deben reflejarse cada año en la <strong>Ley de Presupuestos</strong> (art. 21.1 TREBEP; examen GACE 2024).</p>
+<div class="box clave"><span class="box-h">Por qué sigue vigente la Ley 30/1984</span>El capítulo III del título III del TREBEP solo produce efectos cuando se aprueben las leyes de función pública que lo desarrollen (DF 4.ª). Por eso en la AGE siguen rigiendo los conceptos del <strong>art. 23 de la Ley 30/1984</strong>: sueldo, trienios, pagas extraordinarias, complemento de destino, complemento específico, productividad y gratificaciones, además de la indemnización por residencia. Precepto del TREBEP ya aplicable: el <strong>art. 25.2</strong>, trienios de los interinos.</div>
+<h3>1.2 Retribuciones básicas</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Concepto</th><th>Régimen</th></tr>
+<tr><td>Sueldo</td><td>Retribuye la pertenencia al subgrupo (A1, A2, B, C1, C2, agrupaciones profesionales). Igual para todo el subgrupo; cuantía en la Ley de Presupuestos. El sueldo del grupo superior no puede exceder del triple del inferior (art. 23.2.a Ley 30/1984)</td></tr>
+<tr><td>Trienios</td><td>Antigüedad: una cantidad igual por cada tres años de servicio en el subgrupo. Se devengan el día 1 del mes siguiente a aquel en que se cumplen los tres años</td></tr>
+<tr><td>Pagas extraordinarias</td><td>Dos al año, en <strong>junio y diciembre</strong>: sueldo y trienios (cuantías de la Ley de Presupuestos) + <strong>una mensualidad de complemento de destino</strong></td></tr>
+</table></div>
+<h3>1.3 Retribuciones complementarias</h3>
+<div class="box sup"><span class="box-h">Regla para no mezclarlas (del visual)</span><strong>Destino</strong> = dónde estás (nivel 1 a 30) · <strong>Específico</strong> = qué haces (dificultad, responsabilidad, peligrosidad) · <strong>Productividad</strong> = cómo lo haces (rendimiento) · <strong>Gratificación</strong> = cuándo (fuera de jornada).</div>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Complemento</th><th style="width:26%">Pagas</th><th>Claves</th></tr>
+<tr><td>Destino</td><td>12 + una mensualidad en cada paga extra</td><td>Nivel 1 a 30. Grado personal: 2 años continuados o 3 con interrupción en puestos de un nivel (art. 70 RD 364/1995), con garantía retributiva</td></tr>
+<tr><td>Específico</td><td><strong>14</strong>: 12 mensuales + 2 adicionales en junio y diciembre (no son pagas extra)</td><td>Uno solo por puesto; lo fija la relación de puestos de trabajo</td></tr>
+<tr><td>Productividad</td><td>Variable</td><td>Rendimiento, interés e iniciativa. Concepto presupuestario <strong>150</strong>. No genera derechos para periodos sucesivos; sus cuantías son públicas</td></tr>
+<tr><td>Gratificaciones</td><td>Excepcional</td><td>Servicios extraordinarios fuera de la jornada. Concepto <strong>151</strong>. Nunca fijas ni periódicas</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">No confundir</span>Las pagas extraordinarias llevan complemento de <strong>destino</strong>, no específico: el específico se cobra en 14 pagas propias. Las <strong>indemnizaciones por razón del servicio</strong> (RD 462/2002: dietas, locomoción) no son retribuciones: van al capítulo 2 (art. 23), no a la nómina del capítulo 1.</div>
+<h3>1.4 Carrera horizontal (RDL 6/2023, art. 122)</h3>
+<div class="tablewrap"><table>
+<tr><th>Tramo</th><th>Requisito</th></tr>
+<tr><td>1 · Inicial</td><td>5 años de servicios efectivos</td></tr>
+<tr><td>2 · Intermedio</td><td>6 años más, con evaluación del desempeño</td></tr>
+<tr><td>3 · Avanzado</td><td>6 años más, con evaluación del desempeño</td></tr>
+<tr><td>4 · Superior</td><td>6 años más, con evaluación del desempeño</td></tr>
+</table></div>
+<p>Se retribuye con el <strong>complemento de carrera</strong>, sin cambiar de puesto. El RDL 6/2023 prevé también un <strong>complemento de desempeño</strong> que sustituirá a la productividad cuando se implanten los modelos de evaluación.</p>
+<div class="box act"><span class="box-h">Implantación pendiente</span>La carrera horizontal y el complemento de desempeño dependen de que se implante la evaluación del desempeño en la AGE. Mientras tanto, en nómina siguen los conceptos de la Ley 30/1984 y la productividad.</div>
+<h3>1.5 Retribuciones según la clase de personal</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Personal</th><th>Retribuciones</th></tr>
+<tr><td>Funcionarios de carrera</td><td>Básicas del subgrupo de su cuerpo o escala y complementarias del puesto</td></tr>
+<tr><td>Funcionarios en prácticas</td><td>Sueldo del subgrupo al que aspiran y, si desempeñan un puesto, sus complementarias; si ya son funcionarios, pueden optar por las de su cuerpo de origen (RD 456/1986)</td></tr>
+<tr><td>Interinos</td><td>Básicas, incluidos los trienios, y pagas extra del subgrupo; complementarias del puesto (art. 25 TREBEP)</td></tr>
+<tr><td>Eventuales</td><td>Las fijadas para el puesto; trienios solo si ya eran funcionarios</td></tr>
+<tr><td>Altos cargos</td><td>Las de la Ley de Presupuestos para cada cargo, más trienios si son funcionarios</td></tr>
+</table></div>
+<h3>1.6 Incrementos retributivos</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">Año</th><th>Incremento</th><th style="width:26%">Norma</th></tr>
+<tr><td>2025</td><td>2,5 % sobre las retribuciones a 31/12/2024, con atrasos</td><td>RDL 14/2025, de 2 de diciembre</td></tr>
+<tr><td>2026</td><td>1,5 % sobre las de 31/12/2025, más 0,5 % adicional si el IPC de 2026 es igual o superior al 1,5 %</td><td>RDL 14/2025</td></tr>
+<tr><td>2027</td><td>Hasta el 4,5 % sobre las de 31/12/2026</td><td>RDL 37/2026, de 17 de noviembre</td></tr>
+</table></div>
+<div class="box act"><span class="box-h">Por qué van por real decreto-ley</span>Con los Presupuestos de 2023 prorrogados (Ley 31/2022), las subidas se aprueban por real decreto-ley en cumplimiento del Acuerdo marco de 27/11/2025 con los sindicatos (en torno al 11 % para 2025-2028). El RDL 37/2026 se publicó en el BOE el 18/11/2026.</div>
+<div class="box fix"><span class="box-h">Correcciones</span><strong>Visual:</strong> para 2026 solo cita el 1,5 % y omite el 0,5 % ligado al IPC; atribuye al art. 24 TREBEP la regla del triple del sueldo, que es del art. 23.2.a de la Ley 30/1984. <strong>Temario:</strong> no recoge la subida de 2025 ni la de 2027.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> La nómina: concepto, estructura y normas de confección</h2>
+<p>La nómina es el <strong>documento contable y justificativo</strong> con el que se reconoce y liquida, cada mes, la obligación de pago de las retribuciones al personal de un centro gestor, y que sirve de soporte para su abono. Normas: <strong>Orden de 30 de julio de 1992</strong>, sobre instrucciones para la confección de nóminas, y la Instrucción de operatoria contable (Orden de 1 de febrero de 1996). En la AGE se gestiona con <strong>NEDAES</strong> y el personal consulta sus datos en el portal <strong>FUNCIONA</strong>.</p>
+<h3>2.1 Estructura</h3>
+<div class="grid2">
+<div class="card"><h4>Según el temario (seis bloques)</h4><ol>
+<li><strong>Cabecera:</strong> departamento, habilitación, aplicación presupuestaria, mes.</li>
+<li><strong>Relación de perceptores:</strong> identificación, cuerpo, puesto, nivel, situación.</li>
+<li><strong>Devengos:</strong> cada concepto con su aplicación presupuestaria.</li>
+<li><strong>Deducciones:</strong> IRPF, derechos pasivos y MUFACE o Seguridad Social, cuotas sindicales, anticipos, embargos.</li>
+<li><strong>Líquido</strong> de cada perceptor y totales.</li>
+<li><strong>Resumen</strong> o estado de totalización, base de la documentación contable.</li></ol></div>
+<div class="card"><h4>Según el visual (tres partes)</h4><ol>
+<li><strong>Cuerpo:</strong> perceptores, íntegros y deducciones.</li>
+<li><strong>Resumen:</strong> hoja firmada por el habilitado y el jefe de la dependencia.</li>
+<li><strong>Estado justificativo</strong> de variaciones: altas, bajas y modificaciones.</li></ol>
+<p><strong>Íntegro</strong> = suma de devengos brutos. <strong>Líquido</strong> = íntegro − deducciones. Es lo que se transfiere al perceptor.</p></div>
+</div>
+<h3>2.2 Normas de confección</h3>
+<ul>
+<li><strong>Periodicidad mensual.</strong> Las nóminas ordinarias de cada mes <strong>se cierran el día 5</strong> de ese mes (examen GACE 2022); lo posterior va a la nómina siguiente o a una complementaria.</li>
+<li><strong>Ordinarias y complementarias:</strong> la ordinaria recoge los haberes fijos y periódicos; las complementarias, conceptos no periódicos (productividad, gratificaciones, atrasos) e incidencias que no llegaron a tiempo.</li>
+<li><strong>Justificación:</strong> solo las <strong>variaciones</strong> respecto del mes anterior se justifican con documentos; lo que no cambia se remite a la nómina anterior.</li>
+<li><strong>Intervención:</strong> fiscalización previa del reconocimiento de la obligación; en régimen de requisitos básicos se centra en las variaciones, con control posterior.</li>
+<li><strong>Contabilización y pago:</strong> documentos OK o ADOK; pago por transferencia a las cuentas de los perceptores en los últimos días del mes; las deducciones se aplican como pagos e ingresos en formalización.</li>
+</ul>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Altas, bajas y variaciones: su justificación</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">Alta</th><th>Documentación justificativa</th></tr>
+<tr><td>Funcionario de carrera de nuevo ingreso</td><td>Copia del <strong>título</strong> administrativo, acuerdo de nombramiento o disposición del <strong>BOE</strong> y formalización de la <strong>toma de posesión</strong> (examen GACE 2022). El visual añade la declaración de incompatibilidades</td></tr>
+<tr><td>Reingreso al servicio activo</td><td>Nombramiento o disposición del BOE, toma de posesión y <strong>liquidación de trienios</strong> del órgano de personal del departamento al que esté adscrito su cuerpo (examen GACE 2022)</td></tr>
+<tr><td>Traslado desde otra habilitación</td><td>Nombramiento o adscripción, toma de posesión y <strong>certificado de baja en nómina</strong> de origen con la fecha hasta la que se le ha pagado. Es la pieza que evita el doble pago</td></tr>
+<tr><td>Interinos y eventuales</td><td>Nombramiento y toma de posesión</td></tr>
+<tr><td>Personal laboral</td><td>Contrato de trabajo y alta en la Seguridad Social</td></tr>
+</table></div>
+<p><strong>Bajas:</strong> con el documento de la causa: diligencia de cese por traslado, resolución de jubilación, de pase a situación sin retribución (excedencia voluntaria, suspensión firme), de separación del servicio, certificado de defunción o de pérdida de la condición de funcionario. En los traslados, la habilitación de origen expide el certificado de baja con los haberes pagados.</p>
+<p><strong>Variaciones:</strong> nuevos trienios, consolidación de grado, cambio de puesto o asignación de productividad, con la resolución del órgano competente o la certificación correspondiente.</p>
+<div class="box clave"><span class="box-h">Plazo de toma de posesión (RD 364/1995, art. 48)</span>Tres días hábiles si no implica cambio de residencia; un mes si lo implica o si se trata de reingreso.</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Los ingresos en formalización</h2>
+<p>Ingresos que se aplican al presupuesto o a operaciones no presupuestarias <strong>sin entrada material de fondos</strong> en el Tesoro, porque compensan a la vez un pago en formalización. En la nómina se reconoce la obligación por el <strong>bruto</strong>, pero solo se paga materialmente el <strong>líquido</strong>; las deducciones se retienen y se aplican en formalización.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Deducción</th><th>Aplicación</th></tr>
+<tr><td>Retenciones del IRPF</td><td>Ingreso en formalización en el presupuesto de ingresos, capítulo 1</td></tr>
+<tr><td>Cuotas de derechos pasivos</td><td>Ingreso en formalización en el presupuesto de ingresos, capítulo 1 (cotizaciones)</td></tr>
+<tr><td>Reintegros de anticipos</td><td>Ingreso en formalización en el presupuesto de ingresos, capítulo 8 (activos financieros)</td></tr>
+<tr><td>Cuotas de MUFACE</td><td>Operación no presupuestaria, con traslado posterior a la Mutualidad</td></tr>
+<tr><td>Cuota obrera de la Seguridad Social</td><td>Operación no presupuestaria, con ingreso posterior en la Tesorería General</td></tr>
+<tr><td>Embargos, cuotas sindicales y otros</td><td>Operaciones no presupuestarias, con pago posterior al acreedor</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>Ejemplo (del visual)</th><th>Importe</th><th>Aplicación</th></tr>
+<tr><td>Retribuciones íntegras</td><td>2.000 €</td><td>Obligación en el capítulo 1 de gastos</td></tr>
+<tr><td>IRPF</td><td>−300 €</td><td>Ingreso en formalización</td></tr>
+<tr><td>Derechos pasivos</td><td>−70 €</td><td>Ingreso en formalización</td></tr>
+<tr><td>MUFACE</td><td>−40 €</td><td>Formalización no presupuestaria</td></tr>
+<tr><td>Líquido pagado</td><td>1.590 €</td><td>Único movimiento real de fondos</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Contraste con el visual</span>El visual divide las deducciones en «formalizables» (IRPF, derechos pasivos, MUFACE) y «no formalizables» (embargos, cuotas sindicales, cuota obrera, anticipos), pagadas por el habilitado. El temario aplica todas en formalización: unas al presupuesto (IRPF, derechos pasivos, anticipos) y otras como operaciones no presupuestarias (MUFACE, Seguridad Social, embargos). Para el examen sigue al temario: todo el bruto se imputa al presupuesto de gastos y solo sale de caja el líquido.</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Devengo y liquidación de derechos económicos</h2>
+<h3>5.1 Reglas de devengo (Ley de Presupuestos, vigentes en la prórroga)</h3>
+<ul>
+<li><strong>Regla general:</strong> las retribuciones fijas y mensuales se pagan por <strong>mensualidades completas</strong>, con referencia a la situación del funcionario el <strong>primer día hábil</strong> del mes.</li>
+<li><strong>Por días:</strong> en el mes de ingreso o reingreso al servicio activo, de incorporación desde excedencia por cuidado de familiares o por violencia de género, y de inicio de licencias sin retribución; y en el mes de <strong>cese</strong> en el servicio activo.</li>
+<li><strong>Excepción:</strong> el cese por <strong>fallecimiento, jubilación o retiro</strong> de funcionarios de clases pasivas se paga por <strong>mes completo</strong>.</li>
+<li><strong>Valor del día:</strong> retribución mensual íntegra entre los días naturales del mes.</li>
+<li><strong>Pagas extraordinarias:</strong> se devengan el primer día hábil de junio y diciembre, con la situación de esa fecha. Si no se han prestado servicios los seis meses anteriores, se reducen en proporción: cada día vale <strong>1/183 o 1/182</strong> de la paga, según el semestre.</li>
+<li><strong>Trienios:</strong> desde el día 1 del mes siguiente al cumplimiento de los tres años.</li>
+</ul>
+<h3>5.2 Liquidación, atrasos, prescripción y reintegro</h3>
+<ul>
+<li>La liquidación cuantifica y reconoce lo debido, incluidos atrasos (trienios, grado), diferencias e indemnizaciones.</li>
+<li><strong>Atrasos a favor del personal:</strong> se aplican a los créditos del presupuesto <strong>vigente</strong> al expedir la orden de pago, aunque correspondan a ejercicios cerrados: excepción a la anualidad del <strong>art. 34.2 LGP</strong>. No hace falta crédito extraordinario.</li>
+<li><strong>Prescripción (art. 25 LGP):</strong> <strong>4 años</strong> para reconocer o liquidar obligaciones no solicitadas y para exigir el pago de las reconocidas.</li>
+<li><strong>Pagos indebidos (art. 77 LGP):</strong> obligación de reintegro; se descuentan en nóminas posteriores o se ingresan, previo procedimiento con audiencia del interesado.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario sitúa la regla de los atrasos en el «art. 49.2» de la LGP. Está en el <strong>art. 34.2 LGP</strong>, junto a las obligaciones derivadas de sentencias.</div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Cierre de la nómina: día <strong>5</strong> · pagas extra: <strong>junio y diciembre</strong> · específico: <strong>14 pagas</strong> · prorrata: <strong>1/182 o 1/183</strong> · trienio: <strong>3 años</strong> · grado: <strong>2 años</strong> o <strong>3</strong> con interrupción · prescripción: <strong>4 años</strong> · carrera: <strong>5 + 6 + 6 + 6</strong> años · subidas: <strong>2,5 %</strong> (2025), <strong>1,5 % + 0,5 %</strong> (2026), <strong>4,5 %</strong> (2027) · productividad <strong>150</strong>, gratificaciones <strong>151</strong>.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2022-2024)</span><ul>
+<li>Cuantías de las básicas e incremento de las complementarias en la Ley de Presupuestos (2024).</li>
+<li>Cierre de las nóminas ordinarias el día 5 (2022).</li>
+<li>Alta de nuevo ingreso: título, nombramiento o BOE y toma de posesión (2022).</li>
+<li>Alta por reingreso: además, liquidación de trienios (2022).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Las extras llevan destino, no específico.</li>
+<li>Jubilación o fallecimiento: mes completo, no por días.</li>
+<li>Atrasos: presupuesto vigente (art. 34.2 LGP), no crédito extraordinario.</li>
+<li>Dietas: capítulo 2, no nómina.</li>
+<li>Prescripción: 4 años, no 5.</li>
+<li>Se reconoce el bruto; solo se paga el líquido.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas (sección 10 y complemento del apartado 7.1).</li>
+<li>La calificación previa: clase de personal, situación y hecho que provoca el alta, la baja o la variación.</li>
+<li>Los conceptos del art. 23 de la Ley 30/1984 y qué llevan las pagas extra.</li>
+<li>La estructura de la nómina y sus normas de confección.</li>
+<li>Los documentos de cada alta y baja.</li>
+<li>Qué deducción va al presupuesto y cuál es no presupuestaria.</li>
+<li>Las reglas de devengo: mes completo, por días y prorrata de las extras.</li>
+<li>Arts. 25, 34.2 y 77 de la LGP.</li>
+</ol>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>7.1 Introducción de la materia (plantillas v2, sección 10)</h3>
+<div class="model">
+<p>«En materia de función pública, el artículo 103.3 de la Constitución reserva a la ley el estatuto de los funcionarios públicos y el acceso a la función pública de acuerdo con los principios de mérito y capacidad, y el artículo 149.1.18.ª atribuye al Estado las bases de su régimen estatutario. Resulta de aplicación el Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público (en adelante, TREBEP), y, en lo que no se oponga a él, la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública, y sus reglamentos de desarrollo, que se mantienen en vigor conforme a su disposición final cuarta.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 8 (propuesta para las plantillas)</span>«En materia retributiva, resultan además de aplicación el título III de la Ley de Presupuestos Generales del Estado vigente, el Real Decreto-ley 37/2026, de 17 de noviembre, en cuanto al incremento retributivo, la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), y la Orden de 30 de julio de 1992, sobre instrucciones para la confección de nóminas.» Si la pregunta trata de la contabilización de la nómina, enlaza con la introducción de la sección 8.</div>
+<h3>7.2 Calificación previa propia del Tema 8</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la situación del empleado. Se trata de un [funcionario de carrera / interino / eventual] del subgrupo [X] que [ingresa / reingresa / cesa / se traslada] el día [fecha], hecho que determina [su alta / su baja / una variación] en la nómina y la forma de liquidar sus retribuciones de ese mes.»</p>
+</div>
+<h3>7.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">Hecho del enunciado</th><th style="width:24%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Funcionario de nuevo ingreso que toma posesión</td><td>Orden de 30/07/1992</td><td>Alta con título, nombramiento o BOE y toma de posesión</td></tr>
+<tr><td>Reingreso desde excedencia voluntaria</td><td>Orden de 30/07/1992</td><td>Alta con además liquidación de trienios; se paga por días ese mes</td></tr>
+<tr><td>Traslado desde otro ministerio</td><td>Orden de 30/07/1992</td><td>Exige certificado de baja en nómina de origen</td></tr>
+<tr><td>Cese por jubilación el día 10</td><td>Ley de Presupuestos, devengo</td><td>Mes completo</td></tr>
+<tr><td>Cese por excedencia voluntaria el día 10</td><td>Ley de Presupuestos, devengo</td><td>Se liquida por días (10 días)</td></tr>
+<tr><td>Ingreso a mitad del semestre de la paga extra</td><td>Ley de Presupuestos, devengo</td><td>Paga reducida: días de servicio × 1/182 o 1/183</td></tr>
+<tr><td>Cumple el trienio el 15 de mayo</td><td>Ley de Presupuestos, devengo</td><td>Lo cobra desde el 1 de junio</td></tr>
+<tr><td>Atrasos de grado de hace dos ejercicios</td><td>Art. 34.2 LGP</td><td>Se imputan al presupuesto vigente</td></tr>
+<tr><td>Reclamación de diferencias de hace cinco años</td><td>Art. 25 LGP</td><td>Prescrita: plazo de 4 años</td></tr>
+<tr><td>Productividad pagada dos veces por error</td><td>Art. 77 LGP</td><td>Reintegro, descontándola en nómina tras audiencia</td></tr>
+<tr><td>Retención de IRPF en nómina</td><td>Instrucción de operatoria contable</td><td>Pago e ingreso en formalización, capítulo 1 de ingresos</td></tr>
+<tr><td>Dietas de un viaje oficial</td><td>RD 462/2002</td><td>Capítulo 2, art. 23; no son retribución</td></tr>
+</table></div>
+<h3>7.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+Una funcionaria del subgrupo A2 en excedencia voluntaria por interés particular reingresa al servicio activo y toma posesión el <strong>11 de marzo de 2027</strong>. Sus retribuciones mensuales íntegras son de <strong>2.480 €</strong>.
+<br><br><strong>Cuestiones:</strong> a) ¿Qué documentos justifican su alta en nómina? b) ¿Cuánto se le abona en marzo? c) ¿Qué paga extraordinaria cobrará en junio?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 7.1.] Con carácter previo, procede calificar la situación de la empleada. Se trata de una funcionaria de carrera que pasa de una situación sin retribución al servicio activo, hecho que determina su alta en la nómina. La cuestión a) solicita determinar los documentos de esa alta. Conforme a la Orden de 30 de julio de 1992, el alta por reingreso se justifica con el acuerdo de reingreso o la disposición del BOE, la formalización de la toma de posesión y la liquidación de trienios del órgano de personal del departamento al que está adscrito su cuerpo. Por tanto, se concluye que el alta exige esos tres documentos, sin los cuales la Intervención formularía reparo.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea el importe de marzo. La Ley de Presupuestos ordena liquidar por días las retribuciones del mes en que se produce el reingreso. Marzo tiene 31 días, de modo que cada día vale 2.480 / 31 = 80 €, y desde el día 11 hasta el 31 hay 21 días. Por tanto, se concluye que en marzo se le abonan 21 × 80 = 1.680 € íntegros.</p>
+<p><strong>Cuestión c).</strong> La cuestión c) se refiere a la paga extraordinaria de junio, que se devenga el primer día hábil de ese mes y retribuye los seis meses anteriores, de diciembre a mayo, que en 2027 suman 182 días. La funcionaria ha prestado servicios del 11 de marzo al 31 de mayo, es decir, 21 + 30 + 31 = 82 días. El enunciado no precisa el importe íntegro de la paga, por lo que suponemos que asciende a 1.820 €. No obstante lo anterior, cabría pensar que, al estar en activo el día del devengo, le corresponde la paga entera, si bien la solución más adecuada es la reducción proporcional, porque no ha completado los seis meses. Por tanto, se concluye que percibirá 1.820 × 82/182 = 820 €.</p>
+</div>
+<h3>7.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> la situación antes de calcular → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 80 € al día, 21 días, 1.680 €; 82/182 de 1.820 € = 820 € → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre el importe de la paga → admitida.<br>
+<strong>Alternativa evaluada</strong> (paga entera) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> TREBEP, Ley de Presupuestos, Orden de 1992 y LGP → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con norma y cuantía.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Retribuciones</td><td>Remite al Tema 6 del Bloque V; tabla por clase de personal; 2026</td><td>Básicas y complementarias en detalle, pagas, conceptos 150 y 151, carrera horizontal</td><td>Fusionado y actualizado (1)</td></tr>
+<tr><td>Nómina</td><td>Concepto, NEDAES, seis bloques, normas de confección</td><td>Tres partes, íntegro y líquido, fases y plazos</td><td>Fusionado (2)</td></tr>
+<tr><td>Altas y bajas</td><td>Tabla de altas, bajas, variaciones</td><td>Declaración de incompatibilidades, certificado de baja, plazo posesorio</td><td>Fusionado (3)</td></tr>
+<tr><td>Formalización</td><td>Tabla por deducción, presupuestarias y no presupuestarias</td><td>Ejemplo numérico; formalizables frente a no formalizables</td><td>Fusionado, criterio del temario (4)</td></tr>
+<tr><td>Devengo</td><td>Reglas, prorrata, trienios, arts. 25 y 77 LGP</td><td>Valor del día, art. 34.2 LGP</td><td>Fusionado y corregido (5)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 7</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 08/12/2026)</span>
+<strong>Temario 2026:</strong> atrasos en el «art. 49.2 LGP» (es el 34.2); no recoge la subida de 2025 ni la de 2027.<br>
+<strong>Material visual:</strong> omite el 0,5 % de 2026; atribuye la regla del triple del sueldo al art. 24 TREBEP; clasifica las deducciones en formalizables y no formalizables de forma distinta al temario.<br>
+<strong>Añadido de vigencia:</strong> RDL 37/2026 (4,5 % en 2027).<br>
+<strong>No incorporado por no poder contrastarlo:</strong> del visual, la presentación de la nómina en Intervención «antes del día 7», el reconocimiento de trienios «por el Subsecretario» y la aprobación de la cuenta justificativa «por el Ministro».</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 8 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 08/12/2026.<br>
+Normas: RDLeg 5/2015 arts. 21 a 30 · Ley 30/1984 art. 23 · RD 364/1995 · RD 456/1986 · RD 462/2002 · RDL 6/2023 · RDL 14/2025 · RDL 37/2026 · Ley 31/2022 · Ley 47/2003 · Orden de 30/07/1992 · Orden de 1/02/1996.
+</footer>
+</div>
+</body>
+</html>
