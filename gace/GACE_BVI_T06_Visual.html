@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T6 — Capítulos 2, 6, 4 y 7, caja fija y pagos a justificar</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 6</small>
+    <h1>Gastos para la compra de bienes y servicios. Gastos de inversión. Gastos de transferencias: corrientes y de capital. Anticipos de caja fija. Pagos «a justificar». Justificación de libramientos</h1>
+    <p>Versión fusionada: el Tema 6 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 08/12/2026 · Ley 47/2003 (arts. 40 a 44, 73, 78, 79 y 151) · Resolución de la Dirección General de Presupuestos de 20/01/2014 · RD 725/1989 (mod. RD 1469/2001) y Orden de 26/07/1989 · RD 640/1987 · Ley 38/2003 · Ley 25/2013</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Gastos en bienes y servicios (capítulo 2)</a></li>
+    <li><a href="#s2">Gastos de inversión (capítulo 6)</a></li>
+    <li><a href="#s3">Transferencias corrientes y de capital (capítulos 4 y 7)</a></li>
+    <li><a href="#s4">Anticipos de caja fija</a></li>
+    <li><a href="#s5">Pagos «a justificar»</a></li>
+    <li><a href="#s6">Caja fija frente a pagos a justificar</a></li>
+    <li><a href="#s7">Justificación de libramientos</a></li>
+    <li><a href="#s8">Lo que preguntan y trampas</a></li>
+    <li><a href="#s9">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s10">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. La mitad del tema es imputar gastos a su capítulo; la otra mitad, dos procedimientos especiales de pago con cifras muy preguntadas.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: las cuatro notas del capítulo 2; artículos 20 a 24 y 60 a 64; destino frente a destinatario en las transferencias; 7 %, 5.000 € y 600 € de la caja fija con sus cuatro excepciones; 3 y 6 meses, 2 meses y las quincenas de enero, abril, julio y octubre de los pagos a justificar.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s9">apartado 9</a> tapando la columna derecha. El supuesto típico da varios gastos y pide capítulo, si pueden pagarse por caja fija y los plazos de justificación.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Gastos en bienes y servicios (capítulo 2)</h2>
+<p>Recursos para los bienes y servicios necesarios para la actividad de los entes públicos que <strong>no aumentan el capital ni el patrimonio</strong>. Se imputan al capítulo 2 los bienes que reúnan alguna de estas notas:</p>
+<div class="box clave"><span class="box-h">Las cuatro notas del capítulo 2 (examen GACE 2024)</span><strong>Fungibles</strong> · duración previsiblemente <strong>inferior al ejercicio</strong> · <strong>no inventariables</strong> · previsiblemente <strong>reiterativos</strong>. También los gastos inmateriales reiterativos, no amortizables y no ligados a inversiones.</div>
+<p>La clasificación económica está en la <strong>Resolución de la Dirección General de Presupuestos de 20 de enero de 2014</strong>.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Artículo</th><th>Contenido</th></tr>
+<tr><td><strong>20.</strong> Arrendamientos y cánones</td><td>Terrenos, edificios (202), maquinaria, material de transporte, mobiliario, equipos informáticos y cánones. Incluye el <strong>renting</strong> y el arrendamiento <strong>sin</strong> opción de compra</td></tr>
+<tr><td><strong>21.</strong> Reparaciones, mantenimiento y conservación</td><td>Infraestructuras, edificios, maquinaria, transporte, mobiliario y equipos, siempre que <strong>no</strong> aumenten su capacidad o vida útil (si la aumentan, capítulo 6)</td></tr>
+<tr><td><strong>22.</strong> Material, suministros y otros</td><td>Material de oficina no inventariable (220); energía, agua, combustibles, vestuario, productos farmacéuticos (221); comunicaciones (222); transportes (223); <strong>primas de seguros</strong> de bienes (224; examen GACE 2022); tributos (225); gastos diversos: atenciones protocolarias, publicidad, jurídicos, reuniones y cursos, oposiciones (226); trabajos de otras empresas y profesionales: limpieza, seguridad, postales, estudios y trabajos técnicos (227)</td></tr>
+<tr><td><strong>23.</strong> Indemnizaciones por razón del servicio</td><td><strong>Dietas</strong> (230), locomoción (231), traslado (232) y otras (233), como las asistencias a tribunales y órganos colegiados (RD 462/2002). Van al capítulo 2, <strong>no</strong> al 1 (examen GACE 2024)</td></tr>
+<tr><td><strong>24.</strong> Gastos de publicaciones</td><td>Edición y distribución</td></tr>
+<tr><td>Otros (25 y ss.)</td><td>Para organismos con actividades específicas: conciertos de asistencia sanitaria de MUFACE, ISFAS y MUGEJU (25) y otros</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Seguros y leasing</span>Seguros de <strong>bienes</strong>: capítulo 2 (224); seguros del <strong>personal</strong>: capítulo 1. Arrendamiento <strong>sin</strong> opción de compra: capítulo 2 (art. 20); arrendamiento financiero <strong>con</strong> opción de compra: capítulo 6 (según el visual, art. 64).</div>
+<div class="box fix"><span class="box-h">Corrección al temario</span>El temario dice que los créditos del capítulo 2 vinculan «con carácter general, a nivel de capítulo». En el <strong>Estado</strong> vinculan a nivel de <strong>artículo</strong> (art. 43.1 LGP); el nivel de capítulo es el de los <strong>organismos autónomos</strong> y la Seguridad Social (art. 44). La diferencia decide si un movimiento es redistribución o transferencia (Temas 2 y 3).</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Gastos de inversión (capítulo 6)</h2>
+<p>Creación de infraestructuras, adquisición de bienes <strong>inventariables</strong> necesarios para el funcionamiento de los servicios y otros gastos <strong>amortizables</strong>, es decir, que contribuyen a la actividad en ejercicios futuros. Incluye los bienes inmateriales: estudios y proyectos de inversiones, aplicaciones informáticas.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:42%">Artículo</th><th>Contenido</th></tr>
+<tr><td><strong>60.</strong> Inversión nueva en infraestructuras y bienes de uso general</td><td>Carreteras, obras hidráulicas, puertos, costas</td></tr>
+<tr><td><strong>61.</strong> Inversión de reposición en infraestructuras y bienes de uso general</td><td>Reposición o mejora de los anteriores</td></tr>
+<tr><td><strong>62.</strong> Inversión nueva asociada al funcionamiento operativo de los servicios</td><td>Edificios, maquinaria, mobiliario, equipos informáticos: la <strong>compra de ordenadores</strong> (examen GACE 2019)</td></tr>
+<tr><td><strong>63.</strong> Inversión de reposición asociada al funcionamiento operativo</td><td>Reposición de los anteriores</td></tr>
+<tr><td><strong>64.</strong> Gastos de inversiones de carácter inmaterial</td><td>Estudios, investigación y desarrollo, propiedad industrial e intelectual, aplicaciones informáticas</td></tr>
+<tr><td>65 y ss.</td><td>Inversiones militares y otras específicas</td></tr>
+</table></div>
+<p>El proyecto de Presupuestos lleva un <strong>anexo de inversiones reales</strong> con su programación plurianual y distribución territorial. En el Estado, el capítulo 6 vincula a nivel de <strong>capítulo</strong>, salvo lo que la Ley de Presupuestos declare. Se ejecuta sobre todo mediante contratos de obras y suministro, con comprobación material de la inversión (Tema 4). Según el visual, los fondos bibliográficos de bibliotecas son capítulo 6 por ser inventariables y duraderos.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Criterio</th><th>Capítulo 2 (corriente)</th><th>Capítulo 6 (inversión)</th></tr>
+<tr><td>Finalidad</td><td>Funcionamiento diario</td><td>Crear patrimonio</td></tr>
+<tr><td>Amortización</td><td>No amortizable</td><td>Amortizable</td></tr>
+<tr><td>Periodicidad</td><td>Reiterativo</td><td>Puntual, por proyecto</td></tr>
+<tr><td>Vinculación en el Estado</td><td>Artículo</td><td>Capítulo</td></tr>
+<tr><td>Vinculación en organismos</td><td>Capítulo</td><td>Capítulo</td></tr>
+</table></div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Transferencias corrientes y de capital (capítulos 4 y 7)</h2>
+<p>Pagos <strong>sin contrapartida directa</strong> de los perceptores, que los destinan a operaciones <strong>corrientes</strong> (capítulo 4) o <strong>de capital</strong> (capítulo 7).</p>
+<div class="box clave"><span class="box-h">Criterio de distinción: el destino, no el destinatario</span>Lo que decide es en qué <strong>emplea</strong> el perceptor los fondos, no qué tipo de ente es. Una transferencia a una comunidad autónoma para <strong>construir un hospital</strong> es de capital (capítulo 7; examen GACE 2019); una ayuda para sus <strong>gastos de funcionamiento</strong>, corriente (capítulo 4). Una subvención para comprar una ambulancia, capítulo 7.</div>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">Cap. 4</th><th style="width:14%">Cap. 7</th><th>Destinatario</th></tr>
+<tr><td>40</td><td>70</td><td>Administración del Estado</td></tr>
+<tr><td>41</td><td>71</td><td>Organismos autónomos</td></tr>
+<tr><td>42</td><td>72</td><td>Seguridad Social</td></tr>
+<tr><td>43</td><td>73</td><td>Agencias estatales y otros organismos públicos</td></tr>
+<tr><td>44</td><td>74</td><td>Sociedades, entidades públicas empresariales, fundaciones y resto del sector público</td></tr>
+<tr><td>45</td><td>75</td><td>Comunidades autónomas</td></tr>
+<tr><td>46</td><td>76</td><td>Entidades locales</td></tr>
+<tr><td>47</td><td>77</td><td>Empresas privadas</td></tr>
+<tr><td>48</td><td>78</td><td>Familias e instituciones sin fines de lucro</td></tr>
+<tr><td>49</td><td>79</td><td>Exterior (incluidas las cuotas a organismos internacionales)</td></tr>
+</table></div>
+<ul>
+<li>Al capítulo 4 van también, si no corresponden a otro, las <strong>indemnizaciones por funcionamiento de los servicios públicos</strong> (examen GACE 2019).</li>
+<li>Las ayudas a familias para adquirir vivienda pueden ser de capital (art. 78), porque financian un bien de capital.</li>
+</ul>
+<h3>3.1 Transferencias y subvenciones</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Figura</th><th>Rasgos</th></tr>
+<tr><td>Transferencia</td><td>Entrega no afectada a una finalidad concreta, para financiar globalmente la actividad del perceptor. Rige la LGP</td></tr>
+<tr><td>Subvención</td><td>Entrega sin contraprestación, <strong>afectada</strong> a un objetivo, proyecto o actividad de utilidad pública o interés social (art. 2 LGS). Rigen la Ley 38/2003 y su Reglamento (RD 887/2006)</td></tr>
+</table></div>
+<p>Procedimiento ordinario: <strong>concurrencia competitiva</strong>. Concesión directa, como excepción: nominativas en los Presupuestos, impuestas por norma con rango de ley, y razones de interés público, social, económico o humanitario. Las de más de <strong>12.000.000 €</strong> necesitan autorización del Consejo de Ministros (art. 10.2 LGS). Se publican en la Base de Datos Nacional de Subvenciones.</p>
+<div class="box act"><span class="box-h">Interés de demora en subvenciones (art. 38.2 LGS)</span>Con la Ley 31/2022 prorrogada: interés legal del dinero 3,25 % y de demora <strong>4,0625 %</strong> (interés legal + 25 %). Dato del visual, coherente con la prórroga; compruébalo si cambia la Ley de Presupuestos.</div>
+<div class="box fix"><span class="box-h">Datos del visual que no se han podido contrastar</span>«Beca de investigación → capítulo 7» y «las transferencias al exterior (49/79) no son créditos vinculantes por naturaleza». No los uses como regla: la imputación depende del destino que dé el perceptor, y la vinculación, de los arts. 43 y 44 LGP y de la Ley de Presupuestos.</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Anticipos de caja fija (art. 78 LGP, RD 725/1989 y Orden de 26/07/1989)</h2>
+<div class="box clave"><span class="box-h">Concepto</span>Provisiones de fondos de carácter <strong>extrapresupuestario y permanente</strong> (examen GACE 2022) a pagadurías, cajas y habilitaciones, para atender de inmediato y aplicar después al <strong>capítulo 2</strong> del presupuesto del año en que se realicen gastos <strong>periódicos o repetitivos</strong>: dietas, locomoción, material no inventariable, conservación, tracto sucesivo y similares.</div>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Elemento</th><th>Régimen</th></tr>
+<tr><td>Establecimiento</td><td>El <strong>ministro</strong> o el <strong>presidente o director</strong> del organismo, previo informe de la Intervención, fijando cajas pagadoras, conceptos y cuantías</td></tr>
+<tr><td>Límite global</td><td><strong>7 %</strong> de los créditos del capítulo 2 del presupuesto vigente en cada momento del ministerio u organismo (exámenes GACE 2019 y 2022). Según el visual, hay límites especiales (14 % en la AECID; 2,5 % del capítulo 6 en Defensa para material en el exterior)</td></tr>
+<tr><td>Límite por pago</td><td>No pueden hacerse pagos individualizados de más de <strong>5.000 €</strong>, salvo <strong>teléfono, energía eléctrica, combustibles e indemnizaciones por razón del servicio</strong> (RD 1469/2001)</td></tr>
+<tr><td>Uso obligatorio</td><td>Establecido el sistema, no pueden librarse pagos presupuestarios a perceptores directos de menos de <strong>600 €</strong> en esos conceptos: deben atenderse por caja fija. Entre 600 y 5.000 €, cabe elegir</td></tr>
+<tr><td>Prohibición</td><td>No acumular varios gastos en un justificante ni <strong>fraccionar</strong> un gasto en varios pagos</td></tr>
+<tr><td>Fiscalización</td><td>Los gastos menores de 5.000 € por caja fija están exentos de fiscalización previa (art. 151 LGP)</td></tr>
+<tr><td>Contabilidad</td><td>Presupuesto del cajero: <strong>RC 110</strong>; fondos en cuentas corrientes de las cajas pagadoras; disposición por transferencia o cheque con firma mancomunada; efectivo, excepcional</td></tr>
+<tr><td>Imputación</td><td>Los pagos se imputan al presupuesto del ejercicio <strong>en que se realizan</strong> (examen GACE 2019); el registro presupuestario se produce al <strong>reponer</strong> fondos</td></tr>
+<tr><td>Reposición</td><td>Los cajeros rinden cuenta a medida que lo necesitan y, obligatoriamente, en <strong>diciembre</strong>. La cuenta se aprueba por el órgano gestor previo informe de la Intervención, y la reposición se contabiliza con un <strong>ADOK</strong> (regla 36 IOC; examen GACE 2019)</td></tr>
+<tr><td>Estados de situación</td><td>Los cajeros formulan periódicamente estados de situación de tesorería</td></tr>
+</table></div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Pagos «a justificar» (art. 79 LGP y RD 640/1987)</h2>
+<p>Cantidades que, <strong>excepcionalmente</strong>, se libran sin la previa aportación de los justificantes del art. 73.4 LGP, cuando no puedan aportarse en el momento previsto. El temario cita tres supuestos (justificantes que no pueden aportarse antes de la propuesta de pago; servicios en el <strong>extranjero</strong>; razones de oportunidad para agilizar la gestión). El visual cita, como tercero, la falta de dependencia del ministerio en la localidad.</p>
+<ul>
+<li>Son <strong>pagos presupuestarios</strong>: se expiden con cargo a los créditos y conceptos correspondientes, con obligación de justificar. Pueden afectar a cualquier capítulo y no tienen límite global.</li>
+<li>Con cargo a ellos solo pueden atenderse <strong>obligaciones del ejercicio</strong> (art. 79.3 LGP, en la redacción de la Ley de Presupuestos para 2021).</li>
+<li>Los gastos de <strong>5.000 € o más</strong> pagados con fondos a justificar en el <strong>extranjero</strong> sí se fiscalizan previamente; los menores, no (art. 151 LGP).</li>
+</ul>
+<h3>5.1 Justificación</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Trámite</th><th>Régimen</th></tr>
+<tr><td>Rendición de la cuenta</td><td><strong>3 meses</strong>; <strong>6 meses</strong> en expropiaciones y pagos en el extranjero (exámenes GACE 2019 y 2022). Ampliables excepcionalmente a 6 y 12 meses, respectivamente</td></tr>
+<tr><td>Aprobación o reparo</td><td>En los <strong>2 meses</strong> siguientes a la aportación de los justificantes, previo informe de la Intervención (examen GACE 2024)</td></tr>
+<tr><td>Estados de situación de tesorería</td><td>En las <strong>primeras quincenas de enero, abril, julio y octubre</strong>, referidos al trimestre anterior (examen GACE 2022)</td></tr>
+<tr><td>Reintegro</td><td>Lo no invertido se reintegra al Tesoro (modelo 069, según el visual); los responsables quedan sujetos a responsabilidad contable por <strong>alcance</strong></td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Supuestos del art. 79 sin contrastar del todo ([Probable])</span>La regla general (justificantes que no pueden aportarse en el momento previsto) y el extranjero están en la ley. El tercer supuesto difiere entre las dos fuentes (temario: agilizar la gestión; visual: falta de dependencia en la localidad) y no he podido leer el texto vigente. En el test solo pregunto la regla general, el extranjero y los plazos.</div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Caja fija frente a pagos a justificar</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Criterio</th><th>Anticipo de caja fija</th><th>Pago a justificar</th></tr>
+<tr><td>Naturaleza</td><td>Extrapresupuestario y permanente</td><td>Presupuestario y excepcional</td></tr>
+<tr><td>Gastos</td><td>Solo capítulo 2, periódicos o repetitivos</td><td>Cualquier capítulo</td></tr>
+<tr><td>Límite por pago</td><td>5.000 €, salvo cuatro excepciones</td><td>Sin límite</td></tr>
+<tr><td>Límite global</td><td>7 % del capítulo 2</td><td>Sin límite global</td></tr>
+<tr><td>Imputación al presupuesto</td><td>Al reponer fondos (ADOK)</td><td>Al librar los fondos</td></tr>
+<tr><td>Fiscalización previa</td><td>Exentos los menores de 5.000 €</td><td>Exentos los menores de 5.000 € en el extranjero</td></tr>
+<tr><td>Rendición</td><td>Cuando se necesite reponer y siempre en diciembre</td><td>3 meses (6 en expropiaciones y extranjero)</td></tr>
+</table></div>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Justificación de libramientos</h2>
+<p>Acreditación documental de que los fondos se aplicaron a la finalidad prevista. Por regla general, el reconocimiento de la obligación exige acreditar antes la prestación o el derecho del acreedor (art. 73.4 LGP). Justificantes habituales:</p>
+<ul>
+<li><strong>Facturas electrónicas</strong> presentadas en el punto general de entrada (FACe) y conformadas por el gestor (Ley 25/2013).</li>
+<li>Certificaciones de obra, actas de recepción y conformidad de suministros y servicios.</li>
+<li>Nóminas y estados justificativos de retribuciones (Tema 8).</li>
+<li>Cuentas justificativas de caja fija y de pagos a justificar, con los justificantes originales.</li>
+<li>En subvenciones: cuenta justificativa del beneficiario, módulos o estados contables, según sus bases.</li>
+</ul>
+<p>La documentación queda a disposición de la Intervención y del Tribunal de Cuentas. Si falta o es insuficiente, procede el <strong>reintegro</strong> y, en su caso, la <strong>responsabilidad contable</strong>.</p>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Caja fija: <strong>7 %</strong> del capítulo 2 · pagos de más de <strong>5.000 €</strong> prohibidos salvo teléfono, electricidad, combustibles e indemnizaciones · uso obligatorio por debajo de <strong>600 €</strong> · RC <strong>110</strong> · reposición con <strong>ADOK</strong> · rendición obligatoria en <strong>diciembre</strong>. Pagos a justificar: <strong>3</strong> meses (<strong>6</strong> en expropiaciones y extranjero; ampliables a 6 y 12) · aprobación en <strong>2</strong> meses · estados en las primeras quincenas de <strong>enero, abril, julio y octubre</strong> · fiscalización previa en el extranjero desde <strong>5.000 €</strong>.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>Bien fungible no inventariable: capítulo 2 (2024).</li>
+<li>Primas de seguros: art. 22 (2022); dietas: art. 23 (2024).</li>
+<li>Ordenador: capítulo 6 (2019).</li>
+<li>Hospital de una comunidad: capítulo 7; indemnización por funcionamiento: capítulo 4 (2019).</li>
+<li>Caja fija extrapresupuestaria y permanente (2022); 7 % (2019 y 2022); imputación al ejercicio del pago y ADOK (2019).</li>
+<li>Plazos de los pagos a justificar (2019, 2022, 2024).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Dietas al capítulo 2, no al 1.</li>
+<li>Reparación que alarga la vida útil: capítulo 6.</li>
+<li>Transferencias: decide el destino, no el destinatario.</li>
+<li>Capítulo 2 del Estado: vincula a nivel de artículo.</li>
+<li>La caja fija solo atiende capítulo 2.</li>
+<li>Pagos a justificar: presupuestarios; caja fija: extrapresupuestaria.</li>
+<li>Prohibido fraccionar para no pasar de 5.000 €.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia presupuestaria con sus piezas.</li>
+<li>La calificación previa: naturaleza económica del gasto, capítulo y artículo, y procedimiento de pago.</li>
+<li>Las cuatro notas del capítulo 2 y sus artículos.</li>
+<li>Los artículos 60 a 64.</li>
+<li>El criterio de distinción de las transferencias y su tabla por destinatarios.</li>
+<li>El régimen de la caja fija con sus cifras.</li>
+<li>Los plazos de los pagos a justificar.</li>
+<li>Los justificantes de los libramientos.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>9.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 6 (propuesta para las plantillas)</span>«La imputación económica se rige por la Resolución de 20 de enero de 2014, de la Dirección General de Presupuestos, y los procedimientos especiales de pago por el Real Decreto 725/1989, de 16 de junio, sobre anticipos de caja fija, y el Real Decreto 640/1987, de 8 de mayo, sobre pagos librados a justificar.» Si en el supuesto cae caja fija o pagos a justificar, la introducción de la sección 8 se queda corta sin estos dos reales decretos.</div>
+<h3>9.2 Calificación previa propia del Tema 6</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar el gasto. Por su naturaleza económica es [corriente / de inversión / transferencia corriente / transferencia de capital], de modo que se imputa al capítulo [..], artículo [..], y por su cuantía y carácter [puede / no puede] atenderse mediante [anticipo de caja fija / pago a justificar / procedimiento ordinario].»</p>
+</div>
+<h3>9.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">Hecho del enunciado</th><th style="width:22%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Compra de tóner y papel</td><td>Resolución de 20/01/2014</td><td>Capítulo 2, concepto 220</td></tr>
+<tr><td>Reparación que amplía la vida útil de un edificio</td><td>Resolución de 20/01/2014</td><td>Capítulo 6 (63), no 21</td></tr>
+<tr><td>Renting de vehículos</td><td>Resolución de 20/01/2014</td><td>Capítulo 2, art. 20</td></tr>
+<tr><td>Subvención a una comunidad autónoma para un hospital</td><td>Criterio del destino</td><td>Capítulo 7, art. 75</td></tr>
+<tr><td>Cuota anual a un organismo internacional</td><td>Resolución de 20/01/2014</td><td>Capítulo 4, art. 49</td></tr>
+<tr><td>Factura de electricidad de 7.000 € con el sistema de caja fija</td><td>RD 725/1989</td><td>Puede pagarse por caja fija: energía es excepción al límite de 5.000 €</td></tr>
+<tr><td>Mantenimiento de ascensores de 6.000 €</td><td>RD 725/1989</td><td>No por caja fija: supera 5.000 € y no es excepción; procedimiento ordinario</td></tr>
+<tr><td>Dos facturas de 3.000 € del mismo servicio para no superar 5.000 €</td><td>RD 725/1989</td><td>Fraccionamiento prohibido</td></tr>
+<tr><td>Material de oficina de 300 € con caja fija establecida</td><td>RD 725/1989</td><td>Obligatoriamente por caja fija (menos de 600 €)</td></tr>
+<tr><td>Ministerio con 10.000.000 € en el capítulo 2</td><td>RD 725/1989</td><td>Caja fija global máxima: 700.000 €</td></tr>
+<tr><td>Fondos a justificar para un congreso en el extranjero</td><td>Art. 79 LGP</td><td>Cuenta en 6 meses; aprobación en 2 meses desde la aportación</td></tr>
+<tr><td>Gasto de 8.000 € con fondos a justificar en el extranjero</td><td>Art. 151 LGP</td><td>Sujeto a fiscalización previa (5.000 € o más)</td></tr>
+</table></div>
+<h3>9.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+Un ministerio con <strong>10.000.000 €</strong> en el capítulo 2 tiene establecido el sistema de anticipos de caja fija. En 2027 su cajero pagador quiere atender: <strong>a)</strong> una factura de electricidad de <strong>7.000 €</strong>; <strong>b)</strong> un contrato de mantenimiento de ascensores de <strong>6.000 €</strong>; <strong>c)</strong> la compra de <strong>20 ordenadores</strong> por <strong>18.000 €</strong>. Además, el 15 de septiembre se libran <strong>50.000 €</strong> a justificar para un congreso en el extranjero.
+<br><br><strong>Cuestiones:</strong> a) Importe máximo de la caja fija del ministerio. b) ¿Qué gastos pueden pagarse por caja fija? c) ¿Hasta cuándo hay que rendir la cuenta de los 50.000 €?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 9.1.] Con carácter previo, procede calificar el procedimiento. Los anticipos de caja fija son provisiones de fondos extrapresupuestarias y permanentes regidas por el artículo 78 de la LGP y el Real Decreto 725/1989. La cuestión a) solicita su importe máximo. El artículo 2 de ese real decreto lo limita al 7 % de los créditos del capítulo 2 vigentes. Por tanto, se concluye que el importe global máximo es de 700.000 € (7 % de 10.000.000 €).</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea qué gastos admite la caja fija. La factura eléctrica es un gasto corriente del capítulo 2 (221) y, aunque supera 5.000 €, la energía eléctrica es una de las excepciones del límite individual, de modo que puede pagarse por caja fija. El mantenimiento de ascensores es capítulo 2 (21) pero supera 5.000 € y no es excepción, por lo que debe tramitarse por el procedimiento ordinario, sin fraccionarlo. Los ordenadores son bienes inventariables del capítulo 6 (62), y la caja fija solo atiende gastos del capítulo 2. Por tanto, se concluye que solo la factura eléctrica puede pagarse por caja fija; los otros dos gastos siguen el procedimiento ordinario.</p>
+<p><strong>Cuestión c).</strong> La cuestión c) se refiere a un pago a justificar para un gasto en el extranjero. El artículo 79 de la LGP fija un plazo de rendición de tres meses, que es de seis en los pagos en el extranjero. El enunciado no precisa si los fondos se recibieron el mismo 15 de septiembre, por lo que suponemos que sí. No obstante lo anterior, cabría aplicar el plazo general de tres meses, si bien la solución más adecuada es el de seis, porque el gasto se realiza en el extranjero. Por tanto, se concluye que la cuenta debe rendirse antes del 15 de marzo de 2028, que solo podrán imputarse obligaciones del ejercicio 2027, y que la autoridad competente la aprobará o reparará en los dos meses siguientes a la aportación de los justificantes.</p>
+</div>
+<h3>9.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> cada gasto (capítulo y procedimiento) → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 7 % de 10.000.000 €; contraste de 7.000 y 6.000 € con el límite de 5.000 € → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre la fecha de recepción → admitida.<br>
+<strong>Alternativa evaluada</strong> (plazo de tres meses) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> art. 78 y 79 LGP con el RD 725/1989 y la Resolución de 2014 → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con plazo y vía.</div>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Capítulo 2</td><td>Notas, artículos 20 a 24 con conceptos</td><td>Leasing, seguros, art. 25 y 29, vinculación</td><td>Fusionado y corregido (1)</td></tr>
+<tr><td>Capítulo 6</td><td>Concepto, artículos 60 a 64, anexo</td><td>Rasgos, tabla 2 frente a 6, bibliotecas</td><td>Fusionado (2)</td></tr>
+<tr><td>Transferencias</td><td>Criterio del destino, tabla 40-49 / 70-79</td><td>Transferencia frente a subvención, LGS, interés de demora</td><td>Fusionado (3)</td></tr>
+<tr><td>Caja fija</td><td>Concepto, 7 %, 5.000 €, RC 110, ADOK</td><td>Excepciones al 5.000 €, 600 €, fraccionamiento, límites especiales</td><td>Fusionado y contrastado con el RD 725/1989 (4)</td></tr>
+<tr><td>Pagos a justificar</td><td>Supuestos, plazos, estados de situación</td><td>Ampliación de plazos, modelo 069, comparación con caja fija</td><td>Fusionado (5 y 6)</td></tr>
+<tr><td>Justificación</td><td>Justificantes y reintegro</td><td>No</td><td>Apdo. 7</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 9</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 08/12/2026)</span>
+<strong>Temario 2026:</strong> capítulo 2 vinculante a nivel de capítulo en el Estado (es artículo).<br>
+<strong>Material visual:</strong> afirmaciones sin respaldo en la normativa consultada (beca de investigación al capítulo 7, transferencias al exterior no vinculantes) marcadas como no utilizables.<br>
+<strong>Contrastado con el RD 725/1989:</strong> 7 %, 5.000 € con las cuatro excepciones, 600 € y prohibición de fraccionar.<br>
+<strong>Sin contrastar:</strong> el tercer supuesto del art. 79 LGP; los límites especiales de la AECID y Defensa; el modelo 069; el art. 29 «MRR».</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 6 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 08/12/2026.<br>
+Normas: Ley 47/2003 (arts. 40 a 44, 73, 78, 79 y 151) · Resolución DGP de 20/01/2014 · RD 725/1989 · RD 1469/2001 · Orden de 26/07/1989 · RD 640/1987 · RD 462/2002 · Ley 38/2003 · RD 887/2006 · Ley 25/2013.
+</footer>
+</div>
+</body>
+</html>
