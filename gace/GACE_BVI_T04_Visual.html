@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T4 — Control del gasto público, IGAE y Tribunal de Cuentas</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 4</small>
+    <h1>Control del gasto público en España. La Intervención General de la Administración del Estado. Función interventora, control financiero permanente y auditoría pública. El Tribunal de Cuentas</h1>
+    <p>Versión fusionada: el Tema 4 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 08/12/2026 · CE arts. 136 y 153.d · Ley 47/2003 (arts. 131 y 140 a 175) · RD 2188/1995 · Acuerdos del Consejo de Ministros de 30/05/2008, 20/07/2018 y 15/06/2021 (requisitos básicos) · LO 2/1982 y Ley 7/1988 · LO 1/2024 y LO 2/2024 · STJUE C-523/24 (16/07/2026)</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">El control del gasto público: concepto y clases</a></li>
+    <li><a href="#s2">La IGAE: naturaleza, estructura y principios</a></li>
+    <li><a href="#s3">Las tres modalidades de control interno</a></li>
+    <li><a href="#s4">La función interventora</a></li>
+    <li><a href="#s5">El control financiero permanente</a></li>
+    <li><a href="#s6">La auditoría pública</a></li>
+    <li><a href="#s7">El Tribunal de Cuentas</a></li>
+    <li><a href="#s8">Lo que preguntan y trampas</a></li>
+    <li><a href="#s9">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s10">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. El tema tiene dos mitades que se preguntan por separado: control interno (IGAE) y control externo (Tribunal de Cuentas).</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: cuatro fases de la función interventora; exenciones del art. 151; reparo → discrepancia → IGAE o Consejo de Ministros; omisión; tres modalidades de auditoría; 12 consejeros (6 + 6, 3/5, 9 años); presidente por el Rey, 3 años; tres procedimientos contables.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s9">apartado 9</a> tapando la columna derecha. La pregunta tipo da un reparo o un gasto sin fiscalizar y pide qué pasa con el expediente y quién decide.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> El control del gasto público: concepto y clases</h2>
+<p>El control del gasto público verifica que la actividad económico-financiera del sector público se ajusta a la legalidad y a los principios de buena gestión financiera: eficacia, eficiencia y economía.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Control</th><th style="width:22%">Órgano</th><th>Rasgos</th></tr>
+<tr><td><strong>Interno</strong></td><td>Intervención General de la Administración del Estado (IGAE)</td><td>Desde dentro de la Administración, con autonomía funcional respecto de los gestores. Tres modalidades: función interventora, control financiero permanente y auditoría pública</td></tr>
+<tr><td><strong>Externo</strong></td><td>Tribunal de Cuentas</td><td>Desde fuera, órgano dependiente de las Cortes. Supremo órgano fiscalizador (examen GACE 2024). Doble función: fiscalizadora y jurisdiccional</td></tr>
+<tr><td><strong>Parlamentario</strong></td><td>Cortes Generales</td><td>Control político: aprobación de los Presupuestos y de la Cuenta General del Estado, preguntas, interpelaciones y comisiones</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Según el momento</th><th>Ejemplo</th></tr>
+<tr><td>Previo (a priori)</td><td>Fiscalización previa de la función interventora</td></tr>
+<tr><td>Concomitante o de ejecución</td><td>Control financiero permanente</td></tr>
+<tr><td>Posterior (a posteriori)</td><td>Auditoría pública y fiscalización del Tribunal de Cuentas</td></tr>
+</table></div>
+<p>Otras formas de control: el de eficacia de los departamentos e inspecciones de servicios; el de la Unión Europea sobre los fondos europeos (Comisión, Tribunal de Cuentas Europeo, Oficina Europea de Lucha contra el Fraude y Fiscalía Europea); los órganos de control externo autonómicos (art. 153.d CE); y el control judicial.</p>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> La IGAE: naturaleza, estructura y principios</h2>
+<div class="box clave"><span class="box-h">Doble papel</span><strong>1)</strong> Órgano de <strong>control interno</strong> de la gestión económico-financiera del sector público estatal. <strong>2)</strong> <strong>Centro directivo de la contabilidad pública</strong>: forma la Cuenta General del Estado y la remite al Tribunal de Cuentas <strong>antes del 31 de octubre</strong> del año siguiente (art. 131 LGP; examen GACE 2019). Gestiona también la Base de Datos Nacional de Subvenciones y es autoridad de auditoría de fondos europeos.</div>
+<ul>
+<li><strong>Dependencia orgánica:</strong> Ministerio de Hacienda, adscrita a la Secretaría de Estado de Presupuestos y Gastos. Su titular, el Interventor General, tiene rango de <strong>subsecretario</strong>.</li>
+<li><strong>Independencia funcional:</strong> plena autonomía respecto de los gestores; actúa fuera de su jerarquía.</li>
+<li><strong>Límite a esa autonomía:</strong> en una discrepancia que no se resuelve, decide el Consejo de Ministros, lo que confirma que es un control interno.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Órgano o unidad</th><th>Ámbito</th></tr>
+<tr><td>Interventor General</td><td>Máximo responsable; ejerce personalmente ciertas fiscalizaciones</td></tr>
+<tr><td>Servicios centrales</td><td>Oficina Nacional de Auditoría, Oficina Nacional de Contabilidad y demás unidades</td></tr>
+<tr><td>Intervenciones delegadas</td><td>En departamentos ministeriales, organismos y entidades; regionales y territoriales</td></tr>
+<tr><td>Intervención General de la Defensa e Intervención General de la Seguridad Social</td><td>Dependen funcionalmente de la IGAE y orgánicamente de su ministerio</td></tr>
+</table></div>
+<h3>2.1 Principios del control interno (art. 140 y ss. LGP y RD 2188/1995)</h3>
+<ul>
+<li><strong>Autonomía funcional:</strong> los funcionarios que controlan son independientes de los órganos controlados.</li>
+<li><strong>Ejercicio desconcentrado:</strong> a través de las intervenciones delegadas, regionales y territoriales.</li>
+<li><strong>Procedimiento contradictorio:</strong> informes y reparos se emiten tras oír al gestor, que puede alegar (examen GACE 2022).</li>
+</ul>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Las tres modalidades de control interno</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Criterio</th><th>Función interventora</th><th>Control financiero permanente</th><th>Auditoría pública</th></tr>
+<tr><td>Momento</td><td>Previo</td><td>De ejecución, continuo; a veces posterior</td><td>Posterior</td></tr>
+<tr><td>Objeto</td><td>Legalidad</td><td>Legalidad y buena gestión</td><td>Legalidad y buena gestión</td></tr>
+<tr><td>Ámbito</td><td>AGE, organismos autónomos, entidades gestoras y servicios comunes de la Seguridad Social (no las mutuas)</td><td>AGE, organismos, Seguridad Social (incluidas mutuas), agencias, autoridades independientes, entidades públicas empresariales y otras de derecho público</td><td>Todo el sector público estatal, según el plan anual</td></tr>
+<tr><td>Quién</td><td>Intervención delegada o IGAE</td><td>Intervención delegada en el centro</td><td>IGAE (Oficina Nacional de Auditoría) o auditores privados</td></tr>
+<tr><td>Plan</td><td>No precisa</td><td>Plan anual de control financiero permanente</td><td>Plan anual de auditorías</td></tr>
+</table></div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> La función interventora (arts. 148 a 156 LGP)</h2>
+<p>Controla, <strong>antes de que sean aprobados</strong> (examen GACE 2022), los actos del sector público estatal que den lugar al reconocimiento de derechos o a la realización de gastos, así como los ingresos y pagos que de ellos se deriven, y la inversión o aplicación de sus fondos, para asegurar que su gestión se ajusta a las disposiciones aplicables.</p>
+<h3>4.1 Fases (art. 150 LGP; examen GACE 2022)</h3>
+<ol>
+<li><strong>Fiscalización previa</strong> de los actos que reconozcan derechos de contenido económico, aprueben gastos, adquieran compromisos de gasto o acuerden movimientos de fondos y valores.</li>
+<li><strong>Intervención del reconocimiento de las obligaciones</strong> y de la <strong>comprobación material de la inversión</strong>: verifica la real y efectiva aplicación de los fondos antes de reconocer la obligación, con asistencia de un representante de la IGAE a las recepciones de obras, suministros y servicios por encima del umbral fijado (el visual lo sitúa en 50.000 €, IVA excluido).</li>
+<li><strong>Intervención formal de la ordenación del pago.</strong></li>
+<li><strong>Intervención material del pago.</strong></li>
+</ol>
+<p>Se ejerce en dos modalidades: <strong>formal</strong> (requisitos legales, examinando los documentos que deben estar en el expediente) y <strong>material</strong> (real y efectiva aplicación de los fondos).</p>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual identifica las fases con «A-D-O-P» (autorización, disposición, obligación, pago). Son las fases <strong>contables</strong> de la ejecución del gasto, no las de la función interventora: la fiscalización previa cubre tanto la aprobación como el compromiso, y la ordenación del pago (fase P) tiene dos intervenciones distintas, la formal y la material.</div>
+<h3>4.2 Fiscalización plena y fiscalización limitada previa (art. 152 LGP)</h3>
+<p>La <strong>plena</strong> examina todos los extremos que exige la legalidad. En la <strong>limitada previa</strong> o de requisitos básicos, el Consejo de Ministros, a propuesta del titular de Hacienda y previo informe de la IGAE, acuerda que se limite a comprobar:</p>
+<ul>
+<li>La existencia de <strong>crédito adecuado y suficiente</strong> a la naturaleza del gasto.</li>
+<li>Que el gasto se propone al <strong>órgano competente</strong>, y la competencia del órgano de contratación, concedente u otro que dicte el acto.</li>
+<li>Que los reconocimientos de obligaciones corresponden a gastos aprobados y fiscalizados favorablemente.</li>
+<li>Las autorizaciones del Consejo de Ministros que exija la normativa.</li>
+<li>Los demás extremos que fije el Consejo de Ministros por su trascendencia.</li>
+</ul>
+<p>Los extremos no comprobados se revisan después mediante control financiero permanente o auditoría pública. Es la regla operativa en la gestión ordinaria.</p>
+<div class="box act"><span class="box-h">Acuerdos vigentes de requisitos básicos</span><strong>Acuerdo de 30/05/2008</strong> (general; última modificación publicada el 2/11/2024) · <strong>Acuerdo de 20/07/2018</strong> (contratos del sector público y encargos a medios propios) · <strong>Acuerdo de 15/06/2021</strong> (subvenciones y convenios). Los tres fueron modificados por el Acuerdo de 14/03/2023. El visual solo cita el de 2008.</div>
+<h3>4.3 Exentos de fiscalización previa (art. 151 LGP)</h3>
+<ol>
+<li><strong>a)</strong> Los <strong>contratos menores</strong> y asimilados.</li>
+<li><strong>b)</strong> Los gastos <strong>periódicos y de tracto sucesivo</strong>, una vez fiscalizado el gasto del periodo inicial o sus modificaciones.</li>
+<li><strong>c)</strong> Los gastos menores de <strong>5.000 €</strong> pagados por <strong>anticipo de caja fija</strong>.</li>
+<li><strong>d)</strong> Los gastos de los procesos electorales.</li>
+<li><strong>e)</strong> Las <strong>subvenciones con asignación nominativa</strong> (examen GACE 2019).</li>
+<li><strong>f)</strong> Los contratos de acceso a bases de datos y suscripciones no sujetos a regulación armonizada.</li>
+</ol>
+<p>También los gastos menores de 5.000 € con fondos a justificar para servicios en el extranjero. Todos quedan sometidos a control financiero permanente.</p>
+<div class="box fix"><span class="box-h">Corrección a los dos documentos ([Probable])</span><strong>Temario:</strong> incluye «gastos de material no inventariable» (redacción antigua) y omite procesos electorales y bases de datos. <strong>Visual:</strong> dice que los contratos menores están exentos «si lo acuerda el Consejo de Ministros»; la exención es legal, sin acuerdo previo, y además omite las nominativas. Contrastado con el texto de la LGP publicado por la IGAE.</div>
+<h3>4.4 Reparos (art. 154 LGP)</h3>
+<p>Si el interventor discrepa del fondo o de la forma, formula reparo <strong>por escrito</strong> y motivado. El reparo <strong>suspende la tramitación</strong> del expediente hasta que se solventa. Procede, entre otros, cuando:</p>
+<ul>
+<li>Falta <strong>crédito</strong> o el propuesto no es <strong>adecuado</strong>.</li>
+<li>El órgano no es <strong>competente</strong>.</li>
+<li>Hay <strong>graves irregularidades</strong> en la documentación justificativa o no se acredita el derecho del perceptor.</li>
+<li>Deriva de <strong>comprobaciones materiales</strong> de obras, suministros o servicios.</li>
+<li>Se omiten requisitos o trámites <strong>esenciales</strong>, o que puedan causar nulidad o quebranto económico.</li>
+</ul>
+<p>Si los defectos no son esenciales, el interventor puede emitir <strong>informe favorable condicionado</strong> a su subsanación, sin suspender.</p>
+<div class="box fix"><span class="box-h">Corrección al temario ([Probable])</span>El temario añade como causa «cuando los gastos se hayan realizado sin fiscalización previa» y una «nota de reparo» que no suspende para los derechos. Ambas reglas son del régimen <strong>local</strong> (arts. 215 y 216 del texto refundido de la Ley de Haciendas Locales). En el Estado, el gasto sin fiscalizar es una <strong>omisión</strong> (art. 156), no un reparo.</div>
+<h3>4.5 Discrepancias (art. 155 LGP)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:40%">Quién formuló el reparo</th><th>Quién resuelve la discrepancia</th></tr>
+<tr><td>Una intervención delegada</td><td>La <strong>IGAE</strong>; su resolución es obligatoria para el interventor</td></tr>
+<tr><td>La IGAE, o la IGAE confirmó el de la delegada</td><td>El <strong>Consejo de Ministros</strong>, con carácter definitivo</td></tr>
+</table></div>
+<p>La discrepancia la plantea el gestor de forma motivada, a través de la Subsecretaría del departamento.</p>
+<h3>4.6 Omisión de la función interventora (art. 156 LGP)</h3>
+<ul>
+<li>No se puede reconocer la obligación, tramitar el pago ni intervenir favorablemente hasta que se conozca y resuelva la omisión.</li>
+<li>El interventor emite un <strong>informe</strong>, que no es fiscalización, sobre las infracciones, las prestaciones realizadas, la procedencia de revisión de oficio y la existencia de crédito.</li>
+<li>El titular del departamento puede someter el asunto al <strong>Consejo de Ministros</strong> (según el visual, como competencia indelegable). Es la llamada convalidación: en 2024 se sometieron 158 informes de convalidación al Consejo de Ministros.</li>
+<li>El acuerdo favorable <strong>no exime de responsabilidad</strong> a quien omitió la fiscalización (art. 156.4).</li>
+</ul>
+<p><strong>Plazo de fiscalización</strong> (RD 2188/1995): 10 días hábiles desde la recepción del expediente completo.</p>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> El control financiero permanente (arts. 157 a 161 LGP)</h2>
+<p>Verificación <strong>continua</strong>, a través de la intervención delegada en el centro, de la situación y el funcionamiento económico-financiero de las entidades del sector público estatal: cumplimiento de la normativa y de los principios de buena gestión, en particular del objetivo de estabilidad presupuestaria y de equilibrio financiero.</p>
+<ul>
+<li><strong>Rasgos:</strong> continuo, concomitante o posterior, integral (legalidad y buena gestión) y descentralizado. Exige una intervención delegada destinada en el centro.</li>
+<li><strong>Ámbito:</strong> AGE, organismos autónomos, agencias, autoridades administrativas independientes, entidades gestoras, servicios comunes y mutuas de la Seguridad Social, entidades públicas empresariales y entes de derecho público. Se ejerce en particular sobre los gastos exentos de fiscalización previa o sometidos a fiscalización limitada.</li>
+<li><strong>Contenido (art. 159):</strong> cumplimiento de la normativa, seguimiento de la ejecución presupuestaria, registros contables, adecuación de los procedimientos, objetivos de los programas, planificación, gestión y situación de la tesorería, y eficacia, eficiencia y economía.</li>
+<li><strong>Planificación:</strong> plan anual de control financiero permanente de la IGAE (art. 159.3).</li>
+<li><strong>Informes:</strong> escritos, con conclusiones y recomendaciones, al gestor para alegaciones; informe global anual al Consejo de Ministros a través del titular de Hacienda.</li>
+<li><strong>Plan de acción (art. 161):</strong> el departamento corrige las debilidades detectadas con un plan de acción, elaborado en <strong>3 meses</strong> desde que recibe el informe; también se aplica a la auditoría pública (art. 166.3).</li>
+<li>En entidades públicas empresariales y entes de derecho público, el Consejo de Ministros puede sustituir el control financiero permanente por la auditoría pública.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> La auditoría pública (arts. 162 a 175 LGP)</h2>
+<p>Verificación <strong>posterior, sistemática y selectiva</strong> de la actividad económico-financiera del sector público estatal, con las normas de auditoría del sector público e instrucciones de la IGAE. Se ejerce sobre todos los órganos y entidades según el plan anual de auditorías (art. 165).</p>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Modalidad (art. 164)</th><th>Objeto</th></tr>
+<tr><td><strong>Regularidad contable</strong></td><td>Adecuación de la información contable a la normativa contable y, en su caso, presupuestaria. Incluye la auditoría de cuentas anuales</td></tr>
+<tr><td><strong>Cumplimiento</strong></td><td>Que los actos, operaciones y procedimientos de gestión se ajustan a las normas aplicables</td></tr>
+<tr><td><strong>Operativa</strong></td><td>Valoración independiente de la racionalidad económico-financiera y de la buena gestión: programas presupuestarios, sistemas y procedimientos, economía, eficacia y eficiencia, planes estratégicos</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampas de la auditoría</span>La «auditoría de control financiero» no es una modalidad: son regularidad contable, cumplimiento y operativa (examen GACE 2019). La auditoría de cuentas anuales es obligatoria para organismos autónomos, entidades públicas empresariales, sociedades mercantiles estatales no sometidas a auditoría privada obligatoria, fundaciones obligadas y otras entidades (art. 168), pero <strong>no se aplica a la AGE</strong> ni a las entidades gestoras y servicios comunes de la Seguridad Social, cuyas cuentas se integran en la Cuenta General.</div>
+<p><strong>Informes:</strong> al titular de la entidad, al titular de Hacienda y al del departamento; si son de cuentas anuales, también al Tribunal de Cuentas. La IGAE remite cada año al Consejo de Ministros un informe resumen. El <strong>control financiero de subvenciones</strong> lo ejerce la IGAE conforme a la Ley 38/2003.</p>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> El Tribunal de Cuentas</h2>
+<h3>7.1 Naturaleza (art. 136 CE)</h3>
+<p><strong>Supremo órgano fiscalizador</strong> de las cuentas y de la gestión económica del Estado y del sector público (examen GACE 2024). Depende directamente de las Cortes Generales y ejerce sus funciones por delegación de ellas en el examen de la Cuenta General del Estado. Remite a las Cortes un informe anual. Sus miembros tienen la independencia, inamovilidad e incompatibilidades de los jueces. Su composición, organización y funciones están <strong>reservadas a ley orgánica</strong> (examen GACE 2022): Ley Orgánica 2/1982, desarrollada por la Ley 7/1988 de funcionamiento. Es único en su orden y coexiste con los órganos de control externo autonómicos.</p>
+<p>Los <strong>conflictos</strong> sobre sus competencias los resuelve el <strong>Tribunal Constitucional</strong> (art. 8 LO 2/1982; examen GACE 2022).</p>
+<h3>7.2 Funciones</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Función</th><th>Contenido</th></tr>
+<tr><td><strong>Fiscalizadora</strong> (art. 2.a)</td><td>Externa, permanente y consuntiva. Comprueba el sometimiento de la actividad económico-financiera del sector público a los principios de legalidad, eficiencia, economía, transparencia, sostenibilidad ambiental e igualdad de género. Examina la Cuenta General del Estado y las de comunidades autónomas y entidades locales (en coordinación con los órganos autonómicos). Se expresa en informes o memorias, mociones y notas a las Cortes, a través de la Comisión Mixta Congreso-Senado para las Relaciones con el Tribunal de Cuentas, y se publican en el BOE. Fiscaliza también a los <strong>partidos políticos</strong> y sus fundaciones vinculadas (Ley Orgánica 8/2007; examen GACE 2019)</td></tr>
+<tr><td><strong>Jurisdiccional</strong> (art. 2.b)</td><td>Enjuiciamiento de la <strong>responsabilidad contable</strong> de quienes manejan caudales o efectos públicos. Jurisdicción propia, necesaria, improrrogable, exclusiva y plena (art. 17), compatible con la potestad disciplinaria y la jurisdicción penal (art. 18). Contra sus resoluciones caben <strong>casación y revisión ante el Tribunal Supremo</strong> (examen GACE 2022)</td></tr>
+</table></div>
+<p><strong>Responsabilidad contable:</strong> obligación de indemnizar el menoscabo de caudales públicos causado por acción u omisión contraria a la ley, con <strong>dolo, culpa o negligencia graves</strong>. Es <strong>directa</strong> (quien ejecuta, fuerza, induce o coopera necesariamente) o <strong>subsidiaria</strong> (negligencia u omisión que da ocasión al menoscabo).</p>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Procedimiento</th><th>Objeto</th></tr>
+<tr><td>Juicio de cuentas</td><td>Irregularidades que no constituyen alcance</td></tr>
+<tr><td>Reintegro por alcance</td><td>Saldo deudor injustificado o falta de numerario o de valores</td></tr>
+<tr><td>Expediente de cancelación de fianzas</td><td>Garantías de los cuentadantes</td></tr>
+</table></div>
+<p><strong>Fuera de la jurisdicción contable</strong> (art. 16): los asuntos del Tribunal Constitucional, los de la jurisdicción contencioso-administrativa, los hechos delictivos (salvo la responsabilidad civil derivada) y las cuestiones civiles o laborales.</p>
+<h3>7.3 Organización (arts. 19 a 33 LO 2/1982)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Elemento</th><th>Régimen</th></tr>
+<tr><td><strong>Consejeros de Cuentas</strong></td><td><strong>12</strong>: 6 por el Congreso y 6 por el Senado, por mayoría de <strong>3/5</strong> de cada Cámara, para <strong>9 años</strong>. Entre censores del Tribunal, censores jurados de cuentas, magistrados y fiscales, profesores de universidad, funcionarios de cuerpos con titulación superior, abogados, economistas y profesores mercantiles de reconocida competencia, con más de <strong>15 años</strong> de ejercicio profesional</td></tr>
+<tr><td><strong>Presidente</strong></td><td>Nombrado por el <strong>Rey</strong> de entre los consejeros, a propuesta del <strong>Pleno</strong>, para <strong>3 años</strong>. Presidenta actual: Enriqueta Chicano Jávega</td></tr>
+<tr><td><strong>Pleno</strong></td><td>Los 12 consejeros (uno es el presidente) y el fiscal; quórum de <strong>dos tercios</strong> (exámenes GACE 2019 y 2022)</td></tr>
+<tr><td>Comisión de Gobierno</td><td>Presidente y consejeros presidentes de sección</td></tr>
+<tr><td>Secciones</td><td>Fiscalización y Enjuiciamiento, con sus departamentos</td></tr>
+<tr><td>Fiscalía</td><td>Depende funcionalmente del Fiscal General del Estado; el fiscal lo nombra el Gobierno</td></tr>
+<tr><td>Secretaría General</td><td>Apoyo administrativo</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Trampa clásica</span>El presidente del Tribunal de Cuentas <strong>no</strong> lo eligen las Cortes: lo nombra el Rey de entre los consejeros, a propuesta del Pleno del propio Tribunal.</div>
+<h3>7.4 Reformas y actualidad</h3>
+<div class="box act"><span class="box-h">Reformas recientes de la LO 2/1982</span>
+<strong>LO 1/2024, de 10 de junio (amnistía):</strong> introduce en el art. 39 la amnistía como causa de exención de responsabilidad contable.<br>
+<strong>LO 2/2024, de 1 de agosto (paridad):</strong> modifica el art. 30: cada Cámara debe designar al menos un 40 % de cada sexo, para designaciones posteriores al 22/08/2024.<br>
+<strong>STJUE de 16/07/2026 (Gran Sala, asunto C-523/24):</strong> a petición del propio Tribunal de Cuentas, declara que la extinción de la responsabilidad contable por amnistía no vulnera el Derecho de la Unión cuando no están en juego fondos europeos. En octubre de 2026 el Tribunal aplicó la amnistía a los 35 antiguos altos cargos investigados por el 1-O y la acción exterior. Dato de actualidad: útil para el supuesto, no doctrina cerrada.</div>
+<h3>7.5 Cuenta General del Estado</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:6%">#</th><th style="width:24%">Órgano</th><th>Actuación</th></tr>
+<tr><td>1</td><td>IGAE</td><td>La forma y la remite al Tribunal de Cuentas antes del 31 de octubre del año siguiente</td></tr>
+<tr><td>2</td><td>Tribunal de Cuentas</td><td>La examina y comprueba y emite la declaración definitiva, previa audiencia al Gobierno sobre la provisional</td></tr>
+<tr><td>3</td><td>Cortes Generales</td><td>La examinan y aprueban a través de la Comisión Mixta para las Relaciones con el Tribunal de Cuentas</td></tr>
+</table></div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+CGE antes del <strong>31 de octubre</strong> · <strong>4</strong> fases de la función interventora · <strong>5.000 €</strong> en anticipos de caja fija · <strong>10</strong> días hábiles para fiscalizar · plan de acción en <strong>3</strong> meses · <strong>3</strong> modalidades de auditoría · <strong>12</strong> consejeros (6 + 6), <strong>3/5</strong>, <strong>9</strong> años, más de <strong>15</strong> años de ejercicio · presidente <strong>3</strong> años · quórum <strong>2/3</strong> · <strong>40 %</strong> de cada sexo · <strong>3</strong> procedimientos contables.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>CGE antes del 31 de octubre (2019).</li>
+<li>Procedimiento contradictorio (2022).</li>
+<li>Función interventora antes de aprobar; sus fases (2022).</li>
+<li>Nominativas exentas de fiscalización previa (2019).</li>
+<li>Modalidades de auditoría (2019).</li>
+<li>Supremo órgano fiscalizador (2024); ley orgánica y conflictos al TC (2022).</li>
+<li>Partidos políticos (2019); casación y revisión ante el TS (2022).</li>
+<li>Pleno y quórum (2019 y 2022).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Fases de la función interventora ≠ fases contables ADOP.</li>
+<li>Reparo de la delegada → IGAE; de la IGAE → Consejo de Ministros.</li>
+<li>Gasto sin fiscalizar = omisión (art. 156), no reparo.</li>
+<li>La convalidación no exime de responsabilidad.</li>
+<li>Las mutuas no están sometidas a función interventora.</li>
+<li>No hay «auditoría de control financiero».</li>
+<li>Presidente del Tribunal: el Rey, a propuesta del Pleno.</li>
+<li>Responsabilidad contable: dolo, culpa o negligencia graves.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas (sección 8 de las plantillas y complemento del apartado 9.1).</li>
+<li>La calificación previa: qué modalidad de control actúa, sobre qué acto y en qué fase.</li>
+<li>Las cuatro fases del art. 150.</li>
+<li>Los exentos del art. 151.</li>
+<li>Reparo, discrepancia y omisión, con sus órganos.</li>
+<li>Las tres modalidades de auditoría.</li>
+<li>Composición y nombramientos del Tribunal de Cuentas.</li>
+<li>Los tres procedimientos de responsabilidad contable.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>9.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 4 (propuesta para las plantillas)</span>«En materia de control, el artículo 136 de la Constitución configura el Tribunal de Cuentas como supremo órgano fiscalizador de las cuentas y de la gestión económica del Estado y del sector público, y resultan de aplicación el título VI de la LGP, el Real Decreto 2188/1995, de 28 de diciembre, por el que se desarrolla el régimen del control interno ejercido por la Intervención General de la Administración del Estado, y el Acuerdo del Consejo de Ministros de 30 de mayo de 2008 sobre la función interventora en régimen de requisitos básicos.» La introducción de la sección 8 no menciona el control: conviene añadir esta frase a las plantillas.</div>
+<h3>9.2 Calificación previa propia del Tema 4</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar el control aplicable. El acto es [aprobación del gasto / compromiso / reconocimiento de la obligación / pago] de [órgano], sometido a [función interventora en régimen de fiscalización plena o de requisitos básicos / control financiero permanente / auditoría pública], de modo que la cuestión se rige por el artículo [..] de la LGP.»</p>
+</div>
+<h3>9.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">Hecho del enunciado</th><th style="width:24%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>La Intervención Delegada repara por falta de crédito adecuado</td><td>Art. 154 LGP</td><td>Se suspende la tramitación hasta que se solvente</td></tr>
+<tr><td>El gestor no acepta el reparo de la Intervención Delegada</td><td>Art. 155 LGP</td><td>Discrepancia motivada a la IGAE, por la Subsecretaría; su resolución vincula al interventor</td></tr>
+<tr><td>La IGAE confirma el reparo y el gestor mantiene su criterio</td><td>Art. 155 LGP</td><td>Resuelve el Consejo de Ministros con carácter definitivo</td></tr>
+<tr><td>Defecto no esencial en el expediente</td><td>Art. 154 LGP</td><td>Informe favorable condicionado a la subsanación, sin suspensión</td></tr>
+<tr><td>Se prestó un servicio sin fiscalización previa preceptiva</td><td>Art. 156 LGP</td><td>No se reconoce la obligación ni se paga; informe del interventor; el ministro puede elevar al Consejo de Ministros; no exime de responsabilidad</td></tr>
+<tr><td>Contrato menor de servicios</td><td>Art. 151.a) LGP</td><td>Exento de fiscalización previa; sometido a control financiero permanente</td></tr>
+<tr><td>Subvención nominativa</td><td>Art. 151.e) LGP</td><td>Exenta de fiscalización previa</td></tr>
+<tr><td>Gasto de 3.000 € por anticipo de caja fija</td><td>Art. 151.c) LGP</td><td>Exento: menos de 5.000 €</td></tr>
+<tr><td>Contrato de obras con recepción por encima del umbral</td><td>Art. 150 LGP</td><td>Comprobación material de la inversión con representante de la IGAE</td></tr>
+<tr><td>Informe de control financiero permanente con debilidades</td><td>Art. 161 LGP</td><td>Plan de acción del departamento en 3 meses</td></tr>
+<tr><td>Un cajero pagador con un descubierto injustificado</td><td>LO 2/1982 y Ley 7/1988</td><td>Procedimiento de reintegro por alcance ante el Tribunal de Cuentas</td></tr>
+<tr><td>Se pregunta quién resuelve un conflicto de competencias con el Tribunal de Cuentas</td><td>Art. 8 LO 2/1982</td><td>El Tribunal Constitucional</td></tr>
+</table></div>
+<h3>9.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+En una Dirección General de un ministerio, en 2027:
+<br>1) La Intervención Delegada repara la aprobación de un contrato de suministro de <strong>180.000 €</strong> porque el crédito propuesto es del capítulo 2 cuando el bien es inventariable. El director general no está de acuerdo.
+<br>2) Se descubre que en 2026 se prestó un servicio de mantenimiento de <strong>80.000 €</strong> sin que el gasto se fiscalizara, y el proveedor reclama el pago.
+<br>3) Se quiere encargar un servicio de <strong>12.000 €</strong> como contrato menor.
+<br><br><strong>Cuestiones:</strong> a) ¿Qué efecto tiene el reparo y quién lo resuelve? b) ¿Puede pagarse el mantenimiento? c) ¿Necesita fiscalización previa el contrato menor?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 9.1.] Con carácter previo, procede calificar el control aplicable. La aprobación del gasto es un acto sometido a función interventora en su fase de fiscalización previa, conforme al artículo 150 de la LGP. La cuestión a) solicita determinar el efecto del reparo. El artículo 154 de la LGP establece que el reparo basado en que el crédito propuesto no es adecuado suspende la tramitación del expediente hasta que se solvente, y el suministro de un bien inventariable se imputa al capítulo 6, no al 2. Si el director general no acepta el reparo, el artículo 155 de la LGP le permite plantear una discrepancia motivada, a través de la Subsecretaría, que resuelve la IGAE, cuya decisión vincula a la Intervención Delegada. El enunciado no precisa si la IGAE confirmaría el reparo, por lo que suponemos que sí, dado que la imputación es claramente errónea; en ese caso, si el gestor mantuviera la discrepancia, la resolvería el Consejo de Ministros con carácter definitivo. No obstante lo anterior, cabría plantear la discrepancia, si bien la solución más adecuada es aceptar el reparo y tramitar el gasto con cargo al capítulo 6, porque el defecto es esencial. Por tanto, se concluye que el expediente queda suspendido y que procede rectificar la aplicación presupuestaria antes de aprobar el gasto de 180.000 €.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea un gasto de 80.000 € realizado sin la fiscalización previa preceptiva, supuesto de omisión de la función interventora del artículo 156 de la LGP. Mientras no se conozca y resuelva la omisión, no puede reconocerse la obligación ni pagarse. El interventor emitirá un informe sobre las infracciones, la prestación efectivamente realizada, la procedencia de revisar el acto y la existencia de crédito, y el titular del departamento podrá someter el asunto al Consejo de Ministros. Por tanto, se concluye que el pago no puede realizarse hasta que el Consejo de Ministros acuerde, en su caso, continuar el procedimiento, y que ese acuerdo no exime de la responsabilidad a quien omitió la fiscalización.</p>
+<p><strong>Cuestión c).</strong> La cuestión c) se refiere a un contrato de servicios de 12.000 €, por debajo del umbral del contrato menor de servicios. El artículo 151.a) de la LGP excluye de fiscalización previa los contratos menores. Por tanto, se concluye que no necesita fiscalización previa, sin perjuicio de su control financiero permanente.</p>
+</div>
+<h3>9.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> el acto y la fase de control → <em>análisis</em>.<br>
+<strong>Aplicar</strong> el art. 154 al dato del enunciado (capítulo 2 frente a capítulo 6) → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre la decisión de la IGAE → admitida.<br>
+<strong>Alternativa evaluada</strong> (plantear la discrepancia) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> arts. 150, 151, 154, 155 y 156 LGP → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con órgano y efecto.</div>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Clases de control</td><td>Interno, externo, parlamentario; controles europeos</td><td>Marco normativo; clasificación por momento</td><td>Fusionado (1)</td></tr>
+<tr><td>IGAE</td><td>Naturaleza, CGE, BDNS, principios</td><td>Doble rol, estructura, límite de autonomía</td><td>Fusionado (2)</td></tr>
+<tr><td>Función interventora</td><td>Fases, exenciones, limitada, reparos, discrepancias, omisión</td><td>ADOP, umbral de comprobación material, plazo, convalidación</td><td>Corregido (4)</td></tr>
+<tr><td>Control financiero permanente</td><td>Concepto, ámbito, contenido, informes</td><td>Rasgos, objetivos, plan de acción</td><td>Fusionado (5)</td></tr>
+<tr><td>Auditoría pública</td><td>Modalidades, art. 168</td><td>Exclusión de la AGE, informes, subvenciones</td><td>Fusionado (6)</td></tr>
+<tr><td>Tribunal de Cuentas</td><td>Naturaleza, funciones, organización</td><td>Responsabilidad contable, procedimientos, reformas 2024, TJUE, CGE</td><td>Fusionado y actualizado (7)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 9</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 08/12/2026)</span>
+<strong>Temario 2026:</strong> exenciones del art. 151 en redacción antigua · reparos: mezcla reglas del régimen local (gasto sin fiscalizar y nota de reparo).<br>
+<strong>Material visual:</strong> fases A-D-O-P confundidas con las de la función interventora · contratos menores exentos «si lo acuerda el Consejo de Ministros» · solo cita el Acuerdo de 2008.<br>
+<strong>Añadido de vigencia:</strong> Acuerdos de requisitos básicos de 2018, 2021 y 2023 · STJUE C-523/24 y su aplicación en octubre de 2026 · presidenta actual del Tribunal.<br>
+<strong>Sin contrastar con el texto legal:</strong> el umbral de 50.000 € de la comprobación material y el carácter indelegable de la propuesta de convalidación, ambos del visual.</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 4 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 08/12/2026.<br>
+Normas: CE arts. 136 y 153.d · Ley 47/2003 (arts. 131 y 140 a 175) · RD 2188/1995 · Acuerdos del Consejo de Ministros de 30/05/2008, 20/07/2018, 15/06/2021 y 14/03/2023 · LO 2/1982 · Ley 7/1988 · LO 8/2007 · LO 1/2024 · LO 2/2024 · Ley 38/2003.
+</footer>
+</div>
+</body>
+</html>
