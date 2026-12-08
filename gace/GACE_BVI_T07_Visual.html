@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T7 — Ingresos públicos, sistema tributario, tasas y precios públicos</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 7</small>
+    <h1>Los ingresos públicos: concepto y clasificación. El sistema tributario español: régimen actual. Especial referencia al régimen de tasas y precios públicos</h1>
+    <p>Versión fusionada: el Tema 7 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 08/12/2026 · CE arts. 31, 133, 134.7, 142, 156 y 157 · Ley 58/2003 (arts. 2, 3, 8, 27, 28 y DA 1.ª) · Ley 47/2003 (arts. 5 y 27) · Ley 8/1989 · Ley 38/2022 · Ley 7/2024 · Ley 22/2009 · Acuerdo 1/2026 del CPFF · Ley 12/2002 (mod. Ley 3/2025) · RDLeg 2/2004</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Los ingresos públicos: concepto, fundamento y clasificación</a></li>
+    <li><a href="#s2">Los tributos: concepto, clases y principios</a></li>
+    <li><a href="#s3">El sistema tributario español: tres niveles</a></li>
+    <li><a href="#s4">Recargos por pago extemporáneo y ejecutivo</a></li>
+    <li><a href="#s5">Tasas y precios públicos (Ley 8/1989)</a></li>
+    <li><a href="#s6">Lo que preguntan y trampas</a></li>
+    <li><a href="#s7">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s8">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. Tres bloques: qué es un ingreso público y cómo se clasifica, qué impuestos hay y en qué nivel, y la pareja tasa y precio público, que es lo más preguntado.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: arts. 31, 133 y 134.7 CE; las tres clases de tributos; directos frente a indirectos y cedidos frente a no cedidos; recargos 1 % + 1 %, 15 %, 5 %, 10 % y 20 %; tasa con límite máximo y ley, precio público con límite mínimo y orden ministerial.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s7">apartado 7</a> tapando la columna derecha. El supuesto típico pide calificar una prestación como tasa o precio público y fijar su norma y cuantía, o calcular un recargo.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Los ingresos públicos: concepto, fundamento y clasificación</h2>
+<p>Recursos, normalmente dinerarios, que obtienen los entes públicos para financiar el gasto y cumplir sus fines. La <strong>Hacienda Pública estatal</strong> es el conjunto de derechos y obligaciones de contenido económico cuya titularidad corresponde a la AGE y sus organismos autónomos (art. 5 LGP).</p>
+<div class="box clave"><span class="box-h">Derechos de naturaleza pública y privada</span>Los <strong>públicos</strong> (tributos y demás derechos nacidos del ejercicio de potestades administrativas) gozan de <strong>prerrogativas de cobro</strong>: autotutela y procedimiento de apremio sin juez. Los <strong>privados</strong> (rentas del patrimonio, dividendos) se rigen por el Derecho privado, en igualdad de partes.</div>
+<h3>1.1 Fundamento constitucional</h3>
+<ul>
+<li><strong>Art. 31.1:</strong> todos contribuyen según su capacidad económica, mediante un sistema tributario justo inspirado en la igualdad y la progresividad, que nunca tendrá alcance confiscatorio.</li>
+<li><strong>Art. 31.3:</strong> solo pueden establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley.</li>
+<li><strong>Art. 133:</strong> la <strong>potestad originaria</strong> para establecer tributos corresponde exclusivamente al <strong>Estado, mediante ley</strong> (examen GACE 2019); comunidades autónomas y corporaciones locales tienen potestad <strong>derivada</strong>, de acuerdo con la Constitución y las leyes; todo beneficio fiscal sobre tributos del Estado debe establecerse por ley. Un <strong>reglamento no puede establecer tributos</strong> (examen GACE 2022).</li>
+<li><strong>Art. 134.7:</strong> la Ley de Presupuestos <strong>no puede crear tributos</strong>; solo modificarlos si una ley tributaria sustantiva lo prevé.</li>
+<li><strong>Arts. 156 y 157:</strong> autonomía financiera de las comunidades autónomas y sus recursos (impuestos cedidos, recargos, participaciones, tributos propios, Fondo de Compensación Interterritorial, patrimonio y crédito). <strong>Art. 142:</strong> suficiencia de las haciendas locales.</li>
+</ul>
+<h3>1.2 Clasificación</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Criterio</th><th>Clases</th></tr>
+<tr><td>Naturaleza</td><td><strong>Tributarios</strong> (impuestos, tasas, contribuciones especiales) y <strong>no tributarios</strong> (precios públicos, patrimoniales, transferencias, enajenaciones, multas y sanciones, endeudamiento)</td></tr>
+<tr><td>Régimen jurídico</td><td>De Derecho público (con prerrogativas) y de Derecho privado</td></tr>
+<tr><td>Periodicidad</td><td>Ordinarios (IRPF, IVA) y extraordinarios (deuda, venta de un edificio)</td></tr>
+<tr><td>Consignación</td><td>Presupuestarios y extrapresupuestarios (depósitos, fianzas)</td></tr>
+<tr><td>Afectación</td><td>No afectados, que es la regla (art. 27 LGP), y afectados por ley</td></tr>
+<tr><td>Clasificación económica</td><td><strong>Corrientes</strong> (capítulos 1 a 5), <strong>de capital</strong> (6 y 7) y <strong>financieros</strong> (8 y 9) (Tema 2)</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Capítulos de ingresos preguntados</span>Impuestos directos y cotizaciones sociales: <strong>capítulo 1</strong> (examen GACE 2024). Tasas y precios públicos: <strong>capítulo 3</strong>, ingresos <strong>corrientes</strong> (exámenes GACE 2019 y 2022).</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Los tributos: concepto, clases y principios</h2>
+<p><strong>Concepto (art. 2 LGT):</strong> ingresos públicos consistentes en prestaciones pecuniarias exigidas por una Administración pública como consecuencia de realizar el supuesto de hecho al que la ley vincula el deber de contribuir, con el fin primordial de obtener ingresos para sostener el gasto público. También pueden servir a la política económica y a los fines constitucionales.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Criterio</th><th>Impuesto</th><th>Tasa</th><th>Contribución especial</th></tr>
+<tr><td>Hecho imponible</td><td>Negocios, actos o hechos que revelan capacidad económica, <strong>sin contraprestación</strong> (examen GACE 2019)</td><td>Uso privativo o aprovechamiento especial del dominio público, o servicios o actividades en régimen de Derecho público que afecten o beneficien de modo particular al obligado, no voluntarios o no prestados por el sector privado</td><td>Beneficio o aumento de valor de los bienes del obligado por obras o servicios públicos</td></tr>
+<tr><td>Límite de cuantía</td><td>El que fije la ley</td><td><strong>Máximo:</strong> el coste</td><td>El coste de la obra o servicio</td></tr>
+<tr><td>Afectación</td><td>No afectado, como regla</td><td>Variable</td><td>Afectada a la obra o servicio</td></tr>
+<tr><td>Nivel</td><td>Estatal, autonómico, local</td><td>Estatal, autonómico, local</td><td>En la práctica, autonómico y local</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Los precios públicos no son tributos (examen GACE 2024)</span>Los tributos son solo impuestos, tasas y contribuciones especiales. Junto a ellos hay <strong>prestaciones patrimoniales de carácter público no tributario</strong>: las tarifas por obras o servicios gestionados mediante personificación privada o gestión indirecta (DA 1.ª LGT, introducida por la Ley 9/2017).</div>
+<div class="box sup"><span class="box-h">Test de las tres preguntas (del visual)</span>¿Hay actividad administrativa a favor del obligado? <strong>No</strong> → impuesto. <strong>Sí</strong>, coactiva o sin alternativa privada → tasa. <strong>Sí</strong>, y genera beneficio o plusvalía por una obra pública → contribución especial.</div>
+<h3>2.1 Principios (art. 3 LGT) y reserva de ley (art. 8 LGT)</h3>
+<ul>
+<li><strong>Ordenación:</strong> capacidad económica, justicia, generalidad, igualdad, progresividad, equitativa distribución de la carga y no confiscatoriedad.</li>
+<li><strong>Aplicación:</strong> proporcionalidad, eficacia y limitación de costes indirectos, con respeto a los derechos y garantías de los obligados.</li>
+<li><strong>Reserva de ley:</strong> se regulan por ley, entre otros, el hecho imponible, la base, el tipo, las exenciones y bonificaciones, y las infracciones y sanciones.</li>
+</ul>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> El sistema tributario español: tres niveles</h2>
+<h3>3.1 Impuestos estatales</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">Tipo</th><th>Impuestos</th></tr>
+<tr><td>Directos sobre la renta (capítulo 1)</td><td><strong>IRPF</strong> (Ley 35/2006), cedido parcialmente; <strong>Sociedades</strong> (Ley 27/2014); <strong>Renta de No Residentes</strong> (RDLeg 5/2004)</td></tr>
+<tr><td>Directos sobre el patrimonio</td><td><strong>Patrimonio</strong> (Ley 19/1991), cedido; <strong>Sucesiones y Donaciones</strong> (Ley 29/1987), cedido; <strong>Impuesto Temporal de Solidaridad de las Grandes Fortunas</strong> (Ley 38/2022; examen GACE 2022): patrimonios netos de más de 3.000.000 €, temporal y prorrogado</td></tr>
+<tr><td>Nuevas figuras directas</td><td><strong>Impuesto Complementario</strong> (tributación mínima global del 15 % de grandes grupos) e impuesto sobre el <strong>margen de intereses y comisiones</strong> de entidades financieras, ambos de la <strong>Ley 7/2024</strong></td></tr>
+<tr><td>Indirectos (capítulo 2)</td><td><strong>IVA</strong> (Ley 37/1992); <strong>Transmisiones Patrimoniales y Actos Jurídicos Documentados</strong> (RDLeg 1/1993), cedido; impuestos especiales (Ley 38/1992: alcohol, cerveza, productos intermedios, hidrocarburos, tabaco, electricidad, carbón, medios de transporte); Primas de Seguros; Servicios Digitales (Ley 4/2020); Transacciones Financieras (Ley 5/2020); renta de aduanas</td></tr>
+<tr><td>Medioambientales</td><td>Envases de plástico no reutilizables y depósito de residuos (Ley 7/2022); gases fluorados; producción de energía eléctrica y combustible nuclear (Ley 15/2012)</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Directos e indirectos (exámenes GACE 2022 y 2024)</span>Transmisiones Patrimoniales y AJD es <strong>indirecto</strong>; Patrimonio, Sucesiones y Sociedades son <strong>directos</strong>. Sociedades y No Residentes <strong>no están cedidos</strong> a las comunidades autónomas.</div>
+<div class="box act"><span class="box-h">Recaudación</span>En 2025 los ingresos tributarios gestionados por la Agencia Tributaria alcanzaron <strong>325.356 millones de euros</strong>, un 10,4 % más que en 2024. El impuesto sobre el margen de intereses y comisiones se ingresó por primera vez en 2025 (1.423 millones).</div>
+<h3>3.2 Comunidades autónomas</h3>
+<ul>
+<li><strong>Régimen común</strong> (LOFCA, LO 8/1980, y Ley 22/2009): tributos cedidos total o parcialmente, transferencias de los fondos del sistema y tributos propios. Cesión (Ley 22/2009): IRPF 50 %, IVA 50 %, impuestos especiales de fabricación 58 %, electricidad y matriculación 100 %; Patrimonio, Sucesiones, Transmisiones y juego, 100 %.</li>
+<li><strong>Régimen foral:</strong> País Vasco, <strong>Concierto Económico</strong> (Ley 12/2002, modificada por la Ley 3/2025), con <strong>cupo</strong>; Navarra, <strong>Convenio Económico</strong> (Ley 28/1990), con <strong>aportación</strong>.</li>
+</ul>
+<div class="box act"><span class="box-h">Nuevo modelo de financiación autonómica</span>El Consejo de Política Fiscal y Financiera aprobó el <strong>4 de septiembre de 2026</strong> el Acuerdo 1/2026 sobre un nuevo modelo para las comunidades de régimen común, con 20.975 millones adicionales. Necesita una ley que aún no está aprobada; con las elecciones del 29/11/2026, su tramitación queda pendiente de la nueva legislatura. Hasta entonces rige la Ley 22/2009.</div>
+<h3>3.3 Entidades locales (RDLeg 2/2004)</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">Exacción</th><th>Impuestos</th></tr>
+<tr><td>Obligatoria</td><td>Bienes Inmuebles (IBI), Actividades Económicas (IAE), Vehículos de Tracción Mecánica (IVTM)</td></tr>
+<tr><td>Potestativa</td><td>Construcciones, Instalaciones y Obras (ICIO), Incremento de Valor de los Terrenos de Naturaleza Urbana (plusvalía) y gastos suntuarios</td></tr>
+</table></div>
+<p>Además, tasas, precios públicos, contribuciones especiales y participación en los tributos del Estado.</p>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Recargos por pago extemporáneo y ejecutivo (arts. 27 y 28 LGT)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:36%">Supuesto</th><th style="width:22%">Recargo</th><th>Intereses de demora</th></tr>
+<tr><td>Declaración extemporánea sin requerimiento, hasta 12 meses</td><td><strong>1 % + 1 %</strong> por cada mes completo</td><td>No</td></tr>
+<tr><td>Declaración extemporánea sin requerimiento, pasados 12 meses</td><td><strong>15 %</strong></td><td>Sí, desde el día siguiente a los 12 meses</td></tr>
+<tr><td>Recargo ejecutivo: se paga toda la deuda antes de la providencia de apremio</td><td><strong>5 %</strong></td><td>No (examen GACE 2019)</td></tr>
+<tr><td>Recargo de apremio reducido: se paga deuda y recargo en el plazo de la providencia</td><td><strong>10 %</strong></td><td>No</td></tr>
+<tr><td>Recargo de apremio ordinario: resto de casos</td><td><strong>20 %</strong></td><td>Sí</td></tr>
+</table></div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Tasas y precios públicos (Ley 8/1989)</h2>
+<p>La Ley 8/1989, de 13 de abril, de Tasas y Precios Públicos, se modificó en profundidad por la <strong>Ley 25/1998</strong> tras la <strong>STC 185/1995</strong>, que exigió reserva de ley para las prestaciones coactivas. Rige para la AGE y sus organismos; en el ámbito local, el RDLeg 2/2004; en el autonómico, la LOFCA y la normativa de cada comunidad.</p>
+<h3>5.1 Las tasas</h3>
+<ul>
+<li><strong>Concepto (art. 6):</strong> el del art. 2 LGT: uso privativo o aprovechamiento especial del dominio público, o servicios y actividades en régimen de Derecho público que afecten particularmente al obligado, no voluntarios o no prestados por el sector privado.</li>
+<li><strong>Supuestos (art. 13):</strong> actividades administrativas que afecten al sujeto pasivo; certificados y documentos a instancia de parte; inscripciones en registros; servicios académicos; autenticación y legalización; servicios portuarios y aeroportuarios; uso del dominio público. <strong>No</strong> caben tasas por <strong>servicios de origen contractual</strong> (examen GACE 2022).</li>
+<li><strong>Legalidad (art. 10):</strong> el establecimiento y los elementos esenciales (hecho imponible, sujeto pasivo, base, tipo, cuota, devengo, exenciones y bonificaciones) se regulan por <strong>ley</strong> (examen GACE 2022); el reglamento solo desarrolla la cuantificación.</li>
+<li><strong>Equivalencia (art. 7):</strong> tienden a cubrir el coste del servicio; en conjunto <strong>no pueden superar el coste</strong> real o previsible.</li>
+<li><strong>Capacidad económica (art. 8):</strong> se tiene en cuenta cuando lo permitan las características del tributo.</li>
+<li><strong>Memoria económico-financiera (art. 20):</strong> obligatoria para crear una tasa o modificar su cuantía.</li>
+<li><strong>Gestión:</strong> devengo cuando lo diga la ley, normalmente con la solicitud o el inicio del servicio, y puede exigirse depósito previo; liquidación por la Administración o autoliquidación; la gestiona el <strong>departamento u organismo que presta el servicio</strong>, con ingreso en el Tesoro.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual atribuye la gestión de las tasas estatales al «Ministerio de Economía, Comercio y Empresa». La gestión corresponde al departamento u organismo que presta el servicio o realiza la actividad.</div>
+<h3>5.2 Los precios públicos</h3>
+<ul>
+<li><strong>Concepto (art. 24):</strong> contraprestaciones por servicios o actividades en régimen de Derecho público que, prestándose también por el sector privado, son de <strong>solicitud voluntaria</strong>.</li>
+<li><strong>Cuantía (art. 25):</strong> como <strong>mínimo</strong>, los costes económicos del servicio, o un nivel equivalente a su utilidad. Por razones sociales, benéficas, culturales o de interés público pueden fijarse por debajo («<strong>precios políticos</strong>»), previa previsión presupuestaria para cubrir la parte subvencionada.</li>
+<li><strong>Establecimiento (art. 26):</strong> por <strong>orden del departamento</strong> del que dependa el órgano que los percibe, a propuesta de este (examen GACE 2024), o directamente por los organismos públicos con autorización de su departamento. Siempre con memoria económico-financiera.</li>
+<li><strong>Gestión y cobro:</strong> los órganos que los perciben; aunque no son tributos, sus deudas se pueden exigir por la <strong>vía de apremio</strong>.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Tasa</th><th>Precio público</th></tr>
+<tr><td>Naturaleza</td><td>Tributo</td><td>Ingreso no tributario</td></tr>
+<tr><td>Voluntariedad</td><td>No voluntario o sin oferta privada</td><td>Voluntario y con oferta privada</td></tr>
+<tr><td>Norma</td><td>Ley</td><td>Orden ministerial</td></tr>
+<tr><td>Cuantía</td><td><strong>Máximo</strong>: el coste</td><td><strong>Mínimo</strong>: el coste, salvo razones sociales</td></tr>
+<tr><td>Capítulo de ingresos</td><td>3</td><td>3</td></tr>
+<tr><td>Cobro forzoso</td><td>Apremio</td><td>Apremio</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Precisión al temario</span>La tabla del temario dice que los precios públicos se establecen por «orden ministerial o real decreto». El art. 26 de la Ley 8/1989 habla de <strong>orden del departamento</strong> o de acuerdo del propio organismo autorizado por su departamento; para el test, quédate con la orden ministerial.</div>
+<h3>5.3 Responsabilidad (art. 4)</h3>
+<p>Las autoridades y funcionarios que, voluntaria y culpablemente, exijan indebidamente una tasa o precio público, o lo hagan en cuantía mayor, incurren en <strong>falta disciplinaria muy grave</strong> (examen GACE 2022), sin perjuicio de otras responsabilidades.</p>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+Recargos: <strong>1 % + 1 %</strong> por mes · <strong>15 %</strong> tras 12 meses · <strong>5 %</strong> ejecutivo · <strong>10 %</strong> apremio reducido · <strong>20 %</strong> apremio ordinario · Grandes Fortunas: más de <strong>3.000.000 €</strong> · Impuesto Complementario: <strong>15 %</strong> · cesión: IRPF e IVA <strong>50 %</strong>, especiales <strong>58 %</strong> · recaudación 2025: <strong>325.356 M€</strong>.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>Potestad originaria del Estado por ley (2019); reglamento no crea tributos (2022).</li>
+<li>Tasas y precios públicos: ingresos corrientes (2019, 2022); directos al capítulo 1 (2024).</li>
+<li>Tributos sin precios públicos (2024); concepto de impuesto (2019).</li>
+<li>ITP indirecto; Patrimonio, Sucesiones y Sociedades directos (2022, 2024); Grandes Fortunas (2022).</li>
+<li>Recargo del 5 % sin intereses (2019).</li>
+<li>Tasas por ley; no por servicios contractuales; falta muy grave (2022); precios públicos por orden (2024).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Tasa: máximo el coste; precio público: mínimo el coste.</li>
+<li>Tasa por ley; precio público por orden ministerial.</li>
+<li>El precio público no es tributo, pero se cobra por apremio.</li>
+<li>Ley de Presupuestos: no crea tributos.</li>
+<li>Sociedades y No Residentes no se ceden.</li>
+<li>ITP es indirecto.</li>
+<li>Recargo del 5 % y del 10 %: sin intereses.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia con sus piezas (sección 8 y complemento tributario del apartado 7.1).</li>
+<li>La calificación previa: qué tipo de ingreso es, por qué y qué norma lo regula.</li>
+<li>Arts. 31, 133 y 134.7 CE.</li>
+<li>Las tres clases de tributos y sus diferencias.</li>
+<li>Los impuestos estatales directos e indirectos y su cesión.</li>
+<li>Los recargos de los arts. 27 y 28 LGT.</li>
+<li>Tasa frente a precio público: concepto, norma, cuantía.</li>
+<li>Los arts. 4, 7, 10, 20, 24, 25 y 26 de la Ley 8/1989.</li>
+</ol>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>7.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 7 (propuesta para las plantillas)</span>«En materia de ingresos, el artículo 31 de la Constitución consagra los principios de capacidad económica, igualdad, progresividad y no confiscatoriedad, y el artículo 133 reserva al Estado la potestad originaria para establecer tributos mediante ley. Resulta de aplicación la Ley 58/2003, de 17 de diciembre, General Tributaria (en adelante, LGT), y la Ley 8/1989, de 13 de abril, de Tasas y Precios Públicos (en adelante, LTPP).» La introducción de la sección 8 es de gasto y no sirve para un supuesto de ingresos: conviene añadir esta variante a las plantillas.</div>
+<h3>7.2 Calificación previa propia del Tema 7</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la prestación. Se trata de [un servicio o actividad / un uso del dominio público] que [es / no es] de solicitud voluntaria y que [se presta / no se presta] también por el sector privado, de modo que constituye [una tasa, tributo sujeto a reserva de ley / un precio público, ingreso no tributario] conforme al artículo [6 / 24] de la LTPP.»</p>
+</div>
+<h3>7.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">Hecho del enunciado</th><th style="width:22%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Expedición de un certificado a instancia de parte</td><td>Arts. 6 y 13 LTPP</td><td>Tasa: requiere ley</td></tr>
+<tr><td>Ocupación de la vía pública con una terraza</td><td>Art. 2 LGT</td><td>Tasa por aprovechamiento especial del dominio público</td></tr>
+<tr><td>Curso voluntario que también ofrecen academias privadas</td><td>Art. 24 LTPP</td><td>Precio público, por orden ministerial</td></tr>
+<tr><td>Precio público fijado por debajo del coste por razones culturales</td><td>Art. 25 LTPP</td><td>Válido con previsión presupuestaria para la parte subvencionada</td></tr>
+<tr><td>Tasa cuya recaudación supera el coste del servicio</td><td>Art. 7 LTPP</td><td>Vulnera el principio de equivalencia</td></tr>
+<tr><td>Se quiere crear una tasa por orden ministerial</td><td>Art. 10 LTPP; art. 31.3 CE</td><td>No procede: los elementos esenciales exigen ley</td></tr>
+<tr><td>Se quiere cobrar una tasa por un servicio contratado</td><td>Art. 13 LTPP</td><td>No procede: los servicios contractuales no generan tasas</td></tr>
+<tr><td>Un funcionario cobra a sabiendas una tasa por encima de su cuantía</td><td>Art. 4 LTPP</td><td>Falta disciplinaria muy grave</td></tr>
+<tr><td>Autoliquidación presentada 5 meses tarde sin requerimiento</td><td>Art. 27 LGT</td><td>Recargo del 6 % (1 + 5), sin intereses</td></tr>
+<tr><td>Deuda pagada tras el periodo voluntario y antes de la providencia de apremio</td><td>Art. 28 LGT</td><td>Recargo ejecutivo del 5 %, sin intereses</td></tr>
+<tr><td>La Ley de Presupuestos pretende crear un impuesto</td><td>Art. 134.7 CE</td><td>Inconstitucional</td></tr>
+<tr><td>Venta de un edificio público</td><td>Clasificación económica</td><td>Ingreso de capital, capítulo 6 (enajenación de inversiones reales)</td></tr>
+</table></div>
+<h3>7.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+Un organismo autónomo cultural quiere cobrar en 2027 por: <strong>a)</strong> la expedición de certificados de sus archivos, a instancia de parte; <strong>b)</strong> unos talleres de fotografía voluntarios, que también ofrecen academias privadas, con un coste de <strong>200 €</strong> por plaza, y propone cobrar <strong>120 €</strong>. Además, una empresa presentó sin requerimiento una autoliquidación con <strong>10.000 €</strong> a ingresar <strong>5 meses</strong> después del fin del plazo.
+<br><br><strong>Cuestiones:</strong> a) ¿Qué figura procede por los certificados y con qué norma? b) ¿Puede cobrar 120 € por los talleres? c) ¿Qué recargo se aplica a la empresa?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento tributario del 7.1.] Con carácter previo, procede calificar la prestación. La expedición de certificados a instancia de parte es una actividad en régimen de Derecho público que afecta de modo particular al solicitante, prevista entre los supuestos del artículo 13 de la LTPP. La cuestión a) solicita la figura y su norma. Al ser una actividad que solo presta la Administración, constituye una tasa del artículo 6 de la LTPP, y el artículo 10 exige que su establecimiento y sus elementos esenciales se regulen por ley, con la memoria económico-financiera del artículo 20. Por tanto, se concluye que procede una tasa, que debe establecerse por ley y cuya cuantía no podrá superar el coste del servicio.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea el precio de unos talleres voluntarios que también presta el sector privado, supuesto de precio público del artículo 24 de la LTPP. El artículo 25 exige que cubra como mínimo los costes, 200 € por plaza, pero admite fijarlo por debajo por razones culturales, siempre que se prevea en el presupuesto la cobertura de la diferencia, aquí 80 € por plaza. El enunciado no precisa si existe esa previsión presupuestaria, por lo que suponemos que el organismo la incluirá. No obstante lo anterior, cabría fijar el precio en 200 €, si bien la solución más adecuada es mantener los 120 € por la finalidad cultural, siempre con la previsión presupuestaria. Por tanto, se concluye que puede cobrar 120 € como precio público, fijado directamente por el organismo con autorización del departamento del que depende (art. 26 LTPP) y con memoria económico-financiera, y presupuestando los 80 € por plaza que no cubre el precio.</p>
+<p><strong>Cuestión c).</strong> La cuestión c) se refiere a una autoliquidación presentada sin requerimiento cinco meses después del plazo. El artículo 27 de la LGT fija un recargo del 1 % más un 1 % adicional por cada mes completo, sin intereses de demora, hasta los doce meses. Por tanto, se concluye que se aplica un recargo del 6 %, es decir, 600 € sobre 10.000 €, sin intereses de demora.</p>
+</div>
+<h3>7.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> cada prestación como tasa o precio público → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: 200 − 120 = 80 € por plaza; 6 % de 10.000 € = 600 € → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre la previsión presupuestaria → admitida.<br>
+<strong>Alternativa evaluada</strong> (cobrar el coste íntegro) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> CE, LGT y LTPP → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con norma y cuantía.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Ingresos</td><td>Concepto, fundamento, clasificación</td><td>Públicos frente a privados, afectación, extrapresupuestarios</td><td>Fusionado (1)</td></tr>
+<tr><td>Tributos</td><td>Art. 2 LGT, clases, principios, DA 1.ª</td><td>Tabla comparativa, test de tres preguntas, reserva de ley</td><td>Fusionado (2)</td></tr>
+<tr><td>Sistema tributario</td><td>Impuestos estatales con leyes, 2025, nuevo modelo 2026, foral, local</td><td>Porcentajes de cesión, Ley 3/2025, impuestos locales por exacción</td><td>Fusionado y actualizado (3)</td></tr>
+<tr><td>Recargos</td><td>Arts. 27 y 28 LGT</td><td>No</td><td>Apdo. 4</td></tr>
+<tr><td>Tasas y precios públicos</td><td>Artículos de la Ley 8/1989, comparativa, responsabilidad</td><td>Test de dos preguntas, precios políticos, apremio</td><td>Fusionado y corregido (5)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No</td><td>Apdo. 7</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 08/12/2026)</span>
+<strong>Temario 2026:</strong> precios públicos por «orden ministerial o real decreto» (el art. 26 habla de orden o de acuerdo del organismo autorizado).<br>
+<strong>Material visual:</strong> gestión de las tasas atribuida al Ministerio de Economía.<br>
+<strong>Añadido de vigencia:</strong> recaudación de 2025 confirmada (325.356 M€); Acuerdo 1/2026 del CPFF, pendiente de ley en la nueva legislatura.<br>
+<strong>Sin contrastar:</strong> el detalle de la Ley 3/2025 sobre el Concierto Económico (del visual).</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 7 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 08/12/2026.<br>
+Normas: CE arts. 31, 133, 134.7, 142, 156 y 157 · Ley 58/2003 · Ley 47/2003 · Ley 8/1989 · Ley 25/1998 · STC 185/1995 · Ley 38/2022 · Ley 7/2024 · LO 8/1980 · Ley 22/2009 · Ley 12/2002 · Ley 28/1990 · RDLeg 2/2004.
+</footer>
+</div>
+</body>
+</html>
