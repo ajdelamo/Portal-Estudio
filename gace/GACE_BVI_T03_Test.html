@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 3 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque VI · Tema 3 · Gastos plurianuales y modificaciones de crédito</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "Las transferencias de crédito son una excepción al principio de:", "o": ["Especialidad cuantitativa, porque alteran el importe máximo del crédito", "Especialidad cualitativa", "Anualidad presupuestaria, porque trasladan créditos entre ejercicios", "No afectación de los ingresos a gastos concretos"], "c": 1, "e": "Cambian la finalidad, no el total."}, {"u": 1, "t": "Las incorporaciones de remanentes excepcionan principalmente el principio de:", "o": ["Especialidad cualitativa, al cambiar la finalidad del crédito", "Unidad presupuestaria, al crear presupuestos paralelos", "Anualidad o especialidad temporal", "Universalidad, al compensar ingresos y gastos"], "c": 2, "e": "Trasladan créditos del ejercicio anterior (art. 49 LGP)."}, {"u": 1, "t": "Las generaciones de crédito excepcionan, además de la especialidad cuantitativa, el principio de:", "o": ["Anualidad", "No afectación de ingresos (presupuesto bruto)", "Equilibrio presupuestario formal", "Publicidad"], "c": 1, "e": "El ingreso queda afectado al gasto."}, {"u": 1, "t": "La dotación del Fondo de Contingencia de ejecución presupuestaria es:", "o": ["El 1 % de los créditos autorizados por la Ley de Presupuestos de cada ejercicio, como límite anual", "El 2 % del gasto no financiero del Estado, sin la financiación autonómica y local", "El 3 % del gasto total del Estado, incluida la deuda", "El 0,5 % del PIB nominal previsto para el ejercicio"], "c": 1, "e": "Art. 50 LGP."}, {"u": 1, "t": "El Fondo de Contingencia NO financia:", "o": ["Las ampliaciones de crédito", "Los créditos extraordinarios y suplementos", "Las incorporaciones de crédito", "Las generaciones de crédito"], "c": 3, "e": "Las generaciones se financian con el propio ingreso."}, {"u": 1, "t": "La aplicación del Fondo de Contingencia la aprueba:", "o": ["El Ministro de Hacienda por orden ministerial, una vez autorizada la modificación que financia", "El Consejo de Ministros, a propuesta del titular de Hacienda", "La Comisión de Presupuestos del Congreso", "La Dirección General de Presupuestos por resolución"], "c": 1, "e": "Art. 50.2 LGP, antes de autorizar la modificación."}, {"u": 1, "t": "El remanente del Fondo de Contingencia al cierre del ejercicio:", "o": ["Se incorpora automáticamente al ejercicio siguiente", "No puede ser objeto de incorporación", "Se transfiere a la sección 06 Deuda Pública", "Se destina a amortizar deuda por acuerdo del Gobierno"], "c": 1, "e": "Art. 50 LGP."}, {"u": 2, "t": "Para adquirir compromisos de gasto plurianuales es requisito que:", "o": ["La ejecución se inicie en el propio ejercicio en que se autorizan", "El gasto total comprometido en todos los ejercicios no supere el 70 % del crédito inicial del programa", "Lo autorice siempre el Consejo de Ministros", "El contrato tenga una duración mínima de dos años"], "c": 0, "e": "Art. 47.1 LGP (examen GACE 2019)."}, {"u": 2, "t": "El número máximo de ejercicios futuros a los que pueden aplicarse los gastos plurianuales es:", "o": ["Tres", "Cuatro", "Cinco", "Diez"], "c": 1, "e": "Art. 47.2 LGP."}, {"u": 2, "t": "Los porcentajes máximos sobre el crédito inicial para las anualidades x+1 a x+4 son:", "o": ["80-70-60-50 %", "70-60-50-50 %", "70-60-50-40 %", "60-50-40-30 %"], "c": 1, "e": "Art. 47.2 LGP."}, {"u": 2, "t": "Con un crédito inicial de 2.000.000 €, el máximo comprometible para el segundo ejercicio siguiente es:", "o": ["1.400.000 €", "1.200.000 €", "1.000.000 €", "800.000 €"], "c": 1, "e": "60 % de 2.000.000."}, {"u": 2, "t": "NO están sujetos a los límites del art. 47.2 LGP:", "o": ["Los contratos de suministro de bienes inventariables de duración superior al ejercicio presupuestario", "Los arrendamientos de inmuebles, incluidos los mixtos de arrendamiento y adquisición", "Las subvenciones de concurrencia competitiva", "Los convenios con comunidades autónomas"], "c": 1, "e": "Junto con la carga financiera de la deuda (examen GACE 2019)."}, {"u": 2, "t": "En los contratos de obra plurianuales, salvo abono total del precio, se efectúa una retención adicional de crédito del:", "o": ["5 %", "10 %", "15 %", "20 %"], "c": 1, "e": "Art. 47.2 LGP."}, {"u": 2, "t": "Elevar los porcentajes o el número de anualidades del art. 47 corresponde a:", "o": ["El ministro del departamento afectado, con informe previo de la Oficina Presupuestaria", "El Gobierno, a propuesta del titular de Hacienda", "La Intervención General", "Las Cortes, mediante ley"], "c": 1, "e": "Art. 47.3 LGP."}, {"u": 2, "t": "No pueden adquirirse compromisos plurianuales para:", "o": ["Contratos de servicios de limpieza y seguridad de edificios administrativos de duración superior a un año", "Subvenciones del art. 22.2.a) de la Ley General de Subvenciones (nominativas)", "Arrendamientos de inmuebles", "Contratos de obras"], "c": 1, "e": "Art. 47.5 LGP."}, {"u": 2, "t": "El art. 47 bis LGP regula:", "o": ["La tramitación anticipada de expedientes de gasto en el ejercicio inmediatamente anterior al de la ejecución, con condición suspensiva", "La modificación y resolución de compromisos plurianuales por insuficiencia sobrevenida de crédito", "Los límites de los fondos del Mecanismo de Recuperación", "La retención adicional del 10 % en obras"], "c": 1, "e": "Introducido por la Ley 17/2012."}, {"u": 2, "t": "Ante la insuficiencia sobrevenida de crédito para un compromiso plurianual, el primer paso es:", "o": ["Resolver el contrato con las compensaciones que procedan", "Comunicarlo al tercero cuanto antes", "Solicitar un crédito extraordinario", "Tramitar una transferencia de crédito"], "c": 1, "e": "Después, reajuste de anualidades y, si no cabe, resolución."}, {"u": 2, "t": "La tramitación anticipada de un expediente de contratación permite llegar:", "o": ["Solo hasta la aprobación del pliego", "Hasta la adjudicación y formalización, con condición suspensiva de crédito", "Hasta el reconocimiento de la obligación, siempre que se haya recibido la prestación antes del cierre", "Hasta el pago del primer anticipo"], "c": 1, "e": "Reglas 41 y 42 de la IOC; en subvenciones, solo hasta antes del compromiso."}, {"u": 3, "t": "El documento contable MC 050 corresponde a:", "o": ["Créditos extraordinarios", "Ampliaciones de crédito", "Generaciones de crédito", "Incorporaciones de remanentes"], "c": 1, "e": "Examen GACE 2022."}, {"u": 3, "t": "El documento MC 080 corresponde a:", "o": ["Transferencias positivas", "Incorporaciones de remanentes", "Créditos generados por ingresos", "Suplementos de crédito"], "c": 2, "e": "030 extraordinario, 040 suplemento, 060/061 transferencias, 070 incorporación."}, {"u": 3, "t": "Los anticipos de tesorería:", "o": ["Son una de las modificaciones de crédito enumeradas en el art. 51 LGP", "No son modificación presupuestaria, sino una operación de tesorería", "Son una clase de generación de crédito", "Son un tipo de transferencia entre secciones"], "c": 1, "e": "El art. 51 no los enumera."}, {"u": 3, "t": "Un traspaso entre dos créditos de la misma vinculación jurídica es:", "o": ["Una transferencia de crédito que autoriza el Ministro de Hacienda en todo caso, sea cual sea su importe", "Una redistribución, que no es modificación presupuestaria", "Una generación de crédito", "Un suplemento de crédito"], "c": 1, "e": "Si cambia la vinculación, es transferencia."}, {"u": 3, "t": "Los traspasos de créditos de un departamento ministerial a otro:", "o": ["Son generaciones de crédito, porque el departamento receptor obtiene un ingreso no previsto", "No son generaciones; serían transferencias", "Son incorporaciones", "Son ampliaciones de crédito"], "c": 1, "e": "Examen GACE 2022."}, {"u": 3, "t": "Según el art. 52.1 LGP, NO pueden realizarse transferencias:", "o": ["Desde créditos para operaciones corrientes a créditos para operaciones de capital del mismo programa", "Desde créditos de capital a créditos corrientes", "Entre conceptos de un mismo programa", "Entre programas de un mismo servicio"], "c": 1, "e": "Ni desde financieras al resto."}, {"u": 3, "t": "Las transferencias de crédito NO pueden minorar:", "o": ["Créditos iniciales de ningún tipo, ya que solo pueden minorarse créditos que hayan sido previamente incrementados", "Créditos extraordinarios ni créditos suplementados o ampliados en el ejercicio", "Créditos del capítulo 2", "Créditos de inversiones"], "c": 1, "e": "Art. 52.1.c) LGP (examen GACE 2024)."}, {"u": 3, "t": "La prohibición de minorar créditos ampliados del art. 52.1.c) no se aplica a:", "o": ["Los créditos de personal, que pueden minorarse en todo caso aunque se hayan ampliado o suplementado", "Los créditos ampliables de la Seguridad Social y la sección 06 Deuda Pública", "Los créditos del capítulo 6", "Los créditos de organismos autónomos"], "c": 1, "e": "Excepciones legales."}, {"u": 3, "t": "Entre créditos de distintas secciones presupuestarias, las transferencias:", "o": ["Están permitidas sin límite", "Están prohibidas, salvo excepciones como la contratación centralizada o las reorganizaciones administrativas", "Las autoriza siempre el ministro del departamento de origen, con conformidad del de destino", "Solo caben en el capítulo 1"], "c": 1, "e": "Art. 52.1.b) y 52.2 LGP."}, {"u": 3, "t": "Una transferencia entre programas de un mismo servicio, sin afectar a personal ni a créditos vinculantes, la autoriza:", "o": ["El Consejo de Ministros", "El ministro del departamento", "El Ministro de Hacienda, porque toda transferencia entre programas exige su autorización", "La Intervención Delegada"], "c": 1, "e": "Art. 63 LGP."}, {"u": 3, "t": "Las transferencias entre secciones por reorganizaciones administrativas las autoriza:", "o": ["El ministro del departamento de origen", "El Ministro de Hacienda", "El Gobierno, a propuesta del titular de Hacienda", "Las Cortes Generales"], "c": 2, "e": "Art. 61 LGP."}, {"u": 3, "t": "Las transferencias de crédito pueden crear créditos nuevos:", "o": ["No, nunca: solo pueden reforzar créditos que figuren en el presupuesto inicial aprobado", "Sí, con las restricciones del art. 52", "Solo para subvenciones nominativas", "Solo en el capítulo 6"], "c": 1, "e": "Examen GACE 2022."}, {"u": 4, "t": "Es fuente de generación de crédito del art. 53.2 LGP:", "o": ["La emisión de deuda pública", "Los ingresos por ventas de bienes y prestación de servicios", "Los remanentes del ejercicio anterior", "La baja en el Fondo de Contingencia"], "c": 1, "e": "Letra b)."}, {"u": 4, "t": "La lista de fuentes de generación de crédito del art. 53.2 LGP tiene:", "o": ["Cuatro letras", "Seis letras, como lista cerrada", "Ocho letras, incluidos los créditos del exterior", "Es una lista abierta"], "c": 1, "e": "El temario de ECAP incluye fuentes de la redacción antigua."}, {"u": 4, "t": "La generación por ingresos legalmente afectados la autoriza:", "o": ["El ministro del departamento", "El Ministro de Hacienda", "El Consejo de Ministros", "El presidente del organismo"], "c": 1, "e": "Letras b), c) y e): Hacienda."}, {"u": 4, "t": "La generación por reintegros de pagos indebidos del ejercicio corriente la autoriza:", "o": ["El Ministro de Hacienda", "El ministro del departamento", "El Gobierno", "La Dirección General de Presupuestos"], "c": 1, "e": "Letras a), d) y f): ministro del departamento."}, {"u": 4, "t": "Como regla, la generación de crédito solo puede realizarse:", "o": ["Cuando se haya presupuestado el ingreso", "Cuando se haya efectuado el ingreso", "Al cierre del ejercicio", "Con informe del Consejo de Estado"], "c": 1, "e": "Art. 53 LGP."}, {"u": 4, "t": "Excepcionalmente pueden generar crédito en el ejercicio corriente los ingresos:", "o": ["Del último mes del ejercicio anterior", "Del último trimestre del ejercicio anterior", "Del primer semestre del ejercicio siguiente", "De cualquier ejercicio anterior no prescrito"], "c": 1, "e": "Examen GACE 2019."}, {"u": 4, "t": "Si un crédito es insuficiente y tiene carácter legal de ampliable, procede:", "o": ["Un suplemento de crédito, porque el crédito existe aunque sea insuficiente para el gasto", "Una ampliación de crédito", "Un crédito extraordinario", "Una generación"], "c": 1, "e": "Art. 54 LGP."}, {"u": 4, "t": "Las ampliaciones que afectan a operaciones no financieras del Estado se financian:", "o": ["Con emisión de deuda pública, al tratarse de gastos inaplazables no previstos en el presupuesto", "Con cargo al Fondo de Contingencia o con baja en otros créditos no financieros", "Con el remanente de tesorería", "Con ingresos afectados"], "c": 1, "e": "Art. 54.3 LGP (examen GACE 2022)."}, {"u": 4, "t": "Las ampliaciones de crédito las autoriza, con carácter general:", "o": ["El ministro del departamento", "El Ministro de Hacienda", "El Consejo de Ministros", "Las Cortes"], "c": 1, "e": "Art. 62 LGP."}, {"u": 4, "t": "Es un crédito típicamente ampliable:", "o": ["Las dietas del personal directivo", "Las cuotas sociales a cargo del empleador (160.00)", "El material de oficina", "Las subvenciones de concurrencia competitiva"], "c": 1, "e": "También Deuda Pública, Clases Pasivas, trienios, sentencias firmes."}, {"u": 5, "t": "Procede un crédito extraordinario cuando el gasto es inaplazable y:", "o": ["El crédito existe pero es insuficiente para atender el gasto y no tiene carácter ampliable", "No existe crédito adecuado y no cabe otra figura", "El crédito es ampliable", "Hay ingresos no previstos"], "c": 1, "e": "Art. 55.1 LGP."}, {"u": 5, "t": "Procede un suplemento de crédito cuando el gasto es inaplazable y el crédito:", "o": ["No existe", "Existe pero es insuficiente y no ampliable", "Es ampliable", "Está vinculado a nivel de capítulo"], "c": 1, "e": "Art. 55.1 LGP."}, {"u": 5, "t": "Los créditos extraordinarios del Estado para operaciones no financieras se financian:", "o": ["Con emisión de deuda pública, como cualquier necesidad de financiación del ejercicio", "Con baja en el Fondo de Contingencia o en otros créditos no financieros", "Con remanente de tesorería", "Con anticipos de tesorería"], "c": 1, "e": "Examen GACE 2019."}, {"u": 5, "t": "Aprueba un crédito extraordinario del Estado para obligaciones del ejercicio corriente financiado con el Fondo de Contingencia:", "o": ["Las Cortes, mediante ley", "El Consejo de Ministros", "El Ministro de Hacienda", "El ministro del departamento"], "c": 1, "e": "Art. 55.3 LGP. Corrige al temario, que dice ley en todo caso."}, {"u": 5, "t": "Requiere proyecto de ley el crédito extraordinario del Estado:", "o": ["Para obligaciones del ejercicio corriente financiado con el Fondo", "Para obligaciones de ejercicios anteriores", "De cualquier importe en organismos autónomos", "Para gastos de personal"], "c": 1, "e": "Art. 55.2 LGP; también los financiados con baja en otros créditos y los de operaciones financieras."}, {"u": 5, "t": "En un organismo autónomo, el presidente o director puede autorizar un suplemento sin aumento de la aportación del Estado hasta:", "o": ["El 20 % del capítulo y 1.000.000 €", "El 10 % del capítulo y 500.000 €", "El 5 % del capítulo y 300.000 €", "Cualquier importe con informe de la Intervención"], "c": 1, "e": "Art. 56 LGP (examen GACE 2022)."}, {"u": 5, "t": "En un organismo autónomo, por encima de los límites del presidente, el Ministro de Hacienda autoriza hasta:", "o": ["El 15 % del capítulo y 750.000 €", "El 20 % del capítulo y 1.000.000 €", "El 25 % del capítulo y 2.000.000 €", "El 50 % del capítulo sin límite de importe"], "c": 1, "e": "Resto: Consejo de Ministros."}, {"u": 5, "t": "El presidente de un organismo NO puede autorizar créditos extraordinarios que afecten a:", "o": ["Gastos de inversiones reales de cualquier importe, aunque no superen el 10 % del capítulo", "Gastos de personal y créditos del art. 44.2", "Gastos corrientes en bienes y servicios", "Transferencias corrientes"], "c": 1, "e": "Art. 56 LGP."}, {"u": 5, "t": "El límite anual de los anticipos de tesorería es:", "o": ["El 2 % del gasto no financiero", "El 1 % de los créditos autorizados por la Ley de Presupuestos", "El 10 % del crédito extraordinario solicitado", "El 0,5 % del PIB"], "c": 1, "e": "Art. 60 LGP."}, {"u": 5, "t": "Los anticipos de tesorería los concede:", "o": ["El Ministro de Hacienda", "El Gobierno", "Las Cortes", "El Banco de España"], "c": 1, "e": "Art. 60 LGP; el texto legal dice a propuesta del Ministro de Economía."}, {"u": 5, "t": "Procede un anticipo de tesorería cuando, iniciado el expediente de crédito extraordinario:", "o": ["Ha informado favorablemente la Dirección General de Presupuestos sobre la necesidad del gasto", "Ha dictaminado favorablemente el Consejo de Estado", "Lo ha propuesto el ministro del departamento", "Ha informado la Intervención Delegada"], "c": 1, "e": "El otro supuesto es una ley que establezca las obligaciones."}, {"u": 5, "t": "Si las Cortes no aprueban el proyecto de ley del crédito extraordinario, el anticipo se cancela:", "o": ["Con cargo al Fondo de Contingencia en todo caso, o mediante una transferencia de crédito", "Con cargo a los créditos cuya reducción cause menos trastorno al servicio", "Mediante emisión de deuda", "Mediante generación de crédito"], "c": 1, "e": "Art. 60 LGP."}, {"u": 6, "t": "El número de supuestos de incorporación de crédito del art. 58 LGP vigente es:", "o": ["Tres", "Cuatro", "Cinco", "Seis"], "c": 1, "e": "Rango de ley, generaciones a) y e), anticipos pendientes, extraordinarios del último mes."}, {"u": 6, "t": "Son incorporables los remanentes de créditos extraordinarios y suplementos concedidos por norma con rango de ley:", "o": ["En el último trimestre del ejercicio anterior", "En el último mes del ejercicio anterior", "En cualquier momento del ejercicio anterior", "En el primer mes del ejercicio corriente"], "c": 1, "e": "Art. 58.d) LGP (examen GACE 2019)."}, {"u": 6, "t": "NO es un supuesto de incorporación del art. 58 LGP vigente:", "o": ["Cuando lo disponga una norma con rango de ley", "Los créditos para operaciones de capital", "Los remanentes de generaciones por aportaciones o ingresos afectados", "Los extraordinarios concedidos en el último mes"], "c": 1, "e": "Era de la redacción antigua que recoge el temario."}, {"u": 6, "t": "Las incorporaciones de crédito del Estado las autoriza:", "o": ["El ministro del departamento", "El Ministro de Hacienda", "El Consejo de Ministros", "Las Cortes"], "c": 1, "e": "Art. 62 LGP."}, {"u": 6, "t": "Las incorporaciones en el presupuesto del Estado se financian:", "o": ["Con el propio remanente, sin necesidad de ninguna otra financiación ni de baja en otros créditos", "Con baja en el Fondo de Contingencia o en otros créditos no financieros", "Con emisión de deuda en todo caso", "Con ingresos afectados"], "c": 1, "e": "Art. 58 LGP; en organismos, remanente de tesorería."}, {"u": 6, "t": "Durante la prórroga de la Ley 31/2022 queda sin efecto el supuesto de incorporación de:", "o": ["Los créditos extraordinarios y suplementos concedidos por ley en el último mes del ejercicio anterior", "Los remanentes de generaciones (art. 58.b), salvo fondos del Mecanismo de Recuperación", "Los dispuestos por norma con rango de ley", "Los anticipos de tesorería pendientes"], "c": 1, "e": "Ley 31/2022."}, {"u": 7, "t": "Crédito inicial de 1.000.000 € y anualidad de 900.000 € para el año siguiente. La conclusión correcta es:", "o": ["Cabe, porque la suma de todas las anualidades futuras no supera el doble del crédito inicial", "Excede el 70 % (700.000 €): necesita acuerdo del Gobierno o reajuste de anualidades", "Debe tramitarse un crédito extraordinario", "Basta con informe de la Intervención"], "c": 1, "e": "Art. 47.2 y 47.3 LGP."}, {"u": 7, "t": "Un ministerio quiere pasar crédito de inversiones (capítulo 6) a material de oficina (capítulo 2):", "o": ["Lo autoriza el ministro", "Lo autoriza Hacienda", "No puede hacerse: de capital a corrientes está prohibido", "Requiere ley"], "c": 2, "e": "Art. 52.1.a) LGP."}, {"u": 7, "t": "Faltan créditos para cuotas a MUFACE, que son ampliables. Procede:", "o": ["Un suplemento de crédito aprobado por el Consejo de Ministros", "Una ampliación de crédito autorizada por Hacienda", "Una generación de crédito", "Una incorporación"], "c": 1, "e": "Art. 54 LGP."}, {"u": 7, "t": "Un organismo autónomo necesita un suplemento de 400.000 € en un capítulo (no de personal) de 5.000.000 €. Lo autoriza:", "o": ["El Consejo de Ministros", "El Ministro de Hacienda", "El presidente o director del organismo", "Las Cortes"], "c": 2, "e": "8 % y menos de 500.000 € (art. 56 LGP)."}, {"u": 7, "t": "Antes de contestar qué modificación procede, el método de la Comisión exige:", "o": ["Citar todo el art. 51 LGP y la enumeración completa de las modificaciones de crédito posibles", "Calificar la figura: qué procede, por qué no otra, quién la autoriza y cómo se financia", "Calcular el déficit estructural", "Reproducir el art. 134 CE"], "c": 1, "e": "«Con carácter previo, procede calificar la modificación»."}, {"u": 7, "t": "El enunciado no dice si hay compromisos anteriores sobre una anualidad. Según el método de la Comisión, se escribe:", "o": ["«Salvo mejor criterio, podríamos entender que no los hay»", "«El enunciado no precisa…, por lo que suponemos que no» y se razona sobre esa base", "Se deja la cuestión sin contestar", "Se ofrecen dos soluciones alternativas, una con compromisos anteriores y otra sin ellos, sin elegir"], "c": 1, "e": "Suposición declarada antes de la conclusión."}, {"u": 7, "t": "Un ingreso de 40.000 € por venta de publicaciones permite:", "o": ["Una ampliación de crédito", "Una generación de crédito autorizada por Hacienda, una vez efectuado el ingreso", "Una incorporación al ejercicio siguiente", "Un crédito extraordinario"], "c": 1, "e": "Art. 53.2.b) LGP."}, {"u": 7, "t": "La conclusión de cada cuestión del supuesto debe ser:", "o": ["Condicional, para no comprometerse", "Afirmativa: «Por tanto, se concluye que…», con órgano y vía", "Una remisión al criterio del tribunal", "Una pregunta abierta"], "c": 1, "e": "Criterio de la Comisión."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Principios y Fondo de Contingencia",2:"Gastos plurianuales",3:"Visión general y transferencias",4:"Generaciones y ampliaciones",5:"Extraordinarios, suplementos y anticipos",6:"Incorporaciones",7:"Supuesto práctico"};
+const TABS={1:"Fondo",2:"Plurianuales",3:"Transferencias",4:"Generaciones",5:"Extraordinarios",6:"Incorporaciones",7:"Supuesto"};
+const SK="gace27_bvi_t03_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
