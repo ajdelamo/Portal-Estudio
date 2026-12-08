@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 5 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque VI · Tema 5 · Ejecución del presupuesto de gasto y tesorería</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "El orden correcto de las fases de ejecución del gasto (art. 73 LGP) es:", "o": ["Compromiso, aprobación, reconocimiento de la obligación, ordenación del pago y pago material del Tesoro", "Aprobación, compromiso, reconocimiento de la obligación, ordenación del pago y pago material", "Aprobación, reconocimiento de la obligación, compromiso, ordenación y pago", "Retención, compromiso, aprobación, ordenación y pago material"], "c": 1, "e": "Examen GACE 2022."}, {"u": 1, "t": "El acto por el que se autoriza un gasto reservando crédito, sin relación con terceros, es:", "o": ["El compromiso del gasto", "La aprobación del gasto", "El reconocimiento de la obligación", "La ordenación del pago"], "c": 1, "e": "Examen GACE 2024."}, {"u": 1, "t": "La única fase que admite un importe aproximado es:", "o": ["El compromiso", "La aprobación", "El reconocimiento de la obligación", "La ordenación del pago"], "c": 1, "e": "Art. 73 LGP: cuantía cierta o aproximada."}, {"u": 1, "t": "El compromiso del gasto se caracteriza por:", "o": ["Ser un acto interno del órgano gestor sin efectos frente a terceros ni relevancia jurídica externa", "Vincular a la Hacienda Pública frente a terceros por importe determinado o determinable", "Extinguir la obligación", "Exigir la acreditación del servicio hecho"], "c": 1, "e": "Art. 73 LGP."}, {"u": 1, "t": "El reconocimiento de la obligación exige:", "o": ["Solo la existencia de crédito adecuado y suficiente en el momento de la recepción de la factura", "La acreditación documental de la prestación realizada", "La autorización del Consejo de Ministros", "El pago previo al acreedor"], "c": 1, "e": "Certificaciones, actas de recepción, facturas conformadas."}, {"u": 1, "t": "Extingue la obligación:", "o": ["La ordenación del pago", "El pago material", "El reconocimiento de la obligación", "El compromiso"], "c": 1, "e": "Fase 5.ª."}, {"u": 1, "t": "«Gastar», a efectos de las fases, abarca:", "o": ["Solo el pago material, porque únicamente entonces sale dinero de la cuenta del Tesoro Público", "Las fases de aprobación, compromiso y reconocimiento de la obligación", "Las fases de ordenación y pago", "Únicamente la retención de crédito"], "c": 1, "e": "Pagar: ordenación y pago material."}, {"u": 1, "t": "La propuesta de pago (documento K) existe en el Estado porque:", "o": ["Lo exige la Ley de Contratos del Sector Público para todos los pagos a contratistas del Estado", "El órgano que gestiona el gasto no es el que gestiona el pago", "El pago lo hace el Banco de España", "Los organismos autónomos no tienen tesorería"], "c": 1, "e": "Gasto: ministerio; pago: Dirección General del Tesoro."}, {"u": 1, "t": "En los organismos autónomos, la fase de reconocimiento de la obligación se documenta normalmente con:", "o": ["OK", "O, sin K", "K", "ADOK, igual que en el Estado"], "c": 1, "e": "El mismo órgano gestiona gasto y pago."}, {"u": 1, "t": "La Instrucción de operatoria contable en la ejecución del gasto del Estado se aprobó por:", "o": ["Real Decreto 2188/1995", "Orden de 1 de febrero de 1996", "Orden PRE/1576/2002", "Ley 47/2003"], "c": 1, "e": "La Orden PRE/1576/2002 regula el pago."}, {"u": 2, "t": "El documento RC de no disponibilidad del ejercicio corriente es el:", "o": ["RC 100", "RC 102", "RC 110 de ejercicio corriente", "RC 108"], "c": 1, "e": "Examen GACE 2022."}, {"u": 2, "t": "El presupuesto del cajero de anticipos de caja fija se registra con el:", "o": ["RC 100", "RC 110", "RC 102 de no disponibilidad", "RC 101"], "c": 1, "e": "Examen GACE 2022."}, {"u": 2, "t": "La retención de crédito se produce:", "o": ["Al reconocer la obligación, cuando se recibe la factura conformada del proveedor o contratista", "Automáticamente al expedirse la certificación de existencia de crédito", "Al ordenar el pago", "Al formalizar el contrato"], "c": 1, "e": "Antes de la aprobación del gasto."}, {"u": 2, "t": "La no disponibilidad de créditos la acuerda:", "o": ["El ordenador general de pagos del Estado, al aprobar el plan de disposición de fondos", "El Ministro de Hacienda o el Consejo de Ministros, según los casos", "La Intervención Delegada", "El órgano gestor"], "c": 1, "e": "Mientras dura, el crédito no puede utilizarse."}, {"u": 2, "t": "El remanente de crédito es:", "o": ["Gastos aprobados menos comprometidos", "Crédito total menos obligaciones reconocidas", "Obligaciones reconocidas menos pagos", "Gastos comprometidos menos obligaciones reconocidas"], "c": 1, "e": "Fórmula de saldos."}, {"u": 2, "t": "El saldo de disposiciones es:", "o": ["Crédito total menos gastos aprobados y menos créditos retenidos pendientes de utilizar", "Gastos comprometidos menos obligaciones reconocidas", "Gastos aprobados menos comprometidos", "Obligaciones menos pagos"], "c": 1, "e": "Fórmula de saldos."}, {"u": 2, "t": "Las obligaciones pendientes de pago son:", "o": ["Crédito total menos pagos realizados en el ejercicio por cualquier concepto presupuestario", "Obligaciones reconocidas menos pagos realizados", "Gastos aprobados menos pagos", "Gastos comprometidos menos pagos"], "c": 1, "e": "Fórmula de saldos."}, {"u": 3, "t": "Aprueban y comprometen los gastos del Estado, salvo lo reservado al Consejo de Ministros:", "o": ["El Ministro de Hacienda para todos los departamentos ministeriales, previo informe de la IGAE", "Los ministros y titulares de órganos con dotaciones diferenciadas", "El Director General de Presupuestos", "La Intervención General"], "c": 1, "e": "Art. 74 LGP."}, {"u": 3, "t": "El ordenador general de pagos del Estado es:", "o": ["El Ministro de Hacienda", "El Director General del Tesoro y Política Financiera", "El Interventor General", "El Director General de Presupuestos"], "c": 1, "e": "Art. 75 LGP (examen GACE 2019)."}, {"u": 3, "t": "En los organismos autónomos, la ordenación del pago corresponde a:", "o": ["La Dirección General del Tesoro", "Sus presidentes o directores", "El ministro de adscripción", "La IGAE"], "c": 1, "e": "Mismo órgano que gasta."}, {"u": 3, "t": "En la Seguridad Social, la ordenación del pago corresponde a:", "o": ["El Director General del Tesoro y Política Financiera, igual que en el resto del Estado", "El Director General de la Tesorería General de la Seguridad Social", "Los directores de las entidades gestoras", "El Ministro de Inclusión"], "c": 1, "e": "Las entidades gestoras gastan; la Tesorería General paga."}, {"u": 3, "t": "Necesita autorización del Consejo de Ministros un contrato de la AGE de valor estimado:", "o": ["Superior a 6.000.000 €", "Igual o superior a 12.000.000 €", "Superior a 900.000 €", "Igual o superior a 5.404.000 €"], "c": 1, "e": "Art. 324 LCSP."}, {"u": 3, "t": "Necesitan autorización del Consejo de Ministros las subvenciones de cuantía:", "o": ["Superior a 6.000.000 €", "Superior a 12.000.000 €", "Superior a 3.000.000 €", "Cualquiera, si son nominativas"], "c": 1, "e": "Art. 10.2 LGS."}, {"u": 3, "t": "La autorización del Consejo de Ministros para contratar:", "o": ["Implica la aprobación del gasto, de modo que el órgano de contratación solo adjudica y formaliza", "Se obtiene antes de aprobar el expediente y no implica la aprobación del gasto", "Se obtiene tras la adjudicación", "Sustituye a la fiscalización previa"], "c": 1, "e": "Art. 324.2 LCSP."}, {"u": 3, "t": "Los 900.000 € de la disposición transitoria segunda de la LCSP se refieren a:", "o": ["La autorización del Consejo de Ministros para los contratos de la Administración General del Estado y sus organismos", "La autorización del titular del departamento para entidades estatales poder adjudicador que no son Administración (art. 324.5)", "El umbral del contrato menor", "El umbral SARA de obras"], "c": 1, "e": "Corrección al visual."}, {"u": 3, "t": "El plan de disposición de fondos del Tesoro da prioridad a:", "o": ["Las inversiones reales, para no retrasar la ejecución de las obras públicas ya comprometidas", "Los gastos de personal y las obligaciones de ejercicios anteriores", "Las subvenciones nominativas", "Los contratos de mayor importe"], "c": 1, "e": "Art. 106 LGP."}, {"u": 3, "t": "En la delegación de competencias de gasto:", "o": ["Se traslada la titularidad de la competencia al órgano delegado, que la ejerce como propia", "Se traslada el ejercicio; la titularidad sigue en el delegante", "Se necesita ley", "Desaparece el órgano delegante"], "c": 1, "e": "La desconcentración traslada la titularidad."}, {"u": 4, "t": "Para registrar el compromiso del gasto se expide el documento:", "o": ["A (aprobación)", "D", "O", "K"], "c": 1, "e": "Examen GACE 2024."}, {"u": 4, "t": "En la contratación administrativa, el documento D se expide:", "o": ["Al aprobar el expediente de contratación y el gasto, previa fiscalización de la Intervención", "Al formalizar el contrato", "Al recibir la factura", "Al iniciar el expediente"], "c": 1, "e": "Examen GACE 2022."}, {"u": 4, "t": "Al aprobar el expediente de contratación y el gasto, previa fiscalización, se expide:", "o": ["RC", "A", "D", "OK"], "c": 1, "e": "Art. 117 LCSP."}, {"u": 4, "t": "La baja de adjudicación se registra contablemente mediante:", "o": ["Un documento D negativo por la diferencia entre presupuesto base y precio de adjudicación", "Un documento A/ (anulación parcial de la aprobación)", "Un documento MC", "Un documento K"], "c": 1, "e": "Libera crédito."}, {"u": 4, "t": "En un contrato menor, al recibir la factura, normalmente se expide:", "o": ["Un RC", "Un ADOK", "Un documento A", "Un documento P"], "c": 1, "e": "No hay fiscalización previa."}, {"u": 4, "t": "La tramitación anticipada de un contrato permite llegar como máximo:", "o": ["Hasta la aprobación del expediente", "Hasta la adjudicación y formalización", "Hasta el reconocimiento de la obligación", "Hasta el pago"], "c": 1, "e": "Art. 117.2 LCSP, regla 42 IOC."}, {"u": 4, "t": "El documento ADOK acumula:", "o": ["Aprobación, compromiso, reconocimiento de la obligación y pago material en un solo acto contable", "Aprobación, compromiso, reconocimiento de la obligación y propuesta de pago", "Retención, aprobación, compromiso y obligación", "Aprobación, disposición, ordenación y pago"], "c": 1, "e": "Documentos acumulados."}, {"u": 4, "t": "El umbral de regulación armonizada de obras desde el 1/1/2026 es:", "o": ["5.538.000 € (Ley 9/2017)", "5.404.000 €", "5.382.000 €", "6.000.000 €"], "c": 1, "e": "Orden HAC/1517/2025."}, {"u": 4, "t": "El umbral SARA de suministros y servicios de la AGE, sus organismos y la Seguridad Social desde 2026 es:", "o": ["216.000 € (Orden HAC/1517/2025)", "140.000 €", "143.000 €", "221.000 €"], "c": 1, "e": "216.000 € para el resto de poderes adjudicadores."}, {"u": 4, "t": "Los documentos A/, D/ y O/ sirven para:", "o": ["Acumular fases", "Anular o rectificar fases anteriores", "Registrar las modificaciones de crédito aprobadas durante el ejercicio presupuestario", "Retener crédito"], "c": 1, "e": "Documentos barrados o negativos."}, {"u": 5, "t": "En subvenciones en concurrencia, la aprobación del gasto (A) se produce:", "o": ["Tras la resolución de concesión", "Antes de la convocatoria", "Al aprobar las bases reguladoras", "Con la justificación"], "c": 1, "e": "Art. 34.1 LGS (examen GACE 2019)."}, {"u": 5, "t": "La resolución de concesión de una subvención conlleva:", "o": ["La aprobación del gasto", "El compromiso del gasto", "El reconocimiento de la obligación", "El pago material"], "c": 1, "e": "Art. 34.2 LGS (examen GACE 2022)."}, {"u": 5, "t": "En las subvenciones nominativas, una vez dictado el acuerdo de concesión, se expide:", "o": ["Un documento A", "Un AD o un ADOK", "Un RC 110", "Un documento K"], "c": 1, "e": "Regla 83 IOC (examen GACE 2019)."}, {"u": 5, "t": "La aprobación de las bases reguladoras de una subvención:", "o": ["Exige un documento A por el importe máximo previsto en las bases para todas las convocatorias", "No tiene efectos contables", "Exige un documento D", "Exige un RC 102"], "c": 1, "e": "Los efectos empiezan antes de la convocatoria."}, {"u": 5, "t": "La tramitación anticipada de subvenciones permite llegar como máximo:", "o": ["Hasta la concesión", "Hasta el momento inmediatamente anterior al compromiso", "Hasta el pago anticipado", "Hasta la justificación"], "c": 1, "e": "Regla 43 IOC."}, {"u": 5, "t": "En concurrencia competitiva, si la subvención supera 12.000.000 €, el Consejo de Ministros autoriza:", "o": ["Cada resolución de concesión", "La convocatoria", "Solo el pago", "Las bases reguladoras"], "c": 1, "e": "Art. 10.2 LGS."}, {"u": 6, "t": "El Tesoro Público está constituido por:", "o": ["Solo el dinero depositado en la cuenta del Tesoro en el Banco de España al cierre de cada día", "Todos los recursos financieros de la AGE y sus organismos autónomos, por operaciones presupuestarias y extrapresupuestarias", "Los ingresos tributarios del ejercicio", "Los fondos de la Seguridad Social"], "c": 1, "e": "Art. 90 LGP."}, {"u": 6, "t": "El principio de unidad de caja es una función del Tesoro recogida en el:", "o": ["Art. 26 LGP", "Art. 91 LGP", "Art. 46 LGP", "Art. 134 CE"], "c": 1, "e": "El art. 26 recoge los principios de programación (error del visual)."}, {"u": 6, "t": "Los fondos del Tesoro se sitúan principalmente en:", "o": ["La Intervención General", "El Banco de España, que presta el servicio de tesorería", "La Tesorería General de la Seguridad Social, que centraliza todos los fondos públicos del Estado", "Las delegaciones de Economía y Hacienda"], "c": 1, "e": "Y en entidades colaboradoras con cuentas autorizadas."}, {"u": 6, "t": "La forma general de pago material es:", "o": ["El cheque nominativo", "La transferencia bancaria a la cuenta designada por el acreedor", "El pago en metálico", "El pago en formalización"], "c": 1, "e": "Orden PRE/1576/2002."}, {"u": 6, "t": "Las órdenes de pago se expiden, como regla, a favor:", "o": ["Del habilitado del departamento", "Del acreedor en firme", "Del Banco de España", "De la Intervención Delegada"], "c": 1, "e": "Excepciones: pagos a justificar y caja fija."}, {"u": 6, "t": "Si la Administración no paga en tres meses desde la notificación de la sentencia o del reconocimiento de la obligación:", "o": ["La obligación prescribe automáticamente y el acreedor pierde el derecho a cobrar la cantidad debida", "Debe intereses de demora desde que el acreedor reclame por escrito", "Se anula el crédito", "El acreedor puede embargar bienes del Estado"], "c": 1, "e": "Art. 24 LGP."}, {"u": 6, "t": "El derecho a exigir el pago de obligaciones ya reconocidas prescribe, salvo leyes especiales, a los:", "o": ["Tres años", "Cuatro años", "Cinco años", "Diez años"], "c": 1, "e": "Art. 25 LGP."}, {"u": 6, "t": "La creación de deuda pública del Estado requiere:", "o": ["Orden del Ministro de Economía", "Autorización por ley", "Acuerdo del Banco de España", "Resolución del Tesoro"], "c": 1, "e": "Arts. 92 y ss. LGP."}, {"u": 7, "t": "Contrato de valor estimado de 14.000.000 €. La conclusión correcta es:", "o": ["Lo autoriza y aprueba el Consejo de Ministros, que asume también la aprobación del gasto y la adjudicación", "Necesita autorización del Consejo de Ministros antes de aprobar el expediente; el gasto lo aprueba el órgano de contratación", "No necesita autorización por ser de servicios", "Lo autoriza el Ministro de Hacienda"], "c": 1, "e": "Art. 324 LCSP."}, {"u": 7, "t": "Crédito 20.000.000 €; gasto aprobado tras la baja 13.310.000 €. El crédito disponible es:", "o": ["13.310.000 €", "6.690.000 €", "3.630.000 €", "16.940.000 €"], "c": 1, "e": "20.000.000 − 13.310.000."}, {"u": 7, "t": "Comprometido 13.310.000 € y obligaciones reconocidas 3.000.000 €. El saldo de disposiciones es:", "o": ["3.000.000 €", "10.310.000 €", "16.310.000 €", "13.310.000 €"], "c": 1, "e": "Comprometido − reconocido."}, {"u": 7, "t": "Antes de contestar la secuencia contable de un contrato, el método de la Comisión exige:", "o": ["Copiar el art. 73 LGP íntegro", "Calificar cada actuación: a qué fase corresponde y qué documento se expide", "Calcular el déficit estructural", "Citar todos los umbrales SARA"], "c": 1, "e": "«Con carácter previo, procede calificar la actuación»."}, {"u": 7, "t": "El enunciado no dice qué ocurre con la baja de adjudicación. Según el método de la Comisión, se escribe:", "o": ["«Salvo mejor criterio, podríamos entender que se libera»", "«El enunciado no precisa…, por lo que suponemos que se anula con un A/ y se libera» y se razona sobre esa base", "Se deja sin contestar", "Se dan las dos soluciones sin elegir"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "Sentencia firme notificada hace cuatro meses y sin pagar; el acreedor reclama por escrito. Procede:", "o": ["Nada, porque no hay plazo", "Abonar intereses de demora desde la reclamación", "Declarar prescrita la obligación", "Tramitar un crédito extraordinario en todo caso"], "c": 1, "e": "Art. 24 LGP."}, {"u": 7, "t": "La conclusión de cada cuestión debe ser:", "o": ["Condicional", "Afirmativa: «Por tanto, se concluye que…», con órgano y documento", "Una remisión al criterio del tribunal", "Una cita de la IOC sin aplicación"], "c": 1, "e": "Criterio de la Comisión."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Marco y fases",2:"Retención y saldos",3:"Órganos competentes",4:"Documentos y contratos",5:"Subvenciones",6:"Tesorería y plazos",7:"Supuesto práctico"};
+const TABS={1:"Fases",2:"Retención",3:"Órganos",4:"Contratos",5:"Subvenciones",6:"Tesorería",7:"Supuesto"};
+const SK="gace27_bvi_t05_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
