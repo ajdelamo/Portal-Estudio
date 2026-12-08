@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 8 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 8 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Art. 21.1 TREBEP", "b": "Cuantías de las básicas e incremento de las cuantías globales de las complementarias (y masa salarial laboral): cada año en la Ley de Presupuestos (2024)."}, {"u": 1, "f": "Básicas y complementarias (TREBEP 22)", "b": "Básicas: sueldo y trienios + su parte de las extras. Complementarias: las del puesto, desempeño, rendimiento y servicios extraordinarios."}, {"u": 1, "f": "Por qué rige la Ley 30/1984", "b": "El cap. III del tít. III TREBEP solo surte efectos con las leyes de función pública de desarrollo (DF 4.ª). Ya aplicable: art. 25.2 (trienios de interinos)."}, {"u": 1, "f": "Conceptos del art. 23 Ley 30/1984", "b": "Sueldo · trienios · pagas extraordinarias · complemento de destino · complemento específico · productividad · gratificaciones (+ indemnización por residencia)."}, {"u": 1, "f": "Sueldo", "b": "Pertenencia al subgrupo; igual para todo el subgrupo; Ley de Presupuestos. El del grupo superior ≤ triple del inferior (art. 23.2.a Ley 30/1984, no art. 24 TREBEP)."}, {"u": 1, "f": "Trienios", "b": "Una cantidad por cada 3 años en el subgrupo. Devengo: día 1 del mes siguiente al cumplimiento."}, {"u": 1, "f": "Pagas extraordinarias", "b": "Junio y diciembre: sueldo + trienios + UNA mensualidad de complemento de DESTINO. El específico no."}, {"u": 1, "f": "Complemento de destino", "b": "Nivel 1-30. 12 pagas + 1 mensualidad en cada extra. Grado: 2 años continuados o 3 con interrupción (art. 70 RD 364/1995)."}, {"u": 1, "f": "Complemento específico", "b": "14 pagas: 12 mensuales + 2 adicionales en junio y diciembre (no son extras). Uno solo por puesto."}, {"u": 1, "f": "Productividad y gratificaciones", "b": "Productividad: rendimiento, variable, cuantías públicas, concepto 150. Gratificaciones: fuera de jornada, nunca fijas ni periódicas, concepto 151."}, {"u": 1, "f": "Destino, específico, productividad, gratificación", "b": "Dónde estás · qué haces · cómo lo haces · cuándo (fuera de jornada)."}, {"u": 1, "f": "Carrera horizontal (art. 122 RDL 6/2023)", "b": "4 tramos: inicial 5 años; intermedio, avanzado y superior, 6 años más cada uno con evaluación del desempeño. Complemento de carrera, sin cambiar de puesto."}, {"u": 1, "f": "Complemento de desempeño", "b": "Previsto en el RDL 6/2023: sustituirá a la productividad cuando se implante la evaluación del desempeño. Pendiente de implantación."}, {"u": 1, "f": "Funcionarios en prácticas (RD 456/1986)", "b": "Sueldo del subgrupo al que aspiran + complementarias si desempeñan puesto. Si ya son funcionarios, pueden optar por las de su cuerpo."}, {"u": 1, "f": "Interinos (art. 25 TREBEP)", "b": "Básicas, incluidos trienios, y extras del subgrupo + complementarias del puesto."}, {"u": 1, "f": "Eventuales y altos cargos", "b": "Eventuales: las del puesto; trienios solo si ya eran funcionarios. Altos cargos: las de la Ley de Presupuestos + trienios si son funcionarios."}, {"u": 1, "f": "Subidas 2025-2027", "b": "2025: 2,5 % (RDL 14/2025) · 2026: 1,5 % + 0,5 % si IPC ≥ 1,5 % (RDL 14/2025) · 2027: hasta 4,5 % (RDL 37/2026, BOE 18/11/2026)."}, {"u": 1, "f": "Indemnizaciones por razón del servicio", "b": "RD 462/2002 (dietas, locomoción): capítulo 2, art. 23. No son retribución ni van en la nómina."}, {"u": 2, "f": "Concepto de nómina", "b": "Documento contable y justificativo con el que se reconoce y liquida cada mes la obligación de pagar las retribuciones de un centro gestor."}, {"u": 2, "f": "Normas de la nómina", "b": "Orden de 30/07/1992 (confección de nóminas) · Orden de 1/02/1996 (operatoria contable) · NEDAES (sistema) · FUNCIONA (portal)."}, {"u": 2, "f": "Estructura (temario)", "b": "Cabecera · relación de perceptores · devengos · deducciones · líquido · resumen o estado de totalización."}, {"u": 2, "f": "Estructura (visual)", "b": "Cuerpo · resumen firmado por habilitado y jefe de dependencia · estado justificativo de variaciones (altas, bajas, modificaciones)."}, {"u": 2, "f": "Cierre de la nómina", "b": "Las ordinarias de cada mes se cierran el DÍA 5 de ese mes (2022). Lo posterior: nómina siguiente o complementaria."}, {"u": 2, "f": "Ordinaria frente a complementaria", "b": "Ordinaria: haberes fijos y periódicos. Complementaria: productividad, gratificaciones, atrasos e incidencias tardías."}, {"u": 2, "f": "Qué se justifica", "b": "Solo las variaciones respecto del mes anterior; lo demás se remite a la nómina anterior."}, {"u": 2, "f": "Contabilización y pago", "b": "Fiscalización previa (requisitos básicos, variaciones) · OK o ADOK · transferencia a fin de mes · deducciones en formalización."}, {"u": 2, "f": "Íntegro y líquido", "b": "Íntegro = devengos brutos. Líquido = íntegro − deducciones: lo que se transfiere."}, {"u": 3, "f": "Alta de nuevo ingreso", "b": "Título + nombramiento o disposición del BOE + formalización de la toma de posesión (2022). El visual añade la declaración de incompatibilidades."}, {"u": 3, "f": "Alta por reingreso", "b": "Nombramiento o BOE + toma de posesión + liquidación de trienios del órgano de personal del departamento del cuerpo (2022)."}, {"u": 3, "f": "Alta por traslado", "b": "Nombramiento o adscripción + toma de posesión + certificado de baja en nómina de origen (evita el doble pago)."}, {"u": 3, "f": "Alta de interinos, eventuales y laborales", "b": "Interinos y eventuales: nombramiento y toma de posesión. Laborales: contrato y alta en la Seguridad Social."}, {"u": 3, "f": "Bajas", "b": "Documento de la causa: cese por traslado, jubilación, excedencia voluntaria, suspensión firme, separación, defunción, pérdida de la condición."}, {"u": 3, "f": "Variaciones", "b": "Trienios, grado, cambio de puesto, productividad: resolución del órgano competente o certificación."}, {"u": 3, "f": "Plazo de toma de posesión (art. 48 RD 364/1995)", "b": "3 días hábiles sin cambio de residencia · 1 mes con cambio de residencia o en reingreso."}, {"u": 4, "f": "Ingreso en formalización", "b": "Ingreso aplicado sin entrada material de fondos, que compensa un pago en formalización. Se reconoce el bruto; solo sale de caja el líquido."}, {"u": 4, "f": "Deducciones al presupuesto de ingresos", "b": "IRPF y derechos pasivos: capítulo 1 · reintegro de anticipos: capítulo 8."}, {"u": 4, "f": "Deducciones no presupuestarias", "b": "MUFACE (a la Mutualidad) · cuota obrera de Seguridad Social (a la TGSS) · embargos y cuotas sindicales (al acreedor)."}, {"u": 4, "f": "Ejemplo del visual", "b": "Íntegro 2.000 − IRPF 300 − derechos pasivos 70 − MUFACE 40 = líquido 1.590 €, único movimiento real."}, {"u": 5, "f": "Regla general de devengo", "b": "Mensualidades completas, con la situación del primer día hábil del mes."}, {"u": 5, "f": "Liquidación por días", "b": "Mes de ingreso o reingreso, de vuelta de excedencia por cuidado de familiares o violencia de género, de inicio de licencia sin sueldo, y mes de cese."}, {"u": 5, "f": "Excepción al pago por días en el cese", "b": "Fallecimiento, jubilación o retiro de funcionarios de clases pasivas: mes completo."}, {"u": 5, "f": "Valor del día", "b": "Retribución mensual íntegra / días naturales del mes."}, {"u": 5, "f": "Devengo de las extras", "b": "Primer día hábil de junio y diciembre, con la situación de esa fecha. Si no hay 6 meses de servicio: 1/182 o 1/183 por día."}, {"u": 6, "f": "Atrasos del personal (art. 34.2 LGP)", "b": "Al presupuesto vigente al expedir la orden de pago, aunque sean de ejercicios cerrados. Sin crédito extraordinario. El temario dice «art. 49.2»: errata."}, {"u": 6, "f": "Prescripción (art. 25 LGP)", "b": "4 años: reconocer obligaciones no solicitadas y exigir el pago de las reconocidas."}, {"u": 6, "f": "Pagos indebidos (art. 77 LGP)", "b": "Reintegro: descuento en nóminas posteriores o ingreso, previo procedimiento con audiencia."}, {"u": 7, "f": "Introducción de función pública (sección 10): las piezas", "b": "Art. 103.3 CE · art. 149.1.18.ª CE · TREBEP (en adelante, TREBEP) · Ley 30/1984 y reglamentos en vigor por su DF 4.ª."}, {"u": 7, "f": "Complemento retributivo del Tema 8", "b": "Título III de la Ley de PGE vigente · RDL 37/2026 · Ley 47/2003 (en adelante, LGP) · Orden de 30/07/1992 de nóminas."}, {"u": 7, "f": "Calificación previa del Tema 8", "b": "«Con carácter previo, procede calificar la situación»: clase de personal, subgrupo, hecho (ingreso, reingreso, cese, traslado) y fecha."}, {"u": 7, "f": "Mini-supuesto: reingreso el 11 de marzo, 2.480 €", "b": "Alta: reingreso + toma de posesión + liquidación de trienios. Marzo: 2.480/31 = 80 € × 21 días = 1.680 €."}, {"u": 7, "f": "Mini-supuesto: paga de junio", "b": "Semestre dic-may 2027 = 182 días; servicios 82. Suponemos paga de 1.820 € → 1.820 × 82/182 = 820 €. Alternativa descartada: paga entera."}, {"u": 7, "f": "Fórmulas de la Comisión", "b": "Calificar antes · «El enunciado no precisa…, por lo que suponemos que…» · «No obstante lo anterior, cabría…» · «Por tanto, se concluye que…»."}];
+const UNAMES={"1": "Retribuciones", "2": "La nómina", "3": "Altas y bajas", "4": "Formalización", "5": "Devengo", "6": "Liquidación", "7": "Supuesto"};
+const SK="gace27_bvi_t08_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
