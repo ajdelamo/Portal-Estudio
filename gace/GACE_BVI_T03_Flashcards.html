@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 3 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 3 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Qué principio excepciona cada figura", "b": "Cuantitativa: extraordinarios, suplementos, ampliaciones, generaciones · cualitativa: transferencias · anualidad: incorporaciones y plurianuales · no afectación: generaciones."}, {"u": 1, "f": "Fondo de Contingencia (art. 50 LGP)", "b": "Capítulo 5; 2 % del gasto no financiero sin financiación autonómica y local."}, {"u": 1, "f": "Qué financia el Fondo de Contingencia", "b": "Solo ampliaciones (art. 54), extraordinarios y suplementos (art. 55) e incorporaciones (art. 58). No las generaciones."}, {"u": 1, "f": "Quién aplica el Fondo", "b": "Consejo de Ministros, a propuesta de Hacienda, antes de autorizar la modificación. Su remanente no se incorpora."}, {"u": 2, "f": "Requisitos del art. 47 LGP", "b": "Ejecución iniciada en el propio ejercicio (examen 2019) · máximo 4 ejercicios futuros · porcentajes sobre el crédito inicial al nivel de vinculación."}, {"u": 2, "f": "Porcentajes del art. 47.2", "b": "x+1: 70 % · x+2: 60 % · x+3: 50 % · x+4: 50 %. Con 1.000.000 €: 700.000, 600.000, 500.000, 500.000."}, {"u": 2, "f": "Excepciones a los límites del art. 47", "b": "Carga financiera de la deuda y arrendamientos de inmuebles, incluidos los mixtos con adquisición (examen 2019)."}, {"u": 2, "f": "Retención adicional en obras plurianuales", "b": "10 % del importe de adjudicación, salvo abono total del precio; al último ejercicio o al siguiente."}, {"u": 2, "f": "Art. 47.3 LGP", "b": "El Gobierno, a propuesta de Hacienda e iniciativa del departamento, eleva porcentajes, amplía anualidades o autoriza compromisos sin crédito inicial."}, {"u": 2, "f": "Prohibición del art. 47.5", "b": "No caben plurianuales para subvenciones del art. 22.2.a) LGS (nominativas)."}, {"u": 2, "f": "Art. 47 bis LGP", "b": "Modificación y resolución de compromisos por insuficiencia sobrevenida: comunicar al tercero → reajustar anualidades → resolver con compensaciones. No es tramitación anticipada (error del temario)."}, {"u": 2, "f": "Tramitación anticipada", "b": "Art. 47.6 y reglas 41-43 IOC: expediente en el ejercicio anterior con condición suspensiva; contratos hasta adjudicación y formalización; subvenciones hasta antes del compromiso."}, {"u": 2, "f": "Ejemplo reciente de art. 47.3", "b": "Consejo de Ministros 29/09/2026: elevación de límites y anualidades para convenios de carreteras."}, {"u": 3, "f": "Las seis modificaciones (art. 51)", "b": "Transferencias, generaciones, ampliaciones, créditos extraordinarios, suplementos e incorporaciones. El anticipo de tesorería no es modificación."}, {"u": 3, "f": "Documentos MC", "b": "030 extraordinario · 040 suplemento · 050 ampliación (examen 2022) · 060/061 transferencia · 070 incorporación · 080 generación · 090/095 bajas."}, {"u": 3, "f": "Transferencia frente a redistribución", "b": "Misma vinculación: redistribución, no es modificación. Distinta vinculación: transferencia."}, {"u": 3, "f": "Traspasos entre departamentos", "b": "No son generaciones: serían transferencias (examen 2022)."}, {"u": 3, "f": "Prohibiciones del art. 52.1", "b": "a) no de financieras al resto ni de capital a corrientes · b) no entre secciones (salvo contratación centralizada) · c) no minorar extraordinarios ni suplementados o ampliados en el ejercicio (examen 2024)."}, {"u": 3, "f": "Excepciones al art. 52.1.c)", "b": "Créditos ampliables de la Seguridad Social y sección 06 Deuda Pública."}, {"u": 3, "f": "Transferencias y subvenciones nominativas", "b": "No pueden crearlas ni aumentarlas, salvo conformidad con la LGS o aportaciones a otros entes del sector público."}, {"u": 3, "f": "Competencia en transferencias", "b": "Ministro (art. 63): mismo servicio, sin personal ni vinculantes · Hacienda (art. 62): el resto · Gobierno (art. 61): entre secciones por reorganización."}, {"u": 3, "f": "Transferencias en la prórroga", "b": "Ley 31/2022: Hacienda concentra caps. 4, 7 y 8; servicios 50 y 51; Consejo de Ministros entre secciones por necesidades ineludibles (práctica discutida)."}, {"u": 4, "f": "Fuentes de generación (art. 53.2)", "b": "a) aportaciones · b) ventas de bienes y servicios · c) enajenación de inmovilizado · d) reembolsos de préstamos · e) ingresos afectados · f) reintegros de pagos indebidos."}, {"u": 4, "f": "Competencia en generaciones", "b": "Ministro del departamento: a), d), f) · Hacienda: b), c), e)."}, {"u": 4, "f": "Requisito temporal de la generación", "b": "Ingreso efectuado. Excepción: ingresos del último trimestre del ejercicio anterior (examen 2019)."}, {"u": 4, "f": "Corrección al temario en generaciones", "b": "Créditos del exterior y fondos UE no son letras del art. 53.2 vigente."}, {"u": 4, "f": "Ampliación frente a suplemento", "b": "Si el crédito es legalmente ampliable: ampliación (art. 54); si no: suplemento (art. 55)."}, {"u": 4, "f": "Créditos ampliables típicos", "b": "Secciones 06 y 07, cuotas sociales 160.00-160.03, trienios por servicios prestados, tributos o tasas afectados, quebrantos financieros, sentencias firmes."}, {"u": 4, "f": "Financiación y competencia de ampliaciones", "b": "Fondo de Contingencia o baja en créditos no financieros (examen 2022); deuda, con emisión. Autoriza Hacienda."}, {"u": 5, "f": "Extraordinario frente a suplemento", "b": "EXTRA = no hay crédito · SUPLE = hay poco y no es ampliable. Ambos para gastos inaplazables sin otra figura posible."}, {"u": 5, "f": "Financiación de extraordinarios del Estado", "b": "No financieras: Fondo de Contingencia u otros no financieros (examen 2019) · financieras: deuda o baja en créditos de la misma naturaleza."}, {"u": 5, "f": "Extraordinarios: Consejo de Ministros", "b": "Extraordinarios para obligaciones del ejercicio corriente y suplementos, financiados con el Fondo de Contingencia (art. 55.3)."}, {"u": 5, "f": "Extraordinarios: ley", "b": "Financiados con baja en otros créditos · extraordinarios de ejercicios anteriores · operaciones financieras. Proyecto con informe DGP y dictamen del Consejo de Estado."}, {"u": 5, "f": "Organismos autónomos (art. 56)", "b": "Presidente: ≤10 % del capítulo y ≤500.000 €, sin personal ni art. 44.2 (examen 2022) · Hacienda: ≤20 % y ≤1.000.000 € · Consejo de Ministros: resto · ley: ejercicios anteriores sin anulación."}, {"u": 5, "f": "Capítulo inexistente en el organismo", "b": "Solo importe: 500.000 € presidente · 1.000.000 € Hacienda · resto Consejo de Ministros."}, {"u": 5, "f": "Anticipo de tesorería (art. 60)", "b": "Gobierno (texto legal: a propuesta del Ministro de Economía) · 1 % de los créditos de la Ley de Presupuestos · gastos inaplazables."}, {"u": 5, "f": "Supuestos del anticipo", "b": "a) dictamen favorable del Consejo de Estado en el expediente · b) ley que establezca las obligaciones."}, {"u": 5, "f": "Cancelación del anticipo", "b": "Si las Cortes no aprueban la ley: con cargo a los créditos cuya reducción cause menos trastorno al servicio."}, {"u": 6, "f": "Supuestos de incorporación (art. 58)", "b": "a) norma con rango de ley · b) generaciones a) y e) · c) retenciones por anticipos pendientes · d) extraordinarios y suplementos por ley en el último mes (examen 2019)."}, {"u": 6, "f": "Financiación y competencia de incorporaciones", "b": "Estado: Fondo o baja en no financieros · organismos: remanente de tesorería · autoriza siempre Hacienda."}, {"u": 6, "f": "Incorporaciones en la prórroga", "b": "Ley 31/2022 deja sin efecto el art. 58.b), salvo servicio 50 (Mecanismo de Recuperación)."}, {"u": 6, "f": "Corrección al temario en incorporaciones", "b": "Son cuatro supuestos, no cinco: ya no se incorporan operaciones de capital ni transferencias del último mes."}, {"u": 7, "f": "Introducción de la materia presupuestaria: las piezas", "b": "Arts. 31.2, 134, 135 y 149.1.14.ª CE · LGP «(en adelante)», Ley de Presupuestos vigente, Orden HFP/147/2022, Instrucción de 1996 · complemento: Ley 31/2022 prorrogada, arts. 8-10 · objeto."}, {"u": 7, "f": "Calificación previa del Tema 3", "b": "«Con carácter previo, procede calificar la modificación»: qué figura procede, por qué no otra, quién la autoriza y cómo se financia."}, {"u": 7, "f": "Anualidad de 900.000 € con crédito inicial de 1.000.000 €", "b": "Excede el 70 % (700.000 €): acuerdo del Gobierno (art. 47.3) o reajuste."}, {"u": 7, "f": "Del capítulo 6 al capítulo 2", "b": "Prohibido: de capital a corrientes (art. 52.1.a)."}, {"u": 7, "f": "Suplemento de 400.000 € en capítulo de 5.000.000 € (organismo)", "b": "8 % y < 500.000 €: presidente o director, si no es personal."}, {"u": 7, "f": "Venta de publicaciones por 40.000 €", "b": "Generación (art. 53.2.b), autoriza Hacienda, una vez efectuado el ingreso."}, {"u": 7, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…» y conclusión afirmativa: «Por tanto, se concluye que…»."}];
+const UNAMES={"1": "Principios y Fondo", "2": "Plurianuales", "3": "Visión general y transferencias", "4": "Generaciones y ampliaciones", "5": "Extraordinarios y anticipos", "6": "Incorporaciones", "7": "Supuesto"};
+const SK="gace27_bvi_t03_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
