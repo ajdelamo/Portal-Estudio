@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 4 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 4 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Tres clases de control", "b": "Interno: IGAE · externo: Tribunal de Cuentas · parlamentario: Cortes (Presupuestos, Cuenta General, preguntas, comisiones)."}, {"u": 1, "f": "Control según el momento", "b": "Previo: fiscalización previa · concomitante: control financiero permanente · posterior: auditoría pública y Tribunal de Cuentas."}, {"u": 1, "f": "Doble papel de la IGAE", "b": "Control interno del sector público estatal + centro directivo de la contabilidad pública (forma la Cuenta General)."}, {"u": 1, "f": "Cuenta General del Estado", "b": "La forma la IGAE y la remite al Tribunal de Cuentas antes del 31 de octubre del año siguiente (art. 131 LGP; examen 2019)."}, {"u": 1, "f": "Dependencia de la IGAE", "b": "Orgánica: Hacienda, Secretaría de Estado de Presupuestos y Gastos; titular con rango de subsecretario · funcional: autonomía plena."}, {"u": 1, "f": "Estructura de la IGAE", "b": "Interventor General · servicios centrales (ONA, contabilidad) · intervenciones delegadas, regionales y territoriales · IG Defensa e IG Seguridad Social (dependencia funcional)."}, {"u": 1, "f": "Principios del control interno", "b": "Autonomía funcional · ejercicio desconcentrado · procedimiento contradictorio (examen 2022)."}, {"u": 1, "f": "Límite de la autonomía de la IGAE", "b": "Discrepancia irresoluble: decide el Consejo de Ministros. Confirma que es control interno."}, {"u": 2, "f": "Función interventora: concepto", "b": "Control antes de que se aprueben (examen 2022) de los actos que reconocen derechos o realizan gastos, y sus ingresos y pagos."}, {"u": 2, "f": "Ámbito de la función interventora", "b": "AGE, organismos autónomos, entidades gestoras y servicios comunes de la Seguridad Social. No las mutuas."}, {"u": 2, "f": "Cuatro fases (art. 150)", "b": "Fiscalización previa · intervención del reconocimiento de obligaciones y comprobación material · intervención formal de la ordenación del pago · intervención material del pago."}, {"u": 2, "f": "Fases interventoras frente a ADOP", "b": "ADOP son fases contables; la fiscalización previa cubre A y D; el pago tiene intervención formal y material (error del visual)."}, {"u": 2, "f": "Modalidad formal y material", "b": "Formal: requisitos y documentos del expediente · material: real y efectiva aplicación de los fondos."}, {"u": 2, "f": "Fiscalización limitada previa (art. 152)", "b": "Acuerda el Consejo de Ministros (propuesta de Hacienda, informe IGAE): crédito adecuado y suficiente, competencia, obligaciones de gastos fiscalizados, autorizaciones del CM y extremos adicionales."}, {"u": 2, "f": "Acuerdos de requisitos básicos", "b": "General: 30/05/2008 · contratos y encargos: 20/07/2018 · subvenciones y convenios: 15/06/2021 · modificados el 14/03/2023."}, {"u": 2, "f": "Qué pasa con lo no comprobado", "b": "Se revisa después por control financiero permanente o auditoría pública."}, {"u": 2, "f": "Exentos de fiscalización previa (art. 151)", "b": "Contratos menores · tracto sucesivo tras el periodo inicial · caja fija < 5.000 € · procesos electorales · subvenciones nominativas (examen 2019) · bases de datos y suscripciones no armonizadas."}, {"u": 2, "f": "Plazo para fiscalizar", "b": "10 días hábiles desde la recepción del expediente completo (RD 2188/1995)."}, {"u": 3, "f": "Reparo (art. 154)", "b": "Por escrito y motivado; suspende la tramitación hasta que se solvente."}, {"u": 3, "f": "Causas de reparo", "b": "Crédito inexistente o inadecuado · órgano incompetente · graves irregularidades documentales · comprobaciones materiales · omisión de requisitos esenciales."}, {"u": 3, "f": "Defecto no esencial", "b": "Informe favorable condicionado a la subsanación, sin suspensión."}, {"u": 3, "f": "Discrepancia (art. 155)", "b": "Motivada, por la Subsecretaría. Reparo de la delegada → IGAE (vinculante) · de la IGAE o confirmado → Consejo de Ministros (definitivo)."}, {"u": 3, "f": "Omisión (art. 156)", "b": "Sin fiscalización preceptiva: no se reconoce ni se paga; informe del interventor (no es fiscalización); el ministro puede elevar al Consejo de Ministros."}, {"u": 3, "f": "Efecto del acuerdo del Consejo en la omisión", "b": "No exime de responsabilidad a quien omitió la fiscalización (art. 156.4). 158 informes de convalidación en 2024."}, {"u": 3, "f": "Error del temario en reparos", "b": "«Gastos sin fiscalización previa» y «nota de reparo» de derechos son del régimen local (arts. 215-216 TRLRHL)."}, {"u": 4, "f": "Control financiero permanente", "b": "Continuo, integral, descentralizado; lo ejerce la intervención delegada en el centro; plan anual de la IGAE."}, {"u": 4, "f": "Ámbito del control financiero permanente", "b": "AGE, organismos, agencias, autoridades independientes, Seguridad Social incluidas mutuas, EPE y entes de derecho público; sobre todo gastos exentos o en régimen limitado."}, {"u": 4, "f": "Plan de acción", "b": "Debilidades del control financiero o de la auditoría: plan de acción del departamento en 3 meses desde que recibe el informe (arts. 161 y 166.3)."}, {"u": 4, "f": "Auditoría pública", "b": "Posterior, sistemática y selectiva; plan anual de auditorías (art. 165); IGAE (ONA) o auditores privados."}, {"u": 4, "f": "Modalidades de auditoría (art. 164)", "b": "Regularidad contable · cumplimiento · operativa. No existe «auditoría de control financiero» (examen 2019)."}, {"u": 4, "f": "Auditoría de cuentas anuales", "b": "Obligatoria para OOAA, EPE, sociedades no sujetas a auditoría privada, fundaciones obligadas (art. 168). No para la AGE ni entidades gestoras de la SS."}, {"u": 4, "f": "Control financiero de subvenciones", "b": "IGAE, conforme a la Ley 38/2003."}, {"u": 5, "f": "Naturaleza del Tribunal de Cuentas (art. 136 CE)", "b": "Supremo órgano fiscalizador (examen 2024); depende de las Cortes; miembros con independencia e inamovilidad de jueces; reserva de ley orgánica (examen 2022)."}, {"u": 5, "f": "Normas del Tribunal de Cuentas", "b": "LO 2/1982 (orgánica) y Ley 7/1988 (funcionamiento)."}, {"u": 5, "f": "Conflictos de competencia del Tribunal de Cuentas", "b": "Los resuelve el Tribunal Constitucional (art. 8 LO 2/1982; examen 2022)."}, {"u": 5, "f": "Función fiscalizadora", "b": "Externa, permanente y consuntiva; legalidad, eficiencia, economía, transparencia, sostenibilidad ambiental e igualdad de género; informes, mociones y notas a las Cortes."}, {"u": 5, "f": "Partidos políticos", "b": "El Tribunal fiscaliza su actividad económico-financiera y la de sus fundaciones (LO 8/2007; examen 2019)."}, {"u": 5, "f": "Función jurisdiccional", "b": "Responsabilidad contable; jurisdicción necesaria, improrrogable, exclusiva y plena; compatible con la penal; casación y revisión ante el TS (examen 2022)."}, {"u": 5, "f": "Responsabilidad contable", "b": "Menoscabo de caudales públicos con dolo, culpa o negligencia graves; directa o subsidiaria."}, {"u": 5, "f": "Tres procedimientos contables", "b": "Juicio de cuentas · reintegro por alcance (saldo deudor injustificado) · cancelación de fianzas."}, {"u": 5, "f": "Fuera de la jurisdicción contable", "b": "Asuntos del TC, contencioso-administrativos, hechos delictivos (salvo responsabilidad civil) y cuestiones civiles o laborales."}, {"u": 6, "f": "Consejeros de Cuentas", "b": "12: 6 Congreso + 6 Senado, 3/5 de cada Cámara, 9 años, más de 15 años de ejercicio profesional."}, {"u": 6, "f": "Presidente del Tribunal de Cuentas", "b": "Lo nombra el Rey de entre los consejeros, a propuesta del Pleno, por 3 años. No lo eligen las Cortes. Actual: Enriqueta Chicano Jávega."}, {"u": 6, "f": "Pleno", "b": "12 consejeros (uno es el presidente) y el fiscal; quórum de dos tercios (exámenes 2019 y 2022)."}, {"u": 6, "f": "Otros órganos del Tribunal", "b": "Comisión de Gobierno · Secciones de Fiscalización y Enjuiciamiento · Fiscalía (fiscal nombrado por el Gobierno, dependencia del Fiscal General) · Secretaría General."}, {"u": 6, "f": "LO 2/2024 (paridad)", "b": "Art. 30: al menos 40 % de cada sexo por Cámara, para designaciones posteriores al 22/08/2024."}, {"u": 6, "f": "LO 1/2024 y STJUE C-523/24", "b": "Amnistía como causa de exención de responsabilidad contable (art. 39). TJUE 16/07/2026: compatible con el Derecho UE si no hay fondos europeos; aplicada en octubre de 2026 a 35 exaltos cargos."}, {"u": 6, "f": "Tramitación de la Cuenta General", "b": "IGAE la forma (antes del 31/10) → Tribunal declaración definitiva (audiencia al Gobierno) → Cortes, por la Comisión Mixta."}, {"u": 7, "f": "Introducción de la materia: las piezas", "b": "Sección 8 (arts. 31.2, 134, 135, 149.1.14.ª CE; LGP «(en adelante)»…) + complemento: art. 136 CE, título VI LGP, RD 2188/1995, Acuerdo 30/05/2008."}, {"u": 7, "f": "Calificación previa del Tema 4", "b": "«Con carácter previo, procede calificar el control aplicable»: modalidad, acto y fase."}, {"u": 7, "f": "Reparo por crédito inadecuado y gestor disconforme", "b": "Suspensión; discrepancia a la IGAE por la Subsecretaría; si la IGAE confirma y persiste, Consejo de Ministros."}, {"u": 7, "f": "Servicio prestado sin fiscalizar", "b": "Omisión: no se paga hasta resolverla; informe; Consejo de Ministros; no exime de responsabilidad."}, {"u": 7, "f": "Descubierto de un cajero", "b": "Reintegro por alcance ante el Tribunal de Cuentas."}, {"u": 7, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…» y conclusión afirmativa: «Por tanto, se concluye que…»."}];
+const UNAMES={"1": "Clases de control e IGAE", "2": "Función interventora", "3": "Reparos y omisión", "4": "Control financiero y auditoría", "5": "TCu: funciones", "6": "TCu: organización", "7": "Supuesto"};
+const SK="gace27_bvi_t04_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
