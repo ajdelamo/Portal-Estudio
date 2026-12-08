@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 4 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque VI · Tema 4 · Control del gasto público, IGAE y Tribunal de Cuentas</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "El control interno de la gestión económico-financiera del sector público estatal corresponde a:", "o": ["El Tribunal de Cuentas", "La Intervención General de la Administración del Estado", "La Comisión Mixta para las Relaciones con el Tribunal de Cuentas", "La Dirección General de Presupuestos"], "c": 1, "e": "Art. 140 LGP."}, {"u": 1, "t": "El control parlamentario del gasto se ejerce, entre otras vías, mediante:", "o": ["La función interventora que ejercen las intervenciones delegadas en cada departamento", "La aprobación de los Presupuestos y de la Cuenta General del Estado", "La auditoría operativa", "El enjuiciamiento contable"], "c": 1, "e": "Cortes Generales."}, {"u": 1, "t": "El control financiero permanente es, por su momento, un control:", "o": ["Previo", "Concomitante o de ejecución", "Exclusivamente posterior", "Jurisdiccional"], "c": 1, "e": "La fiscalización previa es a priori; la auditoría, a posteriori."}, {"u": 1, "t": "La Cuenta General del Estado la forma:", "o": ["El Tribunal de Cuentas", "La IGAE", "La Dirección General de Presupuestos", "La Comisión Mixta Congreso-Senado"], "c": 1, "e": "Art. 131 LGP."}, {"u": 1, "t": "La IGAE remite la Cuenta General del Estado al Tribunal de Cuentas antes del:", "o": ["30 de junio del año siguiente", "31 de octubre del año siguiente", "31 de diciembre del año siguiente", "1 de octubre del mismo año"], "c": 1, "e": "Art. 131 LGP (examen GACE 2019)."}, {"u": 1, "t": "El titular de la IGAE tiene rango de:", "o": ["Secretario de Estado", "Subsecretario", "Director general", "Ministro"], "c": 1, "e": "Adscrita a la Secretaría de Estado de Presupuestos y Gastos."}, {"u": 1, "t": "La Intervención General de la Defensa depende de la IGAE:", "o": ["Orgánica y funcionalmente, como cualquier otra intervención delegada de un ministerio", "Solo funcionalmente; orgánicamente, de su ministerio", "Solo orgánicamente", "No depende en ningún sentido"], "c": 1, "e": "Igual que la Intervención General de la Seguridad Social."}, {"u": 1, "t": "Es principio del control interno de la IGAE:", "o": ["La jerarquía respecto de los gestores", "El procedimiento contradictorio", "La reserva de jurisdicción", "La publicidad en el BOE de todos sus informes"], "c": 1, "e": "Examen GACE 2022; junto a autonomía funcional y ejercicio desconcentrado."}, {"u": 1, "t": "Que una discrepancia irresoluble entre interventor y gestor la decida el Consejo de Ministros demuestra que:", "o": ["La IGAE es un órgano jurisdiccional cuyas decisiones solo revisa el Gobierno en pleno", "El control de la IGAE es un control interno", "La IGAE depende de las Cortes", "El reparo no suspende el expediente"], "c": 1, "e": "Límite de la autonomía funcional."}, {"u": 2, "t": "La función interventora controla los actos del sector público estatal:", "o": ["Después de su aprobación, por muestreo", "Antes de que sean aprobados", "Solo al cierre del ejercicio", "Únicamente cuando lo pide el Tribunal de Cuentas"], "c": 1, "e": "Art. 148 LGP (examen GACE 2022)."}, {"u": 2, "t": "NO está sometida a función interventora:", "o": ["La AGE", "Una mutua colaboradora con la Seguridad Social", "Un organismo autónomo", "Una entidad gestora de la Seguridad Social"], "c": 1, "e": "Las mutuas: control financiero permanente y auditoría."}, {"u": 2, "t": "Es una de las cuatro fases de la función interventora del art. 150 LGP:", "o": ["La auditoría de regularidad contable", "La intervención formal de la ordenación del pago", "El juicio de cuentas", "El control de eficacia"], "c": 1, "e": "Examen GACE 2022."}, {"u": 2, "t": "La intervención de la comprobación material de la inversión se realiza:", "o": ["Antes de aprobar el gasto, como parte de la fiscalización previa del expediente de contratación", "Antes del reconocimiento de la obligación", "Después del pago", "Al cerrar la Cuenta General"], "c": 1, "e": "Verifica la real y efectiva aplicación de los fondos."}, {"u": 2, "t": "Las fases A-D-O-P son:", "o": ["Las cuatro fases de la función interventora previstas en el art. 150 de la Ley General Presupuestaria", "Las fases contables de ejecución del gasto, distintas de las de la función interventora", "Las modalidades de auditoría pública", "Los procedimientos de responsabilidad contable"], "c": 1, "e": "Error del visual."}, {"u": 2, "t": "La modalidad material de la función interventora comprueba:", "o": ["El cumplimiento de los requisitos legales mediante el examen de los documentos del expediente", "La real y efectiva aplicación de los fondos públicos", "La competencia del órgano", "La existencia de crédito"], "c": 1, "e": "La formal comprueba requisitos y documentos."}, {"u": 2, "t": "La fiscalización limitada previa la acuerda:", "o": ["El Ministro de Hacienda por orden ministerial, previo informe de la Intervención General", "El Consejo de Ministros, a propuesta de Hacienda y previo informe de la IGAE", "La IGAE por resolución", "Las Cortes por ley"], "c": 1, "e": "Art. 152 LGP."}, {"u": 2, "t": "En la fiscalización limitada previa siempre se comprueba:", "o": ["La oportunidad y conveniencia del gasto en relación con los objetivos del programa presupuestario", "La existencia de crédito adecuado y suficiente y la competencia del órgano", "La eficiencia del gasto", "La conformidad del Tribunal de Cuentas"], "c": 1, "e": "Art. 152 LGP."}, {"u": 2, "t": "Los extremos no comprobados en la fiscalización limitada previa:", "o": ["Quedan sin control", "Se revisan después mediante control financiero permanente o auditoría pública", "Los revisa el Tribunal de Cuentas antes del pago, mediante un informe de fiscalización específico", "Se comprueban en la fase de pago material"], "c": 1, "e": "Art. 152 LGP."}, {"u": 2, "t": "El acuerdo general vigente de requisitos básicos es el del Consejo de Ministros de:", "o": ["15 de junio de 2021", "30 de mayo de 2008", "20 de julio de 2018", "28 de diciembre de 1995"], "c": 1, "e": "2018: contratos y encargos; 2021: subvenciones y convenios."}, {"u": 2, "t": "Están exentos de fiscalización previa:", "o": ["Los contratos de obras de cualquier importe", "Los contratos menores", "Los convenios con comunidades autónomas", "Las subvenciones de concurrencia competitiva"], "c": 1, "e": "Art. 151.a) LGP."}, {"u": 2, "t": "Están exentos de fiscalización previa los gastos pagados por anticipo de caja fija inferiores a:", "o": ["3.000 €", "5.000 €", "10.000 €", "15.000 €"], "c": 1, "e": "Art. 151.c) LGP."}, {"u": 2, "t": "Están exentas de fiscalización previa:", "o": ["Las subvenciones de concurrencia competitiva", "Las subvenciones con asignación nominativa", "Las subvenciones directas por razones humanitarias", "Todas las subvenciones"], "c": 1, "e": "Examen GACE 2019."}, {"u": 2, "t": "Los gastos de tracto sucesivo están exentos de fiscalización previa:", "o": ["En todo caso y desde el inicio, porque su importe se conoce de antemano en el contrato", "Una vez fiscalizado el gasto del periodo inicial o sus modificaciones", "Solo si son menores de 5.000 €", "Solo si lo acuerda el Consejo de Ministros"], "c": 1, "e": "Art. 151.b) LGP."}, {"u": 2, "t": "El plazo general para fiscalizar un expediente es de:", "o": ["5 días naturales", "10 días hábiles desde la recepción del expediente completo", "15 días hábiles", "Un mes"], "c": 1, "e": "RD 2188/1995."}, {"u": 3, "t": "El reparo de la Intervención en materia de gastos:", "o": ["No suspende la tramitación, porque el gestor puede continuar bajo su responsabilidad", "Suspende la tramitación hasta que se solvente", "Anula el acto automáticamente", "Se remite directamente al Tribunal de Cuentas"], "c": 1, "e": "Art. 154 LGP."}, {"u": 3, "t": "Procede el reparo, entre otros casos, cuando:", "o": ["El gasto es inoportuno políticamente", "El crédito propuesto no es adecuado", "El gestor no ha pedido informe jurídico", "El proveedor no es una pyme"], "c": 1, "e": "Art. 154 LGP."}, {"u": 3, "t": "Ante defectos no esenciales, el interventor puede:", "o": ["Formular reparo suspensivo hasta que el gestor subsane todos los defectos detectados", "Emitir informe favorable condicionado a su subsanación", "Remitir el expediente al Consejo de Ministros", "Archivar el expediente"], "c": 1, "e": "Art. 154 LGP."}, {"u": 3, "t": "Si el gestor no acepta el reparo de una intervención delegada, resuelve:", "o": ["El Consejo de Ministros, a propuesta del titular del departamento afectado por el reparo", "La IGAE, con resolución obligatoria para el interventor", "El ministro del departamento", "El Tribunal de Cuentas"], "c": 1, "e": "Art. 155 LGP."}, {"u": 3, "t": "Si el reparo lo formuló la IGAE o confirmó el de la delegada y subsiste la discrepancia, resuelve:", "o": ["El Ministro de Hacienda", "El Consejo de Ministros", "El Tribunal Supremo", "La Comisión Delegada para Asuntos Económicos"], "c": 1, "e": "Art. 155 LGP."}, {"u": 3, "t": "La discrepancia se plantea:", "o": ["Directamente ante el Consejo de Ministros por el titular del órgano gestor afectado", "De forma motivada, a través de la Subsecretaría del departamento", "Ante el Tribunal de Cuentas", "Verbalmente ante el interventor"], "c": 1, "e": "Art. 155 LGP."}, {"u": 3, "t": "Un gasto realizado sin la fiscalización previa preceptiva es, en el Estado:", "o": ["Un reparo suspensivo", "Una omisión de la función interventora (art. 156 LGP)", "Una nota de reparo", "Un defecto no esencial"], "c": 1, "e": "El temario lo mezcla con el régimen local."}, {"u": 3, "t": "En caso de omisión de la función interventora:", "o": ["Puede pagarse y fiscalizarse después, siempre que el gasto se haya realizado efectivamente", "No puede reconocerse la obligación ni pagarse hasta que se resuelva la omisión", "El interventor fiscaliza el expediente de inmediato", "Se aplica el silencio positivo"], "c": 1, "e": "Art. 156 LGP."}, {"u": 3, "t": "En la omisión, el interventor emite:", "o": ["Una fiscalización a posteriori", "Un informe, que no es fiscalización, sobre infracciones, prestaciones y crédito", "Un reparo suspensivo", "Una sentencia contable"], "c": 1, "e": "Art. 156 LGP."}, {"u": 3, "t": "El acuerdo favorable del Consejo de Ministros en un caso de omisión:", "o": ["Exime de responsabilidad al gestor, porque convalida el acto y subsana la omisión de forma plena", "No exime de responsabilidad a quien omitió la fiscalización", "Convierte el gasto en ampliable", "Debe ratificarlo el Tribunal de Cuentas"], "c": 1, "e": "Art. 156.4 LGP."}, {"u": 3, "t": "La nota de reparo que no suspende la tramitación en materia de derechos y el reparo por «gastos realizados sin fiscalización previa» son reglas:", "o": ["De la LGP", "Del régimen de las entidades locales", "Del Reglamento del Tribunal de Cuentas", "De la Ley General de Subvenciones"], "c": 1, "e": "Arts. 215 y 216 TRLRHL; el temario las mezcla."}, {"u": 4, "t": "El control financiero permanente lo ejerce:", "o": ["La Oficina Nacional de Auditoría", "La intervención delegada en el centro", "El Tribunal de Cuentas", "Auditores privados"], "c": 1, "e": "Art. 157 LGP."}, {"u": 4, "t": "El control financiero permanente se ejerce en particular sobre:", "o": ["Los gastos que ya han sido auditados previamente por el Tribunal de Cuentas en el ejercicio", "Los gastos exentos de fiscalización previa o sometidos a fiscalización limitada", "Solo las sociedades mercantiles estatales", "Los ingresos tributarios"], "c": 1, "e": "Complementa la función interventora."}, {"u": 4, "t": "Ante debilidades detectadas en el control financiero permanente, el departamento elabora un plan de acción en el plazo de:", "o": ["Un mes", "Tres meses", "Seis meses", "Un año"], "c": 1, "e": "Art. 161 LGP; también auditoría pública (art. 166.3)."}, {"u": 4, "t": "Las modalidades de la auditoría pública son:", "o": ["Regularidad contable, cumplimiento y operativa", "Regularidad contable, control financiero y cumplimiento", "Previa, concomitante y posterior", "Formal, material y operativa"], "c": 0, "e": "Art. 164 LGP (examen GACE 2019)."}, {"u": 4, "t": "NO es una modalidad de auditoría pública:", "o": ["La auditoría de cumplimiento", "La auditoría de control financiero", "La auditoría operativa", "La auditoría de regularidad contable"], "c": 1, "e": "Examen GACE 2019."}, {"u": 4, "t": "La auditoría operativa valora:", "o": ["Solo la legalidad de los actos y procedimientos de gestión económico-financiera de la entidad", "La racionalidad económico-financiera y la buena gestión", "La exactitud de las cuentas anuales", "La responsabilidad contable"], "c": 1, "e": "Art. 164 LGP."}, {"u": 4, "t": "La auditoría de cuentas anuales NO se aplica a:", "o": ["Los organismos autónomos", "La Administración General del Estado", "Las entidades públicas empresariales", "Las fundaciones del sector público obligadas"], "c": 1, "e": "Sus cuentas se integran en la Cuenta General."}, {"u": 4, "t": "La auditoría pública se planifica en:", "o": ["El plan anual de control financiero permanente", "El plan anual de auditorías", "La Ley de Presupuestos", "El programa del Tribunal de Cuentas"], "c": 1, "e": "Art. 165 LGP."}, {"u": 4, "t": "El control financiero de subvenciones lo ejerce:", "o": ["El Tribunal de Cuentas", "La IGAE, conforme a la Ley General de Subvenciones", "La Base de Datos Nacional de Subvenciones", "El órgano concedente"], "c": 1, "e": "Ley 38/2003."}, {"u": 5, "t": "El Tribunal de Cuentas es, según el art. 136 CE:", "o": ["Un órgano del Poder Judicial", "El supremo órgano fiscalizador de las cuentas y de la gestión económica del Estado y del sector público", "Un órgano consultivo del Gobierno", "Un órgano de la Administración General del Estado con autonomía funcional respecto del Gobierno"], "c": 1, "e": "Examen GACE 2024."}, {"u": 5, "t": "El Tribunal de Cuentas depende directamente de:", "o": ["El Gobierno", "Las Cortes Generales", "El Consejo General del Poder Judicial", "El Ministerio de Hacienda"], "c": 1, "e": "Art. 136 CE."}, {"u": 5, "t": "La composición, organización y funciones del Tribunal de Cuentas se regulan por:", "o": ["Real decreto", "Ley orgánica", "Ley ordinaria", "Reglamento de las Cortes"], "c": 1, "e": "Art. 136.4 CE (examen GACE 2022)."}, {"u": 5, "t": "Los conflictos sobre las competencias del Tribunal de Cuentas los resuelve:", "o": ["El Tribunal Supremo", "El Tribunal Constitucional", "Las Cortes Generales", "El Consejo de Estado"], "c": 1, "e": "Art. 8 LO 2/1982 (examen GACE 2022)."}, {"u": 5, "t": "Contra las resoluciones del Tribunal de Cuentas en materia contable caben:", "o": ["Recurso de amparo directo", "Recursos de casación y revisión ante el Tribunal Supremo", "Recurso de alzada ante las Cortes", "Recurso contencioso-administrativo ante la Audiencia Nacional en el plazo de dos meses"], "c": 1, "e": "Examen GACE 2022."}, {"u": 5, "t": "El Tribunal de Cuentas fiscaliza la actividad económico-financiera de los partidos políticos:", "o": ["No, es competencia del Ministerio del Interior", "Sí, y la de sus fundaciones vinculadas", "Solo la de los que gobiernan", "Solo si lo pide el Congreso"], "c": 1, "e": "LO 8/2007 (examen GACE 2019)."}, {"u": 5, "t": "La responsabilidad contable exige:", "o": ["Cualquier grado de culpa", "Dolo, culpa o negligencia graves", "Solo dolo", "Responsabilidad objetiva sin culpa"], "c": 1, "e": "LO 2/1982."}, {"u": 5, "t": "El procedimiento para un saldo deudor injustificado o falta de numerario es:", "o": ["El juicio de cuentas", "El reintegro por alcance", "El expediente de cancelación de fianzas", "La moción"], "c": 1, "e": "Los otros: juicio de cuentas y cancelación de fianzas."}, {"u": 5, "t": "La jurisdicción contable es:", "o": ["Voluntaria y delegable", "Necesaria, improrrogable, exclusiva y plena", "Incompatible con la jurisdicción penal", "Subsidiaria de la contencioso-administrativa"], "c": 1, "e": "Art. 17 LO 2/1982; compatible con la penal (art. 18)."}, {"u": 5, "t": "Los resultados de la fiscalización del Tribunal de Cuentas se expresan en:", "o": ["Sentencias y autos", "Informes o memorias, mociones y notas", "Reparos y discrepancias", "Planes de acción"], "c": 1, "e": "Se elevan a las Cortes y se publican en el BOE."}, {"u": 6, "t": "Los consejeros de cuentas son:", "o": ["Nueve, designados por el Gobierno", "Doce, seis por el Congreso y seis por el Senado, por mayoría de tres quintos", "Doce, todos designados por el Congreso de los Diputados por mayoría absoluta en una única votación", "Quince, a propuesta del CGPJ"], "c": 1, "e": "Art. 30 LO 2/1982."}, {"u": 6, "t": "El mandato de los consejeros de cuentas es de:", "o": ["Cinco años", "Nueve años", "Seis años", "Doce años"], "c": 1, "e": "Art. 30 LO 2/1982."}, {"u": 6, "t": "El presidente del Tribunal de Cuentas:", "o": ["Lo eligen las Cortes Generales por mayoría de tres quintos en sesión conjunta de ambas Cámaras", "Lo nombra el Rey de entre los consejeros, a propuesta del Pleno, por tres años", "Lo nombra el Gobierno por cinco años", "Es el consejero de mayor edad"], "c": 1, "e": "Art. 29 LO 2/1982."}, {"u": 6, "t": "El Pleno del Tribunal de Cuentas lo integran:", "o": ["Los doce consejeros, uno de los cuales es el presidente, y el fiscal", "Los presidentes de sección y el secretario general", "Los doce consejeros y el abogado del Estado", "El presidente y los consejeros de la Sección de Enjuiciamiento"], "c": 0, "e": "Quórum de dos tercios (exámenes 2019 y 2022)."}, {"u": 6, "t": "El quórum para la válida constitución del Pleno es de:", "o": ["La mitad más uno", "Dos tercios de sus componentes", "Tres quintos", "Todos sus miembros"], "c": 1, "e": "LO 2/1982."}, {"u": 6, "t": "El fiscal del Tribunal de Cuentas lo nombra:", "o": ["El Pleno del Tribunal", "El Gobierno", "Las Cortes", "El Consejo General del Poder Judicial"], "c": 1, "e": "La Fiscalía depende funcionalmente del Fiscal General del Estado."}, {"u": 6, "t": "Tras la LO 2/2024, cada Cámara debe designar como consejeros al menos:", "o": ["Un 30 % de cada sexo", "Un 40 % de cada sexo", "Un 50 % de cada sexo", "Un consejero de cada sexo"], "c": 1, "e": "Art. 30 LO 2/1982."}, {"u": 6, "t": "La LO 1/2024 introdujo en la LO 2/1982:", "o": ["La paridad de sexos en la designación de los consejeros de cuentas por cada Cámara", "La amnistía como causa de exención de responsabilidad contable", "El recurso de casación contable", "La fiscalización de los partidos"], "c": 1, "e": "Art. 39 LO 2/1982."}, {"u": 6, "t": "La sentencia del TJUE de 16/07/2026 (C-523/24), planteada por el Tribunal de Cuentas, declaró que la amnistía de la responsabilidad contable:", "o": ["Vulnera el art. 325 TFUE en todo caso, porque afecta a los intereses financieros de la Unión", "No vulnera el Derecho de la Unión cuando no están en juego fondos europeos", "Solo puede aplicarla el Tribunal Supremo", "Requiere reforma constitucional"], "c": 1, "e": "El Tribunal aplicó después la amnistía a 35 antiguos altos cargos."}, {"u": 7, "t": "La Intervención Delegada repara un gasto porque el crédito no es adecuado y el gestor no lo acepta. El paso siguiente es:", "o": ["Aprobar el gasto bajo su propia responsabilidad y comunicarlo después a la Intervención Delegada", "Plantear discrepancia motivada ante la IGAE a través de la Subsecretaría", "Elevarlo directamente al Consejo de Ministros", "Recurrir ante el Tribunal de Cuentas"], "c": 1, "e": "Art. 155 LGP."}, {"u": 7, "t": "Se prestó un servicio de 80.000 € sin fiscalización previa. La conclusión correcta es:", "o": ["Debe pagarse de inmediato para evitar intereses", "No puede pagarse hasta resolver la omisión; el Consejo de Ministros puede acordar continuar, sin eximir de responsabilidad", "Basta un reparo de la Intervención Delegada", "El gasto es nulo de pleno derecho y nunca puede pagarse, ni siquiera por enriquecimiento injusto"], "c": 1, "e": "Art. 156 LGP."}, {"u": 7, "t": "Un contrato menor de servicios de 12.000 €:", "o": ["Requiere fiscalización plena previa porque supera el umbral de los anticipos de caja fija de 5.000 €", "Está exento de fiscalización previa y sujeto a control financiero permanente", "Requiere autorización del Consejo de Ministros", "Debe auditarlo el Tribunal de Cuentas antes de adjudicarse"], "c": 1, "e": "Art. 151.a) LGP."}, {"u": 7, "t": "Un cajero pagador presenta un descubierto injustificado de fondos. Procede:", "o": ["Juicio de cuentas", "Reintegro por alcance ante el Tribunal de Cuentas", "Reparo de la Intervención Delegada", "Auditoría operativa"], "c": 1, "e": "LO 2/1982 y Ley 7/1988."}, {"u": 7, "t": "Antes de contestar en un supuesto de control, el método de la Comisión exige:", "o": ["Resumir el art. 136 CE completo", "Calificar qué modalidad de control actúa, sobre qué acto y en qué fase", "Enumerar todos los órganos de la IGAE", "Citar la STJUE de 2026"], "c": 1, "e": "«Con carácter previo, procede calificar el control aplicable»."}, {"u": 7, "t": "El enunciado no dice si la IGAE confirmaría el reparo. Según el método de la Comisión, se escribe:", "o": ["«Salvo mejor criterio, podríamos entender que lo confirmaría»", "«El enunciado no precisa…, por lo que suponemos que lo confirmaría» y se razona sobre esa base", "Se omite esa parte de la respuesta", "Se dan las dos soluciones sin elegir"], "c": 1, "e": "Suposición declarada antes de la conclusión."}, {"u": 7, "t": "La conclusión de cada cuestión del supuesto debe ser:", "o": ["Condicional, para no comprometerse", "Afirmativa: «Por tanto, se concluye que…», con órgano y efecto", "Una remisión al criterio del tribunal", "Una cita del preámbulo de la LGP"], "c": 1, "e": "Criterio de la Comisión."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Clases de control e IGAE",2:"Función interventora",3:"Reparos, discrepancias y omisión",4:"Control financiero y auditoría",5:"Tribunal de Cuentas: funciones",6:"Tribunal de Cuentas: organización",7:"Supuesto práctico"};
+const TABS={1:"IGAE",2:"Interventora",3:"Reparos",4:"Auditoría",5:"TCu funciones",6:"TCu órganos",7:"Supuesto"};
+const SK="gace27_bvi_t04_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
