@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GACE · BVI T5 — Ejecución del presupuesto de gasto y tesorería</title>
+<style>
+:root{
+  --ink:#1b2333; --soft:#4a5568; --line:#d6dbe4; --paper:#ffffff; --wash:#f5f7fa;
+  --navy:#1f3a6e; --navy2:#2c4f8f;
+  --blue:#1d4ed8; --blueBg:#eef3ff;
+  --red:#b42318; --redBg:#fff1ef;
+  --amber:#a15c07; --amberBg:#fff8e6;
+  --green:#166534; --greenBg:#effaf2;
+  --violet:#5b21b6; --violetBg:#f4f0ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --soft:#aab4c3; --line:#334055; --paper:#141a24; --wash:#1b2330;
+    --navy:#9db8ec; --navy2:#7da0e0;
+    --blue:#93b4ff; --blueBg:#18233d; --red:#ff9b8f; --redBg:#3a1d1a;
+    --amber:#f3c063; --amberBg:#33280f; --green:#86e0a3; --greenBg:#13291b;
+    --violet:#c6b0ff; --violetBg:#251c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Iowan Old Style","Charter","Georgia",serif;font-size:17px;line-height:1.62}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3,h4,.sans,table,.tag,.toc,.box-h{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.hero{background:#16284d}}
+header.hero .wrap{padding-bottom:0}
+.hero small{display:block;opacity:.8;font-size:14px;letter-spacing:.02em}
+.hero h1{font-size:34px;line-height:1.15;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:62ch}
+.verif{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:6px;font-size:13.5px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+h2{font-size:25px;color:var(--navy);margin:46px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+h2 .n{display:inline-block;min-width:1.6em}
+h3{font-size:19px;margin:28px 0 8px;color:var(--navy2)}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 8px 1.2em;padding-left:.6em}
+li{margin:4px 0}
+strong{font-weight:700}
+.lit{font-style:italic}
+.toc{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;font-size:15px}
+.toc ol{margin:6px 0 0 1.1em;columns:2;column-gap:28px}
+.toc a{color:var(--navy2);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) th{background:#22345c}}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--wash)}
+.art{display:inline-block;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:12.5px;font-weight:700;background:var(--blueBg);color:var(--blue);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.box{border-left:5px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;break-inside:avoid}
+.box-h{font-weight:700;font-size:14px;margin-bottom:4px;display:block}
+.box p:first-of-type{margin-top:2px}
+.clave{border-color:var(--blue);background:var(--blueBg)} .clave .box-h{color:var(--blue)}
+.trampa{border-color:var(--red);background:var(--redBg)} .trampa .box-h{color:var(--red)}
+.act{border-color:var(--amber);background:var(--amberBg)} .act .box-h{color:var(--amber)}
+.sup{border-color:var(--green);background:var(--greenBg)} .sup .box-h{color:var(--green)}
+.fix{border-color:var(--violet);background:var(--violetBg)} .fix .box-h{color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.toc ol{columns:1}.hero h1{font-size:27px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--navy2)}
+.card .q{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:13.5px;color:var(--soft);margin-top:6px}
+.pyr{margin:18px auto;max-width:640px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.pyr div{margin:0 auto 5px;color:#fff;text-align:center;padding:9px 10px;border-radius:5px;font-size:14px;line-height:1.3}
+.pyr b{display:block;font-size:15px}
+.p1{width:44%;background:#7f1d1d}.p2{width:58%;background:#9a3412}.p3{width:72%;background:#1e3a8a}.p4{width:86%;background:#1d4ed8}.p5{width:100%;background:#475569}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border-top:5px solid var(--navy);background:var(--wash);border-radius:0 0 8px 8px;padding:10px 12px;font-size:14.5px;line-height:1.45;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.tl .y{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tl .a{font-weight:700;margin:2px 0 6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14px}
+.flow span{background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.flow i{align-self:center;font-style:normal;color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;vertical-align:middle}
+.t-ok{background:#dcfce7;color:#14532d}.t-no{background:#fee2e2;color:#7f1d1d}.t-mid{background:#fef3c7;color:#78350f}
+.recite{counter-reset:r;list-style:none;margin-left:0;padding-left:0}
+.recite li{counter-increment:r;padding-left:2.2em;position:relative;margin:7px 0}
+.recite li::before{content:counter(r);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/1.6em "Avenir Next",Arial,sans-serif;text-align:center}
+.model{background:var(--wash);border:1px dashed var(--green);border-radius:8px;padding:14px 18px;margin:12px 0}
+.model p{margin:8px 0}
+footer{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  :root{padding:0}
+  header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.box,.pyr div,.tl,.tag,.art,tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid}h3{break-after:avoid}
+  table,.card,.box,.tl{break-inside:avoid}
+  .toc a{color:#000}
+  .wrap{max-width:none}
+}
+.flowv{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.flowv .step{border-left:4px solid var(--navy);background:var(--wash);border-radius:0 8px 8px 0;padding:8px 12px;break-inside:avoid}
+.flowv .step b{display:block;color:var(--navy);margin-bottom:2px}
+@media print{.flowv .step{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.tablewrap table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="../index.html" style="display:inline-block;color:#fff;opacity:.85;font-size:13px;text-decoration:none;margin-bottom:10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">← Portal de Estudio</a>
+    <small>GACE 2027 · Bloque VI · Gestión financiera y Seguridad Social · Tema 5</small>
+    <h1>El procedimiento administrativo de ejecución del presupuesto de gasto. Órganos competentes. Fases del procedimiento y su relación con la actuación administrativa. Especial referencia a la contratación administrativa y la gestión de subvenciones. Documentos contables que intervienen en la ejecución de los gastos y de los pagos. Gestión de la Tesorería del Estado</h1>
+    <p>Versión fusionada: el Tema 5 del Bloque VI del temario (edición ECAP 2026) + el material visual de estudio, sin dejar nada fuera, con las imprecisiones de ambos corregidas y una capa final para el supuesto práctico.</p>
+    <span class="verif">Vigencia revisada a 08/12/2026 · Ley 47/2003 (arts. 24, 25, 47, 72 a 79 y 90 a 110) · Orden de 1 de febrero de 1996 (IOC y documentos contables) · Orden PRE/1576/2002 · Ley 9/2017 (arts. 117, 118, 324 y DT 2.ª) · Orden HAC/1517/2025 (umbrales 2026) · Ley 38/2003 (arts. 10 y 34)</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol start="0">
+    <li><a href="#s0">Cómo usar este documento</a></li>
+    <li><a href="#s1">Marco normativo: gastar no es pagar</a></li>
+    <li><a href="#s2">Las fases del procedimiento de gasto</a></li>
+    <li><a href="#s3">Retención de crédito, no disponibilidad y saldos</a></li>
+    <li><a href="#s4">Órganos competentes</a></li>
+    <li><a href="#s5">Los documentos contables</a></li>
+    <li><a href="#s6">Fases y contratación administrativa</a></li>
+    <li><a href="#s7">Fases y gestión de subvenciones</a></li>
+    <li><a href="#s8">La tesorería del Estado y el pago material</a></li>
+    <li><a href="#s9">Prescripción e intereses de demora</a></li>
+    <li><a href="#s10">Lo que preguntan y trampas</a></li>
+    <li><a href="#s11">Aplicación al supuesto práctico</a></li>
+    <li><a href="#s12">Anexo: comparación de los dos documentos</a></li>
+  </ol>
+</nav>
+
+<!-- 0 -->
+<h2 id="s0"><span class="n">0.</span> Cómo usar este documento</h2>
+<div class="grid3">
+  <div class="card"><h4>1.ª pasada · leer + escuchar</h4>Sube la versión Speechify y léela mientras la escuchas. El tema es mecánico: si interiorizas la secuencia RC → A → D → O → K → P → R y en qué momento del contrato o de la subvención cae cada una, tienes casi todas las preguntas.</div>
+  <div class="card"><h4>2.ª pasada · solo audio</h4>Recita sin mirar: las cinco fases con su documento; RC 100, 102 y 110; quién aprueba, quién ordena el pago; 12 millones (Consejo de Ministros); en qué fase cae la convocatoria, la concesión, la adjudicación y la formalización; 3 meses y 4 años.</div>
+  <div class="card"><h4>3.ª pasada · supuesto</h4>Haz la matriz del <a href="#s11">apartado 11</a> tapando la columna derecha. El supuesto típico pide la secuencia de documentos de un contrato o una subvención y el cálculo de saldos.</div>
+</div>
+<div class="box clave"><span class="box-h">Código de colores de las cajas</span>
+<span class="tag" style="background:var(--blueBg);color:var(--blue)">Azul</span> concepto clave ·
+<span class="tag" style="background:var(--redBg);color:var(--red)">Rojo</span> trampa de examen ·
+<span class="tag" style="background:var(--amberBg);color:var(--amber)">Ámbar</span> actualización o situación coyuntural ·
+<span class="tag" style="background:var(--violetBg);color:var(--violet)">Violeta</span> corrección de alguno de los dos documentos de origen ·
+<span class="tag" style="background:var(--greenBg);color:var(--green)">Verde</span> cómo se usa en el supuesto práctico.
+</div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1.</span> Marco normativo: gastar no es pagar</h2>
+<p>La ejecución del presupuesto de gastos se regula en el capítulo V del título II de la Ley General Presupuestaria (arts. 72 a 79); en la <strong>Orden de 1 de febrero de 1996</strong> por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado (IOC); en la Orden de la misma fecha sobre los documentos contables; y en la <strong>Orden PRE/1576/2002</strong>, que regula el pago de obligaciones de la AGE. La gestión es electrónica y se registra en el Sistema de Información Contable (SIC) de la IGAE.</p>
+<div class="box clave"><span class="box-h">Gastar ≠ pagar</span><strong>Gastar</strong> es llegar a reconocer una obligación frente a un tercero (fases 1.ª a 3.ª, sin movimiento de fondos). <strong>Pagar</strong> es la salida de fondos del Tesoro (fases 4.ª y 5.ª). En el <strong>Estado</strong>, quien gestiona el gasto (el ministerio) no es quien gestiona el pago (la Dirección General del Tesoro y Política Financiera), y por eso existe la <strong>propuesta de pago</strong> (documento K). En los <strong>organismos autónomos</strong>, el mismo órgano gestiona ambas cosas.</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2.</span> Las fases del procedimiento de gasto (art. 73 LGP)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">Fase</th><th>Concepto y efecto</th><th style="width:16%">Documento</th></tr>
+<tr><td><strong>1.ª Aprobación del gasto</strong> (autorización)</td><td>Autoriza un gasto por una cuantía <strong>cierta o aproximada</strong>, reservando total o parcialmente un crédito. Inicia el procedimiento; acto <strong>interno</strong>, sin relación con terceros. Es la única fase que admite importe aproximado (examen GACE 2024)</td><td>A (previa RC)</td></tr>
+<tr><td><strong>2.ª Compromiso del gasto</strong> (disposición)</td><td>Acuerda, cumplidos los trámites, la realización de gastos aprobados por importe <strong>determinado o determinable</strong>. Tiene relevancia frente a <strong>terceros</strong>: vincula a la Hacienda Pública en la cuantía y condiciones pactadas</td><td>D (examen GACE 2024)</td></tr>
+<tr><td><strong>3.ª Reconocimiento de la obligación</strong></td><td>Declara la existencia de un crédito exigible contra la Hacienda Pública, previa acreditación documental de la prestación («servicio hecho»): certificaciones de obra, actas de recepción, facturas conformadas</td><td>O; en el Estado, OK (con propuesta de pago)</td></tr>
+<tr><td><strong>4.ª Ordenación del pago</strong></td><td>El ordenador de pagos expide, sobre una obligación reconocida y liquidada, la orden de pago contra el Tesoro por el importe líquido (tras retenciones de IRPF, Seguridad Social y otras)</td><td>P</td></tr>
+<tr><td><strong>5.ª Pago material</strong></td><td>Salida material o virtual de los fondos; extingue la obligación</td><td>R (en el Estado, relación de órdenes de transferencia, ROTB)</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Orden de las fases (examen GACE 2022)</span>Aprobación → compromiso → reconocimiento de la obligación → ordenación del pago → pago material. Las fases pueden <strong>acumularse</strong> en un solo acto cuando la naturaleza del gasto lo permite: AD, ADOK, OK… En el Estado se usa <strong>ADOK</strong> y <strong>OK</strong>; en los organismos autónomos, <strong>ADO</strong> y <strong>O</strong>, sin K, porque no hace falta proponer el pago a otro órgano.</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3.</span> Retención de crédito, no disponibilidad y saldos</h2>
+<p>Antes de aprobar el gasto, el gestor solicita la <strong>certificación de existencia de crédito</strong>, que expide la oficina de contabilidad y que produce automáticamente la <strong>retención de crédito</strong> (documento RC) por el importe del gasto.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Documento</th><th>Uso</th></tr>
+<tr><td><strong>RC 100</strong></td><td>Retención ordinaria para gastar, del ejercicio corriente</td></tr>
+<tr><td><strong>RC 102</strong></td><td>Retención por <strong>no disponibilidad</strong> de créditos (examen GACE 2022)</td></tr>
+<tr><td><strong>RC 110</strong></td><td>Registro del presupuesto del cajero de <strong>anticipos de caja fija</strong> (examen GACE 2022)</td></tr>
+</table></div>
+<p>La <strong>no disponibilidad</strong> la acuerda el Ministro de Hacienda o el Consejo de Ministros, según los casos; mientras dura, el crédito no puede utilizarse.</p>
+<div class="box sup"><span class="box-h">Saldos presupuestarios (útiles en el supuesto; del visual)</span>
+<strong>Crédito disponible</strong> = crédito total − créditos retenidos − gastos aprobados (sin doble cómputo de la RC ya convertida en A).<br>
+<strong>Saldo de autorizaciones</strong> = gastos aprobados − gastos comprometidos.<br>
+<strong>Saldo de disposiciones</strong> = gastos comprometidos − obligaciones reconocidas.<br>
+<strong>Remanente de crédito</strong> = crédito total − obligaciones reconocidas.<br>
+<strong>Obligaciones pendientes de pago</strong> = obligaciones reconocidas − pagos realizados.</div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4.</span> Órganos competentes (arts. 74 y 75 LGP)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Ámbito</th><th>Aprobar, comprometer y reconocer (art. 74)</th><th>Ordenar el pago (art. 75)</th></tr>
+<tr><td>Estado</td><td>Ministros y titulares de los demás órganos con dotaciones diferenciadas, salvo lo reservado al Consejo de Ministros; reconocen las obligaciones e interesan del ordenador general la realización del pago</td><td><strong>Director General del Tesoro y Política Financiera</strong>, ordenador general de pagos, bajo la autoridad del ministro de Economía (examen GACE 2019). Puede haber ordenadores secundarios</td></tr>
+<tr><td>Organismos autónomos</td><td>Presidentes o directores</td><td>Presidentes o directores</td></tr>
+<tr><td>Seguridad Social</td><td>Directores de las entidades gestoras y servicios comunes</td><td>Director General de la Tesorería General de la Seguridad Social</td></tr>
+</table></div>
+<p>Estas competencias pueden <strong>delegarse</strong> (se traslada el ejercicio; la titularidad sigue en el delegante) o <strong>desconcentrarse</strong> (se traslada la titularidad, por norma), normalmente en subsecretarios, secretarios generales técnicos y directores generales.</p>
+<h3>4.1 Autorización previa del Consejo de Ministros</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">Supuesto</th><th>Umbral</th></tr>
+<tr><td>Contratos (art. 324.1 LCSP)</td><td>Valor estimado <strong>igual o superior a 12.000.000 €</strong>; arrendamientos con opción de compra o financieros de <strong>más de 4 anualidades</strong>; acuerdos marco y sistemas dinámicos de ese valor (después, los contratos basados no necesitan autorización)</td></tr>
+<tr><td>Subvenciones (art. 10.2 LGS)</td><td>Cuantía <strong>superior a 12.000.000 €</strong>; en concurrencia competitiva, se autoriza la convocatoria</td></tr>
+<tr><td>Convenios y contratos-programa (art. 74.5 LGP)</td><td>Gasto derivado superior a 12.000.000 €</td></tr>
+</table></div>
+<p>La autorización se obtiene <strong>antes de aprobar el expediente</strong> y <strong>no implica aprobar el gasto</strong>: después, el órgano de contratación aprueba el expediente y el gasto (art. 324.2 LCSP).</p>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual presenta los 900.000 € como «umbral supletorio» de la autorización del Consejo de Ministros. No es así: el art. 324.5 LCSP exige a las entidades del sector público estatal que son poder adjudicador sin ser Administración autorización del <strong>titular del departamento</strong> al que están adscritas a partir de la cuantía que este fije, y la disposición transitoria segunda fija <strong>900.000 €</strong> mientras no se fije otra.</div>
+<h3>4.2 Plan de disposición de fondos (art. 106 LGP)</h3>
+<p>Las órdenes de pago se ajustan al plan de disposición de fondos del Tesoro que fija el ministro de Economía, que da <strong>prioridad</strong> a los gastos de personal y a las obligaciones de ejercicios anteriores.</p>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5.</span> Los documentos contables</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Documento</th><th>Función</th></tr>
+<tr><td>RC</td><td>Retención de crédito: certifica saldo suficiente y reserva el importe</td></tr>
+<tr><td>A</td><td>Aprobación del gasto</td></tr>
+<tr><td>D</td><td>Compromiso del gasto con un tercero determinado</td></tr>
+<tr><td>AD</td><td>Aprobación y compromiso en un solo acto</td></tr>
+<tr><td>O</td><td>Reconocimiento de la obligación</td></tr>
+<tr><td>K</td><td>Propuesta de pago</td></tr>
+<tr><td>OK</td><td>Reconocimiento de la obligación y propuesta de pago</td></tr>
+<tr><td>ADOK</td><td>Las cuatro en un solo acto</td></tr>
+<tr><td>P</td><td>Ordenación del pago</td></tr>
+<tr><td>R</td><td>Realización del pago</td></tr>
+<tr><td>A/, D/, O/ (barrados o negativos)</td><td>Anulaciones o rectificaciones de fases anteriores</td></tr>
+<tr><td>MC</td><td>Modificaciones de crédito (Tema 3)</td></tr>
+</table></div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6.</span> Fases y contratación administrativa</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:40%">Actuación del contrato</th><th>Fase y documento</th></tr>
+<tr><td>Inicio: memoria justificativa e informe de necesidad</td><td>Certificación de existencia de crédito y retención (<strong>RC</strong>)</td></tr>
+<tr><td>Aprobación del expediente y del gasto, previa fiscalización (art. 117 LCSP)</td><td>Aprobación del gasto (<strong>A</strong>)</td></tr>
+<tr><td>Adjudicación y formalización, previa fiscalización del compromiso</td><td>Compromiso (<strong>D</strong>): se expide al <strong>formalizarse</strong> el contrato, cuando quedan fijados tercero e importe (examen GACE 2022). La baja de adjudicación se anula con A/</td></tr>
+<tr><td>Ejecución: recepción, certificaciones de obra, facturas conformadas</td><td>Reconocimiento y propuesta de pago (<strong>O / OK</strong>), previa intervención y, en su caso, comprobación material de la inversión</td></tr>
+<tr><td>Pago al contratista</td><td>Ordenación (<strong>P</strong>) y pago material (<strong>R</strong>)</td></tr>
+</table></div>
+<ul>
+<li><strong>Contratos menores</strong> (art. 118 LCSP): no se fiscalizan previamente, de modo que las fases pueden acumularse en un <strong>ADOK</strong> al recibir la factura.</li>
+<li><strong>Plurianuales:</strong> se registran también las anualidades futuras, con los límites del art. 47 LGP (4 ejercicios, 70-60-50-50; Tema 3).</li>
+<li><strong>Tramitación anticipada</strong> (art. 117.2 LCSP y regla 42 IOC): permite llegar hasta la adjudicación y formalización (A y D) en el ejercicio anterior, con condición suspensiva de existencia de crédito en el pliego; nunca llega al reconocimiento de la obligación.</li>
+</ul>
+<div class="box act"><span class="box-h">Umbrales de regulación armonizada desde el 1/1/2026 (Orden HAC/1517/2025)</span>Obras y concesiones: <strong>5.404.000 €</strong> (antes 5.538.000 €) · suministros y servicios de la AGE, sus organismos y la Seguridad Social: <strong>140.000 €</strong> (antes 143.000 €) · suministros y servicios de otros poderes adjudicadores: <strong>216.000 €</strong> (antes 221.000 €) · servicios sociales del anexo IV: 750.000 €.</div>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual asigna los 140.000 € a «otros supuestos». Es al revés: 140.000 € es el umbral de suministros y servicios de la <strong>AGE, sus organismos autónomos y la Seguridad Social</strong>, y 216.000 € el del resto de poderes adjudicadores.</div>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7.</span> Fases y gestión de subvenciones (art. 34 LGS)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:36%">Actuación</th><th>Fase y documento</th></tr>
+<tr><td>Aprobación de las bases reguladoras</td><td>Sin efectos contables</td></tr>
+<tr><td><strong>Antes de la convocatoria</strong></td><td>Aprobación del gasto (<strong>A</strong>), previa retención y fiscalización (art. 34.1; exámenes GACE 2019)</td></tr>
+<tr><td><strong>Resolución de concesión</strong></td><td>Compromiso (<strong>D</strong>) (art. 34.2; examen GACE 2022)</td></tr>
+<tr><td>Justificación o pago anticipado</td><td>Reconocimiento de la obligación y propuesta de pago (<strong>OK</strong>)</td></tr>
+<tr><td><strong>Subvenciones nominativas</strong></td><td>Dictado el acuerdo de concesión, <strong>AD</strong> o <strong>ADOK</strong> (regla 83 IOC; examen GACE 2019)</td></tr>
+<tr><td>Subvenciones paccionadas (convenios, contratos-programa)</td><td>RC → A → D al formalizar el pacto → OK</td></tr>
+</table></div>
+<div class="box trampa"><span class="box-h">Tramitación anticipada: contratos frente a subvenciones</span>En contratos llega hasta la <strong>formalización</strong>; en subvenciones (regla 43 IOC) solo hasta el momento inmediatamente <strong>anterior al compromiso</strong>: se puede aprobar la convocatoria, pero nunca dictar la concesión.</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8.</span> La tesorería del Estado y el pago material (arts. 90 a 110 LGP)</h2>
+<p>El <strong>Tesoro Público</strong> lo forman todos los recursos financieros (dinero, valores o créditos) de la AGE y sus organismos autónomos, por operaciones presupuestarias y extrapresupuestarias (art. 90). Funciones (art. 91):</p>
+<ul>
+<li>Recaudar los derechos y pagar las obligaciones del Estado.</li>
+<li>Servir al principio de <strong>unidad de caja</strong>, centralizando todos los fondos y valores.</li>
+<li>Distribuir en el tiempo y en el territorio las disponibilidades para pagar puntualmente.</li>
+<li>Responder de los avales del Estado.</li>
+<li>Las demás funciones relacionadas.</li>
+</ul>
+<div class="box fix"><span class="box-h">Corrección al visual</span>El visual sitúa la unidad de caja en el art. 26 LGP. El art. 26 recoge los principios de programación presupuestaria (Tema 2); la unidad de caja es una función del Tesoro del <strong>art. 91</strong>.</div>
+<ul>
+<li><strong>Gestión:</strong> la <strong>Dirección General del Tesoro y Política Financiera</strong>, del ministerio de Economía. Los fondos se sitúan en el <strong>Banco de España</strong>, que presta el servicio de tesorería, y en entidades de crédito colaboradoras mediante cuentas autorizadas.</li>
+<li><strong>Instrumentos:</strong> presupuesto monetario y plan de disposición de fondos.</li>
+<li><strong>Operaciones a corto plazo</strong> (art. 108): adquisición temporal de activos, préstamos, depósitos a plazo y colocación de fondos en cuentas tesoreras, con autorización del ministro de Economía.</li>
+<li><strong>Deuda pública:</strong> su creación exige autorización por ley; la gestiona la Dirección General del Tesoro (arts. 92 a 105).</li>
+<li><strong>Cuentas de los organismos fuera del Banco de España</strong> (art. 109): necesitan autorización previa de la Dirección General del Tesoro (según el visual, con resolución en 3 meses y silencio negativo; no contrastado).</li>
+</ul>
+<h3>8.1 El pago material (Orden PRE/1576/2002)</h3>
+<ul>
+<li><strong>Regla general:</strong> transferencia bancaria a la cuenta designada por el acreedor, desde la cuenta del Tesoro en el Banco de España. Las órdenes se expiden a favor del <strong>acreedor en firme</strong>.</li>
+<li>En el Estado, el pago se materializa con la <strong>ROTB</strong> (relación de órdenes de transferencia bancaria); en los organismos, con la OTB individual.</li>
+<li><strong>Excepciones:</strong> cheque nominativo no a la orden (previa autorización del Tesoro) y pago en formalización (sin salida de fondos, por compensación).</li>
+<li>Solo excepcionalmente se libran <strong>pagos a justificar</strong> (art. 79) o se usan <strong>anticipos de caja fija</strong> (art. 78), que se estudian en el Tema 6.</li>
+</ul>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9.</span> Prescripción e intereses de demora (arts. 24 y 25 LGP)</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">Plazo</th><th>Contenido</th></tr>
+<tr><td><strong>3 meses</strong> (art. 24)</td><td>Si la Administración no paga en los tres meses siguientes a la notificación de la <strong>resolución judicial</strong> o del <strong>reconocimiento de la obligación</strong>, debe intereses de demora desde que el acreedor, pasado ese plazo, reclame por escrito. En contratos y operaciones comerciales rigen los plazos de la legislación de contratos y de morosidad</td></tr>
+<tr><td><strong>4 años</strong> (art. 25)</td><td>Prescribe, salvo leyes especiales, el derecho al reconocimiento o liquidación de toda obligación no solicitada con sus justificantes, y el derecho a exigir el pago de las obligaciones ya reconocidas</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Precisión al visual</span>El visual limita los 3 meses del art. 24 a las sentencias judiciales. También corren desde la notificación del <strong>reconocimiento de la obligación</strong>.</div>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10.</span> Lo que preguntan y trampas</h2>
+<div class="box clave"><span class="box-h">Las cifras del tema</span>
+<strong>5</strong> fases · RC <strong>100</strong>, <strong>102</strong> (no disponibilidad), <strong>110</strong> (caja fija) · <strong>12.000.000 €</strong> para el Consejo de Ministros (contratos ≥, subvenciones y convenios &gt;) · arrendamientos con opción de compra de más de <strong>4</strong> anualidades · <strong>900.000 €</strong> supletorios del art. 324.5 LCSP · <strong>3 meses</strong> para intereses · <strong>4 años</strong> de prescripción · SARA 2026: <strong>5.404.000 €</strong>, <strong>140.000 €</strong>, <strong>216.000 €</strong>.</div>
+<div class="grid2">
+<div class="box clave" style="margin:0"><span class="box-h">Lo que preguntan (2019-2024)</span><ul>
+<li>Orden de las fases (2022).</li>
+<li>Acto que aprueba y reserva crédito: aprobación (2024).</li>
+<li>Documento del compromiso: D (2024).</li>
+<li>RC 102 y RC 110 (2022).</li>
+<li>Ordenador general de pagos: DGTPF (2019).</li>
+<li>D al formalizar el contrato (2022).</li>
+<li>A antes de la convocatoria (2019); D con la concesión (2022); nominativas AD o ADOK (2019).</li></ul></div>
+<div class="box trampa" style="margin:0"><span class="box-h">Trampas típicas</span><ul>
+<li>Gastar (1.ª a 3.ª) no es pagar (4.ª y 5.ª).</li>
+<li>Estado: OK y ADOK; organismos: O y ADO.</li>
+<li>La autorización del Consejo de Ministros no aprueba el gasto.</li>
+<li>Ordenador general: Tesoro (Economía), no Hacienda.</li>
+<li>Tramitación anticipada: contratos hasta formalización; subvenciones, antes del compromiso.</li>
+<li>Unidad de caja: art. 91, no art. 26.</li>
+<li>Contrato menor: ADOK con la factura.</li>
+</ul></div>
+</div>
+<h3>Lo que tienes que poder recitar sin mirar</h3>
+<ol class="recite">
+<li>La introducción de la materia presupuestaria con sus piezas, incluida la Instrucción de operatoria contable.</li>
+<li>La calificación previa: qué actuación es, a qué fase corresponde y qué documento se expide.</li>
+<li>Las cinco fases con su efecto y documento.</li>
+<li>Los tres RC del examen.</li>
+<li>Los órganos de los arts. 74 y 75.</li>
+<li>La secuencia contable del contrato y de la subvención.</li>
+<li>Las funciones del Tesoro.</li>
+<li>Los plazos de 3 meses y 4 años.</li>
+</ol>
+
+<!-- 11 -->
+<h2 id="s11"><span class="n">11.</span> Aplicación al supuesto práctico (ejercicio 2)</h2>
+<h3>11.1 Introducción de la materia (plantillas v2, sección 8)</h3>
+<div class="model">
+<p>«En materia presupuestaria, la Constitución establece en su artículo 134 los principios de anualidad y universalidad de los Presupuestos Generales del Estado, en su artículo 135 el principio de estabilidad presupuestaria, y en su artículo 31.2 los criterios de eficiencia y economía en la asignación de los recursos públicos; el artículo 149.1.14.ª atribuye al Estado la competencia sobre Hacienda General. Resulta de aplicación la Ley 47/2003, de 26 de noviembre, General Presupuestaria (en adelante, LGP), la Ley de Presupuestos Generales del Estado vigente, la Orden HFP/147/2022, de 2 de marzo, sobre la tramitación de las modificaciones presupuestarias, y la Orden de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable en la ejecución del gasto del Estado.»</p>
+</div>
+<div class="box sup"><span class="box-h">Complemento propio del Tema 5</span>«En la ejecución del gasto vinculado a contratos resulta de aplicación, además, la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público (en adelante, LCSP), y el pago de las obligaciones se rige por la Orden PRE/1576/2002, de 19 de junio.» Este tema no obliga a cambiar la introducción de la sección 8: ya incluye la Instrucción de operatoria contable, que es la norma central.</div>
+<h3>11.2 Calificación previa propia del Tema 5</h3>
+<div class="model">
+<p>«Con carácter previo, procede calificar la actuación. Se trata de [aprobación del expediente / adjudicación y formalización / recepción y factura / concesión / convocatoria], que corresponde a la fase de [aprobación / compromiso / reconocimiento de la obligación / ordenación del pago / pago material] del artículo 73 de la LGP y se documenta con el documento [RC / A / D / OK / ADOK / P / R].»</p>
+</div>
+<h3>11.3 Matriz «si en el enunciado aparece… → aplicas…»</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">Hecho del enunciado</th><th style="width:22%">Norma y razonamiento</th><th>Consecuencia y vía</th></tr>
+<tr><td>Se inicia un expediente de contratación</td><td>IOC; art. 116 LCSP</td><td>Certificado de existencia de crédito y RC</td></tr>
+<tr><td>Se aprueba el expediente de contratación</td><td>Art. 117 LCSP; art. 73 LGP</td><td>Documento A, previa fiscalización</td></tr>
+<tr><td>Se formaliza el contrato</td><td>Art. 73 LGP</td><td>Documento D por el importe de adjudicación; A/ por la baja</td></tr>
+<tr><td>Se recibe la factura conformada de la primera certificación</td><td>Art. 73 LGP</td><td>Documento OK, previa intervención</td></tr>
+<tr><td>Contrato menor de servicios con factura recibida</td><td>Art. 118 LCSP; IOC</td><td>ADOK en un solo acto</td></tr>
+<tr><td>Contrato de valor estimado de 14.000.000 €</td><td>Art. 324 LCSP</td><td>Autorización del Consejo de Ministros antes de aprobar el expediente; luego, A por el órgano de contratación</td></tr>
+<tr><td>Se va a publicar una convocatoria de subvenciones</td><td>Art. 34.1 LGS</td><td>Documento A, previa RC y fiscalización</td></tr>
+<tr><td>Se dicta la resolución de concesión</td><td>Art. 34.2 LGS</td><td>Documento D</td></tr>
+<tr><td>Subvención nominativa con acuerdo de concesión</td><td>Regla 83 IOC</td><td>AD o ADOK</td></tr>
+<tr><td>El Consejo de Ministros declara no disponible un crédito</td><td>IOC</td><td>RC 102; el crédito no puede utilizarse</td></tr>
+<tr><td>Se constituye un anticipo de caja fija</td><td>Art. 78 LGP; IOC</td><td>RC 110 por el presupuesto del cajero</td></tr>
+<tr><td>Sentencia firme notificada hace 4 meses y sin pagar; el acreedor reclama por escrito</td><td>Art. 24 LGP</td><td>Intereses de demora desde la reclamación</td></tr>
+</table></div>
+<h3>11.4 Mini-supuesto resuelto (modelo de redacción de la Comisión)</h3>
+<div class="box sup"><span class="box-h">Enunciado</span>
+Un ministerio tiene en 2027 un crédito definitivo de <strong>20.000.000 €</strong> en el concepto de un servicio de mantenimiento. Tramita un contrato anual de valor estimado <strong>14.000.000 €</strong> (presupuesto base con IVA: <strong>16.940.000 €</strong>). Se adjudica y formaliza por <strong>13.310.000 €</strong> IVA incluido. En junio se han recibido facturas conformadas por <strong>3.000.000 €</strong>, que aún no se han pagado.
+<br><br><strong>Cuestiones:</strong> a) ¿Necesita autorización del Consejo de Ministros y en qué momento? b) Secuencia de documentos contables y saldos a 30 de junio. c) ¿Quién ordena el pago de las facturas?</div>
+<div class="model">
+<p><strong>Cuestión a).</strong> [Introducción de la materia y complemento del 11.1.] Con carácter previo, procede calificar la actuación. Se trata de un contrato de servicios de la AGE cuyo valor estimado supera los 12.000.000 €. La cuestión a) solicita determinar si es necesaria la autorización del Consejo de Ministros. El artículo 324 de la LCSP la exige para los contratos de valor estimado igual o superior a 12.000.000 €, y debe obtenerse antes de la aprobación del expediente; esa autorización no aprueba el gasto, que sigue correspondiendo al órgano de contratación. Por tanto, se concluye que es necesaria la autorización del Consejo de Ministros, previa a la aprobación del expediente, y que después el ministro, como órgano de contratación, aprueba el expediente y el gasto.</p>
+<p><strong>Cuestión b).</strong> La cuestión b) plantea la secuencia contable. Al iniciar el expediente se expide un RC por 16.940.000 €; al aprobar el expediente, un documento A por ese importe; al formalizar el contrato, un documento D por 13.310.000 €. El enunciado no precisa qué se hace con la baja de adjudicación de 3.630.000 €, por lo que suponemos que se anula con un A/ y se libera el crédito. No obstante lo anterior, cabría mantenerla retenida para posibles modificaciones del contrato, si bien la solución más adecuada es liberarla, porque el compromiso ya está fijado y el crédito queda disponible para otros gastos. Con las facturas conformadas se expide un OK por 3.000.000 €. A 30 de junio, el crédito disponible es de 20.000.000 − 13.310.000 = 6.690.000 €; el saldo de disposiciones, de 13.310.000 − 3.000.000 = 10.310.000 €; el remanente de crédito, de 20.000.000 − 3.000.000 = 17.000.000 €; y las obligaciones pendientes de pago, 3.000.000 €. Por tanto, se concluye que la secuencia es RC, A, D, A/ y OK, con esos saldos.</p>
+<p><strong>Cuestión c).</strong> La cuestión c) se refiere a la ordenación del pago. El artículo 75 de la LGP atribuye al Director General del Tesoro y Política Financiera la función de ordenador general de pagos del Estado, conforme al plan de disposición de fondos. Por tanto, se concluye que ordena el pago el Director General del Tesoro, sobre la propuesta de pago integrada en el OK, y que el pago material se hará por transferencia bancaria al contratista.</p>
+</div>
+<h3>11.5 Por qué esta redacción puntúa</h3>
+<div class="box sup"><span class="box-h">Cada paso y el criterio de la Comisión que cubre</span>
+<strong>Calificar</strong> cada actuación y su fase → <em>análisis</em>.<br>
+<strong>Cifras operadas</strong>: baja de 3.630.000 €; saldos de 6.690.000, 10.310.000 y 17.000.000 € → <em>aplicación de conocimientos</em>.<br>
+<strong>Suposición declarada</strong> sobre la baja de adjudicación → admitida.<br>
+<strong>Alternativa evaluada</strong> (mantener la retención) y descartada con motivo → <em>análisis</em>.<br>
+<strong>Encadenar</strong> LCSP, art. 73 y art. 75 LGP → <em>sistemática</em>.<br>
+<strong>Conclusiones afirmativas</strong>, con órgano y documento.</div>
+
+<!-- 12 -->
+<h2 id="s12"><span class="n">12.</span> Anexo: comparación de los dos documentos de origen</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">Aspecto</th><th>Temario (edición ECAP 2026)</th><th>Material visual (agosto 2026)</th><th style="width:20%">En este documento</th></tr>
+<tr><td>Marco y fases</td><td>Normas, cinco fases con documentos, acumulación</td><td>Gastar frente a pagar; Estado frente a organismos; ROTB y OTB</td><td>Fusionado (1 y 2)</td></tr>
+<tr><td>Retenciones</td><td>RC 102 y 110; no disponibilidad</td><td>RC 100; saldos</td><td>Fusionado (3)</td></tr>
+<tr><td>Órganos</td><td>Arts. 74 y 75; 12 millones; plan de disposición</td><td>Seguridad Social, delegación, art. 74.5 LGP; 900.000 €</td><td>Corregido (4)</td></tr>
+<tr><td>Contratos y subvenciones</td><td>Secuencias, contratos menores, nominativas</td><td>Umbrales 2026, tramitación anticipada, paccionadas</td><td>Fusionado y corregido (6 y 7)</td></tr>
+<tr><td>Tesorería</td><td>Tesoro, funciones, pago, arts. 24, 25 y 108</td><td>Formas de pago, art. 109</td><td>Corregido (8 y 9)</td></tr>
+<tr><td>Supuesto práctico</td><td>No</td><td>No (solo fórmulas de saldos)</td><td>Apdo. 11</td></tr>
+</table></div>
+<div class="box fix"><span class="box-h">Correcciones aplicadas (contrastadas el 08/12/2026)</span>
+<strong>Material visual:</strong> unidad de caja en el art. 26 (es el art. 91) · 900.000 € presentados como umbral supletorio del Consejo de Ministros (son del art. 324.5 LCSP para entidades no Administración) · umbral SARA de 140.000 € atribuido a «otros supuestos» · art. 24 limitado a sentencias.<br>
+<strong>Temario 2026:</strong> sin errores de fondo detectados; le faltaban la Seguridad Social, la diferencia Estado-organismos en los documentos, los umbrales 2026 y la tramitación anticipada de subvenciones.<br>
+<strong>Sin contrastar con el texto legal:</strong> plazo de 3 meses y silencio negativo del art. 109 (del visual).</div>
+
+<footer>
+GACE 2027 · Bloque VI · Tema 5 · Documento fusionado (temario ECAP 2026 + material visual) · Vigencia revisada a 08/12/2026.<br>
+Normas: Ley 47/2003 (arts. 24, 25, 72 a 79 y 90 a 110) · Orden de 1 de febrero de 1996 (IOC y documentos) · Orden PRE/1576/2002 · Ley 9/2017 · Orden HAC/1517/2025 · Ley 38/2003.
+</footer>
+</div>
+</body>
+</html>
