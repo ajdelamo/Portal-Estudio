@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 6 · Test adaptativo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:780px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb:hover:not(.active){background:#f1efe8}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.6rem .8rem;text-align:center}
+.stat-n{font-size:20px;font-weight:600}
+.stat-l{font-size:11px;color:#888780;margin-top:1px}
+.unit-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.8rem}
+@media(max-width:560px){.unit-bars{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+.ubar{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:7px 9px;cursor:pointer;min-width:0}
+.ubar:hover{border-color:#185fa5}
+.ubar-title{font-size:11px;color:#888780;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar-track{height:5px;background:#f1efe8;border-radius:3px;overflow:hidden;margin-bottom:2px}
+.ubar-fill{height:100%;border-radius:3px;transition:width .3s}
+.ubar-pct{font-size:10px;color:#888780}
+.prog-wrap{height:3px;background:#d3d1c7;border-radius:2px;margin-bottom:.8rem;overflow:hidden}
+.prog-bar{height:100%;background:#185fa5;border-radius:2px;transition:width .3s}
+.ctrl{display:flex;gap:5px;margin-bottom:.8rem;flex-wrap:wrap}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn:hover{background:#f1efe8}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.qcard{background:#fff;border:1.5px solid #d3d1c7;border-radius:12px;padding:1.1rem;margin-bottom:.9rem;transition:border-color .15s,background .15s}
+.qcard.ok{border-color:#1d9e75;background:#eaf3de}
+.qcard.fail{border-color:#e24b4a;background:#fcebeb}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.qbadge{font-size:11px;color:#888780;background:#f1efe8;padding:2px 7px;border-radius:5px}
+.qmeta{display:flex;gap:5px;align-items:center}
+.qpct{font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+.qnum{font-size:10px;color:#b4b2a9}
+.qtext{font-size:14px;line-height:1.65;margin-bottom:.8rem;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{text-align:left;padding:9px 12px;border:1px solid #d3d1c7;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;font-family:inherit;color:#1a1a18}
+.opt:hover:not(:disabled){background:#f1efe8}
+.opt.c-ok{background:#eaf3de;border-color:#1d9e75;color:#0f6e56;font-weight:600}
+.opt.c-fail{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.exp{margin-top:.6rem;padding:8px 11px;background:#f1efe8;border-radius:7px;font-size:12px;color:#444441;line-height:1.6;border-left:3px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.sep{font-size:12px;font-weight:600;color:#888780;margin:1.2rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>📚 GACE 2027 · Bloque VI · Tema 6 · Capítulos 2, 6, 4 y 7, caja fija y pagos a justificar</h1>
+<div class="nav" id="nav"></div>
+<div class="stats-grid" id="stats"></div>
+<div class="unit-bars" id="ubars"></div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="questions"></div>
+</div>
+<script>
+const BANK=[{"u": 1, "t": "Un bien fungible, de duración inferior al ejercicio y no inventariable se imputa al:", "o": ["Capítulo 6, inversiones reales nuevas", "Capítulo 2", "Capítulo 4, transferencias corrientes", "Capítulo 1, gastos de personal"], "c": 1, "e": "Examen GACE 2024."}, {"u": 1, "t": "Las primas de seguros de los bienes de un ministerio se imputan al:", "o": ["Capítulo 1, artículo 16 de gastos sociales", "Capítulo 2, artículo 22", "Capítulo 2, artículo 20 de arrendamientos", "Capítulo 6, artículo 63 de reposición"], "c": 1, "e": "Examen GACE 2022; concepto 224."}, {"u": 1, "t": "Las dietas por comisión de servicio se imputan al:", "o": ["Capítulo 1, porque las cobra el personal en nómina", "Capítulo 2, artículo 23", "Capítulo 4, artículo 48", "Capítulo 2, artículo 22"], "c": 1, "e": "Examen GACE 2024; RD 462/2002."}, {"u": 1, "t": "La reparación de un edificio que aumenta su vida útil se imputa al:", "o": ["Capítulo 2, artículo 21 de reparaciones y conservación", "Capítulo 6, como inversión de reposición", "Capítulo 4, por ser un pago a un tercero", "Capítulo 2, artículo 22 de trabajos de otras empresas"], "c": 1, "e": "Si no aumenta capacidad ni vida útil: art. 21."}, {"u": 1, "t": "El renting de vehículos sin opción de compra se imputa al:", "o": ["Capítulo 6, inversiones reales", "Capítulo 2, artículo 20", "Capítulo 8, activos financieros", "Capítulo 3, gastos financieros"], "c": 1, "e": "Arrendamientos y cánones."}, {"u": 1, "t": "Los estudios y trabajos técnicos encargados a empresas no vinculados a inversiones se imputan al:", "o": ["Capítulo 6, artículo 64, como gasto inmaterial de investigación y desarrollo", "Capítulo 2, artículo 22 (227)", "Capítulo 4, artículo 47", "Capítulo 1, artículo 13"], "c": 1, "e": "Trabajos de otras empresas y profesionales."}, {"u": 1, "t": "En el presupuesto del Estado, los créditos del capítulo 2 vinculan, con carácter general, a nivel de:", "o": ["Capítulo, como dice el temario", "Artículo", "Concepto", "Subconcepto"], "c": 1, "e": "Art. 43.1 LGP. Capítulo: organismos autónomos (art. 44)."}, {"u": 1, "t": "Las asistencias por participar en tribunales de oposiciones se imputan al:", "o": ["Capítulo 1, gastos de personal", "Capítulo 2, artículo 23", "Capítulo 4", "Capítulo 6"], "c": 1, "e": "Otras indemnizaciones (233)."}, {"u": 1, "t": "La clasificación económica de los gastos se establece en:", "o": ["La Ley General Presupuestaria, que en su art. 40 recoge todos los conceptos y subconceptos de gasto", "La Resolución de la Dirección General de Presupuestos de 20 de enero de 2014", "El Real Decreto 725/1989", "La Orden HFP/147/2022"], "c": 1, "e": "Códigos de la clasificación económica."}, {"u": 2, "t": "La compra de un ordenador para una unidad administrativa se imputa al:", "o": ["Capítulo 2, como material de oficina", "Capítulo 6, inversiones reales", "Capítulo 7, transferencias de capital", "Capítulo 4, transferencias corrientes"], "c": 1, "e": "Examen GACE 2019; art. 62."}, {"u": 2, "t": "La construcción de una carretera nueva se imputa al artículo:", "o": ["62, inversión nueva de funcionamiento operativo", "60, inversión nueva en infraestructuras de uso general", "61, inversión de reposición", "64, inversiones inmateriales"], "c": 1, "e": "Capítulo 6."}, {"u": 2, "t": "Las aplicaciones informáticas amortizables se imputan al artículo:", "o": ["22 del capítulo 2", "64, inversiones de carácter inmaterial", "62, inversión nueva de funcionamiento", "20, arrendamientos y cánones"], "c": 1, "e": "Inmateriales."}, {"u": 2, "t": "Un gasto se considera amortizable cuando:", "o": ["Se repite todos los años con el mismo importe", "Contribuye al mantenimiento de la actividad en ejercicios futuros", "Se paga por anticipo de caja fija", "Lo autoriza el Consejo de Ministros"], "c": 1, "e": "Nota del capítulo 6."}, {"u": 2, "t": "En el Estado, los créditos del capítulo 6 vinculan con carácter general a nivel de:", "o": ["Concepto", "Capítulo", "Artículo, igual que el capítulo 2", "Programa"], "c": 1, "e": "Art. 43.1 LGP."}, {"u": 2, "t": "El arrendamiento financiero con opción de compra se imputa al:", "o": ["Capítulo 2, artículo 20", "Capítulo 6", "Capítulo 3", "Capítulo 4"], "c": 1, "e": "Sin opción de compra: capítulo 2."}, {"u": 2, "t": "El proyecto de Presupuestos se acompaña de un anexo de inversiones reales con:", "o": ["El calendario de pagos a los contratistas de obras y suministros de cada departamento ministerial", "Su programación plurianual y su distribución territorial", "La relación de adjudicatarios", "Los informes de la Intervención"], "c": 1, "e": "Documentación del proyecto."}, {"u": 3, "t": "Lo que distingue una transferencia corriente de una de capital es:", "o": ["La naturaleza del ente que la recibe", "El destino que el perceptor debe dar a los fondos", "El importe de la transferencia", "El órgano que la concede"], "c": 1, "e": "Criterio del destino."}, {"u": 3, "t": "Una transferencia a una comunidad autónoma para construir un hospital se imputa al:", "o": ["Capítulo 4, artículo 45, porque el destinatario es una comunidad autónoma", "Capítulo 7, artículo 75", "Capítulo 6, artículo 60", "Capítulo 2, artículo 22"], "c": 1, "e": "Examen GACE 2019."}, {"u": 3, "t": "La indemnización por el funcionamiento de un servicio público que no deba imputarse a otro capítulo se imputa al:", "o": ["Capítulo 2, gastos diversos", "Capítulo 4", "Capítulo 6", "Capítulo 8"], "c": 1, "e": "Examen GACE 2019."}, {"u": 3, "t": "Las transferencias corrientes a entidades locales se recogen en el artículo:", "o": ["45 (a comunidades autónomas)", "46", "47", "48"], "c": 1, "e": "45 CCAA; 47 empresas privadas; 48 familias."}, {"u": 3, "t": "Las transferencias a familias e instituciones sin fines de lucro se recogen en los artículos:", "o": ["47 y 77 (empresas privadas)", "48 y 78", "49 y 79", "44 y 74"], "c": 1, "e": "Por destinatario."}, {"u": 3, "t": "La cuota anual a un organismo internacional se imputa al artículo:", "o": ["48 (a familias)", "49", "79", "44"], "c": 1, "e": "Al exterior."}, {"u": 3, "t": "Las ayudas a familias para adquirir vivienda pueden imputarse al:", "o": ["Capítulo 4, artículo 48, en todo caso, porque el destinatario es una familia", "Capítulo 7, artículo 78, al financiar un bien de capital", "Capítulo 6, artículo 62", "Capítulo 2, artículo 22"], "c": 1, "e": "Criterio del destino."}, {"u": 3, "t": "Frente a la transferencia, la subvención se caracteriza por:", "o": ["Tener contraprestación directa del beneficiario a favor de la Administración concedente", "Estar afectada al cumplimiento de un objetivo de utilidad pública o interés social", "No estar sujeta a ninguna ley especial", "Concederse siempre de forma directa"], "c": 1, "e": "Art. 2 LGS."}, {"u": 3, "t": "El procedimiento ordinario de concesión de subvenciones es:", "o": ["La concesión directa", "La concurrencia competitiva", "El sorteo público", "La adjudicación por el Consejo de Ministros"], "c": 1, "e": "La directa es excepcional."}, {"u": 3, "t": "Con los Presupuestos de 2023 prorrogados, el interés de demora en subvenciones es del:", "o": ["3,25 % (interés legal)", "4,0625 %", "5 %", "4,25 %"], "c": 1, "e": "Interés legal 3,25 % + 25 % (art. 38.2 LGS)."}, {"u": 4, "t": "Los anticipos de caja fija son provisiones de fondos de carácter:", "o": ["Presupuestario y excepcional", "Extrapresupuestario y permanente", "Presupuestario y permanente", "Extrapresupuestario y excepcional"], "c": 1, "e": "Art. 78 LGP (examen GACE 2022)."}, {"u": 4, "t": "La cuantía global de los anticipos de caja fija no puede exceder del:", "o": ["5 % de los créditos del capítulo 2", "7 % de los créditos del capítulo 2 vigentes", "10 % de los créditos del capítulo 2", "7 % del total del presupuesto del ministerio"], "c": 1, "e": "RD 725/1989 (exámenes 2019 y 2022)."}, {"u": 4, "t": "Con cargo a la caja fija no pueden hacerse pagos individualizados superiores a:", "o": ["3.000 €", "5.000 €, salvo teléfono, energía eléctrica, combustibles e indemnizaciones por razón del servicio", "12.000.000 €, umbral de autorización del Consejo de Ministros", "600 €"], "c": 1, "e": "RD 725/1989, mod. RD 1469/2001."}, {"u": 4, "t": "Establecida la caja fija, es obligatorio usarla para pagos a perceptores directos inferiores a:", "o": ["300 €", "600 €", "1.000 €", "5.000 €"], "c": 1, "e": "Entre 600 y 5.000 €, cabe elegir."}, {"u": 4, "t": "Para no superar el límite individual de la caja fija, un gasto único de 8.000 € de limpieza:", "o": ["Puede dividirse en dos facturas de 4.000 € para pagarse por caja fija dentro del límite", "No puede fraccionarse: debe tramitarse por el procedimiento ordinario", "Puede pagarse por caja fija con informe de la Intervención", "Puede pagarse por caja fija si lo autoriza el ministro"], "c": 1, "e": "Prohibido fraccionar."}, {"u": 4, "t": "Los pagos realizados con anticipos de caja fija se imputan al presupuesto del ejercicio:", "o": ["En que se constituyó el anticipo", "En que se realizan los pagos", "Siguiente al de los pagos", "En que se aprueba la cuenta"], "c": 1, "e": "Examen GACE 2019."}, {"u": 4, "t": "La reposición de fondos de la caja fija se contabiliza con un documento:", "o": ["RC 110", "ADOK", "AD", "P"], "c": 1, "e": "Regla 36 IOC (examen GACE 2019)."}, {"u": 4, "t": "El presupuesto del cajero de anticipos de caja fija se registra con:", "o": ["RC 100", "RC 110", "RC 102", "ADOK"], "c": 1, "e": "Tema 5."}, {"u": 4, "t": "Los cajeros pagadores de caja fija deben rendir cuenta, en todo caso:", "o": ["En enero", "En diciembre", "En junio y diciembre", "Cada trimestre natural"], "c": 1, "e": "Además, cuando necesiten reponer."}, {"u": 4, "t": "La caja fija se establece en cada ministerio por:", "o": ["El Ministro de Hacienda para todos los departamentos, previo informe de la Dirección General del Tesoro", "El ministro del departamento, previo informe de la Intervención", "La Dirección General del Tesoro", "El Consejo de Ministros"], "c": 1, "e": "En organismos: presidente o director."}, {"u": 4, "t": "La caja fija puede atender gastos del capítulo:", "o": ["Cualquiera", "2", "6", "4 y 7"], "c": 1, "e": "Solo capítulo 2."}, {"u": 5, "t": "Los pagos a justificar son:", "o": ["Provisiones de fondos extrapresupuestarias y permanentes para gastos repetitivos del capítulo 2", "Pagos presupuestarios que se libran sin la previa aportación de los justificantes", "Anticipos de tesorería del art. 60 LGP", "Transferencias sin obligación de justificar"], "c": 1, "e": "Art. 79 LGP."}, {"u": 5, "t": "El plazo general de rendición de la cuenta de los pagos a justificar es de:", "o": ["Un mes", "Tres meses", "Seis meses", "Un año"], "c": 1, "e": "Exámenes GACE 2019 y 2022."}, {"u": 5, "t": "En expropiaciones y pagos en el extranjero, la cuenta de los pagos a justificar se rinde en:", "o": ["Tres meses", "Seis meses", "Nueve meses", "Doce meses"], "c": 1, "e": "Ampliable excepcionalmente a doce."}, {"u": 5, "t": "La autoridad competente aprueba o repara la cuenta de los pagos a justificar en el plazo de:", "o": ["Un mes desde la rendición de la cuenta por el cajero pagador ante la Intervención Delegada", "Dos meses desde la aportación de los justificantes", "Tres meses desde el libramiento", "Seis meses desde el cierre del ejercicio"], "c": 1, "e": "Examen GACE 2024."}, {"u": 5, "t": "Los estados de situación de tesorería de los pagos a justificar se formulan:", "o": ["Cada mes", "En las primeras quincenas de enero, abril, julio y octubre", "Solo en diciembre", "Cada semestre"], "c": 1, "e": "RD 640/1987 (examen GACE 2022)."}, {"u": 5, "t": "Con cargo a los fondos librados a justificar solo pueden atenderse:", "o": ["Obligaciones de cualquier ejercicio no prescritas", "Obligaciones del ejercicio", "Gastos del capítulo 2", "Gastos inferiores a 5.000 €"], "c": 1, "e": "Art. 79.3 LGP."}, {"u": 5, "t": "Los gastos de 5.000 € o más pagados con fondos a justificar en el extranjero:", "o": ["Están exentos de fiscalización previa", "Están sometidos a fiscalización previa", "Solo requieren informe posterior", "Deben pagarse por caja fija"], "c": 1, "e": "Art. 151 LGP."}, {"u": 5, "t": "Las cantidades libradas a justificar no invertidas:", "o": ["Se incorporan al ejercicio siguiente", "Se reintegran al Tesoro", "Pasan a la caja fija", "Se transfieren al Fondo de Contingencia"], "c": 1, "e": "Responsabilidad por alcance."}, {"u": 6, "t": "Frente a la caja fija, el pago a justificar:", "o": ["Es extrapresupuestario y permanente, como la caja fija, pero sin límite por pago individual", "Puede afectar a cualquier capítulo y no tiene límite global", "Tiene un límite del 7 % del capítulo 2", "Solo atiende gastos repetitivos"], "c": 1, "e": "Comparativa."}, {"u": 6, "t": "El gasto de la caja fija se registra en el presupuesto:", "o": ["Al constituir el anticipo", "Al reponer los fondos", "Al cierre del ejercicio siguiente", "Nunca, por ser extrapresupuestario"], "c": 1, "e": "El del pago a justificar, al librar."}, {"u": 6, "t": "Por regla general, el reconocimiento de la obligación exige:", "o": ["La previa acreditación documental de la prestación o del derecho del acreedor", "Solo la existencia de crédito", "La autorización del Tribunal de Cuentas", "El pago previo"], "c": 0, "e": "Art. 73.4 LGP."}, {"u": 6, "t": "Las facturas electrónicas a la AGE se presentan a través de:", "o": ["La sede del Tribunal de Cuentas", "El punto general de entrada de facturas electrónicas (FACe)", "El correo postal certificado dirigido al órgano gestor que encargó la prestación", "La Intervención Delegada"], "c": 1, "e": "Ley 25/2013."}, {"u": 6, "t": "La falta de justificación de un libramiento da lugar a:", "o": ["Su incorporación automática al ejercicio siguiente para completar la justificación pendiente", "El reintegro y, en su caso, responsabilidad contable", "Una ampliación de crédito", "La anulación del crédito sin más efectos"], "c": 1, "e": "Justificación de libramientos."}, {"u": 7, "t": "Ministerio con 10.000.000 € en el capítulo 2. La caja fija global máxima es de:", "o": ["500.000 €", "700.000 €", "1.000.000 €", "70.000 €"], "c": 1, "e": "7 %."}, {"u": 7, "t": "Con caja fija establecida, una factura de electricidad de 7.000 €:", "o": ["No puede pagarse por caja fija por superar 5.000 €", "Puede pagarse por caja fija: la energía eléctrica es excepción al límite", "Debe pagarse a justificar", "Requiere autorización del Consejo de Ministros"], "c": 1, "e": "RD 725/1989."}, {"u": 7, "t": "Con caja fija establecida, la compra de 20 ordenadores por 18.000 €:", "o": ["Puede pagarse por caja fija al ser material de oficina", "Va al capítulo 6 por el procedimiento ordinario", "Puede fraccionarse en facturas de menos de 5.000 €", "Se paga a justificar en todo caso"], "c": 1, "e": "La caja fija solo atiende capítulo 2."}, {"u": 7, "t": "Fondos a justificar recibidos el 15/09/2027 para un congreso en el extranjero. La cuenta se rinde antes del:", "o": ["15/12/2027", "15/03/2028", "31/12/2027", "15/09/2028"], "c": 1, "e": "Seis meses en el extranjero."}, {"u": 7, "t": "Antes de contestar en un supuesto de este tema, el método de la Comisión exige:", "o": ["Copiar el art. 78 LGP", "Calificar el gasto: naturaleza, capítulo y procedimiento de pago", "Calcular el déficit", "Citar la Ley 25/2013"], "c": 1, "e": "«Con carácter previo, procede calificar el gasto»."}, {"u": 7, "t": "El enunciado no dice cuándo se recibieron los fondos a justificar. Según el método de la Comisión, se escribe:", "o": ["«Salvo mejor criterio, podríamos entender que el día del libramiento»", "«El enunciado no precisa…, por lo que suponemos que…» y se razona sobre esa base", "Se deja sin contestar", "Se dan dos soluciones sin elegir"], "c": 1, "e": "Suposición declarada."}, {"u": 7, "t": "La conclusión de cada cuestión debe ser:", "o": ["Condicional", "Afirmativa: «Por tanto, se concluye que…», con plazo y vía", "Una remisión al criterio del tribunal", "Una cita sin aplicación"], "c": 1, "e": "Criterio de la Comisión."}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildPool(){
+  return BANK.map((q,k)=>{
+    const idx=shuffle([0,1,2,3]);
+    return{k,u:q.u,t:q.t,opts:idx.map(i=>q.o[i]),correct:idx.indexOf(q.c),e:q.e};
+  });
+}
+let pool=buildPool();
+const UNITS=[1,2,3,4,5];
+const UNAMES={1:"Capítulo 2",2:"Capítulo 6",3:"Transferencias",4:"Anticipos de caja fija",5:"Pagos a justificar",6:"Comparativa y justificación",7:"Supuesto práctico"};
+const TABS={1:"Cap. 2",2:"Cap. 6",3:"Transferencias",4:"Caja fija",5:"A justificar",6:"Justificación",7:"Supuesto"};
+const SK="gace27_bvi_t06_test_v1";
+let state={unit:0,mode:"all"};
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{records:{}};}catch(e){return{records:{}};}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db));}catch(e){}}
+function rec(k){if(!db.records[k])db.records[k]={ok:0,fail:0};return db.records[k];}
+function pct(k){const r=rec(k),t=r.ok+r.fail;return t===0?-1:Math.round(r.ok/t*100);}
+function ustat(u){
+  const idxs=pool.filter(p=>p.u===u).map(p=>p.k);
+  let ok=0,fail=0;
+  idxs.forEach(k=>{const r=rec(k);ok+=r.ok;fail+=r.fail;});
+  const ans=idxs.filter(k=>rec(k).ok+rec(k).fail>0).length;
+  return{total:idxs.length,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):-1};
+}
+function gstat(){
+  let ok=0,fail=0,ans=0;
+  pool.forEach(p=>{const r=rec(p.k);ok+=r.ok;fail+=r.fail;if(r.ok+r.fail>0)ans++;});
+  return{total:pool.length,ok,fail,answered:ans,pct:ok+fail>0?Math.round(ok/(ok+fail)*100):0};
+}
+function adaptive(unit){
+  let items=unit>0?pool.filter(p=>p.u===unit):pool;
+  return items.map(p=>{
+    const r=rec(p.k),t=r.ok+r.fail;
+    let w=t===0?2:(r.ok/t<0.5?4:r.ok/t<0.75?3:r.ok/t<1?2:0.3);
+    return{...p,w:w+Math.random()*0.1};
+  }).sort((a,b)=>b.w-a.w).slice(0,20);
+}
+function filtered(){
+  let items=state.unit>0?pool.filter(p=>p.u===state.unit):pool;
+  if(state.mode==="fail")items=items.filter(p=>rec(p.k).fail>0);
+  if(state.mode==="adaptive")items=adaptive(state.unit);
+  return items;
+}
+function renderNav(){
+  const tabs=[{v:0,l:"Todo el tema"},...UNITS.map(u=>({v:u,l:TABS[u]}))];
+  document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="nb${state.unit==t.v?" active":""}" onclick="setUnit(${t.v})">${t.l}</button>`).join("");
+}
+function renderStats(){
+  const g=gstat();
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="stat-n">${g.answered}/${g.total}</div><div class="stat-l">Respondidas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#0f6e56">${g.ok}</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" style="color:#a32d2d">${g.fail}</div><div class="stat-l">Erróneas</div></div>
+    <div class="stat"><div class="stat-n">${g.pct}%</div><div class="stat-l">% acierto</div></div>`;
+  document.getElementById("prog").style.width=g.pct+"%";
+}
+function renderUBars(){
+  document.getElementById("ubars").innerHTML=UNITS.map(u=>{
+    const s=ustat(u);
+    const p=s.pct<0?0:s.pct;
+    const col=s.pct<0?"#b4b2a9":s.pct<50?"#e24b4a":s.pct<75?"#ef9f27":"#1d9e75";
+    return`<div class="ubar" onclick="setUnit(${u})"><div class="ubar-title">${UNAMES[u]}</div><div class="ubar-track"><div class="ubar-fill" style="width:${p}%;background:${col}"></div></div><div class="ubar-pct">${s.pct<0?"sin datos":s.pct+"%"} · ${s.answered}/${s.total}</div></div>`;
+  }).join("");
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`
+    <button class="btn${state.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button>
+    <button class="btn${state.mode==="fail"?" active":""}" onclick="setMode('fail')">Solo erróneas</button>
+    <button class="btn${state.mode==="adaptive"?" active":""}" onclick="setMode('adaptive')">🎯 Top 20 adaptativo</button>
+    <button class="btn" onclick="reShuf()" title="Volver a barajar las opciones">🔀 Barajar</button>
+    <button class="btn danger" onclick="resetAll()" style="margin-left:auto">Reiniciar historial</button>`;
+}
+function resetAll(){
+  const b=document.querySelector(".btn.danger");
+  if(b.dataset.armed){db={records:{}};save();renderAll();return;}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar historial";}},3000);
+}
+function renderQuestions(){
+  const items=filtered();
+  if(!items.length){document.getElementById("questions").innerHTML=`<div class="empty">No hay preguntas en este filtro. Si eliges «Solo erróneas», aparecerán aquí las que hayas fallado alguna vez.</div>`;return;}
+  let prev=null,html="";
+  items.forEach(p=>{
+    if(state.unit===0&&state.mode!=="adaptive"&&p.u!==prev){html+=`<div class="sep">${UNAMES[p.u]}</div>`;prev=p.u;}
+    const r=rec(p.k),pc=pct(p.k);
+    const badge=pc<0?"":
+      `<span class="qpct" style="background:${pc>=75?"#eaf3de":pc>=50?"#faeeda":"#fcebeb"};color:${pc>=75?"#0f6e56":pc>=50?"#854f0b":"#a32d2d"}">${pc}% (${r.ok+r.fail}v)</span>`;
+    html+=`<div class="qcard" id="qc-${p.k}">
+      <div class="qhead"><span class="qbadge">${UNAMES[p.u]}</span><div class="qmeta">${badge}<span class="qnum">#${p.k+1}</span></div></div>
+      <div class="qtext">${p.t}</div>
+      <div class="opts">${p.opts.map((o,i)=>`<button class="opt" id="o-${p.k}-${i}" onclick="answer(${p.k},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="ex-${p.k}"></div>
+    </div>`;
+  });
+  document.getElementById("questions").innerHTML=html;
+}
+function answer(k,chosen){
+  const p=pool[k],ok=chosen===p.correct,r=rec(k);
+  if(ok)r.ok++;else r.fail++;
+  save();
+  document.getElementById("qc-"+k).classList.add(ok?"ok":"fail");
+  for(let i=0;i<p.opts.length;i++){
+    const b=document.getElementById("o-"+k+"-"+i);
+    b.disabled=true;
+    if(i===p.correct)b.classList.add("c-ok");
+    if(i===chosen&&!ok)b.classList.add("c-fail");
+  }
+  document.getElementById("ex-"+k).innerHTML=`<div class="exp"><strong style="color:${ok?"#0f6e56":"#a32d2d"}">${ok?"✓ Correcto.":"✗ Incorrecto."}</strong> ${p.e}</div>`;
+  renderStats();renderUBars();
+}
+function setUnit(u){state.unit=parseInt(u);renderAll();}
+function setMode(m){state.mode=m;renderCtrl();renderQuestions();}
+function reShuf(){pool=buildPool();renderAll();}
+function renderAll(){renderNav();renderStats();renderUBars();renderCtrl();renderQuestions();}
+renderAll();
+
+</script>
+</body>
+</html>
