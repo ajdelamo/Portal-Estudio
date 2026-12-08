@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE 2027 · Bloque VI · Tema 7 · Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+h1{font-size:17px;font-weight:600;margin-bottom:1rem}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
+.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
+.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
+.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
+.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
+.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
+.card.back-side{border-color:#185fa5;background:#fbfdff}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
+.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
+.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
+.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
+.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
+.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
+.answer button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
+.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← Portal de Estudio</a>
+<h1>🃏 GACE 2027 · Bloque VI · Tema 7 · Flashcards</h1>
+<div class="nav" id="nav"></div>
+<div class="stats" id="stats"></div>
+<div class="ctrl" id="ctrl"></div>
+<div id="stage"></div>
+</div>
+<script>
+const CARDS=[{"u": 1, "f": "Hacienda Pública estatal (art. 5 LGP)", "b": "Conjunto de derechos y obligaciones de contenido económico cuya titularidad corresponde a la AGE y sus organismos autónomos."}, {"u": 1, "f": "Derechos públicos frente a privados", "b": "Públicos (tributos, potestades): prerrogativas de cobro, autotutela y apremio. Privados (rentas del patrimonio): Derecho privado, igualdad de partes."}, {"u": 1, "f": "Art. 31.1 CE", "b": "Capacidad económica · sistema justo · igualdad · progresividad · nunca confiscatorio."}, {"u": 1, "f": "Art. 31.3 CE", "b": "Prestaciones personales o patrimoniales de carácter público solo con arreglo a la ley."}, {"u": 1, "f": "Art. 133 CE", "b": "Potestad originaria: exclusivamente el Estado, mediante ley (2019). CCAA y CCLL: derivada. Beneficios fiscales sobre tributos del Estado: por ley. Un reglamento no crea tributos (2022)."}, {"u": 1, "f": "Art. 134.7 CE", "b": "La Ley de Presupuestos no puede crear tributos; solo modificarlos si una ley tributaria sustantiva lo prevé."}, {"u": 1, "f": "Arts. 142, 156 y 157 CE", "b": "142: suficiencia de las haciendas locales · 156: autonomía financiera de las CCAA · 157: recursos de las CCAA (cedidos, recargos, participaciones, propios, FCI, patrimonio, crédito)."}, {"u": 1, "f": "Clasificaciones de los ingresos", "b": "Naturaleza (tributarios / no) · régimen (público / privado) · periodicidad · consignación (presupuestarios / extrapresupuestarios) · afectación · económica."}, {"u": 1, "f": "Afectación (art. 27 LGP)", "b": "Regla: no afectación. Solo se afectan por ley."}, {"u": 1, "f": "Capítulos de ingresos", "b": "Corrientes 1-5 · capital 6-7 · financieros 8-9. Directos y cotizaciones: cap. 1 (2024). Tasas y precios públicos: cap. 3, corrientes (2019, 2022). Venta de un edificio: cap. 6."}, {"u": 2, "f": "Concepto de tributo (art. 2 LGT)", "b": "Prestaciones pecuniarias exigidas por una Administración por realizar el supuesto de hecho al que la ley vincula el deber de contribuir, con el fin primordial de sostener el gasto público."}, {"u": 2, "f": "Clases de tributos", "b": "Impuestos, tasas y contribuciones especiales. Los precios públicos NO son tributos (2024)."}, {"u": 2, "f": "Impuesto", "b": "Sin contraprestación; grava negocios, actos o hechos que revelan capacidad económica (2019)."}, {"u": 2, "f": "Tasa (art. 2 LGT)", "b": "Uso privativo o aprovechamiento especial del dominio público, o servicios o actividades de Derecho público que afecten particularmente al obligado, no voluntarios o no prestados por el sector privado."}, {"u": 2, "f": "Contribución especial", "b": "Beneficio o aumento de valor de los bienes del obligado por obras o servicios públicos. Afectada. En la práctica, autonómica y local."}, {"u": 2, "f": "Prestaciones patrimoniales públicas no tributarias", "b": "Tarifas por obras o servicios gestionados por personificación privada o gestión indirecta. DA 1.ª LGT (Ley 9/2017)."}, {"u": 2, "f": "Test de las tres preguntas", "b": "¿Actividad a favor del obligado? No → impuesto · Sí, coactiva o sin alternativa privada → tasa · Sí, con beneficio por obra pública → contribución especial."}, {"u": 2, "f": "Principios de ordenación (art. 3 LGT)", "b": "Capacidad económica, justicia, generalidad, igualdad, progresividad, equitativa distribución de la carga, no confiscatoriedad."}, {"u": 2, "f": "Principios de aplicación (art. 3 LGT)", "b": "Proporcionalidad, eficacia y limitación de costes indirectos, con respeto a los derechos de los obligados."}, {"u": 2, "f": "Reserva de ley (art. 8 LGT)", "b": "Hecho imponible, base, tipo, exenciones y bonificaciones, infracciones y sanciones, entre otros."}, {"u": 3, "f": "Directos sobre la renta", "b": "IRPF (Ley 35/2006), cedido en parte · Sociedades (Ley 27/2014) · No Residentes (RDLeg 5/2004). Sociedades y No Residentes: no cedidos."}, {"u": 3, "f": "Directos sobre el patrimonio", "b": "Patrimonio (Ley 19/1991) y Sucesiones y Donaciones (Ley 29/1987), cedidos · Grandes Fortunas (Ley 38/2022)."}, {"u": 3, "f": "Impuesto de Grandes Fortunas", "b": "Ley 38/2022 (examen 2022). Temporal, prorrogado. Patrimonios netos de más de 3.000.000 €."}, {"u": 3, "f": "Ley 7/2024", "b": "Impuesto Complementario (mínimo global del 15 % para grandes grupos) e impuesto sobre el margen de intereses y comisiones de entidades financieras."}, {"u": 3, "f": "Indirectos estatales", "b": "IVA (Ley 37/1992) · ITP y AJD (RDLeg 1/1993) · especiales (Ley 38/1992) · primas de seguros · servicios digitales (Ley 4/2020) · transacciones financieras (Ley 5/2020) · aduanas."}, {"u": 3, "f": "Directo o indirecto (2022, 2024)", "b": "ITP y AJD: indirecto. Patrimonio, Sucesiones y Sociedades: directos."}, {"u": 3, "f": "Medioambientales", "b": "Envases de plástico y residuos (Ley 7/2022) · gases fluorados · energía eléctrica y combustible nuclear (Ley 15/2012)."}, {"u": 3, "f": "Recaudación 2025", "b": "325.356 millones de euros, +10,4 %. Margen de intereses: 1.423 millones en su primer año."}, {"u": 3, "f": "Cesión a las CCAA (Ley 22/2009)", "b": "IRPF 50 % · IVA 50 % · especiales de fabricación 58 % · electricidad y matriculación 100 % · Patrimonio, Sucesiones, Transmisiones y juego 100 %."}, {"u": 3, "f": "Nuevo modelo de financiación", "b": "Acuerdo 1/2026 del CPFF (4/09/2026), +20.975 M€. Necesita ley: pendiente de la nueva legislatura. Rige la Ley 22/2009."}, {"u": 3, "f": "Régimen foral", "b": "País Vasco: Concierto (Ley 12/2002, mod. Ley 3/2025), cupo · Navarra: Convenio (Ley 28/1990), aportación."}, {"u": 3, "f": "Impuestos locales (RDLeg 2/2004)", "b": "Obligatorios: IBI, IAE, IVTM · potestativos: ICIO, plusvalía municipal y gastos suntuarios."}, {"u": 4, "f": "Recargo por presentación extemporánea (art. 27 LGT)", "b": "Sin requerimiento: 1 % + 1 % por mes completo, sin intereses, hasta 12 meses · después: 15 % con intereses."}, {"u": 4, "f": "Recargo ejecutivo (art. 28 LGT)", "b": "5 %: se paga toda la deuda antes de la providencia de apremio. Sin intereses (2019)."}, {"u": 4, "f": "Recargo de apremio reducido", "b": "10 %: deuda y recargo pagados en el plazo de la providencia. Sin intereses."}, {"u": 4, "f": "Recargo de apremio ordinario", "b": "20 %, compatible con intereses de demora."}, {"u": 5, "f": "Ley 8/1989", "b": "De Tasas y Precios Públicos, de 13 de abril. Reformada por la Ley 25/1998 tras la STC 185/1995 (reserva de ley para prestaciones coactivas)."}, {"u": 5, "f": "Supuestos de tasa (art. 13 LTPP)", "b": "Actividades que afecten al sujeto pasivo · certificados a instancia de parte · registros · servicios académicos · legalizaciones · puertos y aeropuertos · dominio público. No por servicios contractuales (2022)."}, {"u": 5, "f": "Legalidad de las tasas (art. 10)", "b": "Establecimiento y elementos esenciales por ley (2022). El reglamento solo desarrolla la cuantificación."}, {"u": 5, "f": "Equivalencia (art. 7) y capacidad económica (art. 8)", "b": "La tasa en conjunto no puede superar el coste real o previsible · capacidad económica cuando lo permita el tributo."}, {"u": 5, "f": "Memoria económico-financiera (art. 20)", "b": "Obligatoria para crear una tasa o modificar su cuantía (también para los precios públicos)."}, {"u": 5, "f": "Gestión de las tasas", "b": "Departamento u organismo que presta el servicio, con ingreso en el Tesoro. No el Ministerio de Economía (error del visual)."}, {"u": 5, "f": "Responsabilidad (art. 4)", "b": "Exigir voluntaria y culpablemente una tasa o precio público indebido o en mayor cuantía: falta disciplinaria muy grave (2022)."}, {"u": 6, "f": "Precio público (art. 24)", "b": "Contraprestación por servicios o actividades de Derecho público de solicitud voluntaria que también presta el sector privado."}, {"u": 6, "f": "Cuantía (art. 25)", "b": "Como mínimo, los costes. Por razones sociales, benéficas, culturales o de interés público, por debajo (precio político) con previsión presupuestaria de la diferencia."}, {"u": 6, "f": "Establecimiento (art. 26)", "b": "Orden del departamento del que depende el órgano, a propuesta de este (2024), o el propio organismo con autorización del departamento."}, {"u": 6, "f": "Cobro de los precios públicos", "b": "Por los órganos que los perciben; las deudas, por vía de apremio aunque no sean tributos."}, {"u": 6, "f": "Tasa frente a precio público", "b": "Tasa: tributo · ley · máximo el coste · no voluntaria o sin oferta privada. Precio público: no tributo · orden · mínimo el coste · voluntario con oferta privada. Ambos cap. 3 y apremio."}, {"u": 7, "f": "Introducción de la materia (sección 8): las piezas", "b": "CE arts. 134, 135, 31.2 y 149.1.14.ª · LGP (en adelante, LGP) · Ley de PGE vigente · Orden HFP/147/2022 · Orden de 1/02/1996."}, {"u": 7, "f": "Complemento tributario del Tema 7", "b": "Art. 31 CE (capacidad, igualdad, progresividad, no confiscatoriedad) y art. 133 CE (potestad originaria por ley) · Ley 58/2003 (en adelante, LGT) · Ley 8/1989 (en adelante, LTPP)."}, {"u": 7, "f": "Calificación previa del Tema 7", "b": "«Con carácter previo, procede calificar la prestación»: ¿voluntaria?, ¿la presta también el sector privado? → tasa (art. 6, ley) o precio público (art. 24, orden)."}, {"u": 7, "f": "Mini-supuesto: certificados del archivo", "b": "Tasa (arts. 6 y 13), por ley (art. 10), con memoria (art. 20), cuantía hasta el coste."}, {"u": 7, "f": "Mini-supuesto: talleres a 120 € con coste 200 €", "b": "Precio público político (art. 25): válido con previsión presupuestaria de 80 €/plaza. Suposición declarada: «suponemos que el organismo la incluirá»."}, {"u": 7, "f": "Mini-supuesto: 10.000 € con 5 meses de retraso", "b": "Art. 27 LGT: 1 % + 5 % = 6 % = 600 €, sin intereses de demora."}, {"u": 7, "f": "Fórmulas de la Comisión", "b": "Calificar antes · «El enunciado no precisa…, por lo que suponemos que…» · «No obstante lo anterior, cabría…» · «Por tanto, se concluye que…». Nunca condicionales dubitativos."}];
+const UNAMES={"1": "Ingresos y fundamento", "2": "Tributos", "3": "Sistema tributario", "4": "Recargos", "5": "Tasas", "6": "Precios públicos", "7": "Supuesto"};
+const SK="gace27_bvi_t07_fc_v1";
+let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function r(i){return db[i]||{ok:0,ko:0,last:null}}
+let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
+  st.order=shuffle(ids);st.pos=0;st.flipped=false;
+}
+function renderNav(){
+  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
+  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
+}
+function renderStats(){
+  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
+  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
+  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
+}
+function renderCtrl(){
+  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
+}
+function resetAll(b){
+  if(b.dataset.armed){db={};save();build();renderAll();return}
+  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
+}
+function render(){
+  renderStats();
+  const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
+  const i=st.order[st.pos],c=CARDS[i];
+  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
+    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+    <div class="face">${st.flipped?c.b:c.f}</div>
+    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
+    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
+    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+}
+function flip(){st.flipped=!st.flipped;render()}
+function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function setUnit(u){st.unit=u;build();renderAll()}
+function setMode(m){st.mode=m;build();renderAll()}
+function renderAll(){renderNav();renderCtrl();render()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+build();renderAll();
+</script>
+</body>
+</html>
