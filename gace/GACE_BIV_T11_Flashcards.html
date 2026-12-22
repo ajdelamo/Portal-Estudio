@@ -3,100 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GACE 2027 · Bloque IV · Tema 11 · Flashcards</title>
+<title>GACE 2027 · Bloque IV · Tema 11 · Huecos</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#1a1a18;min-height:100vh;padding:1rem}
-.wrap{max-width:680px;margin:0 auto}
-.back{display:inline-block;font-size:12px;color:#185fa5;text-decoration:none;margin-bottom:.6rem}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{color-scheme:light dark;--bg:#f5f5f4;--card:#fff;--ink:#1a1a18;--mut:#888780;--line:#d3d1c7;--acc:#185fa5;--accbg:#e6f1fb;--ok:#0f6e56;--okbg:#eaf3de;--ko:#a32d2d;--kobg:#fcebeb;--hint:#9a6b00;--hintbg:#fdf3dc;--box:#eef0f2}
+@media(prefers-color-scheme:dark){:root{--bg:#111110;--card:#1c1c1a;--ink:#ecebe6;--mut:#9b9a94;--line:#3a3935;--acc:#7fb5ec;--accbg:#18283a;--ok:#7fd4b0;--okbg:#143026;--ko:#f19a99;--kobg:#3a1c1c;--hint:#f0c45c;--hintbg:#3a2e12;--box:#2a2a27}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:1rem}
+.wrap{max-width:720px;margin:0 auto}
+.back{display:inline-block;font-size:12px;color:var(--acc);text-decoration:none;margin-bottom:.6rem}
 h1{font-size:17px;font-weight:600;margin-bottom:1rem}
 .nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.7rem}
-.nb{padding:5px 12px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#5f5e5a;font-size:13px;cursor:pointer}
-.nb.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
+.nb,.btn{padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
+.nb.active,.btn.active{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.btn.danger{background:var(--kobg);color:var(--ko);border-color:var(--ko)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
-.stat{background:#fff;border:1px solid #d3d1c7;border-radius:8px;padding:.55rem;text-align:center}
-.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:#888780}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.55rem;text-align:center}
+.stat-n{font-size:19px;font-weight:600}.stat-l{font-size:11px;color:var(--mut)}
 .ctrl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.9rem}
-.btn{padding:6px 13px;border:1px solid #d3d1c7;border-radius:8px;background:#fff;color:#1a1a18;font-size:13px;cursor:pointer}
-.btn.active{background:#e6f1fb;color:#185fa5;border-color:#185fa5}
-.btn.danger{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
-.card{background:#fff;border:1.5px solid #d3d1c7;border-radius:14px;min-height:260px;padding:22px 22px 18px;cursor:pointer;display:flex;flex-direction:column;user-select:none}
-.card:focus-visible{outline:3px solid #185fa5;outline-offset:2px}
-.card.back-side{border-color:#185fa5;background:#fbfdff}
-.meta{display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:12px}
-.face{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.55;white-space:pre-line}
-.back-side .face{font-size:15px;text-align:left;justify-content:flex-start;align-items:flex-start}
-.hint{font-size:11px;color:#b4b2a9;text-align:center;margin-top:12px}
-.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.answer button{padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid}
-.no{background:#fcebeb;color:#a32d2d;border-color:#f7c1c1}
-.si{background:#eaf3de;color:#0f6e56;border-color:#a6d9b8}
-.answer button:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px 22px 24px}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:10px}
+.q{font-size:19px;font-weight:650;text-align:center;line-height:1.35;padding:6px 0 16px;border-bottom:1px solid var(--line)}
+.t{font-size:17px;line-height:2.3;text-align:center;padding:18px 0 4px}
+.gap{display:inline-flex;gap:4px;vertical-align:bottom;margin:0 2px;border-radius:6px}
+.w{display:inline-block;min-height:1.6em;line-height:1.6em;padding:0 4px;background:var(--box);border-bottom:2.5px solid var(--line);border-radius:5px 5px 0 0;text-align:left;color:var(--mut);font-weight:600}
+.gap.cur .w{border-bottom-color:var(--acc);background:var(--accbg)}
+.gap.ok .w{background:var(--okbg);border-bottom-color:var(--ok);color:var(--ok)}
+.gap.help .w{background:var(--hintbg);border-bottom-color:var(--hint);color:var(--hint)}
+.gap.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.inp{display:block;width:100%;margin:22px 0 6px;padding:14px 16px;font-size:18px;text-align:center;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+.inp.bad{border-color:var(--ko);background:var(--kobg)}
+.sub{font-size:12px;color:var(--mut);text-align:center;min-height:1.3em}
+.sub.bad{color:var(--ko);font-weight:600}
+.acts{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.acts button{padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.acts .sol{background:var(--acc);border-color:var(--acc);color:#fff}
+.acts button:disabled{opacity:.4;cursor:default}
+.res{margin-top:18px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5}
+.res.ok{background:var(--okbg);color:var(--ok)}.res.ko{background:var(--kobg);color:var(--ko)}
 .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:14px}
-.dot{width:9px;height:9px;border-radius:2px;background:#e4e2db}
-.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid #185fa5}
-.empty{color:#888780;font-size:14px;padding:3rem;text-align:center;background:#fff;border-radius:12px;border:1px solid #d3d1c7}
+.dot{width:9px;height:9px;border-radius:2px;background:var(--line)}
+.dot.ok{background:#1d9e75}.dot.ko{background:#e24b4a}.dot.cur{outline:2px solid var(--acc)}
+.empty{color:var(--mut);font-size:14px;padding:3rem;text-align:center;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.help-txt{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.5}
+@media(max-width:480px){.q{font-size:17px}.t{font-size:16px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="../index.html">← Portal de Estudio</a>
-<h1>🃏 GACE 2027 · Bloque IV · Tema 11 · Flashcards</h1>
+<h1>✍️ GACE 2027 · Bloque IV · Tema 11 · Rellena los huecos</h1>
 <div class="nav" id="nav"></div>
 <div class="stats" id="stats"></div>
 <div class="ctrl" id="ctrl"></div>
 <div id="stage"></div>
+<p class="help-txt">Escribe lo que va en el hueco marcado en azul y pulsa Enter. No cuentan las tildes, las mayúsculas ni los artículos («el», «la», «de»), y puedes escribir los números en cifra o en letra. Cada pista descubre una letra más. Una tarjeta solo cuenta como sabida si la rellenas entera sin pistas ni solución; si no, vuelve al final de la ronda.</p>
 </div>
 <script>
-const CARDS=[{"u": 1, "f": "Fundamento constitucional del procedimiento", "b": "Art. 105.c CE (la ley regula el procedimiento, con audiencia del interesado cuando proceda) y art. 149.1.18.ª CE (competencia exclusiva del Estado sobre el procedimiento administrativo común)."}, {"u": 1, "f": "Reparto entre las dos leyes", "b": "LPAC (Ley 39/2015): relaciones ad extra: actos, procedimiento común (incluidos sancionador y responsabilidad), revisión, Título VI. LRJSP (Ley 40/2015): ad intra: órganos, competencia, principios sancionadores, responsabilidad, AGE, sector público institucional, relaciones interadministrativas."}, {"u": 1, "f": "Estructura de la LPAC", "b": "133 artículos: Preliminar (1-2) · I interesados (3-12) · II actividad (13-33) · III actos (34-52) · IV procedimiento (53-105) · V revisión (106-126) · VI iniciativa legislativa y potestad reglamentaria (127-133)."}, {"u": 1, "f": "Fechas de las dos leyes", "b": "Publicadas el 2/10/2015 · en vigor el 2/10/2016 (derogan la Ley 30/1992) · registros electrónicos, punto de acceso general y archivo único: 2/04/2021 (DF 7.ª LPAC). Desarrollo: RD 203/2021."}, {"u": 1, "f": "Fallo de la STC 55/2018", "b": "Nulos: art. 6.4 párrafo 2.º, un inciso del 129.4 y DF 1.ª.2. No aplicables a las CCAA: arts. 129 (salvo parte del 4), 130, 132 y 133 (salvo incisos). Interpretación conforme: DA 2.ª. La AGE aplica la Ley íntegra."}, {"u": 1, "f": "Ámbito subjetivo (art. 2 LPAC)", "b": "AGE, CCAA, entidades locales y sector público institucional. Entidades de Derecho privado: solo cuando ejerzan potestades administrativas. Universidades: normativa propia y supletoria LPAC. Corporaciones de Derecho público: su normativa en funciones públicas, supletoria LPAC."}, {"u": 1, "f": "Procedimientos especiales (DA 1.ª)", "b": "Supletoriedad de la LPAC en: tributos y aduanas; Seguridad Social y desempleo; sancionadores tributarios, del orden social, de tráfico y de extranjería; extranjería y asilo."}, {"u": 2, "f": "Plazos por horas (30.1)", "b": "Hábiles todas las horas del día hábil; de hora en hora y minuto en minuto; máximo 24 horas (si más, en días)."}, {"u": 2, "f": "Plazos por días (30.2)", "b": "Hábiles: excluidos sábados, domingos y festivos. Naturales solo si lo dice una ley o el Derecho de la Unión, y debe constar en la notificación."}, {"u": 2, "f": "Plazos por meses o años (30.4)", "b": "Desde el día siguiente; vencen el mismo día del mes de vencimiento. Sin día equivalente, el último del mes. Último día inhábil → primer hábil siguiente (30.5)."}, {"u": 2, "f": "Inhábil en un sitio, hábil en otro (30.6)", "b": "Si es hábil en el municipio del interesado e inhábil en la sede del órgano, o al revés: inhábil en todo caso."}, {"u": 2, "f": "Registro electrónico en día inhábil (31)", "b": "Se entiende presentado en la primera hora del primer día hábil siguiente, salvo norma que permita la recepción en día inhábil."}, {"u": 2, "f": "Ampliación y urgencia (32 y 33)", "b": "Ampliación: hasta la mitad, antes del vencimiento, sin perjuicio de terceros; no recurrible. Urgencia: plazos a la mitad salvo solicitudes y recursos; no recurrible."}, {"u": 3, "f": "Obligación de resolver: excepciones (21.1)", "b": "Pacto o convenio, y derechos sometidos solo a declaración responsable o comunicación. Solicitudes manifiestamente infundadas o inadmisibles: inadmisión sucinta. El vencimiento no exime de resolver."}, {"u": 3, "f": "Plazo máximo para resolver (21.2 y 21.3)", "b": "El de la norma, máximo 6 meses salvo ley o Derecho de la Unión. Sin plazo: 3 meses. De oficio: desde el acuerdo de iniciación. A solicitud: desde la entrada en el registro electrónico del órgano competente."}, {"u": 3, "f": "Información al interesado (21.4)", "b": "Publicar en el portal los procedimientos con plazos y sentido del silencio, e informar al interesado en los 10 días siguientes a la recepción de la solicitud."}, {"u": 3, "f": "Suspensión potestativa (22.1)", "b": "Subsanación · órgano de la UE · procedimiento UE pendiente · informes preceptivos (máx. 3 meses) · pruebas técnicas contradictorias · negociación de pacto · pronunciamiento judicial previo."}, {"u": 3, "f": "Suspensión obligatoria (22.2)", "b": "a) Requerimiento de una Administración a otra (39.5) · b) actuaciones complementarias (87) · c) recusación, hasta que la resuelva el superior."}, {"u": 3, "f": "Ampliación del plazo máximo (23)", "b": "Excepcional, motivada, agotados los medios; hasta el plazo establecido («otro tanto»); se notifica y no es recurrible."}, {"u": 4, "f": "Regla del silencio a solicitud (24.1)", "b": "Estimatorio, salvo norma con rango de ley o de Derecho de la Unión o internacional. En acceso a actividades, el negativo exige razones imperiosas de interés general."}, {"u": 4, "f": "Silencio desestimatorio: materias", "b": "Derecho de petición (art. 29 CE) · facultades sobre dominio o servicio público · daño al medio ambiente · responsabilidad patrimonial · impugnación de actos y disposiciones · revisión de oficio a solicitud."}, {"u": 4, "f": "Doble silencio", "b": "Alzada contra la desestimación presunta de una solicitud sin resolver en plazo → recurso estimado, salvo petición, dominio y servicio público, medio ambiente y responsabilidad patrimonial."}, {"u": 4, "f": "Efectos del silencio (24.2 y 24.3)", "b": "Estimatorio: acto finalizador; resolución posterior solo confirmatoria; para eliminarlo, revisión o lesividad. Desestimatorio: ficción para recurrir; resolución posterior sin vinculación."}, {"u": 4, "f": "Certificado de silencio (24.4)", "b": "Lo expide de oficio el órgano competente en 15 días desde que vence el plazo para resolver. El interesado puede pedirlo en cualquier momento (15 días desde la petición)."}, {"u": 4, "f": "Silencio en procedimientos de oficio (25)", "b": "Favorables: desestimación. Sancionadores o de intervención con gravamen: caducidad y archivo. Paralización imputable al interesado: se interrumpe el cómputo."}, {"u": 4, "f": "Silencio positivo contrario a Derecho", "b": "Nulo de pleno derecho si se adquieren facultades careciendo de los requisitos esenciales (art. 47.1.f LPAC)."}, {"u": 5, "f": "Medidas provisionales (56)", "b": "Iniciado: las adopta el órgano competente para resolver. Antes de iniciar: urgencia inaplazable; confirmación en el acuerdo de iniciación, que se dicta en 15 días; si no, se extinguen."}, {"u": 5, "f": "Iniciación de oficio (58-62)", "b": "Propia iniciativa · orden superior · petición razonada (no vincula; se comunican los motivos si no se inicia) · denuncia (no da por sí sola la condición de interesado)."}, {"u": 5, "f": "Subsanación (68)", "b": "10 días, con advertencia de desistimiento previa resolución; ampliable 5 días salvo selectivos o concurrencia competitiva. Papel de un obligado electrónico: subsanar electrónicamente; vale la fecha de la subsanación."}, {"u": 5, "f": "Acumulación (57)", "b": "De oficio o a instancia de parte; identidad sustancial o íntima conexión y mismo órgano. Sin recurso."}, {"u": 5, "f": "Expediente (70)", "b": "Electrónico, con índice numerado. Excluido: información auxiliar o de apoyo (notas, borradores, opiniones, resúmenes, comunicaciones e informes internos), salvo informes pedidos antes de resolver."}, {"u": 5, "f": "Ordenación (71-74)", "b": "Impulso de oficio; riguroso orden de incoación; concentración de trámites; trámites del interesado en 10 días (decaimiento, pero se admite hasta el día de la notificación); incidentales no suspenden salvo recusación."}, {"u": 6, "f": "Alegaciones (76)", "b": "En cualquier momento anterior al trámite de audiencia."}, {"u": 6, "f": "Prueba (77 y 78)", "b": "Periodo de 10 a 30 días, extraordinario hasta 10. Rechazo solo de las manifiestamente improcedentes o innecesarias, motivado. Documentos de autoridad: prueba salvo prueba en contrario. Informe pedido como prueba: preceptivo."}, {"u": 6, "f": "Informes (79 y 80)", "b": "Facultativos y no vinculantes salvo disposición expresa; 10 días; si no llega, se sigue (preceptivo: puede suspenderse el plazo). De otra Administración fuera de plazo: puede no tenerse en cuenta."}, {"u": 6, "f": "Audiencia (82)", "b": "Inmediatamente antes de la propuesta; 10 a 15 días. Se puede prescindir si solo constan hechos, alegaciones y pruebas del interesado."}, {"u": 6, "f": "Información pública (83)", "b": "Anuncio en el diario oficial; alegaciones no inferiores a 20 días. Comparecer no da la condición de interesado; no comparecer no impide recurrir."}, {"u": 7, "f": "Modos de terminación (84 y 85)", "b": "Resolución, desistimiento, renuncia, caducidad e imposibilidad material sobrevenida (motivada). Además, convencional y, en el sancionador, reconocimiento y pago voluntario."}, {"u": 7, "f": "Actuaciones complementarias (87)", "b": "Indispensables, por acuerdo motivado; 7 días de alegaciones tras su finalización; máximo 15 días; suspenden el plazo para resolver."}, {"u": 7, "f": "Contenido de la resolución (88)", "b": "Todas las cuestiones; conexas previa audiencia de hasta 15 días; congruencia y no reformatio in peius en las de solicitud; motivación (35) y pie de recursos; nunca abstenerse por silencio u oscuridad de la norma."}, {"u": 7, "f": "Terminación convencional (86)", "b": "Acuerdos no contrarios al ordenamiento ni sobre materias no transigibles; finalizadores o previos. Aprobación del Consejo de Ministros (u órgano autonómico) si versan sobre materias de su competencia directa."}, {"u": 7, "f": "Desistimiento y renuncia (93 y 94)", "b": "Administración: en procedimientos de oficio, motivado. Interesado: solo le afecta a él; aceptación de plano salvo terceros que insten continuar en 10 días."}, {"u": 7, "f": "Caducidad por el interesado (95)", "b": "Procedimientos a solicitud paralizados por su causa: advertencia y archivo a los 3 meses; recurrible. No interrumpe la prescripción; pueden conservarse actos en un nuevo procedimiento."}, {"u": 7, "f": "Tramitación simplificada (96)", "b": "Interés público o falta de complejidad. Oposición expresa → ordinaria. Solicitud desestimable en 5 días sin recurso. 30 días para resolver; alegaciones 5 días; audiencia solo si es desfavorable; dictamen «podrá» en 15 días si se solicita."}, {"u": 7, "f": "Medios de ejecución forzosa (100-104)", "b": "Apremio sobre el patrimonio · ejecución subsidiaria (no personalísimos) · multa coercitiva (con autorización legal; compatible con sanciones) · compulsión sobre las personas (no hacer o soportar). Domicilio: consentimiento o autorización judicial."}, {"u": 8, "f": "Introducción del procedimiento: las cuatro piezas", "b": "Art. 149.1.18.ª CE · art. 105 CE · Ley 39/2015 (en adelante, LPAC) con el objeto de su art. 1 · ámbito del art. 2. Complemento LRJSP si hay órganos, competencia, abstención o recusación."}, {"u": 8, "f": "Calificación previa del Tema 11", "b": "«Con carácter previo, procede calificar el procedimiento»: iniciado a solicitud o de oficio, fecha de inicio del cómputo (21.3), plazo aplicable y artículo del silencio (24 o 25)."}, {"u": 8, "f": "Cómputo modelo del supuesto", "b": "Entrada 2/03 + 3 meses = 2/06; suspensión por subsanación del 16 al 25/03 (9 días) → vence el 11/06. Sin ley de silencio negativo: estimación (24.1)."}, {"u": 8, "f": "Dato que falta en el enunciado", "b": "«El enunciado no precisa…, por lo que suponemos que…», con la justificación, antes de la conclusión. Nunca se cierra con un condicional dubitativo."}, {"u": 8, "f": "Denegación tras silencio positivo", "b": "«Por tanto, se concluye que» es contraria al art. 24.3.a LPAC; la Administración solo puede eliminar el acto presunto por revisión de oficio (106) o lesividad (107)."}];
+const ITEMS=[
+{u:1,q:"Fundamento constitucional del procedimiento",t:"La ley regula el procedimiento, con audiencia del interesado cuando proceda (artículo [[105]] CE), y el Estado tiene competencia exclusiva sobre el procedimiento administrativo común (artículo [[149.1.18.ª|149.1.18]] CE)."},
+{u:1,q:"¿Cómo se reparten la materia las dos leyes de 2015?",t:"La Ley 39/2015 regula las relaciones ad [[extra]] de la Administración con los ciudadanos; la Ley 40/2015, las relaciones ad [[intra]] (órganos, sector público, relaciones entre Administraciones)."},
+{u:1,q:"Estructura de la LPAC: el procedimiento",t:"La LPAC tiene [[133]] artículos. El Título IV, del procedimiento administrativo común, va del artículo [[53]] al [[105]]."},
+{u:1,q:"Estructura de la LPAC: actos y revisión",t:"Los actos administrativos (Título III) van del artículo [[34]] al [[52]]; la revisión de los actos en vía administrativa (Título V), del [[106]] al [[126]]."},
+{u:1,q:"Fechas de entrada en vigor",t:"Las Leyes 39 y 40/2015 entraron en vigor el [[2 de octubre de 2016|2/10/2016|02/10/2016|2 octubre 2016]]. El registro electrónico, el punto de acceso general y el archivo único se aplican desde el [[2 de abril de 2021|2/4/2021|02/04/2021|2 abril 2021]] (disposición final séptima)."},
+{u:1,q:"¿Qué anuló la STC 55/2018?",t:"Anuló el párrafo segundo del artículo [[6.4]] (modelos de poderes inscribibles en el registro de apoderamientos) y, en el artículo [[129.4]], la atribución de la potestad reglamentaria al «Consejo de Gobierno respectivo»."},
+{u:1,q:"STC 55/2018: lo que no se aplica a las Comunidades Autónomas",t:"No se aplican a las Comunidades Autónomas los artículos 129 (salvo parte del apartado 4), 130, [[132]] y [[133]] (salvo algunos incisos). La [[Administración General del Estado|AGE]] aplica la Ley entera."},
+{u:1,q:"Entidades de Derecho privado del sector público (artículo 2)",t:"Se rigen por la LPAC solo cuando ejerzan [[potestades administrativas]]."},
+{u:1,q:"Universidades públicas (artículo 2.2)",t:"Se rigen por su normativa específica y, [[supletoriamente|de forma supletoria|supletoria]], por la LPAC."},
+{u:1,q:"Procedimientos especiales (disposición adicional primera)",t:"Se rigen por su normativa específica, y supletoriamente por la LPAC, las actuaciones en materia [[tributaria|tributos]] y aduanera, de Seguridad Social y desempleo, y de [[extranjería]] y asilo."},
+
+{u:2,q:"Plazos por horas (artículo 30.1)",t:"Un plazo por horas no puede superar las [[24 horas|veinticuatro horas|24]]; si es mayor, se expresa en [[días]]."},
+{u:2,q:"Plazos por días",t:"Los plazos por días son [[hábiles]]: se excluyen sábados, domingos y festivos. Solo son naturales si lo dice una [[ley]] o el Derecho de la Unión (artículo [[30.2]])."},
+{u:2,q:"Plazos por meses o años (artículo 30.4)",t:"Se cuentan desde el día [[siguiente]] a la notificación y vencen el [[mismo día|mismo]] del mes de vencimiento. Si no existe ese día, vencen el [[último]] día del mes."},
+{u:2,q:"Último día del plazo inhábil",t:"Si el último día es inhábil, el plazo se prorroga al [[primer día hábil siguiente|primer hábil siguiente|siguiente día hábil|siguiente hábil]] (artículo [[30.5]])."},
+{u:2,q:"Hábil en un sitio e inhábil en otro (artículo 30.6)",t:"Si un día es hábil en el municipio del interesado e inhábil en la sede del órgano, o al revés, se considera [[inhábil]] en todo caso."},
+{u:2,q:"Registro electrónico en día inhábil",t:"Lo presentado en día inhábil se entiende presentado en la [[primera hora]] del primer día hábil siguiente (artículo [[31]])."},
+{u:2,q:"Ampliación de plazos",t:"La ampliación no puede exceder de la [[mitad]] del plazo, se acuerda [[antes]] de su vencimiento y no es [[recurrible]] (artículo [[32]])."},
+{u:2,q:"Tramitación de urgencia",t:"Reduce los plazos a la mitad, salvo los de presentación de [[solicitudes]] y [[recursos]] (artículo [[33]])."},
+
+{u:3,q:"Obligación de resolver",t:"La Administración está obligada a dictar resolución expresa y a [[notificarla]] en todos los procedimientos, cualquiera que sea su forma de iniciación (artículo [[21.1]])."},
+{u:3,q:"Excepciones a la obligación de resolver (artículo 21.1)",t:"No hay que resolver en la terminación por [[pacto]] o convenio ni en los derechos sometidos solo a [[declaración responsable]] o comunicación."},
+{u:3,q:"Plazo máximo para resolver",t:"Si la norma no fija plazo, es de [[tres meses|3 meses]] (artículo [[21.3]]). La norma no puede fijar más de [[seis meses|6 meses]] salvo ley o Derecho de la Unión (artículo 21.2)."},
+{u:3,q:"¿Desde cuándo se cuenta el plazo para resolver? (artículo 21.3)",t:"A solicitud: desde la entrada en el [[registro electrónico]] del órgano competente para tramitar. De oficio: desde el [[acuerdo de iniciación]]."},
+{u:3,q:"Información al interesado sobre el plazo",t:"Se le informa del plazo y del sentido del silencio en los [[diez días|10 días|10]] siguientes a la recepción de la solicitud (artículo [[21.4]])."},
+{u:3,q:"Suspensión por informes preceptivos (artículo 22.1.d)",t:"La suspensión por la petición de informes preceptivos no puede exceder de [[tres meses|3 meses]]."},
+{u:3,q:"Suspensión obligatoria",t:"El plazo se suspende siempre: por el requerimiento de una Administración a otra, por las actuaciones [[complementarias]] y por la [[recusación]] (artículo [[22.2]])."},
+{u:3,q:"Ampliación del plazo máximo para resolver",t:"La ampliación no puede ser superior al plazo [[establecido]] para la tramitación del procedimiento y contra ella no cabe [[recurso]] (artículo [[23]])."},
+
+{u:4,q:"Regla del silencio en los procedimientos a solicitud",t:"El silencio es [[estimatorio|positivo]], salvo que una norma con rango de [[ley]], o de Derecho de la Unión o internacional, diga otra cosa (artículo [[24.1]])."},
+{u:4,q:"Silencio desestimatorio: las cuatro materias",t:"Es desestimatorio en el derecho de [[petición]], en la transferencia de facultades sobre el dominio o el servicio [[público]], en actividades que puedan dañar el [[medio ambiente]] y en la responsabilidad [[patrimonial]]."},
+{u:4,q:"Silencio desestimatorio en los recursos",t:"También es desestimatorio en la [[impugnación]] de actos y disposiciones y en la [[revisión de oficio]] iniciada a solicitud del interesado."},
+{u:4,q:"El doble silencio",t:"Si se interpone recurso de [[alzada]] contra la desestimación presunta de una solicitud y no se resuelve en plazo, el recurso se entiende [[estimado]]."},
+{u:4,q:"Efectos del silencio estimatorio",t:"Es un acto administrativo [[finalizador]] del procedimiento: la resolución expresa posterior solo puede ser [[confirmatoria]] (artículo [[24.3]])."},
+{u:4,q:"Efectos del silencio desestimatorio",t:"Solo permite al interesado interponer el [[recurso]] que proceda. La resolución expresa posterior se dicta sin [[vinculación]] al sentido del silencio."},
+{u:4,q:"Certificado de silencio",t:"Lo expide de oficio el órgano competente en [[quince días|15 días|15]] desde que vence el plazo para resolver (artículo [[24.4]])."},
+{u:4,q:"Silencio en los procedimientos de oficio",t:"Si podían derivarse efectos favorables, el silencio es [[desestimatorio]]. En los sancionadores o de gravamen se produce la [[caducidad]] (artículo [[25]])."},
+{u:4,q:"Paralización imputable al interesado (artículo 25.2)",t:"Se [[interrumpe]] el cómputo del plazo para resolver."},
+{u:4,q:"Silencio positivo contrario a Derecho",t:"Es nulo de pleno derecho el acto presunto por el que se adquieren facultades careciendo de los requisitos [[esenciales]] (artículo [[47.1.f]])."},
+
+{u:5,q:"Medidas provisionales antes de iniciar",t:"Por urgencia inaplazable caben antes de iniciar, pero deben confirmarse en el acuerdo de iniciación, que se dicta en [[quince días|15 días|15]] (artículo [[56.2]]); si no, se extinguen."},
+{u:5,q:"Formas de iniciación de oficio",t:"Propia iniciativa, orden [[superior]], petición [[razonada]] y [[denuncia]] (artículo [[58]])."},
+{u:5,q:"Petición razonada",t:"[[No vincula|No es vinculante]] al órgano competente para iniciar, pero este comunica los motivos si no inicia (artículo [[61]])."},
+{u:5,q:"Denuncia",t:"Presentar una denuncia no confiere, por sí sola, la condición de [[interesado]] (artículo [[62]])."},
+{u:5,q:"Subsanación de la solicitud",t:"[[Diez días|10 días|10]] para subsanar, con advertencia de que si no se hace se le tendrá por [[desistido]] (artículo [[68.1]])."},
+{u:5,q:"Ampliación del plazo de subsanación (artículo 68.2)",t:"Puede ampliarse hasta [[cinco días|5 días|5]], salvo en los procedimientos selectivos o de concurrencia [[competitiva]]."},
+{u:5,q:"Obligado electrónico que presenta en papel",t:"Se le requiere para que subsane [[electrónicamente|de forma electrónica]], y vale como fecha de presentación la de la [[subsanación]] (artículo [[68.4]])."},
+{u:5,q:"Acumulación de procedimientos",t:"Exige identidad [[sustancial]] o íntima conexión, y contra el acuerdo no cabe [[recurso]] (artículo [[57]])."},
+{u:5,q:"Lo que no forma parte del expediente",t:"No se incluye la información auxiliar o de apoyo (notas, borradores, opiniones), salvo los [[informes]] solicitados antes de la resolución (artículo [[70.4]])."},
+{u:5,q:"Trámites que debe cumplir el interesado",t:"Tiene [[diez días|10 días|10]] desde la notificación del acto (artículo [[73.1]])."},
+{u:5,q:"Cuestiones incidentales (artículo 74)",t:"No suspenden la tramitación, salvo la [[recusación]]."},
+
+{u:6,q:"Alegaciones",t:"Pueden presentarse en cualquier momento anterior al trámite de [[audiencia]] (artículo [[76]])."},
+{u:6,q:"Periodo de prueba",t:"Dura entre [[diez|10]] y [[treinta días|30 días|30]], con un periodo extraordinario de hasta diez (artículo [[77.2]])."},
+{u:6,q:"Rechazo de pruebas (artículo 77.3)",t:"Solo se rechazan las manifiestamente [[improcedentes]] o [[innecesarias]], por resolución motivada."},
+{u:6,q:"Informes",t:"Salvo disposición expresa, son facultativos y no [[vinculantes]] (artículo [[80.1]]) y se emiten en [[diez días|10 días|10]] (artículo 80.2)."},
+{u:6,q:"Trámite de audiencia",t:"Se da inmediatamente antes de redactar la [[propuesta de resolución|propuesta]] y dura entre [[diez|10]] y [[quince días|15 días|15]] (artículo [[82]])."},
+{u:6,q:"¿Cuándo puede prescindirse de la audiencia? (artículo 82.4)",t:"Cuando solo figuren los hechos, alegaciones y pruebas aducidos por el [[interesado]]."},
+{u:6,q:"¿Cuál es el plazo de alegaciones en el trámite de información pública?",t:"El plazo de alegaciones es [[no inferior]] a [[veinte días|20 días]] (artículo [[83.2]])."},
+{u:6,q:"Comparecer en la información pública (artículo 83.3)",t:"Comparecer no otorga la condición de [[interesado]]; no comparecer no impide [[recurrir]] la resolución."},
+
+{u:7,q:"Modos de terminación",t:"La resolución, el desistimiento, la [[renuncia]], la declaración de [[caducidad]] y la imposibilidad material sobrevenida (artículo [[84]])."},
+{u:7,q:"Actuaciones complementarias",t:"Se practican en un plazo no superior a [[quince días|15 días|15]], y después el interesado tiene [[siete días|7 días|7]] para alegar (artículo [[87]])."},
+{u:7,q:"Cuestiones conexas en la resolución",t:"Si no las planteó el interesado, se le ponen de manifiesto por un plazo no superior a [[quince días|15 días|15]] (artículo [[88.1]])."},
+{u:7,q:"Resolución en los procedimientos a solicitud",t:"Debe ser [[congruente]] con lo pedido y no puede agravar su situación inicial (artículo [[88.2]])."},
+{u:7,q:"Terminación convencional",t:"Requiere la aprobación del [[Consejo de Ministros]] cuando verse sobre materias de su competencia directa (artículo [[86]])."},
+{u:7,q:"Desistimiento o renuncia con terceros interesados",t:"Los terceros pueden instar la continuación en [[diez días|10 días|10]] desde que se les notifica (artículo [[94.4]])."},
+{u:7,q:"Caducidad por causa del interesado",t:"Paralizado por su causa, se le advierte y, pasados [[tres meses|3 meses]], se acuerda el [[archivo]] (artículo [[95.1]])."},
+{u:7,q:"Caducidad y prescripción (artículo 95.3)",t:"La caducidad no produce por sí sola la [[prescripción]] de las acciones."},
+{u:7,q:"Tramitación simplificada: plazo",t:"Se resuelve en [[treinta días|30 días|30]] desde el acuerdo de tramitación simplificada (artículo [[96]])."},
+{u:7,q:"Tramitación simplificada: audiencia",t:"Solo hay audiencia si la resolución va a ser [[desfavorable]] para el interesado."},
+{u:7,q:"Medios de ejecución forzosa",t:"Apremio sobre el [[patrimonio]], ejecución [[subsidiaria]], multa [[coercitiva]] y compulsión sobre las [[personas]] (artículo [[100]])."},
+{u:7,q:"Entrada en domicilio (artículo 100.3)",t:"Hace falta el [[consentimiento]] del afectado o [[autorización judicial]]."},
+
+{u:8,q:"Introducción del procedimiento",t:"Artículo [[149.1.18.ª|149.1.18]] y artículo [[105]] de la Constitución; Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas (en adelante, [[LPAC]])."},
+{u:8,q:"Calificación previa",t:"«Con carácter previo, procede [[calificar]] el procedimiento»: iniciado a solicitud o de [[oficio]], fecha de inicio del cómputo, plazo y artículo del silencio."},
+{u:8,q:"Cómputo modelo",t:"Solicitud con entrada el 2 de marzo y tres meses de plazo: vence el [[2 de junio|2/6|02/06]]. Si se suspende 9 días por subsanación, vence el [[11 de junio|11/6|11/06]]."},
+{u:8,q:"Dato que falta en el enunciado",t:"«El enunciado no precisa…, por lo que [[suponemos que|suponemos]]…», siempre antes de la conclusión."},
+{u:8,q:"Cómo se cierra cada pregunta",t:"En afirmativo: «Por tanto, se [[concluye que|concluye]]…». Nunca con un condicional."},
+{u:8,q:"Denegación posterior a un silencio estimatorio",t:"Solo se elimina el acto presunto por revisión de [[oficio]] (artículo [[106]]) o declaración de [[lesividad]] (artículo [[107]])."}
+];
+
 const UNAMES={"1": "Las leyes y su ámbito", "2": "Plazos", "3": "Obligación de resolver", "4": "Silencio", "5": "Iniciación y ordenación", "6": "Instrucción", "7": "Finalización y ejecución", "8": "Supuesto"};
-const SK="gace27_biv_t11_fc_v1";
+const SK="gace27_biv_t11_huecos_v1";
+const MAXH=5;
 let db=(()=>{try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch(e){return{}}})();
 function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
 function r(i){return db[i]||{ok:0,ko:0,last:null}}
-let st={unit:0,mode:"all",order:[],pos:0,flipped:false};
+const NUM={"un":1,"uno":1,"una":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"once":11,"doce":12,"trece":13,"catorce":14,"quince":15,"dieciseis":16,"diecisiete":17,"dieciocho":18,"diecinueve":19,"veinte":20,"veintiuno":21,"veintiun":21,"veintidos":22,"veintitres":23,"veinticuatro":24,"veinticinco":25,"veintiseis":26,"veintisiete":27,"veintiocho":28,"veintinueve":29,"treinta":30,"cuarenta":40,"cuarenta y cinco":45,"cincuenta":50,"sesenta":60,"noventa":90,"cien":100,"primero":1,"primera":1,"segundo":2,"segunda":2,"tercero":3,"tercera":3,"cuarto":4,"cuarta":4,"quinto":5,"quinta":5,"sexto":6,"sexta":6,"septimo":7,"septima":7,"octavo":8,"octava":8};
+const STOP=new Set(["el","la","los","las","de","del","al","lo","un"]);
+function norm(s){
+  s=s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ºª°]/g," ").replace(/[^a-z0-9ñ]+/g," ").trim();
+  s=s.replace(/\btreinta y (uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/g,(m,a)=>String(30+NUM[a]));
+  s=s.replace(/\bcuarenta y cinco\b/g,"45");
+  return s.split(" ").map(w=>NUM[w]!==undefined&&w!=="un"&&w!=="una"?String(NUM[w]):w).filter(w=>w&&!STOP.has(w)).join(" ");
+}
+function parse(t){const parts=[];let re=/\[\[(.+?)\]\]/g,m,last=0;while(m=re.exec(t)){parts.push({txt:t.slice(last,m.index)});const alts=m[1].split("|");parts.push({gap:true,ans:alts[0],alts});last=re.lastIndex}parts.push({txt:t.slice(last)});return parts}
+let st={unit:0,mode:"all",order:[],pos:0,cur:null};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function build(){
-  let ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
-  if(st.mode==="pend")ids=ids.filter(i=>r(i).last!=="ok");
-  st.order=shuffle(ids);st.pos=0;st.flipped=false;
-}
-function renderNav(){
-  const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];
-  document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("");
-}
-function renderStats(){
-  const ids=CARDS.map((c,i)=>i).filter(i=>st.unit===0||CARDS[i].u===st.unit);
-  const ok=ids.filter(i=>r(i).last==="ok").length, ko=ids.filter(i=>r(i).last==="ko").length;
-  document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:#0f6e56">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:#a32d2d">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${ids.length-ok-ko}</div><div class="stat-l">Sin ver</div></div>`;
-}
-function renderCtrl(){
-  document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`;
-}
-function resetAll(b){
-  if(b.dataset.armed){db={};save();build();renderAll();return}
-  b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";
-  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000);
-}
+function ids(){return ITEMS.map((c,i)=>i).filter(i=>st.unit===0||ITEMS[i].u===st.unit)}
+function build(){let x=ids();if(st.mode==="pend")x=x.filter(i=>r(i).last!=="ok");st.order=shuffle(x);st.pos=0;st.cur=null}
+function newCur(){const i=st.order[st.pos];const parts=parse(ITEMS[i].t);st.cur={i,parts,gaps:parts.filter(p=>p.gap),g:0,hints:0,used:false,clean:true,done:false,wrong:0}}
+function renderNav(){const t=[{v:0,l:"Todo el tema"},...Object.keys(UNAMES).map(k=>({v:+k,l:UNAMES[k]}))];document.getElementById("nav").innerHTML=t.map(x=>`<button class="nb${st.unit===x.v?" active":""}" onclick="setUnit(${x.v})">${x.l}</button>`).join("")}
+function renderStats(){const x=ids();const ok=x.filter(i=>r(i).last==="ok").length,ko=x.filter(i=>r(i).last==="ko").length;document.getElementById("stats").innerHTML=`<div class="stat"><div class="stat-n" style="color:var(--ok)">${ok}</div><div class="stat-l">Sabidas</div></div><div class="stat"><div class="stat-n" style="color:var(--ko)">${ko}</div><div class="stat-l">Por repasar</div></div><div class="stat"><div class="stat-n">${x.length-ok-ko}</div><div class="stat-l">Sin hacer</div></div>`}
+function renderCtrl(){document.getElementById("ctrl").innerHTML=`<button class="btn${st.mode==="all"?" active":""}" onclick="setMode('all')">Todas</button><button class="btn${st.mode==="pend"?" active":""}" onclick="setMode('pend')">Solo pendientes</button><button class="btn" onclick="build();render()">🔀 Barajar</button><button class="btn danger" style="margin-left:auto" onclick="resetAll(this)">Reiniciar progreso</button>`}
+function resetAll(b){if(b.dataset.armed){db={};save();build();renderAll();return}b.dataset.armed="1";b.textContent="Pulsa otra vez para borrar";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Reiniciar progreso"}},3000)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function gapHTML(p,k){const c=st.cur;let cls="gap",shown=null;
+  if(p.state==="ok"){cls+=" ok";shown=p.ans}else if(p.state==="help"){cls+=" help";shown=p.ans}else if(k===c.g&&!c.done){cls+=" cur"}
+  const words=p.ans.split(" ");let pre=(k===c.g&&!shown&&c.hints)?p.ans.slice(0,c.hints):"";let pos=0;
+  const ws=words.map(w=>{const wl=Math.max(2,w.length);let txt="";
+    if(shown)txt=esc(w);else if(pre){const seg=pre.slice(pos,pos+w.length);txt=esc(seg)}
+    pos+=w.length+1;return `<span class="w" style="min-width:${(wl*0.62+0.6).toFixed(2)}em">${txt}</span>`}).join("");
+  return `<span class="${cls}" id="g${k}">${ws}</span>`}
 function render(){
-  renderStats();
-  const s=document.getElementById("stage");
-  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasar el mazo completo.":"No hay tarjetas en este bloque."}</div>`;return}
+  renderStats();const s=document.getElementById("stage");
+  if(!st.order.length){s.innerHTML=`<div class="empty">${st.mode==="pend"?"No te queda ninguna pendiente en este bloque. Pulsa «Todas» para repasarlas todas.":"No hay tarjetas en este bloque."}</div>`;return}
   if(st.pos>=st.order.length){s.innerHTML=`<div class="empty">Ronda terminada.<br><br><button class="btn active" onclick="build();render()">Empezar otra ronda</button></div>`;return}
-  const i=st.order[st.pos],c=CARDS[i];
-  s.innerHTML=`<div class="card${st.flipped?" back-side":""}" tabindex="0" role="button" aria-label="Girar tarjeta" onclick="flip()" onkeydown="if(event.key==='Enter'){flip()}">
-    <div class="meta"><span>${UNAMES[c.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
-    <div class="face">${st.flipped?c.b:c.f}</div>
-    <div class="hint">${st.flipped?"¿La sabías?":"Toca la tarjeta o pulsa espacio para ver la respuesta"}</div></div>
-    <div class="answer"><button class="no" ${st.flipped?"":"disabled"} onclick="mark('ko')">✗ No la sabía</button><button class="si" ${st.flipped?"":"disabled"} onclick="mark('ok')">✓ La sabía</button></div>
-    <div class="dots">${st.order.map((id,k)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${k===st.pos?" cur":""}"></span>`).join("")}</div>`;
+  if(!st.cur)newCur();const c=st.cur,it=ITEMS[c.i];let k=-1;
+  const body=c.parts.map(p=>p.gap?gapHTML(p,++k):esc(p.txt)).join("");
+  const left=MAXH-c.hints;
+  let res="";if(c.done){res=c.clean?`<div class="res ok">✓ Bien, sin ayuda. Pulsa Enter para seguir.</div>`:`<div class="res ko">La tarjeta vuelve al final de la ronda. Lee la frase entera antes de seguir y pulsa Enter.</div>`}
+  s.innerHTML=`<div class="card"><div class="meta"><span>${UNAMES[it.u]}</span><span>${st.pos+1} / ${st.order.length}</span></div>
+  <div class="q">${esc(it.q)}</div><div class="t">${body}</div>
+  ${c.done?`<button class="inp" style="cursor:pointer" id="nx" onclick="next()">Siguiente →</button>`:`<input class="inp" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe tu respuesta…" aria-label="Respuesta del hueco ${c.g+1} de ${c.gaps.length}">`}
+  <div class="sub" id="sub">${c.done?"":c.gaps.length>1?`Hueco ${c.g+1} de ${c.gaps.length} · Pulsa Enter para validar`:"Pulsa Enter para validar"}</div>
+  ${c.done?"":`<div class="acts"><button onclick="hint()" ${left<=0?"disabled":""}>💡 Pista (${left})</button><button class="sol" onclick="solve()">👁 Solución</button><button onclick="skip()" title="Saltar">⏭ Saltar</button></div>`}
+  ${res}</div>
+  <div class="dots">${st.order.map((id,j)=>`<span class="dot ${r(id).last==="ok"?"ok":r(id).last==="ko"?"ko":""}${j===st.pos?" cur":""}"></span>`).join("")}</div>`;
+  const inp=document.getElementById("inp");
+  if(inp){if(c.hints)inp.value=c.gaps[c.g].ans.slice(0,c.hints);inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check(inp.value)}})}
+  else{const nx=document.getElementById("nx");if(nx)nx.focus()}
 }
-function flip(){st.flipped=!st.flipped;render()}
-function mark(v){const i=st.order[st.pos],x=r(i);x[v]++;x.last=v;db[i]=x;save();if(v==="ko")st.order.push(i);st.pos++;st.flipped=false;render()}
+function advance(){const c=st.cur;c.g++;c.hints=0;c.wrong=0;if(c.g>=c.gaps.length)finish();render()}
+function check(v){const c=st.cur,p=c.gaps[c.g];if(!norm(v)){return}
+  if(p.alts.some(a=>norm(a)===norm(v))){p.state=c.used?"help":"ok";c.used=false;advance()}
+  else{c.wrong++;c.clean=false;const el=document.getElementById("g"+c.g),inp=document.getElementById("inp"),sub=document.getElementById("sub");
+    el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");inp.classList.add("bad");
+    sub.className="sub bad";sub.textContent=c.wrong>=2?"No es eso. Pide una pista o mira la solución.":"No es eso. Vuelve a intentarlo.";
+    inp.select()}}
+function hint(){const c=st.cur,p=c.gaps[c.g];if(c.hints>=MAXH)return;c.hints=Math.min(c.hints+1,p.ans.length);c.used=true;c.clean=false;render()}
+function solve(){const c=st.cur;c.gaps[c.g].state="help";c.clean=false;c.used=false;advance()}
+function skip(){const c=st.cur;if(c.done)return next();const x=r(c.i);x.ko++;x.last="ko";db[c.i]=x;save();st.order.push(c.i);st.pos++;st.cur=null;render()}
+function finish(){const c=st.cur;c.done=true;const v=c.clean?"ok":"ko";const x=r(c.i);x[v]++;x.last=v;db[c.i]=x;save();if(v==="ko")st.order.push(c.i)}
+function next(){st.pos++;st.cur=null;render()}
 function setUnit(u){st.unit=u;build();renderAll()}
 function setMode(m){st.mode=m;build();renderAll()}
 function renderAll(){renderNav();renderCtrl();render()}
-document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();flip()}else if(st.flipped&&e.key==="ArrowRight")mark("ok");else if(st.flipped&&e.key==="ArrowLeft")mark("ko")});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&st.cur&&st.cur.done&&e.target.id!=="inp"){e.preventDefault();next()}});
 build();renderAll();
 </script>
 </body>
