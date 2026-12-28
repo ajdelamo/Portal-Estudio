@@ -64,8 +64,7 @@ h1{font-size:17px;font-weight:600;margin-bottom:1rem;color:#1a1a18}
 <div id="questions"></div>
 </div>
 <script>
-const BANK=[
-{"u": 1, "t": "La reserva de ley para el estatuto de los funcionarios y el acceso según mérito y capacidad la establece el artículo:", "o": ["23.2 CE", "103.3 CE", "149.1.18.ª CE", "106.1 CE"], "c": 1, "e": "Art. 103.3 CE: reserva de ley ordinaria."},
+const BANK=[{"u": 1, "t": "La reserva de ley para el estatuto de los funcionarios y el acceso según mérito y capacidad la establece el artículo:", "o": ["23.2 CE", "103.3 CE", "149.1.18.ª CE", "106.1 CE"], "c": 1, "e": "Art. 103.3 CE: reserva de ley ordinaria."},
 {"u": 1, "t": "El derecho a acceder en condiciones de igualdad a las funciones públicas del art. 23.2 CE:", "o": ["Es un principio rector sin protección en amparo", "Es un derecho fundamental protegido por el recurso de amparo", "Solo vincula a la AGE", "Es una competencia autonómica"], "c": 1, "e": "Art. 23.2 y 53.2 CE."},
 {"u": 1, "t": "El TREBEP está en vigor desde:", "o": ["El 13 de mayo de 2007", "El 1 de noviembre de 2015", "El 1 de enero de 2016", "El 19 de diciembre de 2023"], "c": 1, "e": "RDLeg 5/2015, en vigor el 1/11/2015; la Ley 7/2007 entró en vigor en 2007."},
 {"u": 1, "t": "El Libro segundo del Real Decreto-ley 6/2023, sobre función pública, comprende los artículos:", "o": ["1 a 104", "105 a 127", "105 a 129, incluidos los relativos al régimen local y al mecenazgo", "128 a 150"], "c": 1, "e": "El 128 modifica la LBRL y el 129 el régimen fiscal de las entidades sin fines lucrativos."},
@@ -78,8 +77,8 @@ const BANK=[
 {"u": 2, "t": "Las funciones que impliquen participación en el ejercicio de potestades públicas corresponden exclusivamente a:", "o": ["El personal laboral fijo", "Los funcionarios públicos", "El personal eventual", "El personal directivo laboral"], "c": 1, "e": "Art. 9.2 TREBEP."},
 {"u": 2, "t": "La creación, modificación y supresión de cuerpos y escalas de funcionarios se hace por:", "o": ["Real decreto", "Orden ministerial", "Ley", "Resolución de la Secretaría de Estado"], "c": 2, "e": "Art. 75 TREBEP."},
 {"u": 2, "t": "Para el acceso al grupo B se exige:", "o": ["Título universitario de Grado o equivalente, como en el grupo A", "Título de Técnico Superior", "Título de Bachiller", "Graduado en ESO"], "c": 1, "e": "Art. 76 TREBEP."},
-{"u": 2, "t": "El intervalo de niveles de complemento de destino del subgrupo A2 (antiguo grupo B) es:", "o": ["20 a 30", "16 a 26", "20 a 26", "11 a 22"], "c": 1, "e": "Art. 71 RD 364/1995 y DT 3.ª TREBEP."},
-{"u": 2, "t": "El intervalo de niveles del subgrupo C2 (antiguo D) es:", "o": ["7 a 14", "9 a 18", "11 a 22", "14 a 18"], "c": 1, "e": "Art. 71 RD 364/1995."},
+{"u": 2, "t": "Según la DT 6.ª del Real Decreto-ley 6/2023, el intervalo de niveles de complemento de destino del subgrupo A2 es:", "o": ["20 a 30", "16 a 26, como fijaba el art. 71 del RD 364/1995", "20 a 26", "11 a 22"], "c": 2, "e": "DT 6.ª RDL 6/2023: A1 24-30, A2 20-26, B 18-24, C1 16-22, C2 14-18. Sustituye a los intervalos del art. 71 RD 364/1995."},
+{"u": 2, "t": "Según la DT 6.ª del Real Decreto-ley 6/2023, el intervalo de niveles del subgrupo C2 es:", "o": ["7 a 14", "9 a 18, como fijaba el art. 71 del RD 364/1995", "11 a 22", "14 a 18"], "c": 3, "e": "DT 6.ª RDL 6/2023: C2 14-18 (antes 9-18)."},
 {"u": 2, "t": "Las agrupaciones profesionales sin requisito de titulación se regulan en:", "o": ["El art. 76 TREBEP, junto con los subgrupos del grupo C", "La disposición adicional sexta del TREBEP", "La Ley 30/1984", "El RD 364/1995"], "c": 1, "e": "DA 6.ª TREBEP."},
 {"u": 3, "t": "El nombramiento de interino por plaza vacante tiene una duración máxima de:", "o": ["Dos años", "Tres años", "Cuatro años", "Sin límite"], "c": 1, "e": "Art. 10.1.a TREBEP."},
 {"u": 3, "t": "El interino por exceso o acumulación de tareas puede nombrarse por un máximo de:", "o": ["Seis meses en doce", "Nueve meses dentro de un periodo de dieciocho", "Doce meses en veinticuatro", "Nueve meses dentro de un periodo de doce meses, prorrogables por acuerdo"], "c": 1, "e": "Art. 10.1.d TREBEP."},
@@ -120,8 +119,7 @@ const BANK=[
 {"u": 7, "t": "Pedro, que vive en Madrid, es nombrado con destino en Sevilla por publicación en el BOE del 2/11/2026. Último día para tomar posesión:", "o": ["17 de noviembre de 2026", "2 de diciembre de 2026", "16 de noviembre de 2026", "2 de enero de 2027"], "c": 1, "e": "Un mes con cambio de localidad (art. 114.12 RDL 6/2023)."},
 {"u": 7, "t": "Antes de resolver una cuestión de RR. HH. en el supuesto hay que calificar:", "o": ["El salario y las retribuciones complementarias del puesto que desempeña", "La clase de personal (arts. 8 a 13 TREBEP) y su situación administrativa", "El número de trienios", "La provincia de destino"], "c": 1, "e": "Calificación previa (plantillas, sección 10)."},
 {"u": 7, "t": "El enunciado no dice si la interina siguió trabajando tras vencer el plazo. La redacción correcta es:", "o": ["«Podríamos entender que siguió»", "«El enunciado no precisa si siguió prestando servicios, por lo que suponemos que sí, ya que no se menciona su cese»", "«Salvo mejor criterio, siguió»", "Omitir el dato"], "c": 1, "e": "Suposición declarada y justificada."},
-{"u": 7, "t": "Unas bases de convocatoria puntúan como mérito haber sido personal eventual. En el supuesto se concluye que:", "o": ["Es válido", "Esa base es contraria al art. 12.4 TREBEP", "Es válido solo para la promoción interna, no para el acceso libre", "Depende del ministerio"], "c": 1, "e": "Art. 12.4 TREBEP."}
-];
+{"u": 7, "t": "Unas bases de convocatoria puntúan como mérito haber sido personal eventual. En el supuesto se concluye que:", "o": ["Es válido", "Esa base es contraria al art. 12.4 TREBEP", "Es válido solo para la promoción interna, no para el acceso libre", "Depende del ministerio"], "c": 1, "e": "Art. 12.4 TREBEP."}];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function buildPool(){
   return BANK.map((q,k)=>{
